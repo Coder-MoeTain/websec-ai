@@ -1,0 +1,14 @@
+{
+  "batch_id": "ti_live_639_20261217T160534Z",
+  "approved_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=20&startIndex=0&lastModStartDate=2026-12-10T00%3A00%3A00.000%2B00%3A00&lastModEndDate=2026-12-17T15%3A59%3A46.286%2B00%3A00",
+  "request_count": 1,
+  "attempts": 1,
+  "status_code": 200,
+  "ok": true,
+  "error": null,
+  "elapsed_ms": 5419.627000010223,
+  "retrieval_timestamp_utc": "2026-12-17T16:05:40.329736+00:00",
+  "no_automatic_retries": true,
+  "cisa_live_request": false,
+  "api_key_used": false
+}

@@ -1,0 +1,9 @@
+{
+  "nvd_max_requests": 1,
+  "nvd_max_store": 20,
+  "kev_max_requests": 1,
+  "kev_max_store": 25,
+  "since_modified": "2026-12-10T00:00:00.000+00:00",
+  "batch_id": "ti_live_637_20261217T155346Z",
+  "approved": true
+}

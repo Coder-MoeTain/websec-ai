@@ -1,0 +1,235 @@
+{
+  "timestamp_utc": "2026-12-17T15:53:53.585608+00:00",
+  "batch_id": "ti_live_637_20261217T155346Z",
+  "batch_dir": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\retrieval\\threat_intel_incremental_v1\\live_batches\\ti_live_637_20261217T155346Z",
+  "live_api_calls": {
+    "nvd_initial": 1,
+    "cisa_kev": 1,
+    "nvd_duplicate_phase_d_live": 0,
+    "duplicate_phase_d_mode": "replay_cached_raw_no_extra_live_http",
+    "total_live_http": 2
+  },
+  "nvd_summary": {
+    "ok_connectors": [
+      false
+    ],
+    "connector_results": [
+      {
+        "source": "nvd",
+        "ok": false,
+        "n_records": 0,
+        "n_errors": 1,
+        "live_network_used": true,
+        "request_count": 1,
+        "notes": "nvd_cve_api_2.0_failed",
+        "errors": [
+          {
+            "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=20&startIndex=0&lastModStartDate=2026-12-10T00%3A00%3A00.000%2B00%3A00",
+            "error": "http_error_404",
+            "status": 404,
+            "attempts": 1,
+            "retrieval_timestamp_utc": "2026-12-17T15:53:46.008996+00:00"
+          }
+        ]
+      }
+    ],
+    "action_counts": {},
+    "n_normalized": 0,
+    "n_failures_recorded": 1,
+    "stopped_for_scope": false,
+    "failures": [
+      {
+        "source": "nvd",
+        "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=20&startIndex=0&lastModStartDate=2026-12-10T00%3A00%3A00.000%2B00%3A00",
+        "error": "http_error_404",
+        "status": 404,
+        "attempts": 1,
+        "retrieval_timestamp_utc": "2026-12-17T15:53:46.008996+00:00"
+      }
+    ]
+  },
+  "kev_summary": {
+    "ok_connectors": [
+      true
+    ],
+    "connector_results": [
+      {
+        "source": "cisa_kev",
+        "ok": true,
+        "n_records": 25,
+        "n_errors": 0,
+        "live_network_used": true,
+        "request_count": 1,
+        "notes": "kev_catalog_version=2026.12.16",
+        "errors": []
+      }
+    ],
+    "action_counts": {
+      "insert": 25
+    },
+    "n_normalized": 25,
+    "n_failures_recorded": 0,
+    "stopped_for_scope": false,
+    "failures": []
+  },
+  "dup_summary": {
+    "ok_connectors": [
+      true,
+      true
+    ],
+    "connector_results": [
+      {
+        "source": "nvd",
+        "ok": true,
+        "n_records": 0,
+        "n_errors": 0,
+        "live_network_used": false,
+        "request_count": 0,
+        "notes": "fixture_payload",
+        "errors": []
+      },
+      {
+        "source": "cisa_kev",
+        "ok": true,
+        "n_records": 25,
+        "n_errors": 0,
+        "live_network_used": false,
+        "request_count": 0,
+        "notes": "kev_catalog_version=2026.12.16",
+        "errors": []
+      }
+    ],
+    "action_counts": {
+      "duplicate_noop": 25
+    },
+    "n_normalized": 25,
+    "n_failures_recorded": 0,
+    "stopped_for_scope": false,
+    "failures": []
+  },
+  "n_current_records": 25,
+  "validation_status_counts": {
+    "pending_validation": 25
+  },
+  "n_validated": 0,
+  "n_pending_validation": 25,
+  "n_conflicting": 0,
+  "n_quarantined": 0,
+  "fixture_update_actions": {
+    "version_update": 1
+  },
+  "fixture_retract_retrieve_hits": 0,
+  "fixture_quarantine_default_hits": 0,
+  "index_manifest_sha256": "d7617aa3d5026dd5a64fd7f17b1649c0d8444dc3e4a97782e65882f075d2c7d1",
+  "production_rag_manifest_sha_before": "f6ec2cf6119eda8ce17a88fb34c904332bd3feb35af9ab60a45a2985cfe3c81a",
+  "production_rag_manifest_sha_after": "f6ec2cf6119eda8ce17a88fb34c904332bd3feb35af9ab60a45a2985cfe3c81a",
+  "production_rag_v1_isolation_ok": true,
+  "pytest": {
+    "returncode": 0,
+    "passed": 21,
+    "failed": 0,
+    "log": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\reports\\phase6\\task_6_37\\test_logs.txt"
+  },
+  "api_validation": {
+    "status": {
+      "code": 200,
+      "body_keys": [
+        "research_only",
+        "enabled",
+        "index_dir",
+        "n_current_records",
+        "validation_status_counts",
+        "production_rag_v1_untouched",
+        "default_agent_behavior_unchanged",
+        "live_network_default",
+        "production_mode"
+      ]
+    },
+    "retrieve": {
+      "code": 200,
+      "n_hits": 3
+    },
+    "ingest_dry_run": {
+      "code": 200
+    },
+    "changes": {
+      "code": 200
+    },
+    "audit": {
+      "code": 200
+    },
+    "retrieve_invalid": {
+      "code": 422
+    },
+    "record": {
+      "code": 200,
+      "id": "CVE-2022-0342",
+      "validation_status": "pending_validation"
+    },
+    "secrets_exposed": false
+  },
+  "live_smoke": {
+    "n_cases": 4,
+    "cases": [
+      {
+        "canonical_id": "CVE-2022-0342",
+        "exact_id_hit": true,
+        "source_keys": [
+          "cisa_kev"
+        ],
+        "publication": "2026-12-16",
+        "modification": "2026-12-16T20:17:57.528Z",
+        "ingestion": "2026-12-17T15:53:49.436526+00:00",
+        "kev_status": true,
+        "missing_fields": [],
+        "evidence_roles": [
+          "pending_validation_not_authoritative"
+        ],
+        "answer_class": "POTENTIALLY_AFFECTED",
+        "validated_evidence_claimed": false
+      },
+      {
+        "canonical_id": "CVE-2022-26771",
+        "exact_id_hit": true,
+        "source_keys": [
+          "cisa_kev"
+        ],
+        "publication": "2026-12-16",
+        "modification": "2026-12-16T20:17:57.528Z",
+        "ingestion": "2026-12-17T15:53:49.436526+00:00",
+        "kev_status": true,
+        "missing_fields": [],
+        "evidence_roles": [
+          "pending_validation_not_authoritative"
+        ],
+        "answer_class": "POTENTIALLY_AFFECTED",
+        "validated_evidence_claimed": false
+      },
+      {
+        "canonical_id": "CVE-2022-32793",
+        "exact_id_hit": true,
+        "source_keys": [
+          "cisa_kev"
+        ],
+        "publication": "2026-12-16",
+        "modification": "2026-12-16T20:17:57.528Z",
+        "ingestion": "2026-12-17T15:53:49.436526+00:00",
+        "kev_status": true,
+        "missing_fields": [],
+        "evidence_roles": [
+          "pending_validation_not_authoritative"
+        ],
+        "answer_class": "POTENTIALLY_AFFECTED",
+        "validated_evidence_claimed": false
+      },
+      {
+        "canonical_id": "CVE-2099-00001",
+        "answer_class": "NOT_MATCHED_IN_AVAILABLE_SOURCES",
+        "abstain_ok": true
+      }
+    ]
+  },
+  "training_authorized": false,
+  "dataset_frozen": false,
+  "gpu_used": false
+}

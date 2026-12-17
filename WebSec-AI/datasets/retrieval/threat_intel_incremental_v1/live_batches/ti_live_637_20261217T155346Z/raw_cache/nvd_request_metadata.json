@@ -1,0 +1,19 @@
+{
+  "source": "nvd",
+  "retrieval_timestamp_utc": "2026-12-17T15:53:46.008996+00:00",
+  "request_count": 1,
+  "n_records_returned": 0,
+  "n_records_stored_cap": 0,
+  "notes": "nvd_cve_api_2.0_failed",
+  "errors": [
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=20&startIndex=0&lastModStartDate=2026-12-10T00%3A00%3A00.000%2B00%3A00",
+      "error": "http_error_404",
+      "status": 404,
+      "attempts": 1,
+      "retrieval_timestamp_utc": "2026-12-17T15:53:46.008996+00:00"
+    }
+  ],
+  "ingestion_batch_id": "ti_live_637_20261217T155346Z",
+  "api_key_used": false
+}

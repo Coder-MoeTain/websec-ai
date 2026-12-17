@@ -1,0 +1,52 @@
+{
+  "resultsPerPage": 1,
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2024-99991",
+        "published": "2024-06-01T00:00:00.000",
+        "lastModified": "2024-08-01T00:00:00.000",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "UPDATED demo research vulnerability in ExampleCMS before 3.2.2. Synthetic fixture update."
+          }
+        ],
+        "weaknesses": [
+          {"description": [{"lang": "en", "value": "CWE-287"}]}
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "fixture",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+                "baseScore": 9.1,
+                "baseSeverity": "CRITICAL"
+              }
+            }
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "cpeMatch": [
+                  {
+                    "criteria": "cpe:2.3:a:example:examplecms:*:*:*:*:*:*:*:*",
+                    "versionEndExcluding": "3.2.2",
+                    "vulnerable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {"url": "https://example.invalid/security/CVE-2024-99991", "tags": ["Vendor Advisory"]}
+        ]
+      }
+    }
+  ]
+}

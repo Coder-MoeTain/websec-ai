@@ -47,6 +47,12 @@ router.include_router(rag_router)
 router.include_router(agent_router)
 router.include_router(foundation_router)
 
+# Research-only Threat Intelligence Incremental RAG (Task 6.36).
+# Not connected to default agent tools; live ingest gated; does not write cyber_kb_v1.
+from research.threat_intel_incremental_v1.api import router as threat_intel_router
+
+router.include_router(threat_intel_router)
+
 
 def _request_id(request: Request) -> str:
     return str(getattr(request.state, "request_id", None) or uuid.uuid4().hex)

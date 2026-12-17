@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ti_vuln_record_v1.0.0",
+  "title": "ThreatIntelVulnRecord",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "canonical_id",
+    "source_identifier",
+    "ingestion_timestamp",
+    "source_record_hash",
+    "normalized_record_hash",
+    "validation_status",
+    "provenance_class"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "canonical_id": {"type": "string"},
+    "source_identifier": {"type": "string"},
+    "source_url": {"type": ["string", "null"]},
+    "source_publisher": {"type": ["string", "null"]},
+    "source_publication_timestamp": {"type": ["string", "null"]},
+    "source_modification_timestamp": {"type": ["string", "null"]},
+    "ingestion_timestamp": {"type": "string"},
+    "description": {"type": ["string", "null"]},
+    "cwe_ids": {"type": "array", "items": {"type": "string"}},
+    "kev_status": {"type": ["boolean", "null"]},
+    "source_record_hash": {"type": "string"},
+    "normalized_record_hash": {"type": "string"},
+    "record_version": {"type": "integer"},
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "pending_validation",
+        "validated",
+        "conflicting",
+        "insufficient_evidence",
+        "retracted",
+        "quarantined"
+      ]
+    },
+    "provenance_class": {
+      "type": "string",
+      "enum": [
+        "externally_sourced",
+        "source_derived_normalized",
+        "researcher_authored_annotation",
+        "synthetic_test_data"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

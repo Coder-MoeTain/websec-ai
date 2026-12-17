@@ -17,6 +17,7 @@ Commands (dataset infrastructure only — no model training):
   python -m research.datasets.answer_quality_v3 pass3
   python -m research.datasets.answer_quality_v3 pass4
   python -m research.datasets.answer_quality_v3 pass5
+  python -m research.datasets.answer_quality_v3 pass6
   python -m research.datasets.answer_quality_v3 manifest
 """
 
@@ -127,6 +128,12 @@ def main() -> None:
         from research.datasets.answer_quality_v3.pass5_external_pilot import main as pass5_main
 
         pass5_main()
+        return
+
+    if cmd in {"pass6", "pass-6", "independent-validation", "task-6.35"}:
+        from research.datasets.answer_quality_v3.pass6_independent_validation import main as pass6_main
+
+        pass6_main()
         return
 
     if cmd in {"readiness-gates", "gates", "training-readiness"}:

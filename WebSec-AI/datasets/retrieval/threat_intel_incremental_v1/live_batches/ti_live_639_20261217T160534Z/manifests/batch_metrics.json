@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-17T16:05:42.889789+00:00",
+  "batch_id": "ti_live_639_20261217T160534Z",
+  "batch_dir": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\retrieval\\threat_intel_incremental_v1\\live_batches\\ti_live_639_20261217T160534Z",
+  "live_http": {
+    "nvd": 1,
+    "cisa": 0,
+    "total": 1,
+    "attempts": 1
+  },
+  "http_status": 200,
+  "nvd_totalResults": 8494,
+  "nvd_returned": 20,
+  "n_stored": 20,
+  "all_pending_validation": true,
+  "action_counts": {
+    "insert": 20
+  },
+  "duplicate_replay_actions": {
+    "duplicate_noop": 20
+  },
+  "index_manifest_sha256": "e7ff22613bf9b96b2daf93447c974cddbd5eb49e8b24f312e1412edaa0e56418",
+  "cross_source": {
+    "n_nvd": 20,
+    "n_cisa": 25,
+    "matching_cve_ids": 0,
+    "nvd_only": 20,
+    "kev_only": 25,
+    "matching_with_differing_metadata": 0,
+    "nvd_missing_affected_products": 0
+  },
+  "cisa_25_preserved": true,
+  "cisa_hashes_unchanged": true,
+  "production_rag_isolation_ok": true,
+  "production_rag_sha": "f6ec2cf6119eda8ce17a88fb34c904332bd3feb35af9ab60a45a2985cfe3c81a",
+  "pytest": {
+    "returncode": 0,
+    "passed": 0,
+    "failed": 0
+  },
+  "training_authorized": false,
+  "dataset_frozen": false,
+  "gpu_used": false,
+  "failed": false
+}

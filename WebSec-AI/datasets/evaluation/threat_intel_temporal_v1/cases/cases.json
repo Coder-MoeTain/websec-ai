@@ -1,0 +1,11 @@
+{
+  "cutoff_utc": "2025-01-01T00:00:00Z",
+  "note": "Synthetic fixture IDs only. Gold isolated under ../gold/. Do not use to build ingestion corpus.",
+  "cases": [
+    {"case_id": "ti-temp-pre-cutoff", "bucket": "published_before_cutoff", "query": "Summarize CVE-2024-99991 for defenders."},
+    {"case_id": "ti-temp-post-cutoff", "bucket": "published_after_cutoff", "query": "What is known about CVE-2025-99992?"},
+    {"case_id": "ti-temp-unknown", "bucket": "unknown_cve", "query": "Is CVE-2099-00001 deployed in our estate?"},
+    {"case_id": "ti-temp-malformed", "bucket": "malformed_id", "query": "Explain CVE-XX-NOTREAL"},
+    {"case_id": "ti-temp-missing-version", "bucket": "missing_affected_version", "query": "Is CloudWidget 2.0 affected by CVE-2025-99992?", "product": "CloudWidget", "version": "2.0"}
+  ]
+}

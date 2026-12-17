@@ -1,0 +1,11 @@
+{
+  "source": "cisa_kev",
+  "retrieval_timestamp_utc": "2026-12-17T15:53:49.436526+00:00",
+  "request_count": 1,
+  "n_records_returned": 25,
+  "n_records_stored_cap": 25,
+  "notes": "kev_catalog_version=2026.12.16",
+  "errors": [],
+  "ingestion_batch_id": "ti_live_637_20261217T155346Z",
+  "api_key_used": false
+}

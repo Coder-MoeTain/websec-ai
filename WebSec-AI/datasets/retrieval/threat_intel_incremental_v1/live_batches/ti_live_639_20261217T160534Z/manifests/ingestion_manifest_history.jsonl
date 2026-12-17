@@ -1,0 +1,1 @@
+{"schema_version": "ti_incremental_index_v1.0.0", "built_at_utc": "2026-12-17T16:05:40.379975+00:00", "n_documents": 20, "n_current_records": 20, "research_only": true, "production_rag_v1_untouched": true, "production_rag_v1_path": "datasets\\retrieval\\cyber_kb_v1"}

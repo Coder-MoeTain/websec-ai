@@ -1,0 +1,7 @@
+{"event": "insert", "canonical_id": "CVE-2024-99991", "record_version": 1, "validation_status": "pending_validation", "timestamp_utc": "2026-12-17T15:40:48.900395+00:00"}
+{"event": "insert", "canonical_id": "CVE-2025-99992", "record_version": 1, "validation_status": "pending_validation", "timestamp_utc": "2026-12-17T15:40:48.901901+00:00"}
+{"event": "merge_or_conflict", "canonical_id": "CVE-2024-99991", "record_version": 2, "validation_status": "pending_validation", "timestamp_utc": "2026-12-17T15:40:48.904346+00:00"}
+{"event": "ingest_complete", "started_utc": "2026-12-17T15:40:48.898636+00:00", "finished_utc": "2026-12-17T15:40:48.907190+00:00", "action_counts": {"insert": 2, "merge_or_conflict": 1}, "use_live_network": false}
+{"event": "version_update", "canonical_id": "CVE-2024-99991", "record_version": 3, "validation_status": "pending_validation", "timestamp_utc": "2026-12-17T15:40:48.909862+00:00"}
+{"event": "duplicate_noop", "canonical_id": "CVE-2025-99992", "source_identifier": "nvd::CVE-2025-99992", "timestamp_utc": "2026-12-17T15:40:48.910751+00:00"}
+{"event": "ingest_complete", "started_utc": "2026-12-17T15:40:48.908176+00:00", "finished_utc": "2026-12-17T15:40:48.912745+00:00", "action_counts": {"version_update": 1, "duplicate_noop": 1}, "use_live_network": false}

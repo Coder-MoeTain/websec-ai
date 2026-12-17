@@ -1,0 +1,77 @@
+{
+  "resultsPerPage": 2,
+  "startIndex": 0,
+  "totalResults": 2,
+  "format": "NVD_CVE",
+  "version": "2.0",
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-2024-99991",
+        "published": "2024-06-01T00:00:00.000",
+        "lastModified": "2024-06-15T12:00:00.000",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Demo research vulnerability in ExampleCMS before 3.2.1 allows unauthorized access via crafted input. Synthetic test fixture — not a real NVD record."
+          }
+        ],
+        "weaknesses": [
+          {
+            "description": [{"lang": "en", "value": "CWE-287"}]
+          }
+        ],
+        "metrics": {
+          "cvssMetricV31": [
+            {
+              "source": "fixture",
+              "cvssData": {
+                "version": "3.1",
+                "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                "baseScore": 7.5,
+                "baseSeverity": "HIGH"
+              }
+            }
+          ]
+        },
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "cpeMatch": [
+                  {
+                    "criteria": "cpe:2.3:a:example:examplecms:*:*:*:*:*:*:*:*",
+                    "versionEndExcluding": "3.2.1",
+                    "vulnerable": true
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "references": [
+          {"url": "https://example.invalid/security/CVE-2024-99991", "tags": ["Vendor Advisory"]}
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-2025-99992",
+        "published": "2025-11-01T00:00:00.000",
+        "lastModified": "2025-11-02T00:00:00.000",
+        "descriptions": [
+          {
+            "lang": "en",
+            "value": "Post-cutoff synthetic vulnerability in CloudWidget 1.0. Used for temporal evaluation only."
+          }
+        ],
+        "weaknesses": [
+          {"description": [{"lang": "en", "value": "CWE-79"}]}
+        ],
+        "metrics": {},
+        "configurations": [],
+        "references": []
+      }
+    }
+  ]
+}

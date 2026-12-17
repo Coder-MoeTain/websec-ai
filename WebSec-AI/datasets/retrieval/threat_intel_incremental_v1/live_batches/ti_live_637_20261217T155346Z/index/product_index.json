@@ -1,0 +1,128 @@
+{
+  "zyxel": [
+    "CVE-2022-0342"
+  ],
+  "multiple firewalls": [
+    "CVE-2022-0342"
+  ],
+  "apple": [
+    "CVE-2022-26771",
+    "CVE-2022-32793"
+  ],
+  "multiple products": [
+    "CVE-2022-26771",
+    "CVE-2022-32793"
+  ],
+  "apache": [
+    "CVE-2023-45648",
+    "CVE-2024-38474"
+  ],
+  "tomcat": [
+    "CVE-2023-45648"
+  ],
+  "liferay": [
+    "CVE-2024-25608",
+    "CVE-2025-4388",
+    "CVE-2025-4576"
+  ],
+  "portal and dxp": [
+    "CVE-2024-25608",
+    "CVE-2025-4388",
+    "CVE-2025-4576"
+  ],
+  "google": [
+    "CVE-2024-3157"
+  ],
+  "chromium": [
+    "CVE-2024-3157"
+  ],
+  "argo project": [
+    "CVE-2024-37152"
+  ],
+  "argo cd": [
+    "CVE-2024-37152"
+  ],
+  "http server": [
+    "CVE-2024-38474"
+  ],
+  "vercel": [
+    "CVE-2025-29927"
+  ],
+  "next.js": [
+    "CVE-2025-29927"
+  ],
+  "grafana": [
+    "CVE-2025-4123",
+    "CVE-2025-4123"
+  ],
+  "adodb": [
+    "CVE-2025-46337",
+    "CVE-2025-46337"
+  ],
+  "adobe": [
+    "CVE-2025-54249"
+  ],
+  "experience manager": [
+    "CVE-2025-54249"
+  ],
+  "sap": [
+    "CVE-2026-120017"
+  ],
+  "netweaver as abap and abap platform": [
+    "CVE-2026-120017"
+  ],
+  "broadcom": [
+    "CVE-2026-123903"
+  ],
+  "vmware vcenter server": [
+    "CVE-2026-123903"
+  ],
+  "cisco": [
+    "CVE-2026-131524"
+  ],
+  "secure firewall adaptive security appliance (asa) software and secure firewall threat defense (ftd) software": [
+    "CVE-2026-131524"
+  ],
+  "vite": [
+    "CVE-2026-140097",
+    "CVE-2026-140097"
+  ],
+  "onlyoffice": [
+    "CVE-2026-142119"
+  ],
+  "workspace": [
+    "CVE-2026-142119"
+  ],
+  "fortinet": [
+    "CVE-2026-142383"
+  ],
+  "fortiweb": [
+    "CVE-2026-142383"
+  ],
+  "microsoft": [
+    "CVE-2026-145705"
+  ],
+  "windows": [
+    "CVE-2026-145705"
+  ],
+  "f5": [
+    "CVE-2026-41225"
+  ],
+  "big-ip": [
+    "CVE-2026-41225"
+  ],
+  "veeam": [
+    "CVE-2026-58072",
+    "CVE-2026-58073"
+  ],
+  "service provider console": [
+    "CVE-2026-58072",
+    "CVE-2026-58073"
+  ],
+  "claris": [
+    "CVE-2026-86934"
+  ],
+  "filemaker server": [
+    "CVE-2026-86934"
+  ]
+}
