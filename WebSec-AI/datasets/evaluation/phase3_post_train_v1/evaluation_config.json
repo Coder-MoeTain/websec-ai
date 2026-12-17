@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-17T00:44:57.655218+00:00",
+  "cases": "datasets\\evaluation\\capability_baseline_v1\\cases.jsonl",
+  "n_cases": 86,
+  "base": "models\\qwen35\\Qwen3.5-9B-Base",
+  "frozen_adapter": "models\\finetuned\\qwen35-9b-combined-sft-h200-FROZEN-ckpt1000",
+  "v2_adapter": "models\\finetuned\\websec-ai-qwen35-9b-targeted-sft-v2",
+  "max_new_tokens": 280,
+  "generation": {
+    "do_sample": false,
+    "seed": null,
+    "enable_thinking": false,
+    "note": "transformers generate do_sample=False; no sampling seed required"
+  },
+  "software": {
+    "python": "3.14.2",
+    "platform": "Windows-2022Server-10.0.20348-SP0",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA H200 NVL",
+    "transformers": "5.2.0",
+    "peft": "0.18.1",
+    "trl": "1.20.0",
+    "accelerate": "1.12.0"
+  },
+  "baseline_unmodified": true,
+  "training_disabled": true,
+  "checkpoint_sweep": false,
+  "checkpoint_sweep_note": "Prioritized FROZEN vs final V2 only. checkpoint-25/50/75 not swept (GPU time); confirmatory_test not used for selection."
+}

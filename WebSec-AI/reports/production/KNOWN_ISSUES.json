@@ -1,0 +1,85 @@
+{
+  "audited_at": "2026-12-09",
+  "supersedes": "reports/production/historical/audit_20261130/KNOWN_ISSUES.json",
+  "note": "The 2026-11-30 issue list is preserved in the historical folder. This file is the current list.",
+  "resolved_from_20261130": [
+    {"id": "SEC-001", "resolution": "API routes require a bearer token or an opaque server-side session. Negative tests cover 401."},
+    {"id": "SEC-002", "resolution": "Roles viewer, analyst, researcher, and admin are enforced, including exports, job controls, and status."},
+    {"id": "SEC-003", "resolution": "Streaming body limits, HMAC rate-limit identities, security headers, and a filtered CORS allowlist are enforced."},
+    {"id": "SEC-004", "resolution": "Unhandled errors return a generic JSON body with a request id. The test client observed no path or token in the body."},
+    {"id": "SEC-005", "resolution": "Public /api and /health JSON responses redact absolute filesystem paths."},
+    {"id": "CKPT-001", "resolution": "Verification checks SHA-256 before load, classifier shape, tokenizer file hashes, dataset manifest hash, and training-config hash."},
+    {"id": "CKPT-002", "resolution": "Safetensors load is preferred when a sibling is bound by source_sha256. Legacy pickle loads only after the path is inside a trusted root."},
+    {"id": "JUL-001", "resolution": "Current production Juliet comparison hashes match the files on disk. Older comparisons remain under reports/production/historical and are marked STALE."},
+    {"id": "INF-001", "resolution": "Detection uses the bound validation threshold and rejects a missing or mismatched threshold artifact."},
+    {"id": "OPS-001", "resolution": "Unauthenticated /health/live, /health/ready, /health/model, and /health/storage exist and omit paths, hashes, and tracebacks. Ready fails when splits are missing."},
+    {"id": "OPS-002", "resolution": "Binding a non-loopback host requires WEBSEC_ALLOW_PUBLIC_BIND and configured auth."},
+    {"id": "DEP-001", "resolution": "Dockerfile and docker-compose.yml exist. The image was not built in this verification; see DEP-002."},
+    {"id": "THR-001", "resolution": "selected_threshold.json now records validation, manifest, config, and label-mapping bindings. The 0.35 operating point was not recomputed."}
+  ],
+  "open_issues": [
+    {
+      "id": "DEP-002",
+      "severity": "P1",
+      "status": "BLOCKED",
+      "affected_file": "Dockerfile",
+      "title": "CPU image build and healthcheck were not executed",
+      "evidence": "docker version failed because the Docker Desktop Linux engine pipe was not present.",
+      "remaining_work": "Start the daemon, build the CPU image, and observe /health/live from the container healthcheck."
+    },
+    {
+      "id": "REL-001",
+      "severity": "P2",
+      "status": "OPEN",
+      "affected_file": "src/web/middleware.py",
+      "title": "Rate limits and sessions are process-local",
+      "evidence": "Buckets and session records live in process memory, are capped, and are pruned. A restart drops sessions. Workers do not share them.",
+      "remaining_work": "Use a shared store before running more than one worker."
+    },
+    {
+      "id": "CKPT-003",
+      "severity": "P2",
+      "status": "OPEN",
+      "affected_file": "models/finetuned/codebert-vuln/best.pt",
+      "title": "The selected checkpoint has no safetensors sibling",
+      "evidence": "best.pt is loaded through the trusted pickle path after SHA-256 and lineage checks. This verification did not copy the 498,659,456-byte weight file into an export package, so no package claims those weights are included.",
+      "remaining_work": "Export a safetensors sibling bound to the checkpoint digest when a weight-bearing package is required."
+    },
+    {
+      "id": "HEAD-001",
+      "severity": "P2",
+      "status": "OPEN",
+      "affected_file": "models/finetuned/codebert-vuln/classification_head/reproducibility.json",
+      "title": "Frozen-encoder head is bound to a different training configuration",
+      "evidence": "Head training_config_sha256 is 45756474238a513bb3f1f1b7ca266ad9fcb6c27a7922b07a534d886c64b72420. The selected checkpoint and current runtime config use 9abeb5aa6183c82be3552c7fb738a7320dfa77dec2a298b91b251307ee664bbf. Evaluation records the head as not_run and continues with best.pt.",
+      "remaining_work": "Keep the head out of current-config scoring unless it is retrained and rebound."
+    },
+    {
+      "id": "CSP-001",
+      "severity": "P2",
+      "status": "OPEN",
+      "affected_file": "src/web/middleware.py",
+      "title": "Style policy still allows unsafe-inline",
+      "evidence": "script-src is 'self' and the theme bootstrap is an external script. style-src still allows 'unsafe-inline' because the console sets element styles.",
+      "remaining_work": "Move runtime styles into classes before removing style-src 'unsafe-inline'."
+    },
+    {
+      "id": "DATA-001",
+      "severity": "P2",
+      "status": "PARTIAL",
+      "affected_file": "src/production/dataset_release_gate.py",
+      "title": "Release gate was checked on the real dataset only",
+      "evidence": "test_dataset_release_gate_ok passed and reported gate_ok true. This verification did not run a synthetic forbidden-overlap fixture through the gate.",
+      "remaining_work": "Add a fixture that overlaps a forbidden split pair and assert the gate fails."
+    },
+    {
+      "id": "COV-001",
+      "severity": "P2",
+      "status": "OPEN",
+      "affected_file": "reports/production/FUNCTION_VERIFICATION_MATRIX.json",
+      "title": "150 functions were not executed and 331 were only partly executed",
+      "evidence": "pytest coverage of src was 5812 of 8822 statements (65.88 percent). The matrix lists each function.",
+      "remaining_work": "Treat NOT_TESTED and PARTIAL rows as unverified behavior."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "protocol": "leave_one_language_out",
+  "held_out_language": "java",
+  "train_languages": [
+    "javascript",
+    "php",
+    "python"
+  ],
+  "train_samples": 714,
+  "validation_samples": 165,
+  "eval_samples": 274,
+  "eval_class_counts": {
+    "1": 149,
+    "0": 125
+  },
+  "train_class_counts": {
+    "0": 327,
+    "1": 387
+  },
+  "assessment": {
+    "records": 274,
+    "independent_records": 264,
+    "synthetic_records": 10,
+    "labels": {
+      "0": 125,
+      "1": 149
+    },
+    "scoreable": true,
+    "status": "scoreable",
+    "reasons": []
+  },
+  "status": "PLANNED",
+  "checkpoint": null,
+  "checkpoint_sha256": null,
+  "dataset_manifest": "data/splits/lolo/java/dataset_manifest.json",
+  "dataset_manifest_sha256": "07d6748918bfad6c7c71fef94c2a4f2a2984b833e90cbfb2edbae0e54fd4b2dc",
+  "split_dir": "data/splits/lolo/java",
+  "config_path": "config/experiments/lolo/lolo_java.yaml",
+  "isolation": {
+    "held_out_absent_from_train": true,
+    "held_out_absent_from_validation": true,
+    "eval_only_held_out": true,
+    "leaked_train_ids": [],
+    "leaked_validation_ids": []
+  },
+  "train_command": "python -m src.training.cross_language_lolo --held-out java --train",
+  "note": "No LOLO checkpoint is attached. Train explicitly with --train only when intentional. Language-slice scores of the multilingual model are not LOLO results."
+}

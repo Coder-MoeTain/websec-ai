@@ -1,0 +1,143 @@
+{
+  "generated_at": "2026-12-11T04:27:19.455044+00:00",
+  "config": "configs\\collection.yaml",
+  "imported_records": 0,
+  "results": [
+    {
+      "name": "owasp_benchmark",
+      "status": "left_unchanged",
+      "records": null,
+      "error": null,
+      "provenance": {
+        "rebuild": false,
+        "manifest_present": true
+      }
+    },
+    {
+      "name": "juliet",
+      "status": "left_unchanged",
+      "records": null,
+      "error": null,
+      "provenance": {
+        "rebuild": false,
+        "manifest_present": true
+      }
+    },
+    {
+      "name": "nist_sard",
+      "status": "left_unchanged",
+      "records": null,
+      "error": null,
+      "provenance": {
+        "rebuild": false,
+        "manifest_present": true
+      }
+    },
+    {
+      "name": "semgrep",
+      "status": "left_unchanged",
+      "records": null,
+      "error": null,
+      "provenance": {
+        "rebuild": false,
+        "manifest_present": true
+      }
+    },
+    {
+      "name": "snyk",
+      "status": "left_unchanged",
+      "records": null,
+      "error": null,
+      "provenance": {
+        "rebuild": false,
+        "manifest_present": true
+      }
+    },
+    {
+      "name": "project_codenet",
+      "status": "left_unchanged",
+      "records": null,
+      "error": null,
+      "provenance": {
+        "rebuild": false,
+        "manifest_present": true
+      }
+    },
+    {
+      "name": "diversevul",
+      "status": "blocked",
+      "records": 0,
+      "error": "No local file was configured, and the full dataset was not downloaded.",
+      "provenance": {
+        "repository": "https://github.com/wagner-group/diversevul",
+        "license": null,
+        "documentation_claim": "Published descriptions identify DiverseVul as a C/C++ function dataset. This checkout has not inspected those records.",
+        "revision": null,
+        "record_inspection": "not_performed",
+        "retrieval_date": null,
+        "imported_records": 0
+      }
+    },
+    {
+      "name": "bigvul",
+      "status": "blocked",
+      "records": 0,
+      "error": "No local file was configured, and the full dataset was not downloaded.",
+      "provenance": {
+        "repository": "https://github.com/ZeoVan/MSR_20_Code_vulnerability_CSV_Dataset",
+        "license": null,
+        "documentation_claim": "Big-Vul is described in the literature as a C/C++ CVE dataset. This checkout has not inspected those records.",
+        "revision": null,
+        "record_inspection": "not_performed",
+        "retrieval_date": null,
+        "imported_records": 0
+      }
+    },
+    {
+      "name": "devign",
+      "status": "blocked",
+      "records": 0,
+      "error": "No local file was configured, and the full dataset was not downloaded.",
+      "provenance": {
+        "repository": "https://github.com/epicosy/devign",
+        "license": null,
+        "documentation_claim": "Devign's paper uses Linux, QEMU, Wireshark, and FFmpeg. This checkout has not inspected those records.",
+        "revision": null,
+        "record_inspection": "not_performed",
+        "retrieval_date": null,
+        "imported_records": 0
+      }
+    },
+    {
+      "name": "cvefixes",
+      "status": "blocked",
+      "records": 0,
+      "error": "No local file was configured, and the full dataset was not downloaded.",
+      "provenance": {
+        "repository": "https://github.com/secureIT-project/CVEfixes",
+        "license": "Code MIT; dataset CC-BY-4.0 as stated by the project README. Not re-verified from a local database.",
+        "documentation_claim": "CVEfixes describes a multi-language CVE corpus. No local database was downloaded, so language and CWE coverage are not established here.",
+        "revision": "v1.0.8 documentation, CVEs through 23 July 2024, DOI 10.5281/zenodo.4476563",
+        "record_inspection": "not_performed",
+        "retrieval_date": null,
+        "imported_records": 0
+      }
+    },
+    {
+      "name": "primevul",
+      "status": "blocked",
+      "records": 0,
+      "error": "No local file was configured, and the full dataset was not downloaded.",
+      "provenance": {
+        "repository": "https://github.com/DLVulDet/PrimeVul",
+        "license": "MIT stated on the GitHub repository page. Not re-verified from dataset records.",
+        "documentation_claim": "PrimeVul's repository describes C/C++ functions. This checkout has not inspected those records.",
+        "revision": null,
+        "record_inspection": "not_performed",
+        "retrieval_date": null,
+        "imported_records": 0
+      }
+    }
+  ],
+  "note": "Candidate corpora were not downloaded. Blocked entries are recorded with an error."
+}

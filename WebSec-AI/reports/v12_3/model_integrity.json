@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "release": "V12.3",
+  "audit_date": "2026-12-10",
+  "status": "passed",
+  "scope": "Pinned model identity, artifact lineage, bounded CPU/CUDA parity, and fail-closed checks only",
+  "checkpoint": {
+    "path": "models/finetuned/codebert-vuln/best.pt",
+    "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+    "size_bytes": 498659840,
+    "model_version": "codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+    "format": "pytorch_pickle_legacy",
+    "verification": "ok",
+    "epoch": 2,
+    "training_selection_validation_macro_f1": 0.5857642435936934,
+    "embedded_training_job_id": null,
+    "training_job_attested": false,
+    "model_config": {
+      "num_labels": 2,
+      "dropout": 0.1,
+      "pooling": "pooler_output",
+      "hidden_size": 768,
+      "freeze_encoder": false,
+      "max_sequence_length": 256
+    },
+    "manifest_path": "reports/evaluation/model_versions/codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197/CHECKPOINT_MANIFEST.json",
+    "manifest_sha256": "8cd9691474f7c2fe1508eabcb3160f1911445ba9e4a3cd94cec0b46da8a9fdec",
+    "weights_included_in_package": false
+  },
+  "base_model": {
+    "repository": "microsoft/codebert-base",
+    "revision": "3b0952feddeffad0063f274080e3c23d75e7eb39",
+    "manifest_path": "models/base/codebert-base/model_manifest.json",
+    "manifest_sha256": "5b98fd07c31c5495228a0633f8740e6021b60d44849a272d0d5c9b21bb365a33",
+    "configuration": {
+      "model_type": "roberta",
+      "hidden_size": 768,
+      "vocab_size": 50265,
+      "max_position_embeddings": 514
+    },
+    "verified_input_sha256": {
+      "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+      "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+      "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+    }
+  },
+  "lineage": {
+    "effective_training_config_sha256": "9abeb5aa6183c82be3552c7fb738a7320dfa77dec2a298b91b251307ee664bbf",
+    "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+    "validation_sha256": "d001041cf3e02894be208b04b93d51ce46973f36c6cce76edbb6d21e840be2aa",
+    "validation_records": 443,
+    "test_sha256": "e5ce5be37cfff6e87f2e423e4e83b6f698f41a53ce5a791737872565b2c31c0f",
+    "test_records": 454,
+    "validation_test_sample_id_overlap": 0,
+    "threshold": {
+      "value": 0.45,
+      "decision": "p_vulnerable >= threshold",
+      "label_mapping": {"0": "secure", "1": "vulnerable"},
+      "accepted": true,
+      "criterion": "maximize_validation_f1",
+      "split": "validation",
+      "input_policy": "source_only",
+      "source_path": "reports/selected_threshold.json",
+      "source_sha256": "e83b3fd963f4f1c3e6f3b3e2003c2141a2d92f6283ca4fe3507390970aecf73b",
+      "calibration_path": "reports/evaluation/threshold_calibration.json",
+      "calibration_sha256": "a1b566e1553d540dc80c8906683f3b816c0a9d95063982a5bbfde7dc02272614",
+      "archived_validation_f1": 0.6884057971014492,
+      "archived_validation_recall": 0.8837209302325582
+    },
+    "held_out_evaluation": {
+      "evaluation_id": "eval-20261210T043434Z-41a6d93f",
+      "evaluated_at": "2026-12-10T04:34:34.343377+00:00",
+      "protocol": "in_domain",
+      "latest_path": "reports/evaluation_results.json",
+      "latest_sha256": "1542505ad0389e42662644c70f7080a75f06747c4bd223c6f25d1c175592f63d",
+      "archive_path": "reports/web/evaluations/eval-20261210T043434Z-41a6d93f/report.json",
+      "archive_sha256": "ea855e033af50b7fc360d1f98d74bee77d515578570e6c38d83c4010e2b40f51",
+      "latest_archive_difference": ["artifacts"],
+      "saved_predictions_aligned_to_test_ids_and_labels": true,
+      "saved_metrics_recomputed": true,
+      "inference_rerun": false,
+      "threshold": 0.45,
+      "samples": 454,
+      "synthetic_records": 46,
+      "metrics": {
+        "accuracy": 0.6255506607929515,
+        "precision": 0.6151603498542274,
+        "recall": 0.8473895582329317,
+        "f1": 0.7128378378378378,
+        "macro_f1": 0.5874315771467671,
+        "false_positive_rate": 0.6439024390243903,
+        "roc_auc": 0.6939367224997551,
+        "average_precision": 0.7328621882252269,
+        "confusion_matrix": {"labels": [0, 1], "matrix": [[73, 132], [38, 211]]}
+      }
+    }
+  },
+  "standalone_parity": {
+    "status": "passed",
+    "profile": "default",
+    "absolute_tolerance": 0.00001,
+    "relative_tolerance": 0,
+    "exact_label_agreement": true,
+    "threshold": 0.45,
+    "samples_per_iteration": 2,
+    "iterations_per_device": 3,
+    "cross_device_comparisons": 18,
+    "maximum_absolute_delta": 5.960464477539063e-08,
+    "cuda_fallback": false,
+    "matrix_exit_code": 2,
+    "summary_path": "logs/v12.3-model-20261210-161307/standalone/summary.json",
+    "devices": {
+      "cpu": {
+        "p_vulnerable": [0.66856849193573, 0.6744377017021179],
+        "labels": [1, 1],
+        "worker_exit_code": 0,
+        "access_violation_banners": 55,
+        "median_two_item_batch_ms": 123.694,
+        "peak_working_set_bytes": 1766383616,
+        "process_log_sha256": "4eef4fe662966325446579c1251c13d914c7d7cb5b00ae4396646c8a14e1fd43"
+      },
+      "cuda": {
+        "p_vulnerable": [0.6685685515403748, 0.6744377017021179],
+        "labels": [1, 1],
+        "worker_exit_code": 0,
+        "access_violation_banners": 55,
+        "median_two_item_batch_ms": 12.230,
+        "peak_working_set_bytes": 2204114944,
+        "cuda_peak_allocated_bytes": 528870912,
+        "process_log_sha256": "c2addd1af8149e1ca7f347feff6f24687f18c6e666001a48161a841a0669a777"
+      }
+    }
+  },
+  "focused_tests": {
+    "exit_code": 0,
+    "passed": 28,
+    "skipped": 1,
+    "warnings": 1,
+    "seconds": 8.90,
+    "junit_path": "logs/v12.3-model-20261210-161307/focused-pytest.xml",
+    "fail_closed_cases": [
+      "missing checkpoint",
+      "hash mismatch before weight deserialization or predictor initialization",
+      "untrusted checkpoint path",
+      "incompatible classifier head",
+      "changed base config before weight deserialization",
+      "stale or unbound threshold",
+      "altered split or split manifest bytes",
+      "missing, corrupt, or validation-mismatched binding at the predictor entry point before weight verification"
+    ],
+    "skip_reason": "Existing real-checkpoint pytest wrapper is opt-in; standalone and native tracer workers ran the real checkpoint."
+  },
+  "windows_native": {
+    "status": "blocked",
+    "production_accepted": false,
+    "restriction": "Do not enable native Windows model scoring in production on the tested image, on CPU or CUDA. Serial profiles are diagnostic controls only.",
+    "reported_reason": "Reproducible first-chance access violations; root cause and recovery handler unconfirmed.",
+    "report_path": "docs/V12_3_WINDOWS_NATIVE_DIAGNOSTICS.md",
+    "local_evidence_root": "logs/v12.3-model-20261210-161307",
+    "started_at": "2026-12-10T16:13:07.3872431+06:30",
+    "ended_at": "2026-12-10T16:16:14.7590344+06:30",
+    "host": {
+      "os": "Windows 11 Pro x64 26H2",
+      "windows_build": "26300.10248",
+      "cpu": "Intel Core i9-14900KF",
+      "cores": 24,
+      "logical_processors": 32,
+      "physical_memory_bytes": 34185625600,
+      "hypervisor_present": true,
+      "python": "3.12.10 x64 MSC 1943",
+      "torch": "2.11.0+cu128",
+      "transformers": "4.46.3",
+      "tokenizers": "0.20.3",
+      "safetensors": "0.4.5",
+      "psutil": "6.1.0",
+      "pytest": "8.3.4",
+      "gpu": "NVIDIA GeForce RTX 5080",
+      "driver": "610.88 WDDM",
+      "gpu_memory_mib": 16303,
+      "driver_cuda_umd": "13.3",
+      "torch_cuda_build": "12.8",
+      "cudnn": 91900,
+      "windows_dll_versions": {
+        "ntdll.dll": "10.0.26100.10248",
+        "kernel32.dll": "10.0.26100.10068",
+        "dbghelp.dll": "10.0.26100.9818",
+        "tmmon64.dll": "2.9.0.1289",
+        "TmUmEvt64.dll": "8.55.0.1522"
+      },
+      "security_center_registrations": ["Windows Defender", "Apex One Antivirus"]
+    },
+    "iterations_per_trace": 2,
+    "timeout_per_child_seconds": 90,
+    "max_concurrent_model_workers": 1,
+    "all_workers_completed_and_atexit": true,
+    "timed_out_workers": 0,
+    "launcher_and_worker_exit_code_each_trace": 0,
+    "first_chance_access_violations": 165,
+    "second_chance_access_violations": 0,
+    "fault": {
+      "code": "0xC0000005",
+      "operation": "read",
+      "module_offset": "ntdll.dll+0x1ff2a",
+      "symbol": "ntdll!RtlpUnwindPrologue+0x11a",
+      "sampled_on_default_cpu_and_cuda": [1, 24],
+      "sampled_load_caller": "libiomp5md.dll",
+      "sampled_inference_caller": "tokenizers.cp312-win_amd64.pyd",
+      "observed_endpoint_modules": ["tmmon64.dll", "TmUmEvt64.dll"],
+      "local_pdb_sha256": {
+        "ntdll.pdb": "03c17653844a51e3dc185d28ac898ad87f67355dfaff6f94748689ff26a9ae6b",
+        "kernel32.pdb": "6e624063c6e118556a0170eea1411a5c67e01149c37316de343132bd1d426c74"
+      }
+    },
+    "scenarios": {
+      "native-cpu-default": {
+        "load_first_chance": 23, "first_inference_first_chance": 32, "tracer_exit_code": 2,
+        "native_jsonl_sha256": "5481acbab25c98c4d1d646eb042461b7352e7e680879b120639fe0523a521e3c",
+        "process_log_sha256": "4a72981bf0006fc7e764471f904c260cce4aa6476b3b893f2b9cf77e185fa723"
+      },
+      "native-cuda-default": {
+        "load_first_chance": 23, "first_inference_first_chance": 32, "tracer_exit_code": 2,
+        "native_jsonl_sha256": "3ff5e41c9cf1fe3cfcee6f8512249d4a14788bf1ce4fef7b97041d9724682f56",
+        "process_log_sha256": "47832fc0e83d13faa33c8b3be64b0695bc9ed1723903846b2c4ad585e6320355"
+      },
+      "native-cpu-omp1": {
+        "load_first_chance": 0, "first_inference_first_chance": 32, "tracer_exit_code": 2,
+        "native_jsonl_sha256": "39f16a2116997fd5593182bcf99f0611ffb402f21e840ab8b2a46060c185147c",
+        "process_log_sha256": "129d4838bc37ae4f094184e6834c14435a4d183dbb5320dd146cd21ff00d8e29"
+      },
+      "native-cpu-tokenizers_serial": {
+        "load_first_chance": 23, "first_inference_first_chance": 0, "tracer_exit_code": 2,
+        "native_jsonl_sha256": "d29f53ce90843a3e7a493ca5101319cd197289f023ff177e4acff66721272f35",
+        "process_log_sha256": "219b61cb698e539e5459c041f2f6fb76b691797e92e461826cfcf3ed0e10f62c"
+      },
+      "native-cpu-serial": {
+        "load_first_chance": 0, "first_inference_first_chance": 0, "tracer_exit_code": 0,
+        "native_jsonl_sha256": "73a11950ff1e5f1832d788a00ba4c4262b720c40ab9c7ec6da3a5c9b32ecc36e",
+        "process_log_sha256": "87a2c75e4b17f0fd0285a46494eda2f4021b45f84befd3bd7f9cae9ba364daae"
+      },
+      "native-cuda-serial": {
+        "load_first_chance": 0, "first_inference_first_chance": 0, "tracer_exit_code": 0,
+        "native_jsonl_sha256": "e69d80b9c30366c7a7105a0385c64150cdc9eb10ed7ed93dc75a6adc0ed0f0b8",
+        "process_log_sha256": "c71690da8e901c877d76401faf392f0f47dce5f2ceb3a86618e2937af1f69c23"
+      }
+    },
+    "crash_reporting": {
+      "application_log_ids": [1000, 1001],
+      "matching_application_events_in_run_window": 0,
+      "wer_archive_entries_modified_in_run_window": 0,
+      "wer_queue_entries_modified_in_run_window": 0,
+      "default_user_crash_dump_entries_modified_in_run_window": 0
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-12-16T16:47:28.739000+00:00",
+  "seed": "websec-ai-v2-split-seed-42",
+  "ratios": {
+    "train": 0.7,
+    "development": 0.15,
+    "sealed_test": 0.15
+  },
+  "split_counts": {
+    "train": 1045,
+    "development": 171,
+    "sealed_test": 168
+  },
+  "n_groups": 888,
+  "groups_in_multiple_splits": {},
+  "sealed_ids_in_train_or_dev": [],
+  "ok": true,
+  "force_test_events_n": 0
+}

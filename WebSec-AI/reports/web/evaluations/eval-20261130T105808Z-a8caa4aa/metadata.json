@@ -1,0 +1,73 @@
+{
+  "evaluation_id": "eval-20261130T105808Z-a8caa4aa",
+  "evaluated_at": "2026-11-30T10:58:08.849129+00:00",
+  "checkpoint_sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+  "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "model_identity": {
+    "kind": "finetuned_checkpoint",
+    "checkpoint": {
+      "present": true,
+      "path": "E:/Projects/WebSec-AI/models/finetuned/codebert-vuln/best.pt",
+      "size_bytes": 498659456,
+      "modified_at": "2026-11-30T10:56:22.613035+00:00",
+      "sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+      "checkpoint_metadata": {
+        "epoch": 3,
+        "validation_macro_f1": 0.5986793001088239,
+        "device": {
+          "device": "cuda",
+          "requested": "cuda",
+          "reason": "CUDA is available.",
+          "cuda_available": true,
+          "mps_available": false,
+          "torch_version": "2.11.0+cu128",
+          "torch_cuda_version": "12.8",
+          "torch_cpu_only_build": false,
+          "hint": null,
+          "gpu_name": "NVIDIA GeForce RTX 5080",
+          "gpu_capability": [
+            12,
+            0
+          ],
+          "cuda_device_count": 1,
+          "cudnn_benchmark": true
+        },
+        "model_config": {
+          "dropout": 0.1,
+          "num_labels": 2,
+          "pooling": "pooler_output",
+          "freeze_encoder": false
+        },
+        "pooling": "pooler_output",
+        "job_id": null
+      }
+    },
+    "verification": {
+      "status": "ok",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    "base_model_dir": "E:/Projects/WebSec-AI/models/base/codebert-base",
+    "model_config": {
+      "dropout": 0.1,
+      "num_labels": 2,
+      "pooling": "pooler_output",
+      "freeze_encoder": false
+    },
+    "training_job_id": "train-20261130T105500Z-f670a4c2",
+    "tokenizer_identifier": "E:/Projects/WebSec-AI/models/base/codebert-base",
+    "label_mapping": {
+      "0": "secure",
+      "1": "vulnerable"
+    }
+  },
+  "protocols": [
+    "cross_language",
+    "cross_project",
+    "external_juliet",
+    "in_domain",
+    "language_slice",
+    "leave_one_language_out"
+  ]
+}

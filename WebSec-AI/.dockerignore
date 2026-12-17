@@ -1,0 +1,18 @@
+# Send only application code and checked-in configuration shapes. Datasets,
+# captures, reports, model weights, credentials, and git history stay on host.
+**
+!Dockerfile
+!Dockerfile.gpu
+!requirements.txt
+!src/
+src/**
+!src/**/*.py
+!src/web/static/**/*.css
+!src/web/static/**/*.js
+!src/web/templates/**/*.html
+!config/
+config/**
+!config/**/*.yaml
+!configs/
+configs/**
+!configs/**/*.yaml

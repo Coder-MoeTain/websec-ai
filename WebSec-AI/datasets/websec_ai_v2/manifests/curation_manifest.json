@@ -1,0 +1,25 @@
+{
+  "dataset_version": "websec_ai_v2.0.0",
+  "created_at_utc": "2026-12-16T16:47:26.767645+00:00",
+  "counts": {
+    "knowledge": 220,
+    "reasoning": 200,
+    "security_analysis": 200,
+    "tool_use": 200,
+    "evidence": 177,
+    "refusal_calibration": 227,
+    "preference": 160
+  },
+  "sealed_blocklist_n": 1415,
+  "sealed_by_source": {
+    "rag_heldout": 49,
+    "knowledge_test": 741,
+    "expansion_test": 414,
+    "claim_v2_test": 150,
+    "capability_baseline": 86,
+    "rag_dev_cases": 9,
+    "agent_e2e": 15
+  },
+  "root": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2",
+  "note": "Pilot curation from existing sources + machine-curated lab templates. Not expert-validated en masse."
+}

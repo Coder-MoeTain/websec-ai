@@ -1,0 +1,166 @@
+{
+  "created_at": "2026-12-10T10:08:18.749684+00:00",
+  "version": "websec-dataset-production-gate-1",
+  "gate_ok": true,
+  "reasons": [],
+  "splits": {
+    "train": {
+      "present": true,
+      "path": "E:/Projects/WebSec-AI/data/splits/train.jsonl",
+      "sha256": "07a6230cb48fc65fd8fb695a691bae476b675ff4e9d748a2ef35c28be364e242",
+      "records": 1978,
+      "label_distribution": {
+        "0": 910,
+        "1": 1068
+      },
+      "language_distribution": {
+        "python": 327,
+        "javascript": 52,
+        "php": 335,
+        "java": 1264
+      },
+      "cwe_distribution": {
+        "CWE-79": 493,
+        "CWE-89": 489,
+        "CWE-22": 330,
+        "CWE-78": 268,
+        "CWE-327": 184,
+        "CWE-862": 84,
+        "CWE-502": 66,
+        "CWE-918": 28,
+        "CWE-287": 20,
+        "CWE-798": 16
+      }
+    },
+    "validation": {
+      "present": true,
+      "path": "E:/Projects/WebSec-AI/data/splits/validation.jsonl",
+      "sha256": "d001041cf3e02894be208b04b93d51ce46973f36c6cce76edbb6d21e840be2aa",
+      "records": 443,
+      "label_distribution": {
+        "0": 228,
+        "1": 215
+      },
+      "language_distribution": {
+        "python": 75,
+        "php": 76,
+        "java": 278,
+        "javascript": 14
+      },
+      "cwe_distribution": {
+        "CWE-89": 107,
+        "CWE-79": 106,
+        "CWE-22": 72,
+        "CWE-78": 60,
+        "CWE-327": 44,
+        "CWE-862": 20,
+        "CWE-502": 14,
+        "CWE-918": 10,
+        "CWE-287": 6,
+        "CWE-798": 4
+      }
+    },
+    "test": {
+      "present": true,
+      "path": "E:/Projects/WebSec-AI/data/splits/test.jsonl",
+      "sha256": "e5ce5be37cfff6e87f2e423e4e83b6f698f41a53ce5a791737872565b2c31c0f",
+      "records": 454,
+      "label_distribution": {
+        "0": 205,
+        "1": 249
+      },
+      "language_distribution": {
+        "python": 77,
+        "java": 274,
+        "php": 89,
+        "javascript": 14
+      },
+      "cwe_distribution": {
+        "CWE-79": 117,
+        "CWE-89": 108,
+        "CWE-22": 74,
+        "CWE-78": 57,
+        "CWE-327": 42,
+        "CWE-862": 19,
+        "CWE-502": 15,
+        "CWE-918": 8,
+        "CWE-287": 8,
+        "CWE-798": 6
+      }
+    },
+    "external_juliet": {
+      "present": true,
+      "path": "E:/Projects/WebSec-AI/data/splits/external_juliet.jsonl",
+      "sha256": "93a3b885966b6bbca617818614d706929263399fe17b4075eb99c0bcb897d59f",
+      "records": 259,
+      "label_distribution": {
+        "0": 39,
+        "1": 220
+      },
+      "language_distribution": {
+        "java": 259
+      },
+      "cwe_distribution": {
+        "CWE-79": 79,
+        "CWE-798": 54,
+        "CWE-22": 50,
+        "CWE-327": 26,
+        "CWE-78": 25,
+        "CWE-89": 25
+      }
+    },
+    "external_juliet_sanitized": {
+      "present": true,
+      "path": "E:/Projects/WebSec-AI/data/splits/external_juliet_sanitized.jsonl",
+      "sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
+      "records": 259,
+      "label_distribution": {
+        "0": 39,
+        "1": 220
+      },
+      "language_distribution": {
+        "java": 259
+      },
+      "cwe_distribution": {
+        "CWE-79": 79,
+        "CWE-798": 54,
+        "CWE-22": 50,
+        "CWE-327": 26,
+        "CWE-78": 25,
+        "CWE-89": 25
+      }
+    },
+    "cross_project_test": {
+      "present": true,
+      "path": "E:/Projects/WebSec-AI/data/splits/cross_project_test.jsonl",
+      "sha256": "f40a65289dd81943d096ea980e4d11c0125c82ef8d49ebe6a0ecff57713cebff",
+      "records": 98,
+      "label_distribution": {
+        "0": 29,
+        "1": 69
+      },
+      "language_distribution": {
+        "java": 21,
+        "php": 77
+      },
+      "cwe_distribution": {
+        "CWE-79": 31,
+        "CWE-89": 28,
+        "CWE-78": 19,
+        "CWE-862": 15,
+        "CWE-22": 3,
+        "CWE-327": 1,
+        "CWE-502": 1
+      }
+    }
+  },
+  "leakage_summary": {
+    "subset_of_in_domain_test": true,
+    "sample_size": 98,
+    "disclosure": "Cross-project evaluation currently uses 98 records. This is a limited project-level holdout and a SUBSET of the in-domain test split (454 in-domain test records). It is NOT an independent external dataset. Keep cross-project and in-domain metrics separate; do not treat them as statistically independent when combining analyses. Results are directional and should not be over-generalized."
+  },
+  "policy": {
+    "original_splits_immutable": true,
+    "partially_verified_not_confirmed_gt": true
+  }
+}

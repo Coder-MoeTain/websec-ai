@@ -1,0 +1,204 @@
+{
+  "status": "planned",
+  "disclaimer": "Existing cross_language/*.jsonl evaluations are language-slice scores of a model trained with all languages present. They are not leave-one-language-out results.",
+  "experiments": {
+    "php": {
+      "protocol": "leave_one_language_out",
+      "held_out_language": "php",
+      "train_languages": [
+        "java",
+        "javascript",
+        "python"
+      ],
+      "train_samples": 1643,
+      "validation_samples": 367,
+      "eval_samples": 89,
+      "eval_class_counts": {
+        "1": 59,
+        "0": 30
+      },
+      "train_class_counts": {
+        "0": 801,
+        "1": 842
+      },
+      "assessment": {
+        "records": 89,
+        "independent_records": 77,
+        "synthetic_records": 12,
+        "labels": {
+          "0": 30,
+          "1": 59
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "status": "PLANNED",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "dataset_manifest": "data/splits/lolo/php/dataset_manifest.json",
+      "dataset_manifest_sha256": "90b26788c4a95b42eb11742a7f12f741f500fdf53c546416073222088595752b",
+      "split_dir": "data/splits/lolo/php",
+      "config_path": "config/experiments/lolo/lolo_php.yaml",
+      "isolation": {
+        "held_out_absent_from_train": true,
+        "held_out_absent_from_validation": true,
+        "eval_only_held_out": true,
+        "leaked_train_ids": [],
+        "leaked_validation_ids": []
+      },
+      "train_command": "python -m src.training.cross_language_lolo --held-out php --train",
+      "note": "No LOLO checkpoint is attached. Train explicitly with --train only when intentional. Language-slice scores of the multilingual model are not LOLO results."
+    },
+    "python": {
+      "protocol": "leave_one_language_out",
+      "held_out_language": "python",
+      "train_languages": [
+        "java",
+        "javascript",
+        "php"
+      ],
+      "train_samples": 1651,
+      "validation_samples": 368,
+      "eval_samples": 77,
+      "eval_class_counts": {
+        "0": 43,
+        "1": 34
+      },
+      "train_class_counts": {
+        "0": 718,
+        "1": 933
+      },
+      "assessment": {
+        "records": 77,
+        "independent_records": 67,
+        "synthetic_records": 10,
+        "labels": {
+          "0": 43,
+          "1": 34
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "status": "PLANNED",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "dataset_manifest": "data/splits/lolo/python/dataset_manifest.json",
+      "dataset_manifest_sha256": "46b33bc5f464ec2eba2c2777aac31de5747edbc4babedefdbdc1c0a3e2ce15f4",
+      "split_dir": "data/splits/lolo/python",
+      "config_path": "config/experiments/lolo/lolo_python.yaml",
+      "isolation": {
+        "held_out_absent_from_train": true,
+        "held_out_absent_from_validation": true,
+        "eval_only_held_out": true,
+        "leaked_train_ids": [],
+        "leaked_validation_ids": []
+      },
+      "train_command": "python -m src.training.cross_language_lolo --held-out python --train",
+      "note": "No LOLO checkpoint is attached. Train explicitly with --train only when intentional. Language-slice scores of the multilingual model are not LOLO results."
+    },
+    "javascript": {
+      "protocol": "leave_one_language_out",
+      "held_out_language": "javascript",
+      "train_languages": [
+        "java",
+        "php",
+        "python"
+      ],
+      "train_samples": 1926,
+      "validation_samples": 429,
+      "eval_samples": 14,
+      "eval_class_counts": {
+        "0": 7,
+        "1": 7
+      },
+      "train_class_counts": {
+        "0": 884,
+        "1": 1042
+      },
+      "assessment": {
+        "records": 14,
+        "independent_records": 0,
+        "synthetic_records": 14,
+        "labels": {
+          "0": 7,
+          "1": 7
+        },
+        "scoreable": false,
+        "status": "insufficient_data",
+        "reasons": [
+          "14 records is below the minimum of 20.",
+          "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement.",
+          "JavaScript eval size 14 is below the minimum of 20."
+        ]
+      },
+      "status": "INSUFFICIENT_DATA",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "dataset_manifest": "data/splits/lolo/javascript/dataset_manifest.json",
+      "dataset_manifest_sha256": "ef3123aef36dbd73f54e1a34e1f1983ccb41e4415250704acf28acb683320da9",
+      "split_dir": "data/splits/lolo/javascript",
+      "config_path": "config/experiments/lolo/lolo_javascript.yaml",
+      "isolation": {
+        "held_out_absent_from_train": true,
+        "held_out_absent_from_validation": true,
+        "eval_only_held_out": true,
+        "leaked_train_ids": [],
+        "leaked_validation_ids": []
+      },
+      "train_command": "python -m src.training.cross_language_lolo --held-out javascript --train",
+      "note": "No LOLO checkpoint is attached. Train explicitly with --train only when intentional. Language-slice scores of the multilingual model are not LOLO results."
+    },
+    "java": {
+      "protocol": "leave_one_language_out",
+      "held_out_language": "java",
+      "train_languages": [
+        "javascript",
+        "php",
+        "python"
+      ],
+      "train_samples": 714,
+      "validation_samples": 165,
+      "eval_samples": 274,
+      "eval_class_counts": {
+        "1": 149,
+        "0": 125
+      },
+      "train_class_counts": {
+        "0": 327,
+        "1": 387
+      },
+      "assessment": {
+        "records": 274,
+        "independent_records": 264,
+        "synthetic_records": 10,
+        "labels": {
+          "0": 125,
+          "1": 149
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "status": "PLANNED",
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "dataset_manifest": "data/splits/lolo/java/dataset_manifest.json",
+      "dataset_manifest_sha256": "07d6748918bfad6c7c71fef94c2a4f2a2984b833e90cbfb2edbae0e54fd4b2dc",
+      "split_dir": "data/splits/lolo/java",
+      "config_path": "config/experiments/lolo/lolo_java.yaml",
+      "isolation": {
+        "held_out_absent_from_train": true,
+        "held_out_absent_from_validation": true,
+        "eval_only_held_out": true,
+        "leaked_train_ids": [],
+        "leaked_validation_ids": []
+      },
+      "train_command": "python -m src.training.cross_language_lolo --held-out java --train",
+      "note": "No LOLO checkpoint is attached. Train explicitly with --train only when intentional. Language-slice scores of the multilingual model are not LOLO results."
+    }
+  },
+  "auto_train": false,
+  "history_dir": "reports/experiments/lolo"
+}

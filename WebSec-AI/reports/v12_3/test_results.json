@@ -1,0 +1,31 @@
+{
+  "status": "VERIFIED",
+  "command": "python -m pytest -ra --junitxml=logs/v123-full-regression.xml",
+  "exit_code": 0,
+  "tests": 364,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 1,
+  "passed": 363,
+  "duration_seconds": 120.633,
+  "started": [
+    "2026-12-10T16:18:17.202128+06:30"
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "pytest": "8.3.4"
+  },
+  "outcomes": {
+    "failure": [],
+    "error": [],
+    "skipped": [
+      {
+        "id": "tests.test_model_runtime_diagnostic::test_real_checkpoint",
+        "reason": "Opt in with python -m scripts.diagnose_model_runtime."
+      }
+    ]
+  },
+  "junit": "logs\\v123-full-regression.xml",
+  "junit_sha256": "76b8f05b4e0228c5c0ed90fa982a36688e2ce2f7b05d657114d834f5e6e2e8a8"
+}

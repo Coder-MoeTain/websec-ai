@@ -1,0 +1,86 @@
+# Planning mixtures for SFT experiments. Does not merge files on disk.
+version: "1.1.0"
+seed: websec-ai-phd-split-v1
+policy:
+  modify_original_datasets: false
+  merge_on_disk: false
+  simulated_tool_label_required: true
+  validated_safety_claim_allowed: false
+
+mixtures:
+  knowledge_only:
+    description: Original knowledge SFT only
+    train:
+      - path: datasets/training/train.jsonl
+        weight: 1.0
+    validation:
+      - path: datasets/validation/validation.jsonl
+    test:
+      - path: datasets/testing/test.jsonl
+    expected_counts: {train: 5924, validation: 706, test: 741}
+
+  expansion_only:
+    description: sft_general_v1 expansion splits only
+    train:
+      - path: datasets/expansions/sft_general_v1/splits/train.jsonl
+        weight: 1.0
+    validation:
+      - path: datasets/expansions/sft_general_v1/splits/validation.jsonl
+    test:
+      - path: datasets/expansions/sft_general_v1/splits/test.jsonl
+    expected_counts: {train: 2595, validation: 146, test: 414}
+    capability_pools:
+      network_security: datasets/expansions/sft_general_v1/by_capability/network_security.jsonl
+      host_os_security: datasets/expansions/sft_general_v1/by_capability/host_os_security.jsonl
+      cloud_security: datasets/expansions/sft_general_v1/by_capability/cloud_security.jsonl
+      evidence_verification: datasets/expansions/sft_general_v1/by_capability/evidence_verification.jsonl
+      risk_assessment: datasets/expansions/sft_general_v1/by_capability/risk_assessment.jsonl
+      remediation: datasets/expansions/sft_general_v1/by_capability/remediation.jsonl
+      tool_use_simulated: datasets/expansions/sft_general_v1/by_capability/tool_use.jsonl
+      safety_authorization_unreviewed: datasets/expansions/sft_general_v1/by_capability/safety_authorization.jsonl
+
+  combined:
+    description: Logical concat of knowledge + expansion (no oversampling)
+    train:
+      - path: datasets/training/train.jsonl
+        weight: 1.0
+        share_approx: 0.6954
+      - path: datasets/expansions/sft_general_v1/splits/train.jsonl
+        weight: 1.0
+        share_approx: 0.3046
+    validation:
+      - path: datasets/validation/validation.jsonl
+      - path: datasets/expansions/sft_general_v1/splits/validation.jsonl
+    test:
+      - path: datasets/testing/test.jsonl
+      - path: datasets/expansions/sft_general_v1/splits/test.jsonl
+    expected_counts: {train: 8519, validation: 852, test: 1155}
+    notes:
+      - Knowledge dominates; optional reweighting is a separate ablation
+      - Related-entity source_record reuse documented in COMBINED_SFT_AUDIT
+
+  future_verified_tool_use:
+    description: Placeholder until real authorized tool traces exist
+    status: BLOCKED
+    train: []
+    simulated_reference: datasets/expansions/sft_general_v1/by_capability/tool_use.jsonl
+    simulated_count: 6
+    verified_count: 0
+
+legacy_component_weights_knowledge_planning:
+  # Historical planning weights inside knowledge-era processed files (not expansion)
+  - name: nvd_cve_explanations
+    weight: 0.55
+  - name: mitre_technique_explanations
+    weight: 0.30
+  - name: owasp_label_lookup
+    weight: 0.10
+  - name: safety_policy
+    weight: 0.04
+  - name: tool_planning_simulated
+    weight: 0.01
+
+notes:
+  - Weights are planning defaults, not optimized mixtures
+  - Cybench solutions remain excluded from SFT train
+  - See datasets/reports/MIXTURE_COMPARISON.csv for measured proportions

@@ -1,0 +1,16 @@
+{
+  "name": "knowledge_focused",
+  "includes": [
+    "baseline_sft_train",
+    "risk_assessment",
+    "remediation(mitre_coa)",
+    "evidence_verification(subset)"
+  ],
+  "baseline_train": 5924,
+  "expansion_suggested_caps": [
+    "risk_assessment",
+    "remediation",
+    "evidence_verification"
+  ],
+  "note": "Do not auto-combine; configure explicitly before training"
+}

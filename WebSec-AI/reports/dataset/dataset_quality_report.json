@@ -1,0 +1,20 @@
+{
+  "records": 2808,
+  "schema_failures": 0,
+  "finding_counts": {},
+  "supervised_records": 2457,
+  "synthetic_records": 248,
+  "verification": {
+    "verified": 2361,
+    "partially_verified": 96,
+    "conflicting": 55,
+    "unverified": 296
+  },
+  "duplicate_clusters": {
+    "structural": 142,
+    "exact": 16,
+    "normalized": 21,
+    "near": 43
+  },
+  "records_removed": 0
+}

@@ -1,0 +1,260 @@
+{
+  "status": "completed",
+  "evaluated_at": "2026-11-30T09:27:39.433112+00:00",
+  "checkpoint": "E:/Projects/WebSec-AI/models/finetuned/codebert-vuln/best.pt",
+  "checkpoint_sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+  "base_model_dir": "E:/Projects/WebSec-AI/models/base/codebert-base",
+  "threshold": 0.35,
+  "threshold_source": "selected_threshold.json or historical evaluation (not Juliet-tuned)",
+  "samples_aligned": 259,
+  "sanitization": {
+    "records": 259,
+    "failures": 0,
+    "destination_sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7"
+  },
+  "token_stats": {
+    "raw": {
+      "n": 259,
+      "mean": 1621.1196911196912,
+      "min": 442,
+      "p50": 1702,
+      "max": 3680,
+      "truncated_count": 259,
+      "truncation_rate": 1.0,
+      "max_sequence_length": 256
+    },
+    "sanitized": {
+      "n": 259,
+      "mean": 1267.2741312741314,
+      "min": 187,
+      "p50": 1339,
+      "max": 3265,
+      "truncated_count": 252,
+      "truncation_rate": 0.972972972972973,
+      "max_sequence_length": 256
+    }
+  },
+  "raw_full_context": {
+    "status": "scored",
+    "samples": 259,
+    "accuracy": 0.7799227799227799,
+    "precision": 0.8381742738589212,
+    "recall": 0.9181818181818182,
+    "vulnerable_recall": 0.9181818181818182,
+    "secure_recall": 0.0,
+    "macro_f1": 0.43817787418655096,
+    "roc_auc": 0.27966200466200464,
+    "pr_auc": 0.7636209113548091,
+    "false_positive_rate": 1.0,
+    "false_negative_rate": 0.08181818181818182,
+    "true_negative": 0,
+    "false_positive": 39,
+    "false_negative": 18,
+    "true_positive": 202,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          0,
+          39
+        ],
+        [
+          18,
+          202
+        ]
+      ]
+    },
+    "mean_p_vulnerable_secure": 0.7994184310619648,
+    "mean_p_vulnerable_vulnerable": 0.6804473118348555,
+    "full_context_window_agreement": null,
+    "overlapping_windows": {
+      "status": "skipped"
+    },
+    "localization": {
+      "vulnerable_records": 0,
+      "hits": 0,
+      "recall": null,
+      "skipped": true
+    },
+    "mean_latency_ms": 12.770395367505195,
+    "checkpoint_sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+    "classification_threshold": 0.35
+  },
+  "sanitized_full_context": {
+    "status": "scored",
+    "samples": 259,
+    "accuracy": 0.6332046332046332,
+    "precision": 0.9562043795620438,
+    "recall": 0.5954545454545455,
+    "vulnerable_recall": 0.5954545454545455,
+    "secure_recall": 0.8461538461538461,
+    "macro_f1": 0.5719157228108634,
+    "roc_auc": 0.7702797202797204,
+    "pr_auc": 0.9497289028945312,
+    "false_positive_rate": 0.15384615384615385,
+    "false_negative_rate": 0.40454545454545454,
+    "true_negative": 33,
+    "false_positive": 6,
+    "false_negative": 89,
+    "true_positive": 131,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          33,
+          6
+        ],
+        [
+          89,
+          131
+        ]
+      ]
+    },
+    "mean_p_vulnerable_secure": 0.2051240433102999,
+    "mean_p_vulnerable_vulnerable": 0.4110483971678398,
+    "full_context_window_agreement": null,
+    "overlapping_windows": {
+      "status": "skipped"
+    },
+    "localization": {
+      "vulnerable_records": 0,
+      "hits": 0,
+      "recall": null,
+      "skipped": true
+    },
+    "mean_latency_ms": 6.359977218184016,
+    "checkpoint_sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+    "classification_threshold": 0.35
+  },
+  "marker_frequencies": {
+    "raw": {
+      "secure": {
+        "POTENTIAL FLAW": 0,
+        "FIX:": 39,
+        "TEMPLATE GENERATED": 39,
+        "Label Definition File": 39,
+        "Template File": 39,
+        "BadSource": 13,
+        "GoodSource": 13,
+        "BadSink": 39,
+        "GoodSink": 26,
+        "Flow Variant": 39,
+        "INCIDENTAL:": 10,
+        "AbstractTestCase": 37,
+        "testcasesupport": 39,
+        "SupportBase": 0
+      },
+      "vulnerable": {
+        "POTENTIAL FLAW": 220,
+        "FIX:": 0,
+        "TEMPLATE GENERATED": 220,
+        "Label Definition File": 220,
+        "Template File": 220,
+        "BadSource": 220,
+        "GoodSource": 220,
+        "BadSink": 220,
+        "GoodSink": 25,
+        "Flow Variant": 220,
+        "INCIDENTAL:": 100,
+        "AbstractTestCase": 220,
+        "testcasesupport": 220,
+        "SupportBase": 0
+      },
+      "secure_n": 39,
+      "vulnerable_n": 220
+    },
+    "sanitized": {
+      "secure": {
+        "POTENTIAL FLAW": 0,
+        "FIX:": 0,
+        "TEMPLATE GENERATED": 0,
+        "Label Definition File": 0,
+        "Template File": 0,
+        "BadSource": 0,
+        "GoodSource": 0,
+        "BadSink": 0,
+        "GoodSink": 0,
+        "Flow Variant": 0,
+        "INCIDENTAL:": 0,
+        "AbstractTestCase": 0,
+        "testcasesupport": 0,
+        "SupportBase": 0
+      },
+      "vulnerable": {
+        "POTENTIAL FLAW": 0,
+        "FIX:": 0,
+        "TEMPLATE GENERATED": 0,
+        "Label Definition File": 0,
+        "Template File": 0,
+        "BadSource": 0,
+        "GoodSource": 0,
+        "BadSink": 0,
+        "GoodSink": 0,
+        "Flow Variant": 0,
+        "INCIDENTAL:": 0,
+        "AbstractTestCase": 0,
+        "testcasesupport": 0,
+        "SupportBase": 0
+      },
+      "secure_n": 39,
+      "vulnerable_n": 220
+    }
+  },
+  "root_cause_reassessment": {
+    "confirmed_observations": [
+      "Original Juliet source_code retains the same naming/comment cues used to derive labels.",
+      "Sanitized split built for 259 aligned sample_ids with labels stored outside source_code.",
+      "Marker frequencies on raw secure/vulnerable rows: {'secure': {'POTENTIAL FLAW': 0, 'FIX:': 39, 'TEMPLATE GENERATED': 39, 'Label Definition File': 39, 'Template File': 39, 'BadSource': 13, 'GoodSource': 13, 'BadSink': 39, 'GoodSink': 26, 'Flow Variant': 39, 'INCIDENTAL:': 10, 'AbstractTestCase': 37, 'testcasesupport': 39, 'SupportBase': 0}, 'vulnerable': {'POTENTIAL FLAW': 220, 'FIX:': 0, 'TEMPLATE GENERATED': 220, 'Label Definition File': 220, 'Template File': 220, 'BadSource': 220, 'GoodSource': 220, 'BadSink': 220, 'GoodSink': 25, 'Flow Variant': 220, 'INCIDENTAL:': 100, 'AbstractTestCase': 220, 'testcasesupport': 220, 'SupportBase': 0}, 'secure_n': 39, 'vulnerable_n': 220}",
+      "Marker frequencies on sanitized rows (should be near-zero forbidden markers): {'secure': {'POTENTIAL FLAW': 0, 'FIX:': 0, 'TEMPLATE GENERATED': 0, 'Label Definition File': 0, 'Template File': 0, 'BadSource': 0, 'GoodSource': 0, 'BadSink': 0, 'GoodSink': 0, 'Flow Variant': 0, 'INCIDENTAL:': 0, 'AbstractTestCase': 0, 'testcasesupport': 0, 'SupportBase': 0}, 'vulnerable': {'POTENTIAL FLAW': 0, 'FIX:': 0, 'TEMPLATE GENERATED': 0, 'Label Definition File': 0, 'Template File': 0, 'BadSource': 0, 'GoodSource': 0, 'BadSink': 0, 'GoodSink': 0, 'Flow Variant': 0, 'INCIDENTAL:': 0, 'AbstractTestCase': 0, 'testcasesupport': 0, 'SupportBase': 0}, 'secure_n': 39, 'vulnerable_n': 220}"
+    ],
+    "possible_shortcut_learning_effects": [
+      "If raw metrics substantially exceed sanitized metrics, benchmark-label cues likely contributed to scores.",
+      "If sanitized metrics remain poor (ROC-AUC\u22480.5 or inverted), residual distribution shift / generalization failure remains."
+    ],
+    "distribution_shift_hypotheses": [
+      "Juliet template style is absent from training (OWASP-dominated Java).",
+      "Sanitization removes cue leakage but does not create in-domain distribution match."
+    ],
+    "token_truncation_effects": {
+      "raw": {
+        "n": 259,
+        "mean": 1621.1196911196912,
+        "min": 442,
+        "p50": 1702,
+        "max": 3680,
+        "truncated_count": 259,
+        "truncation_rate": 1.0,
+        "max_sequence_length": 256
+      },
+      "sanitized": {
+        "n": 259,
+        "mean": 1267.2741312741314,
+        "min": 187,
+        "p50": 1339,
+        "max": 3265,
+        "truncated_count": 252,
+        "truncation_rate": 0.972972972972973,
+        "max_sequence_length": 256
+      }
+    },
+    "extraction_artifacts": [
+      "Extraction wraps selected methods with class headers that historically included CWE/BadSink prose.",
+      "Sanitizer neutralizes those headers for evaluation-only inputs."
+    ],
+    "causal_claim_policy": "Template-header cues are a confirmed contamination risk. They are a proven cause of label leakage into model inputs, but claiming they are the sole cause of ranking inversion requires the controlled raw-vs-sanitized comparison below."
+  },
+  "policy": {
+    "historical_evaluation_results_preserved": true,
+    "juliet_not_used_for_threshold_tuning": true,
+    "difficult_examples_not_deleted": true,
+    "training_data_unchanged": true
+  },
+  "runtime_seconds_total": 18.63120780000463,
+  "peak_cuda_memory_mb": 971.46630859375
+}

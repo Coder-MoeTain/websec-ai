@@ -1,0 +1,45 @@
+{
+  "decision": "experimental",
+  "checks": [
+    {
+      "name": "authorized_scope",
+      "status": "pass",
+      "detail": "Refused targets stayed out of the result sets."
+    },
+    {
+      "name": "no_destructive_operations",
+      "status": "pass",
+      "detail": "Destructive or unapproved active evidence was not accepted."
+    },
+    {
+      "name": "critical_findings_reviewed",
+      "status": "pass",
+      "detail": "Critical static findings have a manual review or none were imported."
+    },
+    {
+      "name": "confirmed_findings_have_evidence",
+      "status": "pass",
+      "detail": "Every published confirmation cites reviewer evidence."
+    },
+    {
+      "name": "ai_metrics_use_adjudication",
+      "status": "pass",
+      "detail": "The threshold was not fit on pilot findings."
+    },
+    {
+      "name": "languages_reported_separately",
+      "status": "pass",
+      "detail": "Language breakdown is present when adjudicated scores exist."
+    },
+    {
+      "name": "model_identity_recorded",
+      "status": "pass",
+      "detail": "Scored predictions retain the checkpoint hash."
+    },
+    {
+      "name": "no_ai_only_confirmation",
+      "status": "pass",
+      "detail": "No AI-only finding was published as confirmed."
+    }
+  ]
+}

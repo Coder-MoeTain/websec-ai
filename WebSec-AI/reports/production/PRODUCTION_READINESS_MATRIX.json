@@ -1,0 +1,31 @@
+{
+  "audited_at": "2026-12-09",
+  "production_ready": false,
+  "historical_audit": "reports/production/historical/audit_20261130/PRODUCTION_READINESS_MATRIX.json",
+  "gates": {
+    "A_application_security": {
+      "status": "PASS",
+      "evidence": "tests/test_security_remediation.py and tests/test_api_security.py passed inside the 200-test suite."
+    },
+    "B_reliability": {
+      "status": "PARTIAL",
+      "evidence": "Startup, logout, job stop, and recovery paths ran. Sessions and rate limits are process-local (REL-001)."
+    },
+    "C_model_integrity": {
+      "status": "PARTIAL",
+      "evidence": "best.pt verified and scored. The 0.35 threshold is bound and was not recomputed. No safetensors sibling exists for best.pt (CKPT-003). The frozen head config hash does not match (HEAD-001)."
+    },
+    "D_dataset_integrity": {
+      "status": "PASS",
+      "evidence": "Juliet hash, alignment, and marker tests passed. Dataset summary read the real reports in the API and in the browser."
+    },
+    "E_research_validity": {
+      "status": "PASS",
+      "evidence": "Protocol roles separate in-domain, cross-project, and external Juliet. Per-group metrics under 20 samples are withheld. Juliet is not read by threshold calibration."
+    },
+    "F_deployment": {
+      "status": "BLOCKED",
+      "evidence": "Dockerfile and compose files exist. docker version could not reach the daemon, so the CPU image and healthcheck were not run (DEP-002)."
+    }
+  }
+}

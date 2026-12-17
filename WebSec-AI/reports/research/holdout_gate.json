@@ -1,0 +1,10 @@
+{
+  "protocol_id": "websec-independent-holdout-v1",
+  "protocol_sha256": "e21419ab6e0ebbe573e4c8ca1b2e7f1f3384f577f42a604e016679d5e8354180",
+  "status": "BLOCKED",
+  "unblinding_authorized": false,
+  "missing_manifests": [
+    "reference",
+    "candidate"
+  ]
+}

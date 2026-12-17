@@ -1,0 +1,172 @@
+{
+  "release_status": "RESEARCH_ONLY",
+  "production_eligible": false,
+  "training_performed": false,
+  "model_version": "codebert-v2.2",
+  "checkpoint_sha256": "5c0b6b86fb66c801926e613a6ee137ee11ec6d6fa54ea6b43c90498caa4f0f22",
+  "dataset_version": "1.0.0",
+  "cohorts": {
+    "train": {
+      "rows": 1915,
+      "sha256": "c92b63f044444e3c2bea56b58ca3cf76b3fcdc49c29c46ce4cec29679bc52473",
+      "labels": {
+        "1": 973,
+        "0": 942
+      },
+      "known_project_groups": 134,
+      "synthetic": 48
+    },
+    "selection": {
+      "rows": 215,
+      "sha256": "bf1fa29a2bfcbf49e795d8e077064effc10086a7fe827d356293942648ea764e",
+      "labels": {
+        "1": 138,
+        "0": 77
+      },
+      "known_project_groups": 168,
+      "synthetic": 76
+    },
+    "calibration": {
+      "rows": 280,
+      "sha256": "5ca984c79e9911e00d95658d2a00b1b75f09386325f84e4c23618cef0a3058da",
+      "labels": {
+        "0": 114,
+        "1": 166
+      },
+      "known_project_groups": 152,
+      "synthetic": 78
+    }
+  },
+  "seed_checkpoints": {
+    "42": {
+      "checkpoint_sha256": "5c0b6b86fb66c801926e613a6ee137ee11ec6d6fa54ea6b43c90498caa4f0f22",
+      "training_job": "codebert-v22-20261211-source-512-s42",
+      "checkpoint_epoch": 3,
+      "training_split_sha256": "73a80c2dab50adb68aa7c468c979a22ca7c1503dee7c391066deda1cd7fd26cd",
+      "training_config_sha256": "6f0fbf199999a60fa1704494241afd6f540ad2229e4ebf7b1b3f6af00e557503",
+      "tokenizer_files": {
+        "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+      },
+      "training_spec_sha256": "1dae4c6aab57f81b52ceca9952ebffdb4a3b0ac9509163cba0ab3281f8fcb438",
+      "result_sha256": "5fc22fbe38b0a5d8883d2599ea5061c0ce11e80af438e76b16752c7ef370a844",
+      "reproducibility_sha256": "1e3fb9893eb156361535db0b5ff0ef6d0d134bdd08b155f648033dd752fafa69"
+    },
+    "43": {
+      "checkpoint_sha256": "c90fd2d09a7d00907ee052168f06d79eedea8eabe794f6607302fc1a890ad88c",
+      "training_job": "codebert-v22-20261211-source-512-s43",
+      "checkpoint_epoch": 3,
+      "training_split_sha256": "73a80c2dab50adb68aa7c468c979a22ca7c1503dee7c391066deda1cd7fd26cd",
+      "training_config_sha256": "603c15e3ff04e7f3f429b8a7a0bec597da09290d7e4cc6891bff7e3634394c77",
+      "tokenizer_files": {
+        "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+      },
+      "training_spec_sha256": "8c33adf57eea037904a13370b36ad2a042dda3a2fca7ba184093181639d6f3ad",
+      "result_sha256": "198b797dceed702ac08af28eda5fa8d12ed1328f857b05cae5ec5c47d56e4dab",
+      "reproducibility_sha256": "5c4dfd77745c703b001c953b44981453b27c5193527b3e4e4cb5d30284003582"
+    },
+    "44": {
+      "checkpoint_sha256": "7d450ceb332c443d0c73cb45f739106b00f42b4ec387bc5c7ff095a577fc16fc",
+      "training_job": "codebert-v22-20261211-source-512-s44",
+      "checkpoint_epoch": 3,
+      "training_split_sha256": "73a80c2dab50adb68aa7c468c979a22ca7c1503dee7c391066deda1cd7fd26cd",
+      "training_config_sha256": "b238c6f8baa6abeae478f79851ff11191ec175f8f70839db120e6b11ae4513a9",
+      "tokenizer_files": {
+        "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+      },
+      "training_spec_sha256": "ad410b12c49c54cbde2de1fbcd6a421b9a7a7dfbf6e0377f007de892fe4a7c80",
+      "result_sha256": "25b7733467ed1a966d6d1e79dbfc895bafb53e994738cfef4d1727203b62e2b8",
+      "reproducibility_sha256": "805b6d5a09f256907be111ce13db87f3bb5d9c8a4ef656c55a85733fdb7d2be7"
+    }
+  },
+  "preserved_model_artifacts_sha256": {
+    "models/finetuned/codebert-vuln/best.pt": "b56e7d1ff5ae16aceb803fdbfafa7ac2319ff8ba5bc15394e67df3d6b2cabe68",
+    "models/finetuned/codebert-vuln/last.pt": "0b4bccd8d0521a8b42731affe39c58c78d23af7b5510e071cd94b9026f8b8ab0",
+    "models/finetuned/codebert-vuln/reproducibility.json": "b2b889852bc8ec6e95a9ec2e2913483f224056e85009d5f963c49a58b8a82f56",
+    "reports/training_summary.json": "31936f095503d54be4a54f7c1a79c20c5c8f4cee139d13c92002b4578eadb5d5",
+    "reports/selected_threshold.json": "e83b3fd963f4f1c3e6f3b3e2003c2141a2d92f6283ca4fe3507390970aecf73b",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-256-s42/checkpoints/best.pt": "bf7a19d8062e4a8bffec41bdd5390aa3b98a6943c43a5614df3b9e67d1c0e6b7",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-256-s42/checkpoints/last.pt": "6641a413e2e15e2ba1cbc515ded5afdda39883a12d076b9abb80b8648ff0b79a",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-256-s43/checkpoints/best.pt": "698967b120f3decfb459db9213c56a545db879844baed76478669c38a324ce11",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-256-s43/checkpoints/last.pt": "06764502875f6e7f3119a7d9dbe012b2354f35bf77c438418520130110a1300a",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-256-s44/checkpoints/best.pt": "6d0f3454e0bb4dff40ebde381b011b54c0bd6252719f8c88a44e4e877fe59ddf",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-256-s44/checkpoints/last.pt": "14f2b3d1389210a4d673bef13a618b5100449bfae10c157e2a7a6f3b79639fab",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-512-s42/checkpoints/best.pt": "5c0b6b86fb66c801926e613a6ee137ee11ec6d6fa54ea6b43c90498caa4f0f22",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-512-s42/checkpoints/last.pt": "2f017191f31084318a8a5481b7e958d1c02299be098d98224cc2ef846fd70ce4",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-512-s43/checkpoints/best.pt": "c90fd2d09a7d00907ee052168f06d79eedea8eabe794f6607302fc1a890ad88c",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-512-s43/checkpoints/last.pt": "4942f1bd1232773eacf16ff3b4e9f25864203311cf53c1276f0f095684b75ad2",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-512-s44/checkpoints/best.pt": "7d450ceb332c443d0c73cb45f739106b00f42b4ec387bc5c7ff095a577fc16fc",
+    "reports/codebert_v22/experiments/codebert-v22-20261211-source-512-s44/checkpoints/last.pt": "43e1cde4f061ad7551a7aaabdef79587dd1a053bab11d10ec75862a90bcb4d6f"
+  },
+  "prior_package_nonmatching_paths": {},
+  "artifact_sha256": {
+    "config/codebert_v22_independent_comparison.json": "5d877439d16095412828fe8273a97cc4e8516e26169e7e546b8b9ed119fbdef3",
+    "config/research/independent_holdout_v1.json": "e21419ab6e0ebbe573e4c8ca1b2e7f1f3384f577f42a604e016679d5e8354180",
+    "scripts/run_codebert_v22_independent.ps1": "ac2d4f6459668b9df57750191534917d0d76271b6ecf229b06ae94785968b159",
+    "tests/test_codebert_v22_independent.py": "d2973c5197dfa098ad1ed2ad61f576bfb2057f40bcaa9394ef480fd8592781e2",
+    "src/evaluation/codebert_v22_independent.py": "dcfa180217a45431062dcb9e1bd2c4637e34bc09bd8a8158bb11cb1d8c5096b5",
+    "src/evaluation/codebert_v22_independent_metrics.py": "a9187259b43d58c4cf667e493fe09869e268ca185b415e9ce915235814106815",
+    "src/evaluation/codebert_v22_independent_smoke.py": "a06d7b8609746d25ce8a871a33ae83b1286908f0dc1373fadb020afab3842bb3",
+    "src/evaluation/codebert_v22_independent_package.py": "eac745d07e3904eb57ec1ba1736af02a96e393c466c05008bc812f4fa32c4c24",
+    "src/evaluation/codebert_v22_validation_evidence.py": "6e247108c8b004b1243b872d7366465f9c40fa903aa3ccd3bc41cb0abca93009",
+    "reports/research/holdout_gate.json": "b35672fc37b401f9a7b0556574fca248b490558de3303a0725a9c9a55bb5946b",
+    "reports/codebert_v22/reproducibility_manifest.json": "d204e9ca42402f5cf68c4151474b1a4d15e3bc955fbbd240fa8dbe55fb3d1be6",
+    "models/codebert_v22_vault/inventory.json": "0b1fc0679d4c8cb15d8734fbef9e32565c1ed180fc5e6fad09b60fd83d5bcdfc",
+    "reports/codebert_v22/model_registry.json": "ffa457ca01da4aee3a138d031b07ff628c6c384253eff93629b3bb3a544b27f3",
+    "reports/codebert_v22/selection_comparison.json": "b4faf418bdac9845fb59ac2e2613a83f3a82bfa6bcf7b7503ca04c1d16405037",
+    "reports/codebert_v22/calibration.json": "2b879cb1b3b3643270993e10d91d17150c1de4116cf19f294c61c7389a7b8124",
+    "reports/codebert_v22/calibration_replay.json": "8f0b7f0bbae3c897040d7eac5c4cda5cbf0da7bfcd62698f2ab1e89a144a9a4f",
+    "reports/codebert_v22/dataset_audit.json": "385df5991571475be32a46e1f965915d069dd983ccad645a27d562d66464b2e7",
+    "reports/codebert_v22/context_trace.json": "fe3f72e24b95d71eed1892af10598c6933b4d0324d13b534fde2d14c37f27f08",
+    "reports/codebert_v22/independent_validation/development_evidence.json": "09c0dd23849dce935f7fc7b2f6bbbb8a0b2f40b96b55f0752cef404407826007",
+    "reports/codebert_v22/independent_validation/runtime_smoke.json": "22c158dab7d7b58e5fd6e5e77a1e3f01c23dd86c1c0d750133dd44cf876d86e6",
+    "reports/codebert_v22/independent_validation/regression_junit.xml": "ee355732a999077d6ee499575b52c0299869f10b9ee03a705c73d0c5cf6f159e",
+    "docs/codebert_v22/independent_validation/ABLATION.md": "6d7885c8f03a7485a071ee85500d7caf0e9db35fd14db6aaa337f0442d0370d8",
+    "docs/codebert_v22/independent_validation/CALIBRATION.md": "42609c6d9619f20b66c49628dd977bd9790490cf31f2e43a94dbfd23b98bd420",
+    "docs/codebert_v22/independent_validation/DATASET_OVERLAP.md": "0c6368471d87786737c9967fe839852444556b48debe34798c8222563157ff11",
+    "docs/codebert_v22/independent_validation/INDEPENDENT_EVALUATION.md": "09019dbed60d0057c1e243c49c85709893e248cd5b88119bab0e0c38031fd38f",
+    "docs/codebert_v22/independent_validation/MODEL_CARD.md": "35c18c57c9350b9463d05a85988d41d6ac4424ebe4b5fa8ccd2b03d8bceedb7c",
+    "docs/codebert_v22/independent_validation/MODEL_INTEGRITY.md": "5bd35515added334a5dedb2ebd99deeeb11e5785a09d3f91ebaa7e03b75b41d8",
+    "docs/codebert_v22/independent_validation/PAPER_1_DRAFT.md": "c7c02711babc88cfe28f8d86566e1c126e153a708fead5e62557f4dd5f8c7297"
+  },
+  "runtime": {
+    "linux_docker_image_id": "sha256:7c224c300b0ad4cb7824ed35b9b9c5ed1bda092601342bc5d159bc66d0527aa0",
+    "test_totals": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "development_cpu_cuda_max_probability_abs_delta": 0.0,
+    "native_windows": "Not qualified; native regression run hit a Torch access violation."
+  },
+  "external_calibration": {
+    "status": "BLOCKED",
+    "dataset_version": null,
+    "rows_scored": 0,
+    "threshold": null
+  },
+  "independent_evaluation": {
+    "status": "BLOCKED",
+    "dataset_version": null,
+    "rows_scored": 0,
+    "historical_test_opened": false,
+    "metrics": null
+  },
+  "missing": [
+    "Attested prior-use inventory linked to frozen development data",
+    "Fresh reviewed calibration and test cohorts with disjoint project families",
+    "Custodian registration, threshold freeze, prediction deposit, and label release"
+  ]
+}

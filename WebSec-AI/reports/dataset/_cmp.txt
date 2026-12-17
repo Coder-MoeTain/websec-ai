@@ -1,0 +1,4 @@
+zip_bytes=1667 zip_chars=1541 record_chars=1542
+equal_normalized=False
+zip_nel=2 record_nel=2
+zip_formfeed=2 record_formfeed=2

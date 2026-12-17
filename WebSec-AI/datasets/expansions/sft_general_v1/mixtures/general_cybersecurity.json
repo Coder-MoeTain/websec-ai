@@ -1,0 +1,24 @@
+{
+  "name": "general_cybersecurity",
+  "expansion_counts": {
+    "network_security": 800,
+    "host_os_security": 621,
+    "cloud_security": 172,
+    "evidence_verification": 800,
+    "risk_assessment": 500,
+    "remediation": 250,
+    "tool_use": 6,
+    "safety_authorization": 6
+  },
+  "proposed_weights_by_capability": {
+    "network_security": 0.2536,
+    "host_os_security": 0.1968,
+    "cloud_security": 0.0545,
+    "evidence_verification": 0.2536,
+    "risk_assessment": 0.1585,
+    "remediation": 0.0792,
+    "tool_use": 0.0019,
+    "safety_authorization": 0.0019
+  },
+  "note": "Weights reflect available expansion mass only — not oversampling"
+}

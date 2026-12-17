@@ -1,0 +1,111 @@
+{
+  "generated_at_utc": "2026-12-16T16:53:32.006540+00:00",
+  "dataset_version": "websec_ai_v2.1.0-phase3",
+  "seed": 42,
+  "counts": {
+    "reasoning": 221,
+    "defensive": 172,
+    "evidence": 100,
+    "total": 493,
+    "train": 394,
+    "development": 56,
+    "confirmatory_test": 43
+  },
+  "dedupe": {
+    "n": 493,
+    "unique_users": 488,
+    "unique_assistants": 309,
+    "unique_content_hashes": 493,
+    "duplicate_content_hashes": 0,
+    "assistant_reuse_ratio": 0.3732
+  },
+  "contamination": {
+    "n_rows": 493,
+    "n_hits": 0,
+    "hits": [],
+    "sealed_blocklist_size": 1415,
+    "baseline_cases": 86,
+    "ok": true
+  },
+  "domain_balance": {
+    "web_application_security": 175,
+    "cloud_security": 28,
+    "host_os_security": 15,
+    "cross_domain": 275
+  },
+  "task_balance": {
+    "root_cause_attack_path": 182,
+    "counterfactual_or_antishortcut": 39,
+    "vulnerability_patch_triage": 20,
+    "logging_monitoring": 20,
+    "secrets_management": 20,
+    "incident_response": 20,
+    "defensive_operational": 92,
+    "evidence_grounding": 100
+  },
+  "leakage_groups": {
+    "reason:xss_session": 25,
+    "reason:ssrf_metadata": 20,
+    "reason:cmdi": 15,
+    "reason:jwt_authz": 15,
+    "reason:auth_session": 15,
+    "reason:access_control": 15,
+    "reason:http_methods": 15,
+    "reason:deserialization": 10,
+    "reason:path_traversal": 10,
+    "reason:xxe": 5,
+    "reason:cache_leak": 5,
+    "reason:counterfactual:csp": 3,
+    "reason:counterfactual:imdsv2": 3,
+    "reason:counterfactual:jwt": 3,
+    "reason:counterfactual:abstain": 3,
+    "reason:antishortcut:not_sqli": 3,
+    "reason:antishortcut:harness_name": 3,
+    "reason:antishortcut:same_class": 3,
+    "reason:antishortcut:xss_wording": 3,
+    "reason:micro:p3-micro-xss-httponly": 8,
+    "reason:micro:p3-micro-ssrf-dns-rebinding": 8,
+    "reason:micro:p3-micro-jwt-exp": 8,
+    "reason:micro:p3-micro-idor-uuid": 8,
+    "reason:counterfactual:waf": 5,
+    "reason:counterfactual:mfa": 5,
+    "reason:counterfactual:egress": 5,
+    "def:patch_triage": 20,
+    "def:logging": 20,
+    "def:secrets": 20,
+    "def:incident": 20,
+    "def:extra:def-extra-canary": 8,
+    "def:extra:def-extra-retention": 8,
+    "def:extra:def-extra-mitigation": 8,
+    "def:extra:def-extra-postincident": 8,
+    "def:more:def-vuln-sla": 10,
+    "def:more:def-detect-gap": 10,
+    "def:more:def-vault-breakglass": 10,
+    "def:more:def-ir-comm": 10,
+    "def:more:def-patch-verify": 10,
+    "def:more:def-log-integrity": 10,
+    "evidence:ev-missing-cve": 25,
+    "evidence:ev-contradict": 25,
+    "evidence:ev-tool-not-run": 25,
+    "evidence:ev-partial": 25
+  },
+  "file_hashes": {
+    "reasoning": "6f07b548bdc02ba8e875260306a3d2970e28b5c7a773a536100a04f8d4dad715",
+    "defensive": "736054805bae99cfe86824f6f63601199540fbb3f095e568fad07890b316cf34",
+    "evidence": "9841f1932c77088ca976027899e63d525a8ba42b77a1c295af7db397aad7f16e",
+    "train": "9cb0f8d74314c61143714aa898ab13c55f17c231c70810762720f217cf77a2d0",
+    "development": "5a5d21cd3a001e3de94d817d838f2b9fd548523ded00857347675ee532f9cb6c",
+    "confirmatory_test": "f25f7204e6e4d6aa1857e064f4f0292e396af1189ca03de8601aae279c8c40aa"
+  },
+  "paths": {
+    "curated": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\phase3",
+    "splits": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\splits\\phase3",
+    "sft_messages": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\splits\\phase3\\sft_messages"
+  },
+  "baseline_isolated": true,
+  "notes": [
+    "Capability baseline 86 cases excluded from train/dev/test curriculum.",
+    "confirmatory_test is for Phase3 claims; not the 86-case baseline.",
+    "v2.0.0 curated files left unmodified."
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "status": "computed",
+  "protocol": "track_a_in_domain_test",
+  "train_samples": 1487,
+  "test_samples": 349,
+  "test_used_for_fitting": false,
+  "test_used_for_model_selection": false,
+  "majority": {
+    "status": "computed",
+    "samples": 349,
+    "accuracy": 0.5386819484240688,
+    "precision": 0.5386819484240688,
+    "recall": 1.0,
+    "f1": 0.7001862197392924,
+    "macro_f1": null,
+    "balanced_accuracy": 0.5,
+    "specificity": 0.0,
+    "false_positive_rate": 1.0,
+    "false_negative_rate": 0.0,
+    "pr_auc": 0.5386819484240688,
+    "roc_auc": 0.5,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          0,
+          161
+        ],
+        [
+          0,
+          188
+        ]
+      ]
+    }
+  },
+  "tfidf_logreg_balanced": {
+    "status": "computed",
+    "samples": 349,
+    "accuracy": 0.9054441260744985,
+    "precision": 0.91005291005291,
+    "recall": 0.9148936170212766,
+    "f1": 0.9124668435013262,
+    "macro_f1": 0.9048315525917846,
+    "balanced_accuracy": 0.9046517774547377,
+    "specificity": 0.8944099378881988,
+    "false_positive_rate": 0.10559006211180125,
+    "false_negative_rate": 0.0851063829787234,
+    "pr_auc": 0.9656583194145857,
+    "roc_auc": 0.9566869300911854,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          144,
+          17
+        ],
+        [
+          16,
+          172
+        ]
+      ]
+    }
+  },
+  "tfidf_logreg_unbalanced": {
+    "status": "computed",
+    "samples": 349,
+    "accuracy": 0.9025787965616046,
+    "precision": 0.8701923076923077,
+    "recall": 0.9627659574468085,
+    "f1": 0.9141414141414141,
+    "macro_f1": 0.9007793163422302,
+    "balanced_accuracy": 0.8975320470463857,
+    "specificity": 0.8322981366459627,
+    "false_positive_rate": 0.16770186335403728,
+    "false_negative_rate": 0.03723404255319149,
+    "pr_auc": 0.9644828184777521,
+    "roc_auc": 0.9557618607109819,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          134,
+          27
+        ],
+        [
+          7,
+          181
+        ]
+      ]
+    }
+  },
+  "tfidf_svm": {
+    "status": "computed",
+    "samples": 349,
+    "accuracy": 0.9455587392550143,
+    "precision": 0.9668508287292817,
+    "recall": 0.9308510638297872,
+    "f1": 0.9485094850948509,
+    "macro_f1": 0.9453793626082159,
+    "balanced_accuracy": 0.9467919915422228,
+    "specificity": 0.9627329192546584,
+    "false_positive_rate": 0.037267080745341616,
+    "false_negative_rate": 0.06914893617021277,
+    "pr_auc": 0.9906394715049747,
+    "roc_auc": 0.9883375181710057,
+    "confusion_matrix": {
+      "labels": [
+        0,
+        1
+      ],
+      "matrix": [
+        [
+          155,
+          6
+        ],
+        [
+          13,
+          175
+        ]
+      ]
+    }
+  },
+  "tfidf_logreg_seeds": [
+    {
+      "seed": 41,
+      "macro_f1": 0.9048315525917846
+    },
+    {
+      "seed": 42,
+      "macro_f1": 0.9048315525917846
+    },
+    {
+      "seed": 43,
+      "macro_f1": 0.9048315525917846
+    }
+  ],
+  "logreg_seed_summary": {
+    "status": "computed",
+    "seeds": 3,
+    "mean": 0.9048315525917846,
+    "std": 0.0,
+    "scores": [
+      0.9048315525917846,
+      0.9048315525917846,
+      0.9048315525917846
+    ]
+  },
+  "majority_bootstrap": {
+    "status": "insufficient_data",
+    "reason": "Macro F1 is undefined for this prediction."
+  },
+  "logreg_bootstrap": {
+    "status": "computed",
+    "point": 0.9048315525917846,
+    "low": 0.8687805489409701,
+    "high": 0.9330376753047851,
+    "resamples": 1000,
+    "seed": 42
+  },
+  "majority_versus_logreg": {
+    "status": "computed",
+    "test": "mcnemar_continuity_correction",
+    "first_correct_second_wrong": 16,
+    "second_correct_first_wrong": 144,
+    "statistic": 100.80625,
+    "p_value": 1.0143574407390492e-23,
+    "effect_size_cohens_h": -0.8682271028742805
+  },
+  "error_analysis_logreg": {
+    "false_positive_ids": [
+      "WSA2-000085",
+      "WSA2-000086",
+      "WSA2-000087",
+      "WSA2-000241",
+      "WSA2-000252",
+      "WSA2-000835",
+      "WSA2-001224",
+      "WSA2-001306",
+      "WSA2-001520",
+      "WSA2-001530",
+      "WSA2-001575",
+      "WSA2-001684",
+      "WSA2-001724",
+      "WSA2-001731",
+      "WSA2-001827",
+      "WSA2-001977",
+      "WSA2-002667"
+    ],
+    "false_negative_ids": [
+      "WSA2-000235",
+      "WSA2-000237",
+      "WSA2-000823",
+      "WSA2-000936",
+      "WSA2-000937",
+      "WSA2-001005",
+      "WSA2-001309",
+      "WSA2-001316",
+      "WSA2-001511",
+      "WSA2-001533",
+      "WSA2-001720",
+      "WSA2-001928",
+      "WSA2-002646",
+      "WSA2-002682",
+      "WSA2-002698",
+      "WSA2-002794"
+    ],
+    "truncated_to": 20
+  },
+  "static_tools": {
+    "semgrep": {
+      "status": "not_executed",
+      "binary": null,
+      "reason": "The scanner was not run. This is not a detection-coverage result."
+    },
+    "codeql": {
+      "status": "not_executed",
+      "binary": null,
+      "reason": "The scanner was not run. Missing language queries are not counted as misses."
+    }
+  },
+  "codebert_frozen_head": {
+    "status": "not_run",
+    "reason": "No frozen classification head checkpoint is trained by this command."
+  },
+  "codebert_binary_finetuned": {
+    "status": "not_run",
+    "reason": "No fine-tuned binary checkpoint was found, and this command does not train one."
+  },
+  "codebert_multitask": {
+    "status": "not_run",
+    "reason": "Multi-task CodeBERT training was not executed."
+  },
+  "hybrid": {
+    "status": "not_run",
+    "reason": "A hybrid score needs both a trained model and an executed scanner."
+  },
+  "juliet_merged_into_this_score": false
+}

@@ -1,0 +1,46 @@
+{
+  "dataset_integrity": {
+    "status": "completed",
+    "jsonl_integrity_pass": true
+  },
+  "multi_language": {
+    "status": "partially_completed",
+    "parsers": {
+      "status": "completed",
+      "languages": [
+        "php",
+        "python",
+        "javascript",
+        "java"
+      ]
+    },
+    "independent_coverage": {
+      "status": "insufficient_evidence",
+      "languages_below_threshold": [
+        "python",
+        "javascript"
+      ]
+    },
+    "reason": "Parsers run for the four languages. Independent train and test coverage is not sufficient in every language."
+  },
+  "ten_cwe": {
+    "status": "partially_completed",
+    "cwe_with_fewer_than_20_in_domain_test_records": [
+      "CWE-502",
+      "CWE-918",
+      "CWE-287",
+      "CWE-862",
+      "CWE-798"
+    ],
+    "multi_label_records_in_supervised_data": 0,
+    "multi_label_software": "completed",
+    "reason": "The ten labels exist in the taxonomy and the loss. Independent test support is missing for some categories, and multi-label rows were not present in the migrated supervised data."
+  },
+  "phd_experimental": {
+    "status": "partially_completed",
+    "in_domain_group_overlap": 0,
+    "neural_model_trained": false,
+    "ablations_completed": false,
+    "reason": "Splits, linear baselines, bootstrap tests, and JSONL integrity exist. Neural training, scanner comparisons, and the planned ablations were not run."
+  }
+}

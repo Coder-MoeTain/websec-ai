@@ -1,0 +1,6 @@
+{
+  "pointer": true,
+  "source_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/processed/cve_cwe_attack/cve_cwe_mapping.jsonl",
+  "exists": true,
+  "note": "Raw inputs are referenced, not copied, to avoid duplicating large corpora"
+}

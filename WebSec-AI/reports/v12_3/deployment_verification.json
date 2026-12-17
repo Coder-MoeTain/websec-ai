@@ -1,0 +1,147 @@
+{
+  "release": "V12.3",
+  "date_utc": "2026-12-10",
+  "report": "docs/V12_3_DEPLOYMENT_SECURITY_REPORT.md",
+  "status": "blocked",
+  "local_acceptance": "passed",
+  "actual_deployment_verified": false,
+  "source": {
+    "git_head_short": "182c7e2fa31b",
+    "tree": "current Windows working tree with existing local changes",
+    "application_under_tls_test": "checkout src/ staged into the console image's runtime"
+  },
+  "runtime": {
+    "host_platform": "win32",
+    "python": "3.12.10",
+    "pytest": "8.4.2",
+    "cryptography": "49.0.0",
+    "docker_context": "desktop-linux",
+    "docker_engine": "29.1.2",
+    "container_platform": "linux/amd64",
+    "nginx": "1.27.5"
+  },
+  "phases": [
+    {
+      "id": "local_live_tls_ingress",
+      "status": "passed",
+      "started_at_utc": "2026-12-10T09:43:43.222Z",
+      "ended_at_utc": "2026-12-10T09:43:54.671Z",
+      "exit_code": 0,
+      "command": "python tests/v122_tls_acceptance.py --console-image websec-v122-console:local --nginx-image cryptolens-frontend:latest",
+      "cached_images": {
+        "websec-v122-console:local": "sha256:20cad9012a81044fd8f24a2a25773e5a084783e3ae3bf86393990cbe3a99be6a",
+        "cryptolens-frontend:latest": "sha256:49463631330cdff7038cf1e3433c168544c4d10a2ea689611797e52648a2baa6"
+      },
+      "isolation": {
+        "environment": "production",
+        "mode": "Docker app network none; proxy shares app namespace",
+        "published_ports": 0,
+        "pull_policy": "never",
+        "ingress": "https://127.0.0.1:8443",
+        "upstream": "http://127.0.0.1:8765",
+        "client_trust": "ephemeral test CA trusted only by the test client",
+        "temporary_state_removed": true
+      },
+      "observed": {
+        "interfaces": ["lo"],
+        "tls": "TLSv1.3",
+        "without_ca": "CERTIFICATE_VERIFY_FAILED",
+        "anonymous": 401,
+        "https_redirect": 307,
+        "https_redirect_kind": "route-slash canonicalization, preserving HTTPS origin",
+        "login": 200,
+        "cookie": "Secure; HttpOnly; SameSite=strict; Max-Age=43200; Path=/; host-only",
+        "assessment_cookie_only": 200,
+        "plaintext_without_secure_cookie": 401,
+        "logout": 200,
+        "logout_cookie_max_age": 0,
+        "after_logout": 401,
+        "revoked_cookie": 401,
+        "app_security_headers": {
+          "statuses": [401, 307, 200],
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "no-referrer",
+          "cache-control": "no-store",
+          "permissions-policy": "geolocation=(), microphone=(), camera=()",
+          "asserted_csp_directives": ["script-src 'self'", "frame-ancestors 'none'", "object-src 'none'"],
+          "generated_request_id": true
+        }
+      }
+    },
+    {
+      "id": "local_api_security_and_path_regression",
+      "status": "passed",
+      "started_at_utc": "2026-12-10T09:42:54.113Z",
+      "exit_code": 0,
+      "duration_seconds_pytest": 43.79,
+      "counts": {
+        "collected": 52,
+        "passed": 52,
+        "failed": 0,
+        "skipped": 0,
+        "warnings": 1
+      },
+      "warning": "StarletteDeprecationWarning for the TestClient httpx integration",
+      "mode": "in-process ASGI and offline temporary filesystem fixtures",
+      "selectors": [
+        "tests/test_api_security.py",
+        "tests/test_security_remediation.py",
+        "tests/test_v122_recovery_security.py::test_passive_api_role_matrix",
+        "tests/test_v122_recovery_security.py::test_session_expires_server_side_at_ttl",
+        "tests/test_v122_recovery_security.py::test_secret_files_reload_roles_and_fingerprint_key",
+        "tests/test_v122_recovery_security.py::test_rate_window_and_separate_bearer_buckets",
+        "tests/test_v122_recovery_security.py::test_upload_contract_rejects_input_without_queue_or_audit_side_effects",
+        "tests/test_v122_recovery_security.py::test_redaction_before_storage_and_in_api_reports_audit_and_worker_logs",
+        "tests/test_v121_operations.py::test_api_secret_file_rotation_csrf_idempotency_and_passive_health",
+        "tests/test_v121_operations.py::test_login_rate_limit_is_not_scoped_to_unverified_authorization_header",
+        "tests/test_passive_workflow.py::test_cancel_requires_privilege_and_cookie_marker",
+        "tests/test_passive_routes.py::test_symlinks_and_windows_junctions_are_not_traversed",
+        "tests/test_pilot_codeql.py::test_sarif_refuses_primary_locations_outside_source"
+      ],
+      "verified_groups": {
+        "auth": "Anonymous protected read 401; production without credentials 503; local bind-policy and developer open-access branches checked.",
+        "rbac": {
+          "columns": ["read/list/report", "submit", "cancel", "audit"],
+          "anonymous": [401, 401, 401, 401],
+          "viewer": [403, 403, 403, 403],
+          "analyst": [200, 403, 403, 403],
+          "researcher": [200, 202, 200, 403],
+          "admin": [200, 202, 200, 200]
+        },
+        "session_expiry": {
+          "clock": "controlled",
+          "ttl_seconds": 43200,
+          "explicit_cookie_at_ttl_minus_one_second": 200,
+          "explicit_cookie_at_ttl": 401,
+          "bearer_at_ttl": 200
+        },
+        "csrf": "Cross-site Fetch Metadata login and assessment submission rejected; missing console marker rejected on cookie-authenticated upload and cancel.",
+        "rate_limit": "Separate bearer buckets and process-local window reset; 429 with Retry-After 60; separate client-IP login limit; static assets excluded; generic limiter defaults off.",
+        "uploads": "413 for oversize, 415 for unsupported media/encoding, 422 for invalid evidence. Invalid assessment requests leave queue and audit empty; generic body limits include missing/understated length.",
+        "path_handling": "No tested absolute path disclosed in status, health or sanitized 500. Invalid request ID replaced. Offline Windows junction and SARIF source-root checks passed.",
+        "redaction": "Synthetic capture secret absent before storage and from published JSON/HTML/Markdown, audit and worker logs; test bearer credential and idempotency key absent from checked output.",
+        "secret_files": "Single-token/role-map files reload; existing sessions invalidated after role or fingerprint key change; conflicting value/file configuration rejected without tested secret/path disclosure.",
+        "headers": "In-process X-Request-ID handling, nosniff, restrictive script CSP and production cookie attributes; real proxy header observations recorded separately."
+      }
+    },
+    {
+      "id": "actual_deployment_ingress_and_security",
+      "status": "blocked",
+      "executed": false,
+      "blocker": "No approved deployment base URL/ingress hostname, test credentials for relevant roles, or effective deployment ingress/runtime security configuration was supplied.",
+      "unverified": [
+        "Public DNS, certificate hostname/trust chain/renewal, and deployed TLS protocol policy",
+        "HTTP-to-HTTPS upgrade and HSTS",
+        "Deployed proxy forwarding trust, upstream transport/isolation, and direct backend exposure",
+        "Effective production edge headers and browser cookie/CSRF behavior",
+        "Deployed role mapping, secret mounts/permissions/rotation and effective auth/rate/body limits across replicas"
+      ]
+    }
+  ],
+  "actual_deployment_requests": 0,
+  "target_requests": 0,
+  "scans_run": false,
+  "deployment_config_changed": false,
+  "regression_change": "Existing TLS harness now checks app security headers on fixed 401/307/200 responses; prior assertions and evidence retained."
+}

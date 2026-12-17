@@ -1,0 +1,8 @@
+{
+  "dataset_version": "2.0.0",
+  "source": "E:\\Projects\\WebSec-AI\\data\\validated_dataset.jsonl",
+  "destination": "E:\\Projects\\WebSec-AI\\data\\v2\\records.jsonl",
+  "records": 2808,
+  "source_untouched": true,
+  "invented_records": 0
+}

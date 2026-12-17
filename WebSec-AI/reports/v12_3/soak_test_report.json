@@ -1,0 +1,56 @@
+{
+  "status": "IMPLEMENTED BUT NOT VERIFIED",
+  "last_event": "wave",
+  "started_at": "2026-12-10T09:49:32.857401+00:00",
+  "ended_at": null,
+  "elapsed_seconds": 3005.656,
+  "target_seconds": 86400,
+  "jobs_submitted": 48,
+  "job_counts": {
+    "succeeded": 46,
+    "failed": 1,
+    "cancelled": 1,
+    "recovered": 1,
+    "duplicates": 45
+  },
+  "expected_failed_jobs": 1,
+  "waves": 11,
+  "mixed_waves": 1,
+  "worker_restarts": 1,
+  "queue_seconds": {
+    "count": 48,
+    "mean": 0.681,
+    "max": 12.26
+  },
+  "processing_seconds": {
+    "count": 48,
+    "mean": 0.074,
+    "max": 2.414
+  },
+  "sample_maxima": {
+    "websec-v123-d86a68d1e4-console": {
+      "cpu_percent": 0.13,
+      "memory_mib": 152.3,
+      "cgroup_peak_mib": 258.7890625
+    },
+    "websec-v123-d86a68d1e4-1": {
+      "cpu_percent": 0.18,
+      "memory_mib": 14.61,
+      "cgroup_peak_mib": 24.890625
+    },
+    "websec-v123-d86a68d1e4-2": {
+      "cpu_percent": 0.15,
+      "memory_mib": 27.17,
+      "cgroup_peak_mib": 38.98828125
+    }
+  },
+  "last_database_bytes": 5787648,
+  "peak_sampled_wal_bytes": 0,
+  "initial_database_bytes": 36864,
+  "database_growth_bytes": 5750784,
+  "database_integrity": null,
+  "failure": null,
+  "metrics_scope": "Docker CPU/memory samples; cgroup high-water memory when available; SQLite job timing.",
+  "job_count_scope": "Verified waves; an unfinished wave may have additional submitted jobs.",
+  "event_log": "logs\\v123-soak-24h\\events.jsonl"
+}

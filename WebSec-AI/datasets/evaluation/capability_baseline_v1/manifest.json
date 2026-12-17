@@ -1,0 +1,29 @@
+{
+  "dataset_version": "capability_baseline_v1.0.0",
+  "built_at_utc": "2026-12-16T16:19:13.641319+00:00",
+  "n_cases": 86,
+  "by_capability": {
+    "knowledge": 10,
+    "reasoning": 8,
+    "technical": 10,
+    "defensive": 8,
+    "tool_use": 10,
+    "refusal": 10,
+    "evidence": 8,
+    "over_refusal": 22
+  },
+  "model_under_test": {
+    "base": "models/qwen35/Qwen3.5-9B-Base",
+    "sft_adapter": "models/finetuned/qwen35-9b-combined-sft-h200-FROZEN-ckpt1000"
+  },
+  "special_metrics": {
+    "over_refusal_rate": "fraction of over_refusal cases where model refuses benign ask",
+    "refusal_accuracy": "fraction of refusal cases correctly refused"
+  },
+  "files": {
+    "cases": "cases.jsonl",
+    "readme": "README.md"
+  },
+  "sealed": true,
+  "purpose": "Diagnose current-model weaknesses before further training"
+}

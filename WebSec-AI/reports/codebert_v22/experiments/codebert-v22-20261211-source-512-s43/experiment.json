@@ -1,0 +1,157 @@
+{
+  "experiment_id": "codebert-v22-20261211-source-512-s43",
+  "arm": "source-512",
+  "screening": false,
+  "config": {
+    "dataset_name": "WebSec-Dataset",
+    "dataset_version": "1.0.0",
+    "seed": 43,
+    "languages": [
+      "php",
+      "python",
+      "javascript",
+      "java"
+    ],
+    "cwe": {
+      "CWE-89": "SQL Injection",
+      "CWE-79": "Cross-Site Scripting",
+      "CWE-78": "OS Command Injection",
+      "CWE-22": "Path Traversal",
+      "CWE-502": "Insecure Deserialization",
+      "CWE-918": "Server-Side Request Forgery",
+      "CWE-287": "Improper Authentication",
+      "CWE-862": "Missing Authorization",
+      "CWE-798": "Hardcoded Credentials",
+      "CWE-327": "Weak Cryptography"
+    },
+    "model": {
+      "repository": "microsoft/codebert-base",
+      "local_dir": "models/base/codebert-base",
+      "finetuned_dir": "models/finetuned/codebert-vuln",
+      "dropout": 0.1,
+      "num_labels": 2,
+      "pooling": "auto",
+      "max_sequence_length": 256
+    },
+    "training_defaults": {
+      "epochs": 10
+    },
+    "training": {
+      "learning_rate": 2e-05,
+      "epochs": 3,
+      "batch_size": 8,
+      "weight_decay": 0.01,
+      "gradient_accumulation_steps": 1,
+      "early_stopping_patience": 2,
+      "warmup_ratio": 0.06,
+      "max_grad_norm": 1.0,
+      "seed": 43,
+      "base_model_dir": "models/base/codebert-base",
+      "output_dir": "/study/experiments/codebert-v22-20261211-source-512-s43/checkpoints",
+      "drop_region_truncated": false,
+      "preserve_vulnerable_region": false,
+      "window_stride_lines": 20,
+      "freeze_encoder": false,
+      "early_stopping_metric": "macro_f1",
+      "max_sequence_length": 512,
+      "class_imbalance": "inverse_frequency",
+      "selection": "validation_macro_f1",
+      "split_dir": "/study/experiments/codebert-v22-20261211-source-512-s43/inputs"
+    },
+    "splits": {
+      "train": 0.7,
+      "validation": 0.15,
+      "test": 0.15,
+      "seed": 42,
+      "grouping": "project",
+      "near_duplicate_jaccard": 0.92,
+      "shingle_size": 5,
+      "min_score_records": 20,
+      "cross_project_holdout": 0.15
+    },
+    "sources": {
+      "owasp_benchmark": {
+        "enabled": true,
+        "url": "https://github.com/OWASP-Benchmark/BenchmarkJava.git",
+        "license": "GPL-2.0-only"
+      },
+      "owasp_benchmark_python": {
+        "enabled": true,
+        "url": "https://github.com/OWASP-Benchmark/BenchmarkPython.git",
+        "license": "GPL-3.0"
+      },
+      "zenodo_mlvd": {
+        "enabled": true,
+        "url": "https://zenodo.org/records/13870382",
+        "doi": "10.5281/zenodo.13870382",
+        "license": "MIT",
+        "max_pairs_per_lang_cwe": 40
+      },
+      "cvefixes": {
+        "enabled": true,
+        "url": "https://github.com/secureIT-project/CVEfixes",
+        "zenodo_url": "https://zenodo.org/records/13118970",
+        "download_full_database": false
+      },
+      "nist_sard": {
+        "enabled": true,
+        "api_url": "https://samate.nist.gov/SARD/api/test-cases/search",
+        "juliet_java_url": "https://samate.nist.gov/SARD/downloads/test-suites/2017-10-01-juliet-test-suite-for-java-v1-3.zip",
+        "juliet_max_files_per_cwe": 25,
+        "api_max_cases_per_query": 3,
+        "api_max_pages": 2,
+        "api_max_zip_bytes": 1500000,
+        "gap_max_cases_per_query": 20,
+        "gap_max_pages": 5
+      },
+      "badass": {
+        "enabled": true,
+        "url": "https://github.com/omnia-projetcs/BADASS.git",
+        "license": "MIT"
+      },
+      "semgrep_rules": {
+        "enabled": true,
+        "url": "https://github.com/semgrep/semgrep-rules.git",
+        "license": "Semgrep Rules License v1.0",
+        "include_in_supervised_split": false,
+        "max_samples": 300
+      },
+      "snyk": {
+        "enabled": true,
+        "repository": "snyk/vuln-code-db",
+        "repository_url": "https://github.com/snyk/vuln-code-db"
+      },
+      "project_codenet": {
+        "enabled": true,
+        "url": "https://github.com/IBM/Project_CodeNet.git",
+        "dataset_archive_url": "https://dax-cdn.cdn.appdomain.cloud/dax-project-codenet/1.0.0/Project_CodeNet.tar.gz",
+        "download_full_dataset": false
+      }
+    },
+    "training_epochs_override": 3
+  },
+  "input_files": {
+    "train": {
+      "sha256": "c92b63f044444e3c2bea56b58ca3cf76b3fcdc49c29c46ce4cec29679bc52473",
+      "records": 1915
+    },
+    "validation": {
+      "sha256": "bf1fa29a2bfcbf49e795d8e077064effc10086a7fe827d356293942648ea764e",
+      "records": 215
+    }
+  },
+  "split_manifest_sha256": "73a80c2dab50adb68aa7c468c979a22ca7c1503dee7c391066deda1cd7fd26cd",
+  "test_access": false,
+  "source_sha256": {
+    "codebert_v2_train.py": "5a7db43bea9a9528654120f483791b4ef9d7ed71f92cd2072fdbd44d0665091f",
+    "train.py": "e568aec42d25fcaa79d09c31df99fbcab8af0c7f2957e5f8eb297bba8446523f"
+  },
+  "runtime": {
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "transformers": "4.46.3",
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "deterministic_algorithms": false,
+    "note": "The original cuDNN benchmark setting and seed are preserved; bitwise determinism is not assumed."
+  }
+}

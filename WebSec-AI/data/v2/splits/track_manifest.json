@@ -1,0 +1,117 @@
+{
+  "track_a_in_domain": {
+    "train": 1487,
+    "validation": 362,
+    "test": 349,
+    "description": "In-domain benchmark split. OWASP test cases from the same suite are not a cross-project result."
+  },
+  "track_b_cross_project": {
+    "records": 55,
+    "by_language": {
+      "java": {
+        "records": 21,
+        "independent_records": 21,
+        "synthetic_records": 0,
+        "labels": {
+          "0": 5,
+          "1": 16
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "php": {
+        "records": 34,
+        "independent_records": 34,
+        "synthetic_records": 0,
+        "labels": {
+          "0": 7,
+          "1": 27
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      }
+    },
+    "description": "Whole NIST SARD projects held out of training."
+  },
+  "track_c_cross_language": {
+    "by_language": {
+      "java": {
+        "records": 275,
+        "independent_records": 271,
+        "synthetic_records": 4,
+        "labels": {
+          "0": 134,
+          "1": 141
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "javascript": {
+        "records": 14,
+        "independent_records": 0,
+        "synthetic_records": 14,
+        "labels": {
+          "0": 7,
+          "1": 7
+        },
+        "scoreable": false,
+        "status": "insufficient_data",
+        "reasons": [
+          "14 records is below the minimum of 20.",
+          "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+        ]
+      },
+      "php": {
+        "records": 46,
+        "independent_records": 34,
+        "synthetic_records": 12,
+        "labels": {
+          "0": 13,
+          "1": 33
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "python": {
+        "records": 14,
+        "independent_records": 0,
+        "synthetic_records": 14,
+        "labels": {
+          "0": 7,
+          "1": 7
+        },
+        "scoreable": false,
+        "status": "insufficient_data",
+        "reasons": [
+          "14 records is below the minimum of 20.",
+          "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+        ]
+      }
+    },
+    "description": "Language slices of the in-domain test split. A mixed-language token batch is not this track."
+  },
+  "track_d_external": {
+    "juliet_records": 259,
+    "fused_with_in_domain": false,
+    "description": "Juliet stays untouched until final evaluation and is not merged with the in-domain score."
+  },
+  "track_e_robustness": {
+    "status": "not_scored",
+    "transforms": [
+      "formatting",
+      "variable_renaming",
+      "comment_insertion",
+      "function_restructuring",
+      "benign_edit"
+    ],
+    "reason": "Transforms exist. No frozen model has been scored on them."
+  },
+  "leakage": {
+    "groups_in_multiple_in_domain_splits": 0,
+    "examples": []
+  }
+}

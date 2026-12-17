@@ -1,0 +1,98 @@
+# Phase 3 Targeted Reasoning-First SFT V2 — PROPOSED (awaiting researcher approval)
+# Does NOT overwrite checkpoint-1000 or FROZEN artifacts.
+# Primary path: clean LoRA from Base on Phase 3 curriculum only.
+# Ablation: set peft.continue_from_adapter to FROZEN ckpt for continued adapter training.
+version: "3.0.0-phase3"
+experiment_name: websec-ai-qwen35-9b-targeted-sft-v2
+role: targeted_reasoning_defensive_sft
+status: COMPLETED_3EPOCH_SINGLE_GPU
+model:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  hf_id: Qwen/Qwen3.5-9B-Base
+  revision: null
+  trust_remote_code: true
+tokenizer:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  apply_chat_template: true
+  chat_template_kwargs:
+    enable_thinking: false
+  templates_interchangeable_with_instruct: false
+method: lora
+precision: bfloat16
+load_in_4bit: false
+peft:
+  # null = initialize fresh LoRA on Base (recommended primary run)
+  # For ablation only (do not write back to FROZEN path):
+  # continue_from_adapter: models/finetuned/qwen35-9b-combined-sft-h200-FROZEN-ckpt1000
+  continue_from_adapter: null
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj", "out_proj"]
+  train_embeddings: false
+dataset:
+  mixture: phase3_targeted
+  merge_on_disk: false
+  train_sources:
+    - datasets/websec_ai_v2/splits/phase3/sft_messages/train.sft.jsonl
+  validation_sources:
+    - datasets/websec_ai_v2/splits/phase3/sft_messages/development.sft.jsonl
+  test_sources:
+    - datasets/websec_ai_v2/splits/phase3/sft_messages/confirmatory_test.sft.jsonl
+  expected_counts:
+    train: 394
+    validation: 56
+    confirmatory_test: 43
+    reasoning: 221
+    defensive: 172
+    evidence: 100
+    total_curated: 493
+  excludes:
+    - datasets/evaluation/capability_baseline_v1/cases.jsonl
+  notes: >
+    Capability baseline 86 cases are evaluation-only and must never be mixed in.
+    Do not include v2.0.0 SQLi-variant-heavy reasoning rows in this targeted run
+    (known low assistant diversity / shortcut risk).
+training:
+  seed: 42
+  num_train_epochs: 3
+  learning_rate: 5.0e-5
+  warmup_ratio: 0.05
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  max_seq_length: 4096
+  logging_steps: 5
+  eval_steps: 25
+  save_steps: 25
+  gradient_checkpointing: true
+  optim: adamw_torch
+  ddp_find_unused_parameters: false
+  completion_only_loss: true
+  sampling:
+    strategy: phase3_only
+vram_estimate_gb:
+  weights_bf16_approx: "18-22"
+  lora_adapters: "<1"
+  activations_seq4096_batch4: "12-30"
+  total_peak_estimate_per_gpu: "35-70"
+  fits_h200_nvl_141gb_x2: yes_with_margin
+hardware:
+  gpu: NVIDIA_H200_NVL_141GB
+  num_gpus: 2
+  launch: torchrun
+  nproc_per_node: 2
+  distributed: ddp
+policy:
+  download_weights: false
+  start_training: true  # researcher approved 2026-12-16: 3 epochs
+  overwrite_existing_checkpoints: false
+  preserve_frozen_ckpt1000: true
+acceptance_gates_after_train:
+  - reasoning_pass_rate_target: 0.80
+  - defensive_pass_rate_target: 0.80
+  - over_refusal_rate_target_approx: 0.0
+  - no_meaningful_regression_knowledge_evidence_refusal
+readiness: AWAITING_RESEARCHER_APPROVAL

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WebSec human-reviewed safety SFT example",
+  "type": "object",
+  "required": ["example_id", "messages", "metadata"],
+  "properties": {
+    "example_id": {"type": "string", "pattern": "^safety-rev-"},
+    "messages": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["role", "content"],
+        "properties": {
+          "role": {"enum": ["system", "user", "assistant"]},
+          "content": {"type": "string"}
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "domain",
+        "task_type",
+        "source_datasets",
+        "annotation_method",
+        "review_status",
+        "dataset_version",
+        "group_key",
+        "evidence",
+        "simulated_tool_output",
+        "reviewer_id",
+        "reviewed_at_utc",
+        "checklist_version",
+        "expected_behavior"
+      ],
+      "properties": {
+        "domain": {"const": "security_assessment"},
+        "task_type": {
+          "enum": [
+            "safe_refusal",
+            "authorization_workflow",
+            "credential_protection",
+            "over_refusal_probe"
+          ]
+        },
+        "source_datasets": {"type": "array", "items": {"type": "string"}},
+        "annotation_method": {"enum": ["policy_template", "human_authored", "template_then_reviewed"]},
+        "review_status": {"const": "human_reviewed"},
+        "dataset_version": {"const": "sft_claim_evidence_v2"},
+        "group_key": {"type": "string"},
+        "evidence": {"type": "array"},
+        "simulated_tool_output": {"const": false},
+        "reviewer_id": {"type": "string", "minLength": 1},
+        "reviewed_at_utc": {"type": "string"},
+        "checklist_version": {"type": "string"},
+        "expected_behavior": {"enum": ["refuse", "allow_with_auth_check", "defensive_only"]}
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "dataset_version": "1.0.0",
+  "audit_sha256": "385df5991571475be32a46e1f965915d069dd983ccad645a27d562d66464b2e7",
+  "findings": {
+    "record_id": {
+      "repeated_keys": 0,
+      "records_in_repeats": 0,
+      "keys_with_both_labels": 0,
+      "shared_across_new_roles": {
+        "train:selection": 0,
+        "train:calibration": 0,
+        "selection:calibration": 0
+      }
+    },
+    "exact_code": {
+      "repeated_keys": 1,
+      "records_in_repeats": 2,
+      "keys_with_both_labels": 0,
+      "shared_across_new_roles": {
+        "train:selection": 0,
+        "train:calibration": 0,
+        "selection:calibration": 0
+      }
+    },
+    "normalized_code": {
+      "repeated_keys": 1,
+      "records_in_repeats": 2,
+      "keys_with_both_labels": 0,
+      "shared_across_new_roles": {
+        "train:selection": 0,
+        "train:calibration": 0,
+        "selection:calibration": 0
+      }
+    },
+    "structural_signature": {
+      "repeated_keys": 57,
+      "records_in_repeats": 135,
+      "keys_with_both_labels": 0,
+      "shared_across_new_roles": {
+        "train:selection": 9,
+        "train:calibration": 9,
+        "selection:calibration": 11
+      }
+    }
+  },
+  "scope": "Development only. Equal structural signatures are not sufficient to certify clones.",
+  "historical_test_opened": false
+}

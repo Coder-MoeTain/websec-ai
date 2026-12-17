@@ -1,0 +1,19 @@
+version: "1.1.0"
+# Tokenizer for SFT formatting — pin to Base repo unless Instruct tokenizer proven identical.
+tokenizer_name_or_path: Qwen/Qwen3.5-9B-Base
+padding_side: right
+truncation: true
+max_length: 2048  # pilot default; 4096 only after 5080 VRAM validation
+add_eos_token: true
+chat_template_kwargs:
+  enable_thinking: false
+content_format:
+  # WebSec-AI JSONL uses string message content (not multimodal lists).
+  message_content_type: string
+  roles_required: [system, user, assistant]
+  system_must_be_first: true
+  evidence_location: metadata.evidence
+notes:
+  - Do not assume Base and Instruct chat_template.jinja are identical.
+  - For Instruct baseline eval, load tokenizer from Qwen/Qwen3.5-9B and keep enable_thinking=false unless studying thinking behavior.
+  - Official Instruct template supports tool_calls; current SFT data has no tool role messages.

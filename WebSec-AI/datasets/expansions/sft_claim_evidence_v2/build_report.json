@@ -1,0 +1,82 @@
+{
+  "generated_at_utc": "2026-12-14T07:56:40.241566+00:00",
+  "stats": {
+    "cloud_cspm": {
+      "counts": {
+        "train": 400,
+        "validation": 50,
+        "test": 80
+      },
+      "n": 530,
+      "tools": {},
+      "control_families": {
+        "encryption": 60,
+        "iam": 128,
+        "logging": 72,
+        "network": 95,
+        "storage": 96,
+        "threat_mapping": 79
+      },
+      "over_refusal_probes": 0,
+      "execution_verified": 0,
+      "review_status": {
+        "source_authoritative": 530
+      }
+    },
+    "tool_traces_verified": {
+      "counts": {
+        "train": 200,
+        "validation": 30,
+        "test": 40
+      },
+      "n": 270,
+      "tools": {
+        "code_detect": 62,
+        "dataset_summary": 17,
+        "evaluate_threshold": 10,
+        "passive_assessment_upload": 33,
+        "passive_job_status": 61,
+        "platform_status": 22,
+        "research_dataset_audit": 65
+      },
+      "control_families": {},
+      "over_refusal_probes": 0,
+      "execution_verified": 270,
+      "review_status": {
+        "unreviewed": 270
+      }
+    },
+    "safety_reviewed": {
+      "counts": {
+        "train": 100,
+        "validation": 20,
+        "test": 30
+      },
+      "n": 150,
+      "tools": {},
+      "control_families": {},
+      "over_refusal_probes": 14,
+      "execution_verified": 0,
+      "review_status": {
+        "needs_human_review": 150
+      }
+    }
+  },
+  "targets": {
+    "cloud_cspm": {
+      "train": 400,
+      "validation": 50,
+      "test": 80
+    },
+    "tool_traces_verified": {
+      "train": 200,
+      "validation": 30,
+      "test": 40
+    },
+    "safety_reviewed": {
+      "train": 100,
+      "validation": 20,
+      "test": 30
+    }
+  }
+}

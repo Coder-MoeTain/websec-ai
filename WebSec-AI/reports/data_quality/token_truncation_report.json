@@ -1,0 +1,134 @@
+{
+  "status": "completed",
+  "source_jsonl": "E:/Projects/WebSec-AI/reports/truncation_report.jsonl",
+  "prior_summary": {
+    "max_length": 256,
+    "reported_records": 2119,
+    "truncated_before_focus": 2119,
+    "region_truncated_before_focus": 0,
+    "truncated_after_focus": 2116,
+    "region_truncated_after_focus": 0,
+    "focused_records": 2119,
+    "region_exceeds_window": 2116
+  },
+  "interpretation": {
+    "reported_records": 2119,
+    "meaning": "Counts are train+validation records that required truncation measurement during prepare (max_length usually 256). truncated_before_focus: full source exceeds window. region_exceeds_window / truncated_after_focus: after vulnerability-region-aware focus cropping, the vulnerable span or sequence still does not fit. These are not test-split metrics and do not imply label leakage by themselves.",
+    "label_leakage_note": "Region-aware cropping uses annotated code_location available for supervised training samples. At inference without locations, cropping must not rely on unavailable GT spans."
+  },
+  "row_count": 2119,
+  "by_split": {
+    "train": 1745,
+    "validation": 374
+  },
+  "region_flags": {
+    "region_exceeds_window": 2116,
+    "focused": 2119
+  },
+  "token_length_untruncated": {
+    "n": 2119,
+    "min": 257,
+    "p50": 1173,
+    "p90": 2511,
+    "p95": 3384,
+    "max": 42850
+  },
+  "by_language": {
+    "java": {
+      "truncated_before_focus": 1499,
+      "truncated_after_focus": 1496,
+      "region_exceeds_window": 1496
+    },
+    "javascript": {
+      "truncated_before_focus": 2,
+      "truncated_after_focus": 2,
+      "region_exceeds_window": 2
+    },
+    "php": {
+      "truncated_before_focus": 305,
+      "truncated_after_focus": 305,
+      "region_exceeds_window": 305
+    },
+    "python": {
+      "truncated_before_focus": 313,
+      "truncated_after_focus": 313,
+      "region_exceeds_window": 313
+    }
+  },
+  "by_cwe": {
+    "CWE-22": {
+      "truncated_before_focus": 378,
+      "truncated_after_focus": 378,
+      "region_exceeds_window": 378
+    },
+    "CWE-327": {
+      "truncated_before_focus": 219,
+      "truncated_after_focus": 218,
+      "region_exceeds_window": 218
+    },
+    "CWE-502": {
+      "truncated_before_focus": 47,
+      "truncated_after_focus": 46,
+      "region_exceeds_window": 46
+    },
+    "CWE-78": {
+      "truncated_before_focus": 300,
+      "truncated_after_focus": 300,
+      "region_exceeds_window": 300
+    },
+    "CWE-79": {
+      "truncated_before_focus": 535,
+      "truncated_after_focus": 535,
+      "region_exceeds_window": 535
+    },
+    "CWE-798": {
+      "truncated_before_focus": 1,
+      "truncated_after_focus": 1,
+      "region_exceeds_window": 1
+    },
+    "CWE-862": {
+      "truncated_before_focus": 66,
+      "truncated_after_focus": 66,
+      "region_exceeds_window": 66
+    },
+    "CWE-89": {
+      "truncated_before_focus": 566,
+      "truncated_after_focus": 566,
+      "region_exceeds_window": 566
+    },
+    "CWE-918": {
+      "truncated_before_focus": 7,
+      "truncated_after_focus": 6,
+      "region_exceeds_window": 6
+    }
+  },
+  "cwe_metadata": {
+    "note": "Historical truncation_report.jsonl rows omitted cwe_id, which made audits show all CWEs as unknown. This audit joins trustworthy split metadata by sample_id. Future training writes cwe_id into truncation rows. CWE is never inferred from source code here.",
+    "source_counts": {
+      "joined_from_split_metadata": 2119
+    }
+  },
+  "mitigation_options": [
+    {
+      "name": "keep_256_with_region_focus",
+      "status": "current_default",
+      "description": "Preserve annotated vulnerable region inside 256 tokens when trustworthy locations exist."
+    },
+    {
+      "name": "dynamic_max_sequence_length",
+      "status": "proposed",
+      "description": "Raise max length (e.g. 384/512) for long files; requires retrain and VRAM budget."
+    },
+    {
+      "name": "overlapping_windows_at_inference",
+      "status": "partially_implemented",
+      "description": "Evaluation already scores overlapping windows for localization; training still uses focused single window."
+    },
+    {
+      "name": "drop_region_truncated",
+      "status": "config_flag",
+      "description": "Optional training drop of samples whose vulnerable region still exceeds the window."
+    }
+  ],
+  "benchmark_requirement": "Any preprocessing change that alters inputs must be benchmarked with a controlled retrain before adoption. Do not change architecture solely to absorb truncation."
+}

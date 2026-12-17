@@ -1,0 +1,117 @@
+{
+  "CWE-89": {
+    "name": "SQL Injection",
+    "supervised": 624,
+    "by_split": {
+      "train": 410,
+      "test": 97,
+      "validation": 92,
+      "external_juliet": 25
+    },
+    "test_records": 97,
+    "multi_label_records": 0
+  },
+  "CWE-79": {
+    "name": "Cross-Site Scripting",
+    "supervised": 622,
+    "by_split": {
+      "test": 84,
+      "validation": 84,
+      "train": 375,
+      "external_juliet": 79
+    },
+    "test_records": 84,
+    "multi_label_records": 0
+  },
+  "CWE-78": {
+    "name": "OS Command Injection",
+    "supervised": 338,
+    "by_split": {
+      "test": 50,
+      "train": 213,
+      "validation": 50,
+      "external_juliet": 25
+    },
+    "test_records": 50,
+    "multi_label_records": 0
+  },
+  "CWE-22": {
+    "name": "Path Traversal",
+    "supervised": 348,
+    "by_split": {
+      "test": 44,
+      "train": 206,
+      "external_juliet": 50,
+      "validation": 48
+    },
+    "test_records": 44,
+    "multi_label_records": 0
+  },
+  "CWE-502": {
+    "name": "Insecure Deserialization",
+    "supervised": 33,
+    "by_split": {
+      "test": 7,
+      "train": 18,
+      "validation": 8
+    },
+    "test_records": 7,
+    "multi_label_records": 0
+  },
+  "CWE-918": {
+    "name": "Server-Side Request Forgery",
+    "supervised": 32,
+    "by_split": {
+      "test": 8,
+      "validation": 8,
+      "train": 16
+    },
+    "test_records": 8,
+    "multi_label_records": 0
+  },
+  "CWE-287": {
+    "name": "Improper Authentication",
+    "supervised": 32,
+    "by_split": {
+      "train": 16,
+      "test": 8,
+      "validation": 8
+    },
+    "test_records": 8,
+    "multi_label_records": 0
+  },
+  "CWE-862": {
+    "name": "Missing Authorization",
+    "supervised": 64,
+    "by_split": {
+      "test": 11,
+      "train": 41,
+      "validation": 12
+    },
+    "test_records": 11,
+    "multi_label_records": 0
+  },
+  "CWE-798": {
+    "name": "Hardcoded Credentials",
+    "supervised": 70,
+    "by_split": {
+      "external_juliet": 54,
+      "train": 8,
+      "validation": 8
+    },
+    "test_records": 0,
+    "multi_label_records": 0
+  },
+  "CWE-327": {
+    "name": "Weak Cryptography",
+    "supervised": 294,
+    "by_split": {
+      "test": 40,
+      "train": 184,
+      "external_juliet": 26,
+      "validation": 44
+    },
+    "test_records": 40,
+    "multi_label_records": 0
+  }
+}

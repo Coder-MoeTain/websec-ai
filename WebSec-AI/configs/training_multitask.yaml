@@ -1,0 +1,21 @@
+seed: 42
+seeds: [41, 42, 43]
+epochs: 3
+batch_size: 4
+gradient_accumulation_steps: 4
+max_grad_norm: 1.0
+learning_rate: 2.0e-5
+weight_decay: 0.01
+warmup_ratio: 0.06
+early_stopping_patience: 2
+selection_metric: validation_macro_f1
+precision: fp32
+device: auto
+apple_mps_batch_size: 2
+apple_mps_max_length: 256
+output_dir: models/finetuned/codebert-multitask
+execute: false
+notes:
+  - Test records are not read by the training loop.
+  - The command exits without training unless --execute is passed.
+  - Three neural seeds are configured and are not launched by setup.

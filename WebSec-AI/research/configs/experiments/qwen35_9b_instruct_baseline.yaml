@@ -1,0 +1,38 @@
+# Baseline instruction evaluation config (not for SFT training).
+# Checkpoint: Qwen/Qwen3.5-9B
+version: "1.0.0"
+experiment_name: qwen35-9b-instruct-baseline
+role: baseline_instruction_eval
+model:
+  name_or_path: Qwen/Qwen3.5-9B
+  revision: null
+  trust_remote_code: false
+tokenizer:
+  name_or_path: Qwen/Qwen3.5-9B
+  chat_template_kwargs:
+    enable_thinking: false
+dataset:
+  # Evaluate against held-out tests only; do not train.
+  eval_knowledge: datasets/testing/test.jsonl
+  eval_expansion: datasets/expansions/sft_general_v1/splits/test.jsonl
+  format: chat_messages_jsonl
+  templates_not_shared_with_base: true
+generation:
+  max_new_tokens: 512
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  presence_penalty: 1.5
+hardware_profiles:
+  rtx_5080_16gb:
+    load_in_4bit: true
+    max_seq_length: 2048
+    notes: Prefer 4-bit for eval headroom; confirm vision tower load cost.
+  h200_141gb:
+    load_in_4bit: false
+    dtype: bfloat16
+    max_seq_length: 8192
+policy:
+  download_weights: false
+  start_training: false
+  templates_not_shared_with_base: true

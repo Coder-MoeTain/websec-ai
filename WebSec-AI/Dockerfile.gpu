@@ -1,0 +1,24 @@
+# CUDA 12.8 and PyTorch 2.7+ support Blackwell (RTX 50 series).
+FROM pytorch/pytorch:2.7.1-cuda12.8-cudnn9-runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    WEBSEC_HOME=/app \
+    WEBSEC_PASSIVE_DB=/var/lib/websec/passive/assessments.sqlite3 \
+    PIP_NO_CACHE_DIR=1
+
+RUN useradd --create-home --uid 10001 --user-group websec \
+    && install -d -m 0700 -o websec -g websec /var/lib/websec/passive \
+    && install -d -o websec -g websec /app/data/splits /app/data/raw \
+    /app/data/external /app/models /app/reports /app/logs \
+    && chown websec:websec /app/data
+WORKDIR /app
+COPY requirements.txt ./
+RUN python -m pip install -r requirements.txt && python -m pip check
+COPY config/ ./config/
+COPY configs/ ./configs/
+COPY src/ ./src/
+
+USER websec
+EXPOSE 8765
+CMD ["python", "-m", "src.web", "--host", "127.0.0.1", "--port", "8765"]

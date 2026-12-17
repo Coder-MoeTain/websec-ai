@@ -1,0 +1,163 @@
+{
+  "status": "NOT_AN_ATTESTED_REFERENCE_MANIFEST",
+  "split_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "counts_by_split_and_source": {
+    "train": {
+      "badass": {
+        "records": 76,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 76,
+        "source_reference": 76,
+        "project_id": 76,
+        "license": 76,
+        "reviewers": 0
+      },
+      "nist-sard": {
+        "records": 296,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 0,
+        "source_reference": 296,
+        "project_id": 296,
+        "license": 296,
+        "reviewers": 0
+      },
+      "owasp-benchmark": {
+        "records": 1215,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 1215,
+        "source_reference": 1215,
+        "project_id": 1215,
+        "license": 1215,
+        "reviewers": 0
+      },
+      "owasp-benchmark-python": {
+        "records": 241,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 241,
+        "source_reference": 241,
+        "project_id": 241,
+        "license": 241,
+        "reviewers": 0
+      },
+      "synthetic": {
+        "records": 150,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 0,
+        "source_reference": 0,
+        "project_id": 150,
+        "license": 150,
+        "reviewers": 0
+      }
+    },
+    "validation": {
+      "badass": {
+        "records": 16,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 16,
+        "source_reference": 16,
+        "project_id": 16,
+        "license": 16,
+        "reviewers": 0
+      },
+      "nist-sard": {
+        "records": 72,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 0,
+        "source_reference": 72,
+        "project_id": 72,
+        "license": 72,
+        "reviewers": 0
+      },
+      "owasp-benchmark": {
+        "records": 256,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 256,
+        "source_reference": 256,
+        "project_id": 256,
+        "license": 256,
+        "reviewers": 0
+      },
+      "owasp-benchmark-python": {
+        "records": 47,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 47,
+        "source_reference": 47,
+        "project_id": 47,
+        "license": 47,
+        "reviewers": 0
+      },
+      "synthetic": {
+        "records": 52,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 0,
+        "source_reference": 0,
+        "project_id": 52,
+        "license": 52,
+        "reviewers": 0
+      }
+    },
+    "test": {
+      "badass": {
+        "records": 14,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 14,
+        "source_reference": 14,
+        "project_id": 14,
+        "license": 14,
+        "reviewers": 0
+      },
+      "nist-sard": {
+        "records": 98,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 0,
+        "source_reference": 98,
+        "project_id": 98,
+        "license": 98,
+        "reviewers": 0
+      },
+      "owasp-benchmark": {
+        "records": 243,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 243,
+        "source_reference": 243,
+        "project_id": 243,
+        "license": 243,
+        "reviewers": 0
+      },
+      "owasp-benchmark-python": {
+        "records": 53,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 53,
+        "source_reference": 53,
+        "project_id": 53,
+        "license": 53,
+        "reviewers": 0
+      },
+      "synthetic": {
+        "records": 46,
+        "observed_on": 0,
+        "commit_date": 0,
+        "commit": 0,
+        "source_reference": 0,
+        "project_id": 46,
+        "license": 46,
+        "reviewers": 0
+      }
+    }
+  },
+  "scope": "Presence only; source dates, canonical family/clone IDs, and prior-use completeness require evidence."
+}

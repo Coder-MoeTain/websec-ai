@@ -1,0 +1,837 @@
+[
+  {
+    "cwe": "CWE-89",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "Python",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "Python",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "javascript",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "javascript",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "js",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "js",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "php",
+    "state": "bad",
+    "total": 20150,
+    "n": 10,
+    "sample": {
+      "identifier": "500477-v1.0.0",
+      "language": "php",
+      "state": "bad",
+      "description": "Source: apache_request_headers\nSanitization: filter_var_prm__<c>(FILTER_SANITIZE_URL)\nDataflow: assignment\nContext: sql_"
+    }
+  },
+  {
+    "cwe": "CWE-89",
+    "language": "php",
+    "state": "good",
+    "total": 74377,
+    "n": 10,
+    "sample": {
+      "identifier": "500714-v1.0.0",
+      "language": "php",
+      "state": "good",
+      "description": "Source: apache_request_headers\nSanitization: gettype_check_prm__<s>(integer)\nDataflow: assignment\nContext: sql_plain\nSin"
+    }
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "php",
+    "state": "bad",
+    "total": 28555,
+    "n": 10,
+    "sample": {
+      "identifier": "501069-v1.0.0",
+      "language": "php",
+      "state": "bad",
+      "description": "Source: _GET\nSanitization: nosanitization\nDataflow: call_user_func_simple\nContext: xss_plain\nSink: echo_func"
+    }
+  },
+  {
+    "cwe": "CWE-79",
+    "language": "php",
+    "state": "good",
+    "total": 130809,
+    "n": 10,
+    "sample": {
+      "identifier": "500703-v1.0.0",
+      "language": "php",
+      "state": "good",
+      "description": "Source: filter_input_prm__<c>(INPUT_GET)_<s>(t)_<c>(FILTER_SANITIZE_FULL_SPECIAL_CHARS)\nSanitization: bindec\nDataflow: a"
+    }
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "php",
+    "state": "bad",
+    "total": 624,
+    "n": 10,
+    "sample": {
+      "identifier": "183664-v1.0.0",
+      "language": "php",
+      "state": "bad",
+      "description": "Unsafe sample\ninput : get the $_GET['userData'] in an array\nsanitize : none\nconstruction : use of sprintf via a %s with "
+    }
+  },
+  {
+    "cwe": "CWE-78",
+    "language": "php",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "php",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-22",
+    "language": "php",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "php",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-502",
+    "language": "php",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "php",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-918",
+    "language": "php",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "php",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-287",
+    "language": "php",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "php",
+    "state": "bad",
+    "total": 80,
+    "n": 10,
+    "sample": {
+      "identifier": "157442-v1.0.0",
+      "language": "php",
+      "state": "bad",
+      "description": "Unsafe sample\ninput : get the field userData from the variable $_GET via an object, which store it in a array\nsanitize :"
+    }
+  },
+  {
+    "cwe": "CWE-862",
+    "language": "php",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "php",
+    "state": "bad",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-798",
+    "language": "php",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "php",
+    "state": "bad",
+    "total": 5,
+    "n": 5,
+    "sample": {
+      "identifier": "189136-v1.0.0",
+      "language": "php",
+      "state": "bad",
+      "description": "Unsafe sample\nsanitize : none\nconstruction : encrypt the data using md5"
+    }
+  },
+  {
+    "cwe": "CWE-327",
+    "language": "php",
+    "state": "good",
+    "total": 0,
+    "n": 0,
+    "sample": null
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "status": "accepted",
+  "tool": "semgrep",
+  "tool_version": "1.189.0",
+  "commit": "182c7e2fa31bab8a7dde748cead0e3a5bd5fa558",
+  "findings": []
+}

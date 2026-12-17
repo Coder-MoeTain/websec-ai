@@ -1,0 +1,83 @@
+{
+  "created_at": "2026-12-11T04:27:19.662787+00:00",
+  "status": "configured_not_trained",
+  "training": {
+    "seed": 42,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "epochs": 3,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "max_grad_norm": 1.0,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.06,
+    "early_stopping_patience": 2,
+    "selection_metric": "validation_macro_f1",
+    "precision": "fp32",
+    "device": "auto",
+    "apple_mps_batch_size": 2,
+    "apple_mps_max_length": 256,
+    "output_dir": "models/finetuned/codebert-multitask",
+    "execute": false,
+    "notes": [
+      "Test records are not read by the training loop.",
+      "The command exits without training unless --execute is passed.",
+      "Three neural seeds are configured and are not launched by setup."
+    ]
+  },
+  "model": {
+    "encoder": "microsoft/codebert-base",
+    "local_encoder": "models/base/codebert-base",
+    "dropout": 0.1,
+    "max_length": 256,
+    "compare_lengths": [
+      256,
+      512,
+      1024
+    ],
+    "window_stride_lines": 20,
+    "cwe_labels": [
+      "CWE-89",
+      "CWE-79",
+      "CWE-78",
+      "CWE-22",
+      "CWE-502",
+      "CWE-918",
+      "CWE-287",
+      "CWE-862",
+      "CWE-798",
+      "CWE-327"
+    ],
+    "lora": {
+      "enabled": false,
+      "rank": 8,
+      "alpha": 16,
+      "target_modules": [
+        "query",
+        "value"
+      ]
+    },
+    "loss_weights": {
+      "binary": 1.0,
+      "cwe": 1.0,
+      "localization": 0.5,
+      "confidence": 0.0
+    },
+    "notes": [
+      "Unknown CWE positions are masked. They are not trained as the secure class.",
+      "The confidence head is not supervised until calibration labels exist.",
+      "Loading this file does not start training."
+    ]
+  },
+  "test_split_used_for_selection": false,
+  "seeds_executed": [],
+  "seeds_configured": [
+    41,
+    42,
+    43
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "studies": [
+    {
+      "id": "A",
+      "question": "Does a shared multi-task loss change binary macro F1 relative to a binary-only CodeBERT head on the same in-domain split?",
+      "status": "not_run",
+      "reason": "Neither the binary nor the multi-task CodeBERT checkpoint was trained."
+    },
+    {
+      "id": "B",
+      "question": "Does LoRA fine-tuning match full fine-tuning on validation macro F1 for this encoder?",
+      "status": "not_run",
+      "reason": "No fine-tuning run was started. The LoRA adapter code is implemented and untrained."
+    },
+    {
+      "id": "C",
+      "question": "Do AST node features change validation macro F1 when added beside the code tokens?",
+      "status": "not_run",
+      "reason": "No model was trained with or without AST features."
+    },
+    {
+      "id": "D",
+      "question": "Does the intra-function assignment note change validation macro F1 relative to code-only input?",
+      "status": "not_run",
+      "reason": "The assignment note is a heuristic and was not used as a trained feature."
+    },
+    {
+      "id": "E",
+      "question": "Do overlapping windows change recall on samples whose vulnerable region exceeds 256 tokens?",
+      "status": "not_run",
+      "reason": "Window aggregation is implemented. No model scores were produced."
+    },
+    {
+      "id": "F",
+      "question": "Does class balancing change macro F1 relative to an unweighted loss on the same split?",
+      "status": "not_run_for_codebert",
+      "reason": "The neural comparison was not trained. A TF-IDF logistic regression comparison may be present under linear_proxy."
+    },
+    {
+      "id": "G",
+      "question": "How do AI-only, scanner-only, and hybrid decisions compare on the same labeled files?",
+      "status": "not_run",
+      "reason": "No model checkpoint was scored and neither Semgrep nor CodeQL was executed."
+    },
+    {
+      "id": "H",
+      "question": "Does temperature scaling on validation logits reduce expected calibration error on the untouched test split?",
+      "status": "not_run",
+      "reason": "No validation logits from a trained model were available. The scaler was not fit on test data."
+    }
+  ],
+  "linear_proxy_for_F": {
+    "scope": "tfidf_logistic_regression_only",
+    "balanced_macro_f1": 0.9048315525917846,
+    "unbalanced_macro_f1": 0.9007793163422302,
+    "answers_codebert_ablation": false
+  }
+}

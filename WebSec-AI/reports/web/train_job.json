@@ -1,0 +1,38 @@
+{
+  "status": "completed",
+  "job_id": "train-20261215T033605Z-c96ca204",
+  "started_at": "2026-12-15T03:36:05.463420+00:00",
+  "ended_at": "2026-12-15T07:53:56.067301+00:00",
+  "pid": 27296,
+  "command": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\CKKO\\WebSec-AI\\WebSec-AI\\research\\scripts\\train_qwen35_sft.py",
+    "--config",
+    "research/configs/experiments/qwen35_9b_combined_sft_h200.yaml",
+    "--epochs",
+    "2",
+    "--job-id",
+    "train-20261215T033605Z-c96ca204"
+  ],
+  "create_time": 1797305765.4578676,
+  "exe": "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+  "cmdline": [
+    "C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python314\\python.exe",
+    "D:\\CKKO\\WebSec-AI\\WebSec-AI\\research\\scripts\\train_qwen35_sft.py",
+    "--config",
+    "research/configs/experiments/qwen35_9b_combined_sft_h200.yaml",
+    "--epochs",
+    "2",
+    "--job-id",
+    "train-20261215T033605Z-c96ca204"
+  ],
+  "freeze_encoder": false,
+  "max_steps": null,
+  "epochs": 2,
+  "device": "cuda",
+  "mode": "qwen_sft_lora",
+  "pipeline": "qwen_sft",
+  "nproc": 1,
+  "config": "research/configs/experiments/qwen35_9b_combined_sft_h200.yaml",
+  "returncode": 0
+}

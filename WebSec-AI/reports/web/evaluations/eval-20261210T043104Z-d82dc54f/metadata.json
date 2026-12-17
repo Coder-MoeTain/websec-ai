@@ -1,0 +1,46 @@
+{
+  "evaluation_id": "eval-20261210T043104Z-d82dc54f",
+  "evaluated_at": "2026-12-10T04:31:04.099437+00:00",
+  "checkpoint_sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+  "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "model_identity": {
+    "kind": "finetuned_checkpoint",
+    "checkpoint": {
+      "present": true,
+      "path": "models/finetuned/codebert-vuln/best.pt",
+      "size_bytes": 498659840,
+      "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197"
+    },
+    "verification": {
+      "status": "ok",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    "base_model_dir": "models/base/codebert-base",
+    "model_config": {
+      "dropout": 0.1,
+      "num_labels": 2,
+      "pooling": "pooler_output",
+      "freeze_encoder": false,
+      "hidden_size": 768
+    },
+    "base_input_sha256": {
+      "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+      "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+      "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+    },
+    "training_job_id": null,
+    "tokenizer_identifier": "E:/Projects/WebSec-AI/models/base/codebert-base",
+    "label_mapping": {
+      "0": "secure",
+      "1": "vulnerable"
+    }
+  },
+  "protocols": [
+    "in_domain",
+    "leave_one_language_out"
+  ]
+}

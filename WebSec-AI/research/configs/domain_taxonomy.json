@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "primary_domains": [
+    {
+      "id": "network_security",
+      "label": "Network Security",
+      "aliases": ["network", "Network_Security"]
+    },
+    {
+      "id": "web_application_security",
+      "label": "Web and Application Security",
+      "aliases": ["web", "Web_Security", "application"]
+    },
+    {
+      "id": "host_os_security",
+      "label": "Host and Operating System Security",
+      "aliases": ["host_os", "host", "os"]
+    },
+    {
+      "id": "cloud_security",
+      "label": "Cloud Security",
+      "aliases": ["cloud"]
+    },
+    {
+      "id": "vulnerability_management",
+      "label": "Vulnerability Management",
+      "aliases": ["vulnerability", "Vulnerability", "general"]
+    },
+    {
+      "id": "threat_intelligence",
+      "label": "Threat Intelligence",
+      "aliases": ["Threat_Intelligence", "threat_intelligence"]
+    },
+    {
+      "id": "security_monitoring",
+      "label": "Security Monitoring and Incident Analysis",
+      "aliases": ["monitoring", "incident"]
+    },
+    {
+      "id": "security_assessment",
+      "label": "Security Assessment and Reporting",
+      "aliases": ["assessment", "Agent_Evaluation", "Code_Security"]
+    }
+  ],
+  "assignment_policy": "Assign domain only from source metadata or deterministic rules. Inferred domains must set annotation.method and review_status."
+}

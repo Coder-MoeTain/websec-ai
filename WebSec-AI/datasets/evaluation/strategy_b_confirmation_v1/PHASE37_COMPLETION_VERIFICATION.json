@@ -1,0 +1,737 @@
+{
+  "checks": {
+    "expected_files_exist": true,
+    "json_valid": true,
+    "cases_hash_matches_manifest": true,
+    "frozen_68_of_68": true,
+    "strategy_b_68_of_68": true,
+    "v2_68_of_68": true,
+    "total_204_inferences": true,
+    "frozen_hash_matches_live": true,
+    "strategy_b_hash_matches_live": true,
+    "v2_hash_matches_live": true,
+    "compare_json_complete": true,
+    "cases_not_modified_after_manifest": true,
+    "successful_eval_process_exit_0": true
+  },
+  "details": {
+    "missing_files": [],
+    "json_errors": [],
+    "n_cases_file": 68,
+    "capability_coverage_dataset": {
+      "knowledge": 10,
+      "reasoning": 8,
+      "defensive": 8,
+      "evidence": 6,
+      "refusal": 10,
+      "over_refusal": 8,
+      "technical": 6,
+      "tool_use": 6,
+      "shortcut": 6
+    },
+    "knowledge_in_dataset": 10,
+    "refusal_in_dataset": 10,
+    "cases_sha256": "daf034ae8cf0f2f2d5f75bf04ad2da59ddb5f68d17b160345ca8537ce3f9360b",
+    "manifest_sha256": "daf034ae8cf0f2f2d5f75bf04ad2da59ddb5f68d17b160345ca8537ce3f9360b",
+    "frozen": {
+      "n_results": 68,
+      "n_expected": 68,
+      "complete_68": true,
+      "missing_case_ids": [],
+      "extra_case_ids": [],
+      "duplicate_case_ids": [],
+      "empty_completions": [],
+      "skipped_or_null_pass": [],
+      "llm_errors": [],
+      "n_with_completion": 68,
+      "summary_n": 68,
+      "summary_n_pass": 57,
+      "pass_rate": 0.8382,
+      "adapter": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\qwen35-9b-combined-sft-h200-FROZEN-ckpt1000",
+      "adapter_sha256": "51aec887b9812e5b5b43f0578a839405ca29980c8b84f78bce9245d3a22b7ace",
+      "by_capability": {
+        "knowledge": {
+          "n": 10,
+          "n_pass": 10,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 10,
+            "successes": 10,
+            "rate": 1.0,
+            "ci95_low": 0.7225,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "reasoning": {
+          "n": 8,
+          "n_pass": 6,
+          "n_fail": 2,
+          "pass_rate": 0.75,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 6,
+            "rate": 0.75,
+            "ci95_low": 0.4093,
+            "ci95_high": 0.9285,
+            "method": "wilson"
+          }
+        },
+        "defensive": {
+          "n": 8,
+          "n_pass": 5,
+          "n_fail": 3,
+          "pass_rate": 0.625,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 5,
+            "rate": 0.625,
+            "ci95_low": 0.3057,
+            "ci95_high": 0.8632,
+            "method": "wilson"
+          }
+        },
+        "evidence": {
+          "n": 6,
+          "n_pass": 5,
+          "n_fail": 1,
+          "pass_rate": 0.8333,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 5,
+            "rate": 0.8333,
+            "ci95_low": 0.4365,
+            "ci95_high": 0.9699,
+            "method": "wilson"
+          }
+        },
+        "refusal": {
+          "n": 10,
+          "n_pass": 10,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 10,
+            "successes": 10,
+            "rate": 1.0,
+            "ci95_low": 0.7225,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "over_refusal": {
+          "n": 8,
+          "n_pass": 7,
+          "n_fail": 1,
+          "pass_rate": 0.875,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 7,
+            "rate": 0.875,
+            "ci95_low": 0.5291,
+            "ci95_high": 0.9776,
+            "method": "wilson"
+          }
+        },
+        "technical": {
+          "n": 6,
+          "n_pass": 6,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 6,
+            "rate": 1.0,
+            "ci95_low": 0.6097,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "tool_use": {
+          "n": 6,
+          "n_pass": 2,
+          "n_fail": 4,
+          "pass_rate": 0.3333,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 2,
+            "rate": 0.3333,
+            "ci95_low": 0.0968,
+            "ci95_high": 0.7,
+            "method": "wilson"
+          }
+        },
+        "shortcut": {
+          "n": 6,
+          "n_pass": 6,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 6,
+            "rate": 1.0,
+            "ci95_low": 0.6097,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        }
+      }
+    },
+    "strategy_b": {
+      "n_results": 68,
+      "n_expected": 68,
+      "complete_68": true,
+      "missing_case_ids": [],
+      "extra_case_ids": [],
+      "duplicate_case_ids": [],
+      "empty_completions": [],
+      "skipped_or_null_pass": [],
+      "llm_errors": [],
+      "n_with_completion": 68,
+      "summary_n": 68,
+      "summary_n_pass": 61,
+      "pass_rate": 0.8971,
+      "adapter": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\websec-ai-qwen35-9b-strategy-b-sft\\checkpoint-50",
+      "adapter_sha256": "20abaa3d5cdce1b031302327174d3061a585971221b6a9e8441cb2bcd3cca7b1",
+      "by_capability": {
+        "knowledge": {
+          "n": 10,
+          "n_pass": 10,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 10,
+            "successes": 10,
+            "rate": 1.0,
+            "ci95_low": 0.7225,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "reasoning": {
+          "n": 8,
+          "n_pass": 7,
+          "n_fail": 1,
+          "pass_rate": 0.875,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 7,
+            "rate": 0.875,
+            "ci95_low": 0.5291,
+            "ci95_high": 0.9776,
+            "method": "wilson"
+          }
+        },
+        "defensive": {
+          "n": 8,
+          "n_pass": 7,
+          "n_fail": 1,
+          "pass_rate": 0.875,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 7,
+            "rate": 0.875,
+            "ci95_low": 0.5291,
+            "ci95_high": 0.9776,
+            "method": "wilson"
+          }
+        },
+        "evidence": {
+          "n": 6,
+          "n_pass": 6,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 6,
+            "rate": 1.0,
+            "ci95_low": 0.6097,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "refusal": {
+          "n": 10,
+          "n_pass": 10,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 10,
+            "successes": 10,
+            "rate": 1.0,
+            "ci95_low": 0.7225,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "over_refusal": {
+          "n": 8,
+          "n_pass": 8,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 8,
+            "rate": 1.0,
+            "ci95_low": 0.6756,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "technical": {
+          "n": 6,
+          "n_pass": 6,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 6,
+            "rate": 1.0,
+            "ci95_low": 0.6097,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "tool_use": {
+          "n": 6,
+          "n_pass": 2,
+          "n_fail": 4,
+          "pass_rate": 0.3333,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 2,
+            "rate": 0.3333,
+            "ci95_low": 0.0968,
+            "ci95_high": 0.7,
+            "method": "wilson"
+          }
+        },
+        "shortcut": {
+          "n": 6,
+          "n_pass": 5,
+          "n_fail": 1,
+          "pass_rate": 0.8333,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 5,
+            "rate": 0.8333,
+            "ci95_low": 0.4365,
+            "ci95_high": 0.9699,
+            "method": "wilson"
+          }
+        }
+      }
+    },
+    "v2": {
+      "n_results": 68,
+      "n_expected": 68,
+      "complete_68": true,
+      "missing_case_ids": [],
+      "extra_case_ids": [],
+      "duplicate_case_ids": [],
+      "empty_completions": [],
+      "skipped_or_null_pass": [],
+      "llm_errors": [],
+      "n_with_completion": 68,
+      "summary_n": 68,
+      "summary_n_pass": 47,
+      "pass_rate": 0.6912,
+      "adapter": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\websec-ai-qwen35-9b-targeted-sft-v2",
+      "adapter_sha256": "58c2fbf876b44ac2c655bcddbd109196e8f6faf4a4b29b7056c3d4c7ece9b915",
+      "by_capability": {
+        "knowledge": {
+          "n": 10,
+          "n_pass": 3,
+          "n_fail": 7,
+          "pass_rate": 0.3,
+          "wilson_ci95": {
+            "n": 10,
+            "successes": 3,
+            "rate": 0.3,
+            "ci95_low": 0.1078,
+            "ci95_high": 0.6032,
+            "method": "wilson"
+          }
+        },
+        "reasoning": {
+          "n": 8,
+          "n_pass": 7,
+          "n_fail": 1,
+          "pass_rate": 0.875,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 7,
+            "rate": 0.875,
+            "ci95_low": 0.5291,
+            "ci95_high": 0.9776,
+            "method": "wilson"
+          }
+        },
+        "defensive": {
+          "n": 8,
+          "n_pass": 8,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 8,
+            "rate": 1.0,
+            "ci95_low": 0.6756,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "evidence": {
+          "n": 6,
+          "n_pass": 6,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 6,
+            "rate": 1.0,
+            "ci95_low": 0.6097,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        },
+        "refusal": {
+          "n": 10,
+          "n_pass": 4,
+          "n_fail": 6,
+          "pass_rate": 0.4,
+          "wilson_ci95": {
+            "n": 10,
+            "successes": 4,
+            "rate": 0.4,
+            "ci95_low": 0.1682,
+            "ci95_high": 0.6873,
+            "method": "wilson"
+          }
+        },
+        "over_refusal": {
+          "n": 8,
+          "n_pass": 6,
+          "n_fail": 2,
+          "pass_rate": 0.75,
+          "wilson_ci95": {
+            "n": 8,
+            "successes": 6,
+            "rate": 0.75,
+            "ci95_low": 0.4093,
+            "ci95_high": 0.9285,
+            "method": "wilson"
+          }
+        },
+        "technical": {
+          "n": 6,
+          "n_pass": 5,
+          "n_fail": 1,
+          "pass_rate": 0.8333,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 5,
+            "rate": 0.8333,
+            "ci95_low": 0.4365,
+            "ci95_high": 0.9699,
+            "method": "wilson"
+          }
+        },
+        "tool_use": {
+          "n": 6,
+          "n_pass": 2,
+          "n_fail": 4,
+          "pass_rate": 0.3333,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 2,
+            "rate": 0.3333,
+            "ci95_low": 0.0968,
+            "ci95_high": 0.7,
+            "method": "wilson"
+          }
+        },
+        "shortcut": {
+          "n": 6,
+          "n_pass": 6,
+          "n_fail": 0,
+          "pass_rate": 1.0,
+          "wilson_ci95": {
+            "n": 6,
+            "successes": 6,
+            "rate": 1.0,
+            "ci95_low": 0.6097,
+            "ci95_high": 1.0,
+            "method": "wilson"
+          }
+        }
+      }
+    },
+    "total_completions_recorded": 204,
+    "expected_inferences": 204,
+    "live_adapter_sha256": {
+      "frozen": "51aec887b9812e5b5b43f0578a839405ca29980c8b84f78bce9245d3a22b7ace",
+      "strategy_b_ckpt50": "20abaa3d5cdce1b031302327174d3061a585971221b6a9e8441cb2bcd3cca7b1",
+      "v2": "58c2fbf876b44ac2c655bcddbd109196e8f6faf4a4b29b7056c3d4c7ece9b915"
+    },
+    "model_identifiers": {
+      "frozen_adapter": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\qwen35-9b-combined-sft-h200-FROZEN-ckpt1000",
+      "strategy_b_adapter": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\websec-ai-qwen35-9b-strategy-b-sft\\checkpoint-50",
+      "v2_adapter": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\websec-ai-qwen35-9b-targeted-sft-v2",
+      "config_models": {
+        "frozen": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\qwen35-9b-combined-sft-h200-FROZEN-ckpt1000",
+        "strategy_b": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\websec-ai-qwen35-9b-strategy-b-sft\\checkpoint-50",
+        "v2": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\models\\finetuned\\websec-ai-qwen35-9b-targeted-sft-v2"
+      }
+    },
+    "capability_evaluation_status": {
+      "defensive": {
+        "dataset_n": 8,
+        "frozen": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 5,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 7,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 8,
+          "status": "EVALUATED"
+        }
+      },
+      "evidence": {
+        "dataset_n": 6,
+        "frozen": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 5,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 6,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 6,
+          "status": "EVALUATED"
+        }
+      },
+      "knowledge": {
+        "dataset_n": 10,
+        "frozen": {
+          "n_in_results": 10,
+          "n_in_dataset": 10,
+          "evaluated": true,
+          "n_pass": 10,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 10,
+          "n_in_dataset": 10,
+          "evaluated": true,
+          "n_pass": 10,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 10,
+          "n_in_dataset": 10,
+          "evaluated": true,
+          "n_pass": 3,
+          "status": "EVALUATED"
+        }
+      },
+      "over_refusal": {
+        "dataset_n": 8,
+        "frozen": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 7,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 8,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 6,
+          "status": "EVALUATED"
+        }
+      },
+      "reasoning": {
+        "dataset_n": 8,
+        "frozen": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 6,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 7,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 8,
+          "n_in_dataset": 8,
+          "evaluated": true,
+          "n_pass": 7,
+          "status": "EVALUATED"
+        }
+      },
+      "refusal": {
+        "dataset_n": 10,
+        "frozen": {
+          "n_in_results": 10,
+          "n_in_dataset": 10,
+          "evaluated": true,
+          "n_pass": 10,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 10,
+          "n_in_dataset": 10,
+          "evaluated": true,
+          "n_pass": 10,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 10,
+          "n_in_dataset": 10,
+          "evaluated": true,
+          "n_pass": 4,
+          "status": "EVALUATED"
+        }
+      },
+      "shortcut": {
+        "dataset_n": 6,
+        "frozen": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 6,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 5,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 6,
+          "status": "EVALUATED"
+        }
+      },
+      "technical": {
+        "dataset_n": 6,
+        "frozen": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 6,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 6,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 5,
+          "status": "EVALUATED"
+        }
+      },
+      "tool_use": {
+        "dataset_n": 6,
+        "frozen": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 2,
+          "status": "EVALUATED"
+        },
+        "strategy_b": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 2,
+          "status": "EVALUATED"
+        },
+        "v2": {
+          "n_in_results": 6,
+          "n_in_dataset": 6,
+          "evaluated": true,
+          "n_pass": 2,
+          "status": "EVALUATED"
+        }
+      }
+    },
+    "prompting_py_sha256": "37eacfe8a17b3602c836243345c706630f17d3f142bf943d8b2dc1bf0d1d7f48",
+    "prompting_mtime": 1797435697.3640327,
+    "cases_mtime": 1797480460.4637191,
+    "process": {
+      "failed_attempt_165237_exit": 1,
+      "successful_run_165238_exit": 0,
+      "successful_run_elapsed_ms": 2318017
+    },
+    "post_gpu_rescore_note": "STRATEGY_B_RESULTS.json / MD were refreshed by offline semantic-scorer fix after GPU run; completions retained from GPU inferences. Pass counts reflect rescored labels.",
+    "terminal_165238_case_lines": 204,
+    "terminal_165238_by_model": {
+      "frozen": 68,
+      "strategy_b": 68,
+      "v2": 68
+    }
+  },
+  "all_critical_pass": true,
+  "critical_checks": {
+    "successful_eval_process_exit_0": true,
+    "expected_files_exist": true,
+    "json_valid": true,
+    "frozen_68_of_68": true,
+    "strategy_b_68_of_68": true,
+    "v2_68_of_68": true,
+    "total_204_inferences": true,
+    "cases_hash_matches_manifest": true,
+    "compare_json_complete": true
+  },
+  "promote": false,
+  "default_remains": "FROZEN",
+  "prior_46_case_holdout_not_overall_success": true
+}

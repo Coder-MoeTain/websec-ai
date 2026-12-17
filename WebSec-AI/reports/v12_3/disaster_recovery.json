@@ -1,0 +1,75 @@
+{
+  "release": "V12.3",
+  "status": "off_host_blocked",
+  "local_drill": {
+    "status": "passed",
+    "scope": "local-separation-only",
+    "host": "Windows",
+    "started_at_utc": "2026-12-10T09:44:45.684Z",
+    "finished_at_utc": "2026-12-10T09:44:51.529Z",
+    "tools": {
+      "python": "3.12.10",
+      "pytest": "8.4.2",
+      "openssl": "OpenSSL 3.5.4 30 Sep 2025 (Library: OpenSSL 3.5.4 30 Sep 2025)",
+      "sqlite": "3.49.1"
+    },
+    "evidence": "tests/test_v122_encrypted_recovery.py",
+    "pytest": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 3.47
+    },
+    "artifact": {
+      "format": "DER CMS AuthEnvelopedData",
+      "encryption": "AES-256-GCM",
+      "recipient_key_wrapping": "RSA-3072 OAEP SHA-256",
+      "ciphertext_bytes": 37470,
+      "ciphertext_sha256": "2e4d1e8da965d51995410ae27b8d03401fc025a5278e70f11433669beb86f722",
+      "snapshot_sha256": "48d2018c42fc765a902eed3b8d8b67447494d249df12b84d6e8d752ed10afa93",
+      "original_report_sha256": "c4ec41a9765d991302d26995573f984927d27ff4fc90c7068d46d90b3adbe8c7",
+      "original_evidence_sha256": "b7aca5a64304fc91ddc8156c6ed94db66f2a55ed3fcbdcb13cc49db6ec2396ff",
+      "new_evidence_sha256": "b5e0f0fd47e03cd51fa3edd3116a1587828bd4086426d2a5b9288b6b1fa2458e",
+      "retention": "Only measurements and digests retained; test media, plaintext, databases, and fixture keys deleted by the drill."
+    },
+    "rejected_without_publication": [
+      "missing-key",
+      "wrong-key",
+      "tampered-tag",
+      "unauthenticated"
+    ],
+    "restore_checks": {
+      "pre_snapshot_reports_restored": 1,
+      "post_snapshot_reports_absent": 1,
+      "new_reports_completed_after_restore": 1,
+      "restored_audit_events_after_new_job": 6,
+      "original_report_and_audit_equal": true,
+      "stale_worker_heartbeat_absent": true,
+      "fresh_worker_health": "online",
+      "sqlite_integrity_check": "ok",
+      "sqlite_foreign_key_violations": 0
+    },
+    "measurements": {
+      "latest_restored_source_completed_at_utc": "2026-12-10T09:44:48.818555Z",
+      "simulated_source_loss_at_utc": "2026-12-10T09:44:49.786282Z",
+      "local_recovery_point_age_seconds": 0.968,
+      "local_restore_to_healthy_worker_seconds": 1.109,
+      "local_restore_window": "Copy from preselected local media to validated restored SQLite and healthy worker after a new job.",
+      "production_sla_evidence": false
+    }
+  },
+  "off_host_drill": {
+    "status": "blocked_not_run",
+    "blockers": [
+      "No independent backup destination or recovery host was supplied.",
+      "No independent deployment key custody or authenticated manifest channel was supplied."
+    ],
+    "rpo_target_seconds": null,
+    "rto_target_seconds": null,
+    "observed_rpo_seconds": null,
+    "observed_rto_seconds": null,
+    "procedure": "docs/V12_3_DISASTER_RECOVERY_REPORT.md"
+  },
+  "production_data_used": false,
+  "target_contact": false
+}

@@ -1,0 +1,67 @@
+# Pilot SFT on NVIDIA RTX 5080 16GB — Qwen/Qwen3.5-9B-Base + QLoRA
+version: "1.0.0"
+experiment_name: qwen35-9b-base-sft-pilot-5080
+role: primary_sft_pilot
+model:
+  name_or_path: Qwen/Qwen3.5-9B-Base
+  revision: null
+  trust_remote_code: false
+tokenizer:
+  name_or_path: Qwen/Qwen3.5-9B-Base
+  # Prefer Instruct official chat template for role tags during SFT formatting,
+  # or Base tokenizer if it ships an equivalent im_start/im_end chat template.
+  # VERIFY after download — templates are NOT assumed interchangeable.
+  apply_chat_template: true
+  chat_template_kwargs:
+    enable_thinking: false
+method: qlora
+precision: bf16_compute_4bit_weights
+load_in_4bit: true
+bnb_4bit:
+  quant_type: nf4
+  double_quant: true
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  # Placeholder — hybrid Gated DeltaNet may require non-standard target module names.
+  # VERIFY module names after model load; do not assume q/k/v/o only.
+  target_modules_candidate: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  train_embeddings: false
+dataset:
+  train: datasets/training/train.jsonl
+  validation: datasets/validation/validation.jsonl
+  test: datasets/testing/test.jsonl
+  unchanged: true
+training:
+  seed: 42
+  num_train_epochs: 1
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  max_seq_length: 2048
+  logging_steps: 10
+  eval_steps: 200
+  save_steps: 200
+  gradient_checkpointing: true
+  optim: paged_adamw_8bit
+vram_estimate_gb:
+  weights_4bit_approx: "5-7"
+  activations_seq2048_batch1: "3-6"
+  vision_tower_if_loaded: "1-3+"
+  total_peak_estimate: "10-15"
+  fits_rtx_5080_16gb: conditional
+  risk: OOM_if_vision_tower_plus_long_context
+hardware:
+  gpu: NVIDIA_RTX_5080_16GB
+policy:
+  download_weights: false
+  start_training: false
+compatibility_gates:
+  - transformers_supports_Qwen3_5
+  - chat_template_verified_for_sft_roles
+  - peft_target_modules_resolved
+  - text_only_load_path_confirmed

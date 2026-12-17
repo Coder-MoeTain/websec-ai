@@ -1,0 +1,46 @@
+{
+  "status": "empty",
+  "auto_train": false,
+  "default_max_sequence_length": 256,
+  "experiments": {
+    "truncation_256": {
+      "status": "PENDING",
+      "metrics": {
+        "validation_macro_f1": null,
+        "vulnerability_recall": null,
+        "precision": null,
+        "false_positive_rate": null,
+        "false_negative_rate": null,
+        "gpu_memory_peak_mb": null,
+        "training_time_seconds": null,
+        "truncation_rate": null
+      }
+    },
+    "truncation_384": {
+      "status": "PENDING",
+      "metrics": {
+        "validation_macro_f1": null,
+        "vulnerability_recall": null,
+        "precision": null,
+        "false_positive_rate": null,
+        "false_negative_rate": null,
+        "gpu_memory_peak_mb": null,
+        "training_time_seconds": null,
+        "truncation_rate": null
+      }
+    },
+    "truncation_512": {
+      "status": "PENDING",
+      "metrics": {
+        "validation_macro_f1": null,
+        "vulnerability_recall": null,
+        "precision": null,
+        "false_positive_rate": null,
+        "false_negative_rate": null,
+        "gpu_memory_peak_mb": null,
+        "training_time_seconds": null,
+        "truncation_rate": null
+      }
+    }
+  }
+}

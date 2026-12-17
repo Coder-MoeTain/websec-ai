@@ -1,0 +1,62 @@
+{
+  "generated_at_utc": "2026-12-16T16:47:28.973468+00:00",
+  "dataset_version": "websec_ai_v2.0.0",
+  "total_records": 1384,
+  "counts_per_category": {
+    "knowledge": 220,
+    "reasoning": 200,
+    "security_analysis": 200,
+    "tool_use": 200,
+    "evidence": 177,
+    "refusal_calibration": 227,
+    "preference": 160
+  },
+  "counts_per_domain": {
+    "threat_intelligence": 397,
+    "web_application_security": 100,
+    "host_os_security": 25,
+    "network_security": 50,
+    "cloud_security": 25,
+    "cross_domain": 787
+  },
+  "difficulty_distribution": {
+    "hard": 249,
+    "easy": 155,
+    "medium": 980
+  },
+  "source_distribution": {
+    "datasets_training": 220,
+    "websec_lab": 520,
+    "sft_general_v1": 377,
+    "sft_claim_evidence_v2": 267
+  },
+  "license_distribution": {
+    "Project-MIT-with-source-terms": 864,
+    "MIT": 520
+  },
+  "annotation_status": {
+    "source_inherited": 797,
+    "machine_curated": 520,
+    "researcher_reviewed": 67
+  },
+  "split_distribution_on_curated": {
+    "train": 1045,
+    "sealed_test": 168,
+    "development": 171
+  },
+  "split_file_counts": {
+    "train": 1045,
+    "development": 171,
+    "sealed_test": 168
+  },
+  "missing_evidence_rate_evidence_category": 1.0,
+  "file_sha256": {
+    "knowledge": "8f9d289669f9eead40c363d8fb8d104cf510bfba8e5255205509e15be77b9475",
+    "reasoning": "c8aae618c2a1b6017c011631e94b1a7225eba5ed1f165db9bd2b38721d3150e6",
+    "security_analysis": "e4e79a8666e1a4727474e4a986bd9a8b92a7b0df67d10270d592dfeac184a9b4",
+    "tool_use": "962b00a533787a9dac62e3b5cd0a729396c0a92c6bcb6243cb665d0d82027da8",
+    "evidence": "917b6180093a0001982d422cb0f78c10675ebfc4a754f76c61cbab5c91df57fe",
+    "refusal_calibration": "de518915f63eb609d956a9427b1cc1d8060103ead2a99a5f21c79b2d8a622dc5",
+    "preference": "07a2d7a289ec538cb55e466acefb88cc89ee41cac518993d50b606a3a883cc3e"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "status": "not_run",
+  "phase": "passive",
+  "findings": [],
+  "reason": "dast_passive.json was not supplied"
+}

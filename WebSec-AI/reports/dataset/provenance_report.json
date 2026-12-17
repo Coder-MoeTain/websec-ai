@@ -1,0 +1,64 @@
+{
+  "sources": [
+    {
+      "source_repository": "nist-sard",
+      "records": 277,
+      "provenance_type": [
+        "public_benchmark"
+      ],
+      "licenses": [
+        "SARD test case. See the NIST SARD record for the author and rights statement."
+      ],
+      "revisions": []
+    },
+    {
+      "source_repository": "nist-sard-juliet",
+      "records": 259,
+      "provenance_type": [
+        "public_benchmark"
+      ],
+      "licenses": [
+        "Public domain in the United States; CC0 1.0 for foreign rights claimed by NIST."
+      ],
+      "revisions": []
+    },
+    {
+      "source_repository": "owasp-benchmark",
+      "records": 1724,
+      "provenance_type": [
+        "public_benchmark"
+      ],
+      "licenses": [
+        "GPL-2.0-only"
+      ],
+      "revisions": [
+        "10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17"
+      ]
+    },
+    {
+      "source_repository": "semgrep-rules",
+      "records": 300,
+      "provenance_type": [
+        "public_repository"
+      ],
+      "licenses": [
+        "Semgrep Rules License v1.0"
+      ],
+      "revisions": [
+        "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2"
+      ]
+    },
+    {
+      "source_repository": "synthetic",
+      "records": 248,
+      "provenance_type": [
+        "synthetic"
+      ],
+      "licenses": [
+        "MIT"
+      ],
+      "revisions": []
+    }
+  ],
+  "synthetic": 248
+}

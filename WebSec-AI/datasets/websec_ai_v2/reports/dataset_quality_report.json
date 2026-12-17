@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-12-16T16:47:28.974211+00:00",
+  "total_records": 1384,
+  "pilot_targets_note": "Targets are aspirational; actual counts below are measured.",
+  "actual_counts": {
+    "knowledge": 220,
+    "reasoning": 200,
+    "security_analysis": 200,
+    "tool_use": 200,
+    "evidence": 177,
+    "refusal_calibration": 227,
+    "preference": 160
+  },
+  "annotation_honesty": "machine_curated and source_inherited dominate unless researcher_reviewed appears",
+  "split_file_counts": {
+    "train": 1045,
+    "development": 171,
+    "sealed_test": 168
+  }
+}

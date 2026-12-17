@@ -1,0 +1,53 @@
+{
+  "validated_records": 2561,
+  "unverified_records": 300,
+  "validation_failures": 0,
+  "class_counts": {
+    "vulnerable": 1445,
+    "secure": 1116,
+    "unlabeled": 0
+  },
+  "language_counts": {
+    "java": 2317,
+    "php": 64,
+    "javascript": 78,
+    "python": 102
+  },
+  "cwe_counts": {
+    "CWE-22": 351,
+    "CWE-327": 339,
+    "CWE-862": 20,
+    "CWE-502": 24,
+    "CWE-78": 325,
+    "CWE-89": 704,
+    "CWE-79": 584,
+    "CWE-798": 176,
+    "CWE-287": 17,
+    "CWE-918": 21
+  },
+  "source_counts": {
+    "nist-sard": 118,
+    "nist-sard-juliet": 259,
+    "owasp-benchmark": 1724,
+    "semgrep-rules": 300,
+    "synthetic": 160
+  },
+  "supervised_candidates": 2261,
+  "imbalance": {
+    "label_ratio_vulnerable": 0.5642327215931277,
+    "language_min_share": 0.024990238188207732,
+    "language_max_share": 0.904724716907458,
+    "cwe_min_count": 17,
+    "cwe_max_count": 704,
+    "missing_languages": [],
+    "missing_cwes": []
+  },
+  "duplicates": {
+    "records": 2561,
+    "exact_duplicate_clusters": 21,
+    "structural_duplicate_clusters": 126,
+    "near_duplicate_clusters": 43,
+    "label_conflicts": 55,
+    "near_duplicate_jaccard": 0.92
+  }
+}

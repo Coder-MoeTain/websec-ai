@@ -1,0 +1,8 @@
+{
+  "name": "max_validation_f1",
+  "threshold": 0.35,
+  "criterion": "maximize_validation_f1",
+  "checkpoint_sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+  "split": "validation",
+  "lineage_note": "Preserved before validation and configuration hashes were attached. The operating point was not recomputed."
+}

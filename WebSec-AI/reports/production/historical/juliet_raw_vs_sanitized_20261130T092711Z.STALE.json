@@ -1,0 +1,7 @@
+{
+  "status": "STALE",
+  "marked_at": "2026-11-30T09:27:11.711071+00:00",
+  "reported_sanitized_sha256": "bfa51618f3b28f9b1820ce5cae3c8095d721c507b2ad384e19a410542cb8d375",
+  "current_sanitized_sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
+  "note": "Historical evaluation artifact preserved; do not overwrite in place."
+}

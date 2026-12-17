@@ -1,0 +1,20 @@
+# Track export uses the existing leakage-safe splits. It does not reshuffle
+# records and it does not read the test split for training.
+track_export: true
+random_seed: 42
+min_score_records: 20
+protocols:
+  track_a: in_domain
+  track_b: cross_project
+  track_c: cross_language
+  track_d: external_juliet
+  track_e: robustness
+robustness_transforms:
+  - formatting
+  - variable_renaming
+  - comment_insertion
+  - function_restructuring
+  - benign_edit
+notes:
+  - A split inside one repository is not cross-project generalization.
+  - Track E transforms are implemented. They are not scored until a frozen model exists.

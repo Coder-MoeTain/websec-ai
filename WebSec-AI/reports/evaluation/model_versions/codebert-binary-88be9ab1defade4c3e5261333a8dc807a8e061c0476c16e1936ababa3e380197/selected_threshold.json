@@ -1,0 +1,18 @@
+{
+  "name": "max_validation_f1",
+  "threshold": 0.45,
+  "criterion": "maximize_validation_f1",
+  "checkpoint_sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+  "validation_sha256": "d001041cf3e02894be208b04b93d51ce46973f36c6cce76edbb6d21e840be2aa",
+  "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "config_sha256": "9abeb5aa6183c82be3552c7fb738a7320dfa77dec2a298b91b251307ee664bbf",
+  "split": "validation",
+  "label_mapping": {
+    "0": "secure",
+    "1": "vulnerable"
+  },
+  "model_version": "codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+  "calibrated_at": "2026-12-10T04:29:51.788013+00:00",
+  "validation_sample_count": 443,
+  "input_policy": "source_only"
+}

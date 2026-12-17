@@ -1,0 +1,195 @@
+{
+  "job_id": "codebert-v2-20261211-focal-256",
+  "status": "completed",
+  "device": {
+    "device": "cuda",
+    "requested": "cuda",
+    "reason": "CUDA is available.",
+    "cuda_available": true,
+    "mps_available": false,
+    "torch_version": "2.7.1+cu128",
+    "torch_cuda_version": "12.8",
+    "torch_cpu_only_build": false,
+    "hint": null,
+    "gpu_name": "NVIDIA GeForce RTX 5080",
+    "gpu_capability": [
+      12,
+      0
+    ],
+    "cuda_device_count": 1,
+    "cudnn_benchmark": true
+  },
+  "pooling": "pooler_output",
+  "freeze_encoder": false,
+  "mode": "full_finetune",
+  "best_checkpoint": "/study/experiments/codebert-v2-20261211-focal-256/checkpoints/best.pt",
+  "last_checkpoint": "/study/experiments/codebert-v2-20261211-focal-256/checkpoints/last.pt",
+  "epochs": 3,
+  "best_epoch": 3,
+  "best_validation_macro_f1": 0.507807386629266,
+  "history": [
+    {
+      "kind": "epoch",
+      "job_id": "codebert-v2-20261211-focal-256",
+      "epoch": 1,
+      "train_loss": 0.17857883733907534,
+      "epoch_mean_train_loss": 0.17857883733907534,
+      "validation_loss": 0.16765764126432173,
+      "validation": {
+        "samples": 336,
+        "accuracy": 0.5059523809523809,
+        "balanced_accuracy": 0.5,
+        "precision": 0.5059523809523809,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6719367588932806,
+        "macro_f1": 0.3359683794466403,
+        "weighted_f1": 0.3399680030114813,
+        "mcc": 0.0,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              0,
+              166
+            ],
+            [
+              0,
+              170
+            ]
+          ]
+        },
+        "true_negative": 0,
+        "false_positive": 166,
+        "false_negative": 0,
+        "true_positive": 170,
+        "loss": 0.16765764126432173
+      },
+      "optimizer_steps": 248,
+      "learning_rate": 1.4171428571428572e-05,
+      "loss_scope": "epoch_mean"
+    },
+    {
+      "kind": "epoch",
+      "job_id": "codebert-v2-20261211-focal-256",
+      "epoch": 2,
+      "train_loss": 0.164017828091258,
+      "epoch_mean_train_loss": 0.164017828091258,
+      "validation_loss": 0.1598678414842912,
+      "validation": {
+        "samples": 336,
+        "accuracy": 0.5565476190476191,
+        "balanced_accuracy": 0.5522678951098512,
+        "precision": 0.5363321799307958,
+        "recall": 0.9117647058823529,
+        "specificity": 0.1927710843373494,
+        "f1": 0.6753812636165577,
+        "macro_f1": 0.4879253735923164,
+        "weighted_f1": 0.4901569913307003,
+        "mcc": 0.15067654764093444,
+        "false_positive_rate": 0.8072289156626506,
+        "false_negative_rate": 0.08823529411764706,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              32,
+              134
+            ],
+            [
+              15,
+              155
+            ]
+          ]
+        },
+        "true_negative": 32,
+        "false_positive": 134,
+        "false_negative": 15,
+        "true_positive": 155,
+        "loss": 0.1598678414842912
+      },
+      "optimizer_steps": 496,
+      "learning_rate": 7.085714285714286e-06,
+      "loss_scope": "epoch_mean"
+    },
+    {
+      "kind": "epoch",
+      "job_id": "codebert-v2-20261211-focal-256",
+      "epoch": 3,
+      "train_loss": 0.15729901080410327,
+      "epoch_mean_train_loss": 0.15729901080410327,
+      "validation_loss": 0.1506739990381036,
+      "validation": {
+        "samples": 336,
+        "accuracy": 0.5803571428571429,
+        "balanced_accuracy": 0.5758681785967399,
+        "precision": 0.5491525423728814,
+        "recall": 0.9529411764705882,
+        "specificity": 0.19879518072289157,
+        "f1": 0.6967741935483871,
+        "macro_f1": 0.507807386629266,
+        "weighted_f1": 0.5100569914735412,
+        "mcc": 0.23177427000568127,
+        "false_positive_rate": 0.8012048192771084,
+        "false_negative_rate": 0.047058823529411764,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              33,
+              133
+            ],
+            [
+              8,
+              162
+            ]
+          ]
+        },
+        "true_negative": 33,
+        "false_positive": 133,
+        "false_negative": 8,
+        "true_positive": 162,
+        "loss": 0.1506739990381036
+      },
+      "optimizer_steps": 744,
+      "learning_rate": 0.0,
+      "loss_scope": "epoch_mean"
+    }
+  ],
+  "optimizer_steps": 744,
+  "scheduled_steps_per_epoch": 248,
+  "total_optimizer_steps_planned": 744,
+  "early_stopped": false,
+  "truncated_records": 2043,
+  "region_truncated_records": 0,
+  "truncation_summary": {
+    "max_length": 256,
+    "reported_records": 2043,
+    "truncated_before_focus": 2043,
+    "region_truncated_before_focus": 0,
+    "truncated_after_focus": 2043,
+    "region_truncated_after_focus": 0,
+    "focused_records": 0,
+    "region_exceeds_window": 0
+  },
+  "train_records": 1978,
+  "validation_records": 336,
+  "duration_seconds": 75.35295390199826,
+  "peak_memory": {
+    "device": "cuda",
+    "peak_allocated_bytes": 2834564608
+  },
+  "pretrained_checkpoint_unchanged": true,
+  "note": "Validation macro F1 was used for checkpoint selection. The test split was not read."
+}

@@ -1,0 +1,6 @@
+{
+  "pointer": true,
+  "source_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/normalized/mitre_attack/mitre_attack_all.jsonl",
+  "exists": true,
+  "note": "Raw inputs are referenced, not copied, to avoid duplicating large corpora"
+}

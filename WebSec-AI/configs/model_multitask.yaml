@@ -1,0 +1,31 @@
+encoder: microsoft/codebert-base
+local_encoder: models/base/codebert-base
+dropout: 0.1
+max_length: 256
+compare_lengths: [256, 512, 1024]
+window_stride_lines: 20
+cwe_labels:
+  - CWE-89
+  - CWE-79
+  - CWE-78
+  - CWE-22
+  - CWE-502
+  - CWE-918
+  - CWE-287
+  - CWE-862
+  - CWE-798
+  - CWE-327
+lora:
+  enabled: false
+  rank: 8
+  alpha: 16
+  target_modules: [query, value]
+loss_weights:
+  binary: 1.0
+  cwe: 1.0
+  localization: 0.5
+  confidence: 0.0
+notes:
+  - Unknown CWE positions are masked. They are not trained as the secure class.
+  - The confidence head is not supervised until calibration labels exist.
+  - Loading this file does not start training.

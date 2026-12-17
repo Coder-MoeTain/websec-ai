@@ -1,0 +1,2774 @@
+{
+  "model_selection": "Validation macro F1 selects checkpoints. None of these test protocols is read by training.",
+  "protocols": {
+    "in_domain": {
+      "samples": 336,
+      "assessment": {
+        "records": 336,
+        "independent_records": 290,
+        "synthetic_records": 46,
+        "labels": {
+          "0": 167,
+          "1": 169
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "per_language": {
+        "java": {
+          "assessment": {
+            "records": 275,
+            "independent_records": 269,
+            "synthetic_records": 6,
+            "labels": {
+              "0": 140,
+              "1": 135
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "javascript": {
+          "assessment": {
+            "records": 14,
+            "independent_records": 0,
+            "synthetic_records": 14,
+            "labels": {
+              "0": 7,
+              "1": 7
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "14 records is below the minimum of 20.",
+              "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "php": {
+          "assessment": {
+            "records": 33,
+            "independent_records": 21,
+            "synthetic_records": 12,
+            "labels": {
+              "0": 13,
+              "1": 20
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "python": {
+          "assessment": {
+            "records": 14,
+            "independent_records": 0,
+            "synthetic_records": 14,
+            "labels": {
+              "0": 7,
+              "1": 7
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "14 records is below the minimum of 20.",
+              "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        }
+      },
+      "per_cwe": {
+        "CWE-22": {
+          "assessment": {
+            "records": 44,
+            "independent_records": 42,
+            "synthetic_records": 2,
+            "labels": {
+              "0": 22,
+              "1": 22
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "CWE-287": {
+          "assessment": {
+            "records": 8,
+            "independent_records": 0,
+            "synthetic_records": 8,
+            "labels": {
+              "0": 4,
+              "1": 4
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "8 records is below the minimum of 20.",
+              "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-327": {
+          "assessment": {
+            "records": 40,
+            "independent_records": 38,
+            "synthetic_records": 2,
+            "labels": {
+              "0": 24,
+              "1": 16
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "CWE-502": {
+          "assessment": {
+            "records": 7,
+            "independent_records": 1,
+            "synthetic_records": 6,
+            "labels": {
+              "0": 3,
+              "1": 4
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "7 records is below the minimum of 20.",
+              "1 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-78": {
+          "assessment": {
+            "records": 47,
+            "independent_records": 41,
+            "synthetic_records": 6,
+            "labels": {
+              "0": 20,
+              "1": 27
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "CWE-79": {
+          "assessment": {
+            "records": 83,
+            "independent_records": 77,
+            "synthetic_records": 6,
+            "labels": {
+              "0": 43,
+              "1": 40
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "CWE-862": {
+          "assessment": {
+            "records": 9,
+            "independent_records": 5,
+            "synthetic_records": 4,
+            "labels": {
+              "0": 2,
+              "1": 7
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "9 records is below the minimum of 20.",
+              "5 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-89": {
+          "assessment": {
+            "records": 90,
+            "independent_records": 86,
+            "synthetic_records": 4,
+            "labels": {
+              "0": 45,
+              "1": 45
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "CWE-918": {
+          "assessment": {
+            "records": 8,
+            "independent_records": 0,
+            "synthetic_records": 8,
+            "labels": {
+              "0": 4,
+              "1": 4
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "8 records is below the minimum of 20.",
+              "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        }
+      },
+      "status": "scored",
+      "majority_class_baseline": {
+        "samples": 336,
+        "accuracy": 0.5029761904761905,
+        "precision": 0.5029761904761905,
+        "recall": 1.0,
+        "f1": 0.6693069306930693,
+        "macro_f1": 0.3346534653465347,
+        "weighted_f1": 0.3366454502593117,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              0,
+              167
+            ],
+            [
+              0,
+              169
+            ]
+          ]
+        },
+        "true_negative": 0,
+        "false_positive": 167,
+        "false_negative": 0,
+        "true_positive": 169,
+        "predicted_label": 1,
+        "description": "Predicts the majority label of the in-domain training split. The test split was not used to choose it.",
+        "mean_latency_ms": 0.0,
+        "per_language": {
+          "java": {
+            "samples": 275,
+            "accuracy": 0.4909090909090909,
+            "precision": 0.4909090909090909,
+            "recall": 1.0,
+            "f1": 0.6585365853658537,
+            "macro_f1": 0.32926829268292684,
+            "weighted_f1": 0.3232815964523282,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  140
+                ],
+                [
+                  0,
+                  135
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 140,
+            "false_negative": 0,
+            "true_positive": 135
+          },
+          "javascript": {
+            "samples": 14,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "weighted_f1": 0.3333333333333333,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 7,
+            "false_negative": 0,
+            "true_positive": 7
+          },
+          "php": {
+            "samples": 33,
+            "accuracy": 0.6060606060606061,
+            "precision": 0.6060606060606061,
+            "recall": 1.0,
+            "f1": 0.7547169811320755,
+            "macro_f1": 0.37735849056603776,
+            "weighted_f1": 0.45740423098913663,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  13
+                ],
+                [
+                  0,
+                  20
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 13,
+            "false_negative": 0,
+            "true_positive": 20
+          },
+          "python": {
+            "samples": 14,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "weighted_f1": 0.3333333333333333,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 7,
+            "false_negative": 0,
+            "true_positive": 7
+          }
+        },
+        "per_cwe": {
+          "CWE-22": {
+            "samples": 44,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "weighted_f1": 0.3333333333333333,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  22
+                ],
+                [
+                  0,
+                  22
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 22,
+            "false_negative": 0,
+            "true_positive": 22
+          },
+          "CWE-287": {
+            "samples": 8,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "weighted_f1": 0.3333333333333333,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 4,
+            "false_negative": 0,
+            "true_positive": 4
+          },
+          "CWE-327": {
+            "samples": 40,
+            "accuracy": 0.4,
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1": 0.5714285714285714,
+            "macro_f1": 0.2857142857142857,
+            "weighted_f1": 0.22857142857142856,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  24
+                ],
+                [
+                  0,
+                  16
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 24,
+            "false_negative": 0,
+            "true_positive": 16
+          },
+          "CWE-502": {
+            "samples": 7,
+            "accuracy": 0.5714285714285714,
+            "precision": 0.5714285714285714,
+            "recall": 1.0,
+            "f1": 0.7272727272727273,
+            "macro_f1": 0.36363636363636365,
+            "weighted_f1": 0.4155844155844156,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 3,
+            "false_negative": 0,
+            "true_positive": 4
+          },
+          "CWE-78": {
+            "samples": 47,
+            "accuracy": 0.574468085106383,
+            "precision": 0.574468085106383,
+            "recall": 1.0,
+            "f1": 0.7297297297297297,
+            "macro_f1": 0.36486486486486486,
+            "weighted_f1": 0.4192064404830362,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  0,
+                  27
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 20,
+            "false_negative": 0,
+            "true_positive": 27
+          },
+          "CWE-79": {
+            "samples": 83,
+            "accuracy": 0.4819277108433735,
+            "precision": 0.4819277108433735,
+            "recall": 1.0,
+            "f1": 0.6504065040650406,
+            "macro_f1": 0.3252032520325203,
+            "weighted_f1": 0.31344891762170635,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  43
+                ],
+                [
+                  0,
+                  40
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 43,
+            "false_negative": 0,
+            "true_positive": 40
+          },
+          "CWE-862": {
+            "samples": 9,
+            "accuracy": 0.7777777777777778,
+            "precision": 0.7777777777777778,
+            "recall": 1.0,
+            "f1": 0.875,
+            "macro_f1": 0.4375,
+            "weighted_f1": 0.6805555555555556,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 2,
+            "false_negative": 0,
+            "true_positive": 7
+          },
+          "CWE-89": {
+            "samples": 90,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "weighted_f1": 0.3333333333333333,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  45
+                ],
+                [
+                  0,
+                  45
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 45,
+            "false_negative": 0,
+            "true_positive": 45
+          },
+          "CWE-918": {
+            "samples": 8,
+            "accuracy": 0.5,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666,
+            "macro_f1": 0.3333333333333333,
+            "weighted_f1": 0.3333333333333333,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 4,
+            "false_negative": 0,
+            "true_positive": 4
+          }
+        },
+        "calibration": {
+          "samples": 336,
+          "bins": 10,
+          "ece": 0.49702380952380953,
+          "bin_counts": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "samples": 336,
+              "accuracy": 0.5029761904761905,
+              "confidence": 1.0
+            }
+          ]
+        },
+        "bootstrap_macro_f1": {
+          "metric": "macro_f1",
+          "samples": 336,
+          "point": 0.3346534653465347,
+          "low": 0.3100261109843587,
+          "high": 0.3575525812619503,
+          "alpha": 0.05,
+          "resamples": 1000,
+          "seed": 42
+        }
+      },
+      "codebert_trained_head": {
+        "status": "not_run",
+        "reason": "No frozen-encoder checkpoint was found at classification_head/head.pt. Training was not started by evaluation."
+      },
+      "codebert_finetuned": {
+        "status": "not_run",
+        "reason": "No fine-tuned checkpoint was found. Run python -m src.training.train before claiming a fine-tuned result."
+      }
+    },
+    "cross_project": {
+      "samples": 42,
+      "assessment": {
+        "records": 42,
+        "independent_records": 42,
+        "synthetic_records": 0,
+        "labels": {
+          "0": 12,
+          "1": 30
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "per_language": {
+        "java": {
+          "assessment": {
+            "records": 21,
+            "independent_records": 21,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 5,
+              "1": 16
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "php": {
+          "assessment": {
+            "records": 21,
+            "independent_records": 21,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 7,
+              "1": 14
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        }
+      },
+      "per_cwe": {
+        "CWE-22": {
+          "assessment": {
+            "records": 3,
+            "independent_records": 3,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 0,
+              "1": 3
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "3 records is below the minimum of 20.",
+              "Both classes are not present, so precision and recall would be misleading.",
+              "3 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-327": {
+          "assessment": {
+            "records": 1,
+            "independent_records": 1,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 0,
+              "1": 1
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "1 records is below the minimum of 20.",
+              "Both classes are not present, so precision and recall would be misleading.",
+              "1 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-502": {
+          "assessment": {
+            "records": 1,
+            "independent_records": 1,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 0,
+              "1": 1
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "1 records is below the minimum of 20.",
+              "Both classes are not present, so precision and recall would be misleading.",
+              "1 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-78": {
+          "assessment": {
+            "records": 10,
+            "independent_records": 10,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 3,
+              "1": 7
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "10 records is below the minimum of 20.",
+              "10 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-79": {
+          "assessment": {
+            "records": 10,
+            "independent_records": 10,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 4,
+              "1": 6
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "10 records is below the minimum of 20.",
+              "10 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-862": {
+          "assessment": {
+            "records": 5,
+            "independent_records": 5,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 0,
+              "1": 5
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "5 records is below the minimum of 20.",
+              "Both classes are not present, so precision and recall would be misleading.",
+              "5 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        },
+        "CWE-89": {
+          "assessment": {
+            "records": 12,
+            "independent_records": 12,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 5,
+              "1": 7
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "12 records is below the minimum of 20.",
+              "12 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+            ]
+          }
+        }
+      },
+      "status": "scored",
+      "majority_class_baseline": {
+        "samples": 42,
+        "accuracy": 0.7142857142857143,
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1": 0.8333333333333334,
+        "macro_f1": 0.4166666666666667,
+        "weighted_f1": 0.5952380952380952,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        "true_negative": 0,
+        "false_positive": 12,
+        "false_negative": 0,
+        "true_positive": 30,
+        "predicted_label": 1,
+        "description": "Predicts the majority label of the in-domain training split. The test split was not used to choose it.",
+        "mean_latency_ms": 0.0,
+        "per_language": {
+          "java": {
+            "samples": 21,
+            "accuracy": 0.7619047619047619,
+            "precision": 0.7619047619047619,
+            "recall": 1.0,
+            "f1": 0.8648648648648649,
+            "macro_f1": 0.43243243243243246,
+            "weighted_f1": 0.658944658944659,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  16
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 5,
+            "false_negative": 0,
+            "true_positive": 16
+          },
+          "php": {
+            "samples": 21,
+            "accuracy": 0.6666666666666666,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8,
+            "macro_f1": 0.4,
+            "weighted_f1": 0.5333333333333334,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  14
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 7,
+            "false_negative": 0,
+            "true_positive": 14
+          }
+        },
+        "per_cwe": {
+          "CWE-22": {
+            "samples": 3,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 3
+          },
+          "CWE-327": {
+            "samples": 1,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 1
+          },
+          "CWE-502": {
+            "samples": 1,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 1
+          },
+          "CWE-78": {
+            "samples": 10,
+            "accuracy": 0.7,
+            "precision": 0.7,
+            "recall": 1.0,
+            "f1": 0.8235294117647058,
+            "macro_f1": 0.4117647058823529,
+            "weighted_f1": 0.5764705882352941,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 3,
+            "false_negative": 0,
+            "true_positive": 7
+          },
+          "CWE-79": {
+            "samples": 10,
+            "accuracy": 0.6,
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.75,
+            "macro_f1": 0.375,
+            "weighted_f1": 0.45,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 4,
+            "false_negative": 0,
+            "true_positive": 6
+          },
+          "CWE-862": {
+            "samples": 5,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  5
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 5
+          },
+          "CWE-89": {
+            "samples": 12,
+            "accuracy": 0.5833333333333334,
+            "precision": 0.5833333333333334,
+            "recall": 1.0,
+            "f1": 0.7368421052631579,
+            "macro_f1": 0.3684210526315789,
+            "weighted_f1": 0.4298245614035088,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  7
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 5,
+            "false_negative": 0,
+            "true_positive": 7
+          }
+        },
+        "calibration": {
+          "samples": 42,
+          "bins": 10,
+          "ece": 0.2857142857142857,
+          "bin_counts": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "samples": 42,
+              "accuracy": 0.7142857142857143,
+              "confidence": 1.0
+            }
+          ]
+        },
+        "bootstrap_macro_f1": {
+          "metric": "macro_f1",
+          "samples": 42,
+          "point": 0.4166666666666667,
+          "low": 0.36363636363636365,
+          "high": 0.45454545454545453,
+          "alpha": 0.05,
+          "resamples": 1000,
+          "seed": 42
+        }
+      },
+      "codebert_trained_head": {
+        "status": "not_run",
+        "reason": "No frozen-encoder checkpoint was found at classification_head/head.pt. Training was not started by evaluation."
+      },
+      "codebert_finetuned": {
+        "status": "not_run",
+        "reason": "No fine-tuned checkpoint was found. Run python -m src.training.train before claiming a fine-tuned result."
+      }
+    },
+    "external_juliet": {
+      "samples": 259,
+      "assessment": {
+        "records": 259,
+        "independent_records": 259,
+        "synthetic_records": 0,
+        "labels": {
+          "0": 39,
+          "1": 220
+        },
+        "scoreable": true,
+        "status": "scoreable",
+        "reasons": []
+      },
+      "per_language": {
+        "java": {
+          "assessment": {
+            "records": 259,
+            "independent_records": 259,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 39,
+              "1": 220
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        }
+      },
+      "per_cwe": {
+        "CWE-22": {
+          "assessment": {
+            "records": 50,
+            "independent_records": 50,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 0,
+              "1": 50
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "Both classes are not present, so precision and recall would be misleading."
+            ]
+          }
+        },
+        "CWE-327": {
+          "assessment": {
+            "records": 26,
+            "independent_records": 26,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 26,
+              "1": 0
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "Both classes are not present, so precision and recall would be misleading."
+            ]
+          }
+        },
+        "CWE-78": {
+          "assessment": {
+            "records": 25,
+            "independent_records": 25,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 0,
+              "1": 25
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "Both classes are not present, so precision and recall would be misleading."
+            ]
+          }
+        },
+        "CWE-79": {
+          "assessment": {
+            "records": 79,
+            "independent_records": 79,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 4,
+              "1": 75
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "CWE-798": {
+          "assessment": {
+            "records": 54,
+            "independent_records": 54,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 9,
+              "1": 45
+            },
+            "scoreable": true,
+            "status": "scoreable",
+            "reasons": []
+          }
+        },
+        "CWE-89": {
+          "assessment": {
+            "records": 25,
+            "independent_records": 25,
+            "synthetic_records": 0,
+            "labels": {
+              "0": 0,
+              "1": 25
+            },
+            "scoreable": false,
+            "status": "insufficient_data",
+            "reasons": [
+              "Both classes are not present, so precision and recall would be misleading."
+            ]
+          }
+        }
+      },
+      "status": "scored",
+      "majority_class_baseline": {
+        "samples": 259,
+        "accuracy": 0.8494208494208494,
+        "precision": 0.8494208494208494,
+        "recall": 1.0,
+        "f1": 0.918580375782881,
+        "macro_f1": 0.4592901878914405,
+        "weighted_f1": 0.7802613230588179,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              0,
+              39
+            ],
+            [
+              0,
+              220
+            ]
+          ]
+        },
+        "true_negative": 0,
+        "false_positive": 39,
+        "false_negative": 0,
+        "true_positive": 220,
+        "predicted_label": 1,
+        "description": "Predicts the majority label of the in-domain training split. The test split was not used to choose it.",
+        "mean_latency_ms": 0.0,
+        "per_language": {
+          "java": {
+            "samples": 259,
+            "accuracy": 0.8494208494208494,
+            "precision": 0.8494208494208494,
+            "recall": 1.0,
+            "f1": 0.918580375782881,
+            "macro_f1": 0.4592901878914405,
+            "weighted_f1": 0.7802613230588179,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  39
+                ],
+                [
+                  0,
+                  220
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 39,
+            "false_negative": 0,
+            "true_positive": 220
+          }
+        },
+        "per_cwe": {
+          "CWE-22": {
+            "samples": 50,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  50
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 50
+          },
+          "CWE-327": {
+            "samples": 26,
+            "accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "macro_f1": 0.0,
+            "weighted_f1": 0.0,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": null,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  26
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 26,
+            "false_negative": 0,
+            "true_positive": 0
+          },
+          "CWE-78": {
+            "samples": 25,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  25
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 25
+          },
+          "CWE-79": {
+            "samples": 79,
+            "accuracy": 0.9493670886075949,
+            "precision": 0.9493670886075949,
+            "recall": 1.0,
+            "f1": 0.974025974025974,
+            "macro_f1": 0.487012987012987,
+            "weighted_f1": 0.9247082031892158,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  75
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 4,
+            "false_negative": 0,
+            "true_positive": 75
+          },
+          "CWE-798": {
+            "samples": 54,
+            "accuracy": 0.8333333333333334,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "macro_f1": 0.45454545454545453,
+            "weighted_f1": 0.7575757575757576,
+            "false_positive_rate": 1.0,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  0,
+                  45
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 9,
+            "false_negative": 0,
+            "true_positive": 45
+          },
+          "CWE-89": {
+            "samples": 25,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "macro_f1": 1.0,
+            "weighted_f1": 1.0,
+            "false_positive_rate": null,
+            "false_negative_rate": 0.0,
+            "confusion_matrix": {
+              "labels": [
+                0,
+                1
+              ],
+              "matrix": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  25
+                ]
+              ]
+            },
+            "true_negative": 0,
+            "false_positive": 0,
+            "false_negative": 0,
+            "true_positive": 25
+          }
+        },
+        "calibration": {
+          "samples": 259,
+          "bins": 10,
+          "ece": 0.1505791505791506,
+          "bin_counts": [
+            {
+              "lower": 0.0,
+              "upper": 0.1,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.1,
+              "upper": 0.2,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.3,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.3,
+              "upper": 0.4,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.5,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "samples": 0,
+              "accuracy": null,
+              "confidence": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1.0,
+              "samples": 259,
+              "accuracy": 0.8494208494208494,
+              "confidence": 1.0
+            }
+          ]
+        },
+        "bootstrap_macro_f1": {
+          "metric": "macro_f1",
+          "samples": 259,
+          "point": 0.4592901878914405,
+          "low": 0.44539614561027835,
+          "high": 0.4714285714285714,
+          "alpha": 0.05,
+          "resamples": 1000,
+          "seed": 42
+        }
+      },
+      "codebert_trained_head": {
+        "status": "not_run",
+        "reason": "No frozen-encoder checkpoint was found at classification_head/head.pt. Training was not started by evaluation."
+      },
+      "codebert_finetuned": {
+        "status": "not_run",
+        "reason": "No fine-tuned checkpoint was found. Run python -m src.training.train before claiming a fine-tuned result."
+      },
+      "merge_policy": "These figures are not merged with the in-domain test."
+    },
+    "cross_language": {
+      "php": {
+        "samples": 33,
+        "assessment": {
+          "records": 33,
+          "independent_records": 21,
+          "synthetic_records": 12,
+          "labels": {
+            "0": 13,
+            "1": 20
+          },
+          "scoreable": true,
+          "status": "scoreable",
+          "reasons": []
+        },
+        "status": "scored",
+        "metrics": {
+          "samples": 33,
+          "accuracy": 0.6060606060606061,
+          "precision": 0.6060606060606061,
+          "recall": 1.0,
+          "f1": 0.7547169811320755,
+          "macro_f1": 0.37735849056603776,
+          "weighted_f1": 0.45740423098913663,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                0,
+                13
+              ],
+              [
+                0,
+                20
+              ]
+            ]
+          },
+          "true_negative": 0,
+          "false_positive": 13,
+          "false_negative": 0,
+          "true_positive": 20,
+          "predicted_label": 1,
+          "model": "majority_class_baseline",
+          "per_language": {
+            "php": {
+              "samples": 33,
+              "accuracy": 0.6060606060606061,
+              "precision": 0.6060606060606061,
+              "recall": 1.0,
+              "f1": 0.7547169811320755,
+              "macro_f1": 0.37735849056603776,
+              "weighted_f1": 0.45740423098913663,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    13
+                  ],
+                  [
+                    0,
+                    20
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 13,
+              "false_negative": 0,
+              "true_positive": 20
+            }
+          },
+          "per_cwe": {
+            "CWE-22": {
+              "samples": 2,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 1,
+              "false_negative": 0,
+              "true_positive": 1
+            },
+            "CWE-287": {
+              "samples": 2,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 1,
+              "false_negative": 0,
+              "true_positive": 1
+            },
+            "CWE-327": {
+              "samples": 2,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 1,
+              "false_negative": 0,
+              "true_positive": 1
+            },
+            "CWE-502": {
+              "samples": 2,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 1,
+              "false_negative": 0,
+              "true_positive": 1
+            },
+            "CWE-78": {
+              "samples": 3,
+              "accuracy": 0.6666666666666666,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8,
+              "macro_f1": 0.4,
+              "weighted_f1": 0.5333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 1,
+              "false_negative": 0,
+              "true_positive": 2
+            },
+            "CWE-79": {
+              "samples": 8,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 4,
+              "false_negative": 0,
+              "true_positive": 4
+            },
+            "CWE-862": {
+              "samples": 4,
+              "accuracy": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "macro_f1": 1.0,
+              "weighted_f1": 1.0,
+              "false_positive_rate": null,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 0,
+              "false_negative": 0,
+              "true_positive": 4
+            },
+            "CWE-89": {
+              "samples": 8,
+              "accuracy": 0.625,
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692307692307693,
+              "macro_f1": 0.38461538461538464,
+              "weighted_f1": 0.4807692307692308,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    5
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 3,
+              "false_negative": 0,
+              "true_positive": 5
+            },
+            "CWE-918": {
+              "samples": 2,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 1,
+              "false_negative": 0,
+              "true_positive": 1
+            }
+          },
+          "calibration": {
+            "samples": 33,
+            "bins": 10,
+            "ece": 0.3939393939393939,
+            "bin_counts": [
+              {
+                "lower": 0.0,
+                "upper": 0.1,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1.0,
+                "samples": 33,
+                "accuracy": 0.6060606060606061,
+                "confidence": 1.0
+              }
+            ]
+          },
+          "bootstrap_macro_f1": {
+            "metric": "macro_f1",
+            "samples": 33,
+            "point": 0.37735849056603776,
+            "low": 0.2978723404255319,
+            "high": 0.4312755698421973,
+            "alpha": 0.05,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      },
+      "python": {
+        "samples": 14,
+        "assessment": {
+          "records": 14,
+          "independent_records": 0,
+          "synthetic_records": 14,
+          "labels": {
+            "0": 7,
+            "1": 7
+          },
+          "scoreable": false,
+          "status": "insufficient_data",
+          "reasons": [
+            "14 records is below the minimum of 20.",
+            "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+          ]
+        },
+        "status": "insufficient_data",
+        "metrics": null
+      },
+      "javascript": {
+        "samples": 14,
+        "assessment": {
+          "records": 14,
+          "independent_records": 0,
+          "synthetic_records": 14,
+          "labels": {
+            "0": 7,
+            "1": 7
+          },
+          "scoreable": false,
+          "status": "insufficient_data",
+          "reasons": [
+            "14 records is below the minimum of 20.",
+            "0 independently labeled records is below the minimum of 20. Authored synthetic examples are not treated as that measurement."
+          ]
+        },
+        "status": "insufficient_data",
+        "metrics": null
+      },
+      "java": {
+        "samples": 275,
+        "assessment": {
+          "records": 275,
+          "independent_records": 269,
+          "synthetic_records": 6,
+          "labels": {
+            "0": 140,
+            "1": 135
+          },
+          "scoreable": true,
+          "status": "scoreable",
+          "reasons": []
+        },
+        "status": "scored",
+        "metrics": {
+          "samples": 275,
+          "accuracy": 0.4909090909090909,
+          "precision": 0.4909090909090909,
+          "recall": 1.0,
+          "f1": 0.6585365853658537,
+          "macro_f1": 0.32926829268292684,
+          "weighted_f1": 0.3232815964523282,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                0,
+                140
+              ],
+              [
+                0,
+                135
+              ]
+            ]
+          },
+          "true_negative": 0,
+          "false_positive": 140,
+          "false_negative": 0,
+          "true_positive": 135,
+          "predicted_label": 1,
+          "model": "majority_class_baseline",
+          "per_language": {
+            "java": {
+              "samples": 275,
+              "accuracy": 0.4909090909090909,
+              "precision": 0.4909090909090909,
+              "recall": 1.0,
+              "f1": 0.6585365853658537,
+              "macro_f1": 0.32926829268292684,
+              "weighted_f1": 0.3232815964523282,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    140
+                  ],
+                  [
+                    0,
+                    135
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 140,
+              "false_negative": 0,
+              "true_positive": 135
+            }
+          },
+          "per_cwe": {
+            "CWE-22": {
+              "samples": 42,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    21
+                  ],
+                  [
+                    0,
+                    21
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 21,
+              "false_negative": 0,
+              "true_positive": 21
+            },
+            "CWE-287": {
+              "samples": 2,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 1,
+              "false_negative": 0,
+              "true_positive": 1
+            },
+            "CWE-327": {
+              "samples": 38,
+              "accuracy": 0.39473684210526316,
+              "precision": 0.39473684210526316,
+              "recall": 1.0,
+              "f1": 0.5660377358490566,
+              "macro_f1": 0.2830188679245283,
+              "weighted_f1": 0.2234359483614697,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    23
+                  ],
+                  [
+                    0,
+                    15
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 23,
+              "false_negative": 0,
+              "true_positive": 15
+            },
+            "CWE-502": {
+              "samples": 1,
+              "accuracy": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "macro_f1": 1.0,
+              "weighted_f1": 1.0,
+              "false_positive_rate": null,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 0,
+              "false_negative": 0,
+              "true_positive": 1
+            },
+            "CWE-78": {
+              "samples": 40,
+              "accuracy": 0.575,
+              "precision": 0.575,
+              "recall": 1.0,
+              "f1": 0.7301587301587301,
+              "macro_f1": 0.36507936507936506,
+              "weighted_f1": 0.41984126984126985,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    17
+                  ],
+                  [
+                    0,
+                    23
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 17,
+              "false_negative": 0,
+              "true_positive": 23
+            },
+            "CWE-79": {
+              "samples": 71,
+              "accuracy": 0.4788732394366197,
+              "precision": 0.4788732394366197,
+              "recall": 1.0,
+              "f1": 0.6476190476190476,
+              "macro_f1": 0.3238095238095238,
+              "weighted_f1": 0.31012743125419184,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    37
+                  ],
+                  [
+                    0,
+                    34
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 37,
+              "false_negative": 0,
+              "true_positive": 34
+            },
+            "CWE-862": {
+              "samples": 1,
+              "accuracy": 1.0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "macro_f1": 1.0,
+              "weighted_f1": 1.0,
+              "false_positive_rate": null,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 0,
+              "false_negative": 0,
+              "true_positive": 1
+            },
+            "CWE-89": {
+              "samples": 78,
+              "accuracy": 0.48717948717948717,
+              "precision": 0.48717948717948717,
+              "recall": 1.0,
+              "f1": 0.6551724137931034,
+              "macro_f1": 0.3275862068965517,
+              "weighted_f1": 0.31918656056587086,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    40
+                  ],
+                  [
+                    0,
+                    38
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 40,
+              "false_negative": 0,
+              "true_positive": 38
+            },
+            "CWE-918": {
+              "samples": 2,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "macro_f1": 0.3333333333333333,
+              "weighted_f1": 0.3333333333333333,
+              "false_positive_rate": 1.0,
+              "false_negative_rate": 0.0,
+              "confusion_matrix": {
+                "labels": [
+                  0,
+                  1
+                ],
+                "matrix": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "true_negative": 0,
+              "false_positive": 1,
+              "false_negative": 0,
+              "true_positive": 1
+            }
+          },
+          "calibration": {
+            "samples": 275,
+            "bins": 10,
+            "ece": 0.509090909090909,
+            "bin_counts": [
+              {
+                "lower": 0.0,
+                "upper": 0.1,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.1,
+                "upper": 0.2,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.3,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.3,
+                "upper": 0.4,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.5,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "samples": 0,
+                "accuracy": null,
+                "confidence": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1.0,
+                "samples": 275,
+                "accuracy": 0.4909090909090909,
+                "confidence": 1.0
+              }
+            ]
+          },
+          "bootstrap_macro_f1": {
+            "metric": "macro_f1",
+            "samples": 275,
+            "point": 0.32926829268292684,
+            "low": 0.3020304568527919,
+            "high": 0.35297914940624137,
+            "alpha": 0.05,
+            "resamples": 1000,
+            "seed": 42
+          }
+        }
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "status": "not_run",
+      "reason": "Fewer than two scored predictors are available, so no paired comparison was computed."
+    }
+  ],
+  "future_static_analysis": {
+    "semgrep": "not_implemented",
+    "codeql": "not_implemented",
+    "hybrid": "not_implemented"
+  }
+}

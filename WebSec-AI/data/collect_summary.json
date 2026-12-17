@@ -1,0 +1,61 @@
+{
+  "collectors": [
+    {
+      "supported_records": 1724,
+      "unsupported_cwe_records": 1016,
+      "missing_files": [],
+      "missing_file_count": 0,
+      "parsed_rows": 2740,
+      "name": "owasp-benchmark",
+      "records": 2740,
+      "path": "E:\\Projects\\WebSec-AI\\data\\raw\\owasp-benchmark\\samples.jsonl",
+      "status": "ok"
+    },
+    {
+      "records": 259,
+      "files_used_per_cwe": {
+        "CWE-23": 25,
+        "CWE-259": 25,
+        "CWE-321": 25,
+        "CWE-327": 25,
+        "CWE-36": 25,
+        "CWE-78": 25,
+        "CWE-80": 25,
+        "CWE-81": 25,
+        "CWE-83": 25,
+        "CWE-89": 25
+      },
+      "skipped": {
+        "no_marked_method": 46,
+        "cap": 8022,
+        "outside_taxonomy": 38475
+      },
+      "max_files_per_cwe": 25,
+      "name": "nist-sard-juliet",
+      "path": "E:\\Projects\\WebSec-AI\\data\\raw\\nist-sard-juliet\\samples.jsonl",
+      "status": "ok"
+    },
+    {
+      "records": 118,
+      "archives": 45,
+      "skipped_or_failed": 0,
+      "errors": [],
+      "error_count": 0,
+      "name": "nist-sard-api",
+      "path": "E:\\Projects\\WebSec-AI\\data\\raw\\nist-sard-api\\samples.jsonl",
+      "status": "ok"
+    },
+    {
+      "yaml_files_seen": 683,
+      "records": 300,
+      "supervised": false,
+      "max_samples": 300,
+      "license": "Semgrep Rules License v1.0",
+      "cap_reached": true,
+      "name": "semgrep-rules",
+      "path": "E:\\Projects\\WebSec-AI\\data\\raw\\semgrep-rules\\samples.jsonl",
+      "status": "ok"
+    }
+  ],
+  "record_count": 3417
+}

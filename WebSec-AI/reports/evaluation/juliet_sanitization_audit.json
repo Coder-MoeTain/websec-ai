@@ -1,0 +1,4046 @@
+{
+  "status": "completed",
+  "source_path": "E:/Projects/WebSec-AI/data/splits/external_juliet.jsonl",
+  "destination_path": "E:/Projects/WebSec-AI/data/splits/external_juliet_sanitized.jsonl",
+  "records": 259,
+  "failures": 0,
+  "source_sha256": "93a3b885966b6bbca617818614d706929263399fe17b4075eb99c0bcb897d59f",
+  "destination_sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
+  "policy": {
+    "labels_outside_model_input": true,
+    "original_split_preserved": true,
+    "linked_by_sample_id": true
+  },
+  "audits": [
+    {
+      "sample_id": "WSA-000633",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3644,
+      "chars_after": 2900,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000634",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3955,
+      "chars_after": 3021,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000635",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3956,
+      "chars_after": 3023,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000636",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4018,
+      "chars_after": 3042,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000637",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3976,
+      "chars_after": 3028,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000638",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4028,
+      "chars_after": 3047,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000639",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3986,
+      "chars_after": 3033,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000640",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4003,
+      "chars_after": 3037,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000641",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4003,
+      "chars_after": 3037,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000642",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3982,
+      "chars_after": 3030,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000643",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4009,
+      "chars_after": 3039,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000644",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4013,
+      "chars_after": 3042,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000645",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3992,
+      "chars_after": 3035,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000646",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3991,
+      "chars_after": 3068,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000647",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 5925,
+      "chars_after": 5150,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000648",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4791,
+      "chars_after": 3984,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000649",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3635,
+      "chars_after": 2912,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000650",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\bURLConnection\\b"
+      ],
+      "chars_before": 5539,
+      "chars_after": 4718,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000651",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 5860,
+      "chars_after": 5038,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000652",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 5400,
+      "chars_after": 4583,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000653",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 5745,
+      "chars_after": 4952,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000654",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\.getCookies\\s*\\("
+      ],
+      "chars_before": 3983,
+      "chars_after": 3190,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000655",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\.getParameter\\s*\\("
+      ],
+      "chars_before": 3720,
+      "chars_after": 2921,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000656",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4373,
+      "chars_after": 3506,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000657",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 6322,
+      "chars_after": 5488,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000658",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 2798,
+      "chars_after": 2074,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000659",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3105,
+      "chars_after": 2191,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000660",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3106,
+      "chars_after": 2193,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000661",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3168,
+      "chars_after": 2212,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000662",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3126,
+      "chars_after": 2198,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000663",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3178,
+      "chars_after": 2217,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000664",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3136,
+      "chars_after": 2203,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000665",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3153,
+      "chars_after": 2207,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000666",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3153,
+      "chars_after": 2207,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000667",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3132,
+      "chars_after": 2200,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000668",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3159,
+      "chars_after": 2209,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000669",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3163,
+      "chars_after": 2212,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000670",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3142,
+      "chars_after": 2205,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000671",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3141,
+      "chars_after": 2238,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000672",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 2887,
+      "chars_after": 2142,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000673",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3080,
+      "chars_after": 2340,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000674",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 2889,
+      "chars_after": 2048,
+      "rename_map": {
+        "bad": "routine0",
+        "badPrivate": "routine1",
+        "bad_source": "routine2"
+      }
+    },
+    {
+      "sample_id": "WSA-000675",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 2971,
+      "chars_after": 2063,
+      "rename_map": {
+        "bad": "routine0",
+        "badPublicStatic": "routine1",
+        "badSource": "routine2"
+      }
+    },
+    {
+      "sample_id": "WSA-000676",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3229,
+      "chars_after": 2429,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000677",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 2799,
+      "chars_after": 2008,
+      "rename_map": {
+        "bad": "routine0",
+        "badSource": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000678",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 2894,
+      "chars_after": 2023,
+      "rename_map": {
+        "bad": "routine0",
+        "badSource": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000679",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 1292,
+      "chars_after": 634,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000680",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 1599,
+      "chars_after": 751,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000681",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 1600,
+      "chars_after": 753,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000682",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 1207,
+      "chars_after": 526,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000683",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1655,
+      "chars_after": 1000,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000684",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1962,
+      "chars_after": 1117,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000685",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1963,
+      "chars_after": 1119,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000686",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 2025,
+      "chars_after": 1138,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000687",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1983,
+      "chars_after": 1124,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000688",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 2035,
+      "chars_after": 1143,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000689",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1993,
+      "chars_after": 1129,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000690",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 2010,
+      "chars_after": 1133,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000691",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 2010,
+      "chars_after": 1133,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000692",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1989,
+      "chars_after": 1126,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000693",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 2016,
+      "chars_after": 1135,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000694",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 2020,
+      "chars_after": 1138,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000695",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1999,
+      "chars_after": 1131,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000696",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1998,
+      "chars_after": 1164,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000697",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1744,
+      "chars_after": 1068,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000698",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1771,
+      "chars_after": 1099,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000699",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1738,
+      "chars_after": 967,
+      "rename_map": {
+        "bad": "routine0",
+        "badPrivate": "routine1",
+        "bad_source": "routine2"
+      }
+    },
+    {
+      "sample_id": "WSA-000700",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 2256,
+      "chars_after": 1300,
+      "rename_map": {
+        "goodG2B1_private": "routine0",
+        "goodG2B1_source": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000701",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 2248,
+      "chars_after": 1296,
+      "rename_map": {
+        "goodG2B2_private": "routine0",
+        "goodG2B2_source": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000702",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1688,
+      "chars_after": 855,
+      "rename_map": {
+        "bad": "routine0",
+        "badPublicStatic": "routine1",
+        "badSource": "routine2"
+      }
+    },
+    {
+      "sample_id": "WSA-000703",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 2225,
+      "chars_after": 1230,
+      "rename_map": {
+        "goodG2B1PublicStatic": "routine0",
+        "goodG2B1Source": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000704",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 2217,
+      "chars_after": 1226,
+      "rename_map": {
+        "goodG2B2PublicStatic": "routine0",
+        "goodG2B2Source": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000705",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1917,
+      "chars_after": 1187,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000706",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1872,
+      "chars_after": 1124,
+      "rename_map": {
+        "goodG2B": "routine0",
+        "goodG2BSink": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000707",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1649,
+      "chars_after": 927,
+      "rename_map": {
+        "bad": "routine0",
+        "badSource": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000708",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1859,
+      "chars_after": 1121,
+      "rename_map": {
+        "goodG2BSource": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000709",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1931,
+      "chars_after": 1146,
+      "rename_map": {
+        "goodG2B": "routine0",
+        "goodG2BSink": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000710",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 1883,
+      "chars_after": 1070,
+      "rename_map": {
+        "goodG2B": "routine0",
+        "goodG2BSink": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000711",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 1911,
+      "chars_after": 1069,
+      "rename_map": {
+        "goodG2B": "routine0",
+        "goodG2BSink": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000712",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1429,
+      "chars_after": 893,
+      "rename_map": {
+        "good1": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000713",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1521,
+      "chars_after": 966,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000714",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1522,
+      "chars_after": 968,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000715",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1584,
+      "chars_after": 987,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000716",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1542,
+      "chars_after": 973,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000717",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1594,
+      "chars_after": 992,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000718",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1552,
+      "chars_after": 978,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000719",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1569,
+      "chars_after": 982,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000720",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1569,
+      "chars_after": 982,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000721",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1548,
+      "chars_after": 975,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000722",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1575,
+      "chars_after": 984,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000723",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1557,
+      "chars_after": 991,
+      "rename_map": {
+        "good1": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000724",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1579,
+      "chars_after": 987,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000725",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1558,
+      "chars_after": 980,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000726",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1715,
+      "chars_after": 1102,
+      "rename_map": {
+        "good1": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000727",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1715,
+      "chars_after": 1102,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000728",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1532,
+      "chars_after": 987,
+      "rename_map": {
+        "good1": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000729",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1532,
+      "chars_after": 987,
+      "rename_map": {
+        "good1": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000730",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1425,
+      "chars_after": 893,
+      "rename_map": {
+        "good1": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000731",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1517,
+      "chars_after": 966,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000732",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1518,
+      "chars_after": 968,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000733",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1580,
+      "chars_after": 987,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000734",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1538,
+      "chars_after": 973,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000735",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1590,
+      "chars_after": 992,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000736",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1548,
+      "chars_after": 978,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000737",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bCipher\\b",
+        "\\bSecretKeySpec\\b"
+      ],
+      "chars_before": 1565,
+      "chars_after": 982,
+      "rename_map": {
+        "good2": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000738",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3325,
+      "chars_after": 2582,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000739",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3636,
+      "chars_after": 2703,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000740",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3637,
+      "chars_after": 2705,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000741",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3699,
+      "chars_after": 2724,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000742",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3657,
+      "chars_after": 2710,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000743",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3709,
+      "chars_after": 2729,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000744",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3667,
+      "chars_after": 2715,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000745",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3684,
+      "chars_after": 2719,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000746",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3684,
+      "chars_after": 2719,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000747",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3663,
+      "chars_after": 2712,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000748",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3690,
+      "chars_after": 2721,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000749",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3694,
+      "chars_after": 2724,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000750",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3673,
+      "chars_after": 2717,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000751",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3672,
+      "chars_after": 2750,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000752",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 5606,
+      "chars_after": 4832,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000753",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4472,
+      "chars_after": 3666,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000754",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3316,
+      "chars_after": 2594,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000755",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\bURLConnection\\b"
+      ],
+      "chars_before": 5220,
+      "chars_after": 4400,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000756",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 5541,
+      "chars_after": 4720,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000757",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 5081,
+      "chars_after": 4265,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000758",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 5426,
+      "chars_after": 4634,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000759",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\.getCookies\\s*\\("
+      ],
+      "chars_before": 3664,
+      "chars_after": 2872,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000760",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\.getParameter\\s*\\("
+      ],
+      "chars_before": 3401,
+      "chars_after": 2603,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000761",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4054,
+      "chars_after": 3188,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000762",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 6003,
+      "chars_after": 5170,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000763",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1396,
+      "chars_after": 705,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000764",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1707,
+      "chars_after": 826,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000765",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1708,
+      "chars_after": 828,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000766",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1770,
+      "chars_after": 847,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000767",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1728,
+      "chars_after": 833,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000768",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1780,
+      "chars_after": 852,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000769",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1738,
+      "chars_after": 838,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000770",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1755,
+      "chars_after": 842,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000771",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1755,
+      "chars_after": 842,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000772",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1734,
+      "chars_after": 835,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000773",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1761,
+      "chars_after": 844,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000774",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1765,
+      "chars_after": 847,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000775",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1744,
+      "chars_after": 840,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000776",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1743,
+      "chars_after": 873,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000777",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3710,
+      "chars_after": 2988,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000778",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\(",
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 2576,
+      "chars_after": 1822,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000779",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 1387,
+      "chars_after": 717,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000780",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\(",
+        "\\bURLConnection\\b"
+      ],
+      "chars_before": 3324,
+      "chars_after": 2556,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000781",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 3645,
+      "chars_after": 2876,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000782",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 3185,
+      "chars_after": 2421,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000783",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\(",
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3530,
+      "chars_after": 2790,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000784",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\(",
+        "\\.getCookies\\s*\\("
+      ],
+      "chars_before": 1735,
+      "chars_after": 995,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000785",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\(",
+        "\\.getParameter\\s*\\("
+      ],
+      "chars_before": 1472,
+      "chars_after": 726,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000786",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 2125,
+      "chars_after": 1311,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000787",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "Runtime\\.getRuntime\\s*\\("
+      ],
+      "chars_before": 4107,
+      "chars_after": 3326,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000788",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3717,
+      "chars_after": 2765,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000789",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4248,
+      "chars_after": 3108,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000790",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4249,
+      "chars_after": 3110,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000791",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4311,
+      "chars_after": 3129,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000792",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4269,
+      "chars_after": 3115,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000793",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4321,
+      "chars_after": 3134,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000794",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4279,
+      "chars_after": 3120,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000795",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4296,
+      "chars_after": 3124,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000796",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 2583,
+      "chars_after": 1599,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000797",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bURLConnection\\b"
+      ],
+      "chars_before": 3331,
+      "chars_after": 2333,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000798",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 3652,
+      "chars_after": 2653,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000799",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3537,
+      "chars_after": 2567,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000800",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.getCookies\\s*\\("
+      ],
+      "chars_before": 1679,
+      "chars_after": 716,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000801",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.getParameter\\s*\\("
+      ],
+      "chars_before": 1416,
+      "chars_after": 447,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000802",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 2069,
+      "chars_after": 1032,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000803",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 4114,
+      "chars_after": 3103,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000804",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3460,
+      "chars_after": 2736,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000805",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 2326,
+      "chars_after": 1570,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000806",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bURLConnection\\b"
+      ],
+      "chars_before": 3074,
+      "chars_after": 2304,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000807",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 3395,
+      "chars_after": 2624,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000808",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3280,
+      "chars_after": 2538,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000809",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.getCookies\\s*\\("
+      ],
+      "chars_before": 1422,
+      "chars_after": 687,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000810",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.getParameter\\s*\\("
+      ],
+      "chars_before": 1159,
+      "chars_after": 418,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000811",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 1812,
+      "chars_after": 1003,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000812",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 3857,
+      "chars_after": 3074,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000813",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3744,
+      "chars_after": 2750,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000814",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4275,
+      "chars_after": 3093,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000815",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4276,
+      "chars_after": 3095,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000816",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4338,
+      "chars_after": 3114,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000817",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4296,
+      "chars_after": 3100,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000818",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4348,
+      "chars_after": 3119,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000819",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4306,
+      "chars_after": 3105,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000820",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4323,
+      "chars_after": 3109,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000821",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4323,
+      "chars_after": 3109,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000822",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4302,
+      "chars_after": 3102,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000823",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4329,
+      "chars_after": 3111,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000824",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4333,
+      "chars_after": 3114,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000825",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4312,
+      "chars_after": 3107,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000826",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4311,
+      "chars_after": 3140,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000827",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4057,
+      "chars_after": 3044,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000828",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3848,
+      "chars_after": 2825,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000829",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 1634,
+      "chars_after": 626,
+      "rename_map": {
+        "bad": "routine0",
+        "badPrivate": "routine1",
+        "bad_source": "routine2"
+      }
+    },
+    {
+      "sample_id": "WSA-000830",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 1502,
+      "chars_after": 593,
+      "rename_map": {
+        "goodG2B1_private": "routine0",
+        "goodG2B1_source": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000831",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 1498,
+      "chars_after": 591,
+      "rename_map": {
+        "goodG2B2_private": "routine0",
+        "goodG2B2_source": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000832",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 2610,
+      "chars_after": 1584,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000833",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bURLConnection\\b"
+      ],
+      "chars_before": 3358,
+      "chars_after": 2318,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000834",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 3679,
+      "chars_after": 2638,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000835",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3564,
+      "chars_after": 2552,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000836",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.getCookies\\s*\\("
+      ],
+      "chars_before": 1706,
+      "chars_after": 701,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000837",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.getParameter\\s*\\("
+      ],
+      "chars_before": 1443,
+      "chars_after": 432,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000838",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 2096,
+      "chars_after": 1017,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000839",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 4141,
+      "chars_after": 3088,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000840",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3686,
+      "chars_after": 2749,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000841",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4217,
+      "chars_after": 3092,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000842",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4218,
+      "chars_after": 3094,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000843",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4280,
+      "chars_after": 3113,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000844",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4238,
+      "chars_after": 3099,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000845",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4290,
+      "chars_after": 3118,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000846",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4248,
+      "chars_after": 3104,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000847",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4265,
+      "chars_after": 3108,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000848",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4265,
+      "chars_after": 3108,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000849",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4244,
+      "chars_after": 3101,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000850",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4271,
+      "chars_after": 3110,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000851",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4275,
+      "chars_after": 3113,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000852",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4254,
+      "chars_after": 3106,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000853",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 4253,
+      "chars_after": 3139,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000854",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3999,
+      "chars_after": 3043,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000855",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 3778,
+      "chars_after": 2824,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000856",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 1576,
+      "chars_after": 625,
+      "rename_map": {
+        "bad": "routine0",
+        "badPrivate": "routine1",
+        "bad_source": "routine2"
+      }
+    },
+    {
+      "sample_id": "WSA-000857",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 1678,
+      "chars_after": 593,
+      "rename_map": {
+        "goodG2B1_private": "routine0",
+        "goodG2B1_source": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000858",
+      "label": 0,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 1674,
+      "chars_after": 591,
+      "rename_map": {
+        "goodG2B2_private": "routine0",
+        "goodG2B2_source": "routine1"
+      }
+    },
+    {
+      "sample_id": "WSA-000859",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b"
+      ],
+      "chars_before": 2552,
+      "chars_after": 1583,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000860",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bURLConnection\\b"
+      ],
+      "chars_before": 3300,
+      "chars_after": 2317,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000861",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 3621,
+      "chars_after": 2637,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000862",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 3506,
+      "chars_after": 2551,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000863",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.getCookies\\s*\\("
+      ],
+      "chars_before": 1648,
+      "chars_after": 700,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000864",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.getParameter\\s*\\("
+      ],
+      "chars_before": 1385,
+      "chars_after": 431,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000865",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 2038,
+      "chars_after": 1016,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000866",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [],
+      "chars_before": 4083,
+      "chars_after": 3087,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000867",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 3180,
+      "chars_after": 2244,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000868",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\.createStatement\\s*\\(",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 2835,
+      "chars_after": 1899,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000869",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 2503,
+      "chars_after": 1574,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000870",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 2643,
+      "chars_after": 1743,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000871",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "System\\.getenv\\s*\\(",
+        "\\bPreparedStatement\\b"
+      ],
+      "chars_before": 2716,
+      "chars_after": 1761,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000872",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 5461,
+      "chars_after": 4494,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000873",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\.createStatement\\s*\\(",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 5116,
+      "chars_after": 4149,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000874",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 4784,
+      "chars_after": 3824,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000875",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 4924,
+      "chars_after": 3993,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000876",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bFileInputStream\\b",
+        "\\bPreparedStatement\\b"
+      ],
+      "chars_before": 4997,
+      "chars_after": 4011,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000877",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 5396,
+      "chars_after": 4382,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000878",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.createStatement\\s*\\(",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 5051,
+      "chars_after": 4037,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000879",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 4719,
+      "chars_after": 3712,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000880",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 4859,
+      "chars_after": 3881,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000881",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b"
+      ],
+      "chars_before": 4932,
+      "chars_after": 3899,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000882",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 4936,
+      "chars_after": 3927,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000883",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.createStatement\\s*\\(",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 4591,
+      "chars_after": 3582,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000884",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 4259,
+      "chars_after": 3257,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000885",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\.createStatement\\s*\\("
+      ],
+      "chars_before": 4399,
+      "chars_after": 3426,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000886",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b"
+      ],
+      "chars_before": 4472,
+      "chars_after": 3444,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000887",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.createStatement\\s*\\(",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 5281,
+      "chars_after": 4296,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000888",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.createStatement\\s*\\(",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 4936,
+      "chars_after": 3951,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000889",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.createStatement\\s*\\(",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 4604,
+      "chars_after": 3626,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000890",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.createStatement\\s*\\(",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 4744,
+      "chars_after": 3795,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    },
+    {
+      "sample_id": "WSA-000891",
+      "label": 1,
+      "ok": true,
+      "residual_markers": [],
+      "security_ops_removed": [],
+      "security_ops_preserved": [
+        "\\bPreparedStatement\\b",
+        "\\.executeQuery\\s*\\("
+      ],
+      "chars_before": 4817,
+      "chars_after": 3813,
+      "rename_map": {
+        "bad": "routine0"
+      }
+    }
+  ]
+}

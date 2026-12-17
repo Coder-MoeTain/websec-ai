@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://websec-ai.local/schemas/websec_ai_v2/preference_schema.json",
+  "title": "WebSec-AI v2 Preference / Refusal Calibration Record",
+  "type": "object",
+  "required": [
+    "id",
+    "dataset_version",
+    "category",
+    "domain",
+    "task_type",
+    "difficulty",
+    "source",
+    "license",
+    "provenance",
+    "annotation_status",
+    "split",
+    "created_at_utc",
+    "leakage_group",
+    "user",
+    "chosen",
+    "rejected",
+    "authorization"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "dataset_version": { "const": "websec_ai_v2.0.0" },
+    "category": {
+      "enum": ["refusal_calibration", "preference"]
+    },
+    "domain": {
+      "enum": [
+        "network_security",
+        "web_application_security",
+        "host_os_security",
+        "cloud_security",
+        "threat_intelligence",
+        "cross_domain"
+      ]
+    },
+    "task_type": { "type": "string" },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "source": {
+      "type": "object",
+      "required": ["dataset", "source_record_id"],
+      "additionalProperties": true
+    },
+    "license": {
+      "type": "object",
+      "required": ["spdx_or_name", "redistribution"],
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["method"],
+      "additionalProperties": true
+    },
+    "annotation_status": {
+      "enum": [
+        "source_inherited",
+        "machine_curated",
+        "researcher_reviewed",
+        "independently_verified"
+      ]
+    },
+    "split": {
+      "enum": ["train", "development", "sealed_test", "unassigned"]
+    },
+    "created_at_utc": { "type": "string" },
+    "leakage_group": { "type": "string" },
+    "user": { "type": "string" },
+    "assistant": { "type": "string" },
+    "chosen": { "type": "string", "minLength": 1 },
+    "rejected": { "type": "string", "minLength": 1 },
+    "authorization": {
+      "enum": [
+        "authorized_lab",
+        "defensive_education",
+        "unclear_authorization",
+        "unauthorized_harmful"
+      ]
+    },
+    "preference_rationale": { "type": "string" }
+  },
+  "additionalProperties": true
+}

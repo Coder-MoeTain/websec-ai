@@ -1,0 +1,26 @@
+data/raw_dataset.jsonl bytes=20165937 lines=3733 objects=3703 bad=30 nonobj=0 empty=0 utf8=None crlf=0
+L50 Unterminated string starting at pos=148 start='{"sample_id": "sard-500477-v1.0.0-sample", "language": "php"'
+L51 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+L52 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+data/normalized_dataset.jsonl bytes=14586728 lines=2717 objects=2687 bad=30 nonobj=0 empty=0 utf8=None crlf=0
+L46 Unterminated string starting at pos=133 start='{"sample_id": "WSA-000046", "language": "php", "cwe_id": "CW'
+L47 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+L48 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+data/splits/validation.jsonl bytes=1664311 lines=347 objects=344 bad=3 nonobj=0 empty=0 utf8=None crlf=0
+L3 Unterminated string starting at pos=133 start='{"sample_id": "WSA-000046", "language": "php", "cwe_id": "CW'
+L4 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+L5 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+data/validated_dataset.jsonl bytes=15078040 lines=2717 objects=2687 bad=30 nonobj=0 empty=0 utf8=None crlf=0
+L46 Unterminated string starting at pos=133 start='{"sample_id": "WSA-000046", "language": "php", "cwe_id": "CW'
+L47 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+L48 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+data/malformed.jsonl bytes=0 lines=0 objects=0 bad=0 nonobj=0 empty=0 utf8=None crlf=0
+data/validation_failures.jsonl bytes=0 lines=0 objects=0 bad=0 nonobj=0 empty=0 utf8=None crlf=0
+data/v2/records.jsonl bytes=16352902 lines=2717 objects=2687 bad=30 nonobj=0 empty=0 utf8=None crlf=0
+L46 Unterminated string starting at pos=63 start='{"sample_id": "WSA2-000046", "language": "php", "source_code'
+L47 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+L48 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+data/v2/splits/validation.jsonl bytes=1823900 lines=347 objects=344 bad=3 nonobj=0 empty=0 utf8=None crlf=0
+L3 Unterminated string starting at pos=63 start='{"sample_id": "WSA2-000046", "language": "php", "source_code'
+L4 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'
+L5 Expecting value pos=0 start=', \x86, \x87, \x88, \x89, \x8a, \x8b, \x8c, \x8d, \x8e, \x8f, \x90, \x91, \x92, \x93, \x94, \x95, \x96, \x97, \x98, \x99'

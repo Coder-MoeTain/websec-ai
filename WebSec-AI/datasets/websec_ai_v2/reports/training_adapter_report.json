@@ -1,0 +1,27 @@
+{
+  "generated_at_utc": "2026-12-16T16:47:29.123006+00:00",
+  "format": "example_id+messages+metadata",
+  "chat_template": "compatible with research/scripts/train_qwen35_sft.py apply_chat_template",
+  "enable_thinking": false,
+  "results": [
+    {
+      "split": "train",
+      "n_in": 1045,
+      "n_out": 1045,
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\splits\\sft_messages\\train.sft.jsonl"
+    },
+    {
+      "split": "development",
+      "n_in": 171,
+      "n_out": 171,
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\splits\\sft_messages\\development.sft.jsonl"
+    },
+    {
+      "split": "sealed_test",
+      "n_in": 168,
+      "n_out": 168,
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\splits\\sft_messages\\sealed_test.sft.jsonl"
+    }
+  ],
+  "ok": true
+}

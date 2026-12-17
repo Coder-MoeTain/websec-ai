@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-11-30T09:29:29.258575+00:00",
+  "gates": {
+    "A_application_security": {
+      "status": "PASS",
+      "evidence": [
+        "API_SECURITY_AUDIT.md",
+        "tests/test_api_security.py"
+      ]
+    },
+    "B_reliability": {
+      "status": "PASS",
+      "evidence": [
+        "/health/*",
+        "progress atomic writes"
+      ]
+    },
+    "C_model_integrity": {
+      "status": "PARTIAL",
+      "evidence": [
+        "checkpoint_verify enhancements",
+        "safetensors export"
+      ],
+      "notes": "Legacy pickle still used at runtime"
+    },
+    "D_dataset_integrity": {
+      "status": "PASS",
+      "evidence": [
+        "DATASET_RELEASE_REPORT.md"
+      ]
+    },
+    "E_research_validity": {
+      "status": "PARTIAL",
+      "evidence": [
+        "JULIET_INTEGRITY_REPORT.md"
+      ],
+      "notes": "Windows Juliet pass skipped in production gate"
+    },
+    "F_deployment": {
+      "status": "PARTIAL",
+      "evidence": [
+        "Dockerfile",
+        "docker-compose.yml"
+      ],
+      "notes": "Images not built/pushed in this loop"
+    }
+  },
+  "production_ready": false
+}

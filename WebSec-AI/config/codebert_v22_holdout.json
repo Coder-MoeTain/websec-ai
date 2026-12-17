@@ -1,0 +1,12 @@
+{
+  "id": "codebert-v2.2-frozen-independent-v1",
+  "purpose": "Evaluate one frozen binary CodeBERT policy on previously unseen, custody-reviewed projects.",
+  "min_project_families": 30,
+  "min_families_per_class": 10,
+  "min_language_per_class": 10,
+  "min_cwe_positives": 10,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 42,
+  "label_policy": "Independent metrics include only human-reviewed verified labels; synthetic and uncertain rows are quarantined. Their presence signals a deviation from the verified-only intake.",
+  "release_policy": "These support rules are not power calculations or product performance thresholds. No automatic production approval."
+}

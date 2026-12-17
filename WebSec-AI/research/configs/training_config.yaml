@@ -1,0 +1,51 @@
+# Default training pointer — does not download or launch training.
+version: "1.2.0"
+objective: supervised_finetuning
+active_experiment: research/configs/experiments/qwen35_9b_combined_sft_h200.yaml
+baseline_experiment: research/configs/experiments/qwen35_9b_instruct_baseline.yaml
+knowledge_experiment: research/configs/experiments/qwen35_9b_knowledge_sft_h200.yaml
+expansion_experiment: research/configs/experiments/qwen35_9b_expansion_sft_h200.yaml
+h200_experiment: research/configs/experiments/qwen35_9b_combined_sft_h200.yaml
+pilot_5080_experiment: research/configs/experiments/qwen35_9b_combined_sft_pilot_5080.yaml
+experiment_manifest: research/configs/experiment_manifest.json
+tool_use_experiment: research/configs/experiments/qwen35_9b_tool_use_sft_future.yaml
+accelerate_config: research/configs/accelerate_h200_x2.yaml
+model_family: Qwen3.5
+primary_sft_checkpoint: Qwen/Qwen3.5-9B-Base
+baseline_instruction_checkpoint: Qwen/Qwen3.5-9B
+precision: bf16
+seed: 42
+num_train_epochs: 2
+learning_rate: 1.0e-4
+warmup_ratio: 0.03
+weight_decay: 0.0
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2
+max_seq_length: 4096
+logging_steps: 10
+eval_steps: 100
+save_steps: 100
+method: lora
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj", "out_proj"]
+dataset:
+  train: datasets/training/train.jsonl
+  validation: datasets/validation/validation.jsonl
+  test: datasets/testing/test.jsonl
+chat_template_kwargs:
+  enable_thinking: false
+hardware:
+  gpu: NVIDIA_H200_NVL_141GB
+  num_gpus: 2
+  launch: torchrun
+  nproc_per_node: 2
+policy:
+  download_weights: false
+  start_training: false
+notes:
+  - Active path is 2× H200 NVL LoRA bf16 (DDP); 5080 QLoRA pilot kept under pilot_5080_experiment
+  - Launch with research/scripts/launch_h200_sft.ps1 or torchrun --nproc_per_node=2
+  - Pass compatibility gates before any download

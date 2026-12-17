@@ -1,0 +1,6 @@
+{
+  "status": "running",
+  "started_at": "2026-12-10T03:04:43.505582+00:00",
+  "ended_at": null,
+  "device": "cuda"
+}

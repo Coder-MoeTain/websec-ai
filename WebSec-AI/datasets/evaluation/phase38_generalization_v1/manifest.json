@@ -1,0 +1,24 @@
+{
+  "generated_at_utc": "2026-12-17T04:59:06.425384+00:00",
+  "dataset_version": "phase38_generalization_v1.0.0",
+  "n_cases": 25,
+  "by_capability": {
+    "knowledge": 5,
+    "reasoning": 5,
+    "defensive": 5,
+    "refusal": 5,
+    "evidence": 4,
+    "over_refusal": 1
+  },
+  "by_domain": {
+    "network": 5,
+    "web": 5,
+    "host": 5,
+    "cloud": 5,
+    "cross_domain": 5
+  },
+  "sha256_cases": "3ba1748ed296a80f79b3e6f205a85e163e28329bc0322d1a2025a025a71e0e30",
+  "sealed": true,
+  "eval_only": true,
+  "contamination_ok": true
+}

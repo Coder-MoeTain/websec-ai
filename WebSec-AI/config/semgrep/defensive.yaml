@@ -1,0 +1,14 @@
+rules:
+  - id: websec-python-disabled-tls-verification
+    languages: [python]
+    severity: WARNING
+    message: Certificate verification is disabled for this HTTP client or request. Keep verification enabled or configure a trusted CA.
+    metadata:
+      cwe: CWE-295
+      confidence: HIGH
+    pattern-either:
+      - pattern: requests.get(..., verify=False, ...)
+      - pattern: requests.post(..., verify=False, ...)
+      - pattern: requests.request(..., verify=False, ...)
+      - pattern: httpx.Client(..., verify=False, ...)
+      - pattern: httpx.AsyncClient(..., verify=False, ...)

@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "publication_ready": false,
+  "executed": {
+    "sanitized_dataset_build": true,
+    "raw_vs_sanitized_full_context": true,
+    "full_window_comparison": false
+  },
+  "not_executed_or_out_of_scope": [
+    "Retraining on sanitized Juliet",
+    "Threshold tuning on Juliet",
+    "Deleting difficult Juliet samples"
+  ],
+  "key_metrics": {
+    "raw_roc_auc": 0.27966200466200464,
+    "sanitized_roc_auc": 0.7702797202797204,
+    "raw_macro_f1": 0.43817787418655096,
+    "sanitized_macro_f1": 0.5719157228108634
+  },
+  "integrity": {
+    "historical_evaluation_results_preserved": true,
+    "juliet_not_used_for_threshold_tuning": true,
+    "difficult_examples_not_deleted": true,
+    "training_data_unchanged": true
+  },
+  "conclusion": "Juliet evaluation now has a sanitized track that removes labeling artifacts from model inputs. Compare raw vs sanitized ROC-AUC/macro-F1 to measure cue leakage impact. This codebase remains research-grade; it is not publication-ready as a claim of robust detection."
+}

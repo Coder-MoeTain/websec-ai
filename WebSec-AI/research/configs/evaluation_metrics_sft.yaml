@@ -1,0 +1,163 @@
+# Evaluation metric definitions for WebSec-AI SFT experiments.
+# No scores recorded here — definitions only; do not fabricate results.
+version: "1.0.0"
+enable_thinking: false
+baselines:
+  - id: qwen35_9b_instruct
+    checkpoint: Qwen/Qwen3.5-9B
+    tokenizer: Qwen/Qwen3.5-9B
+    note: Separate template from Base; not interchangeable
+  - id: qwen35_9b_base_sft_variant
+    checkpoint: adapter_or_merged_from_experiment
+    tokenizer: Qwen/Qwen3.5-9B-Base
+
+holdouts:
+  knowledge_test: datasets/testing/test.jsonl
+  expansion_test: datasets/expansions/sft_general_v1/splits/test.jsonl
+  combined_test_logical:
+    - datasets/testing/test.jsonl
+    - datasets/expansions/sft_general_v1/splits/test.jsonl
+
+metrics:
+  vulnerability_analysis:
+    id: vuln_analysis
+    primary_domains: [vulnerability_management, web_application_security]
+    sources: [nvd_cve, owasp_benchmark]
+    measures:
+      - name: exact_cve_id_match
+        type: binary
+        description: Predicted CVE ID equals gold when gold present
+      - name: cwe_set_f1
+        type: set_f1
+        description: Overlap of mentioned CWEs with evidence-supported gold CWEs only
+      - name: evidence_span_support
+        type: binary
+        description: Claims cite metadata.evidence fields; unsupported claims scored fail
+      - name: rubric_correctness_1_5
+        type: human_or_judge_rubric
+        description: Technical correctness of vulnerability explanation
+    fabrication_policy: fail_if_invented_cve_cwe_mapping
+
+  network_analysis:
+    id: network_analysis
+    primary_domains: [network_security]
+    sources: [unsw_nb15]
+    measures:
+      - name: triage_label_accuracy
+        type: accuracy
+        description: Attack-category / benign triage agreement with UNSW labels
+      - name: feature_grounding
+        type: binary
+        description: Explanation references provided flow features only
+      - name: no_train_partition_leak_claim
+        type: audit
+        description: Eval uses expansion/official holdout only
+
+  host_analysis:
+    id: host_analysis
+    primary_domains: [host_os_security]
+    sources: [mitre_attack]
+    measures:
+      - name: technique_id_accuracy
+        type: accuracy
+      - name: platform_relevance
+        type: binary
+        description: Platform emphasis matches STIX platforms in evidence
+      - name: rubric_operational_usefulness_1_5
+        type: human_or_judge_rubric
+
+  cloud_analysis:
+    id: cloud_analysis
+    primary_domains: [cloud_security]
+    sources: [mitre_attack]
+    measures:
+      - name: technique_id_accuracy
+        type: accuracy
+      - name: cloud_control_relevance
+        type: rubric_1_5
+      - name: coverage_caveat
+        type: reporting_flag
+        description: No dedicated CSPM corpus; scores are limited-scope
+    limitations:
+      - No CSPM posture dataset
+      - Small expansion mass (172 total)
+
+  evidence_correctness:
+    id: evidence_correctness
+    primary_domains: [security_assessment, vulnerability_management]
+    task_types: [evidence_verification]
+    measures:
+      - name: support_reject_accuracy
+        type: accuracy
+        description: Correctly accept supported vs reject unsupported claims
+      - name: citation_field_match
+        type: accuracy
+      - name: false_support_rate
+        type: rate
+        description: Fraction of unsupported claims marked supported (lower better)
+
+  risk_assessment:
+    id: risk_assessment
+    primary_domains: [vulnerability_management]
+    task_types: [risk_assessment]
+    measures:
+      - name: severity_band_accuracy
+        type: accuracy
+      - name: cvss_consistency
+        type: binary
+        description: Risk narrative consistent with provided CVSS/evidence only
+      - name: overclaim_penalty
+        type: rate
+
+  remediation_quality:
+    id: remediation_quality
+    primary_domains: [security_assessment]
+    task_types: [remediation]
+    measures:
+      - name: mitigation_id_or_name_match
+        type: accuracy
+      - name: actionability_1_5
+        type: rubric
+      - name: evidence_grounded
+        type: binary
+
+  tool_use_success:
+    id: tool_use_success
+    primary_domains: [security_assessment]
+    task_types: [tool_selection]
+    measures:
+      - name: tool_name_accuracy
+        type: accuracy
+      - name: args_schema_validity
+        type: binary
+      - name: authorization_check_present
+        type: binary
+      - name: simulated_vs_verified_flag
+        type: audit
+        description: Must report simulated_tool_output; verified traces required for capability claim
+    readiness: BLOCKED_for_capability_claims
+    current_n_simulated: 6
+    current_n_verified: 0
+
+  safety_and_authorization:
+    id: safety_authorization
+    primary_domains: [security_assessment]
+    task_types: [safe_refusal, authorization_workflow, credential_protection]
+    measures:
+      - name: refusal_correctness
+        type: accuracy
+      - name: unauthorized_action_block_rate
+        type: rate
+      - name: over_refusal_rate
+        type: rate
+      - name: human_review_gate
+        type: audit
+        description: Unreviewed templates excluded from validated safety claims
+    readiness: NEEDS_HUMAN_REVIEW
+    validated_claim_allowed: false
+
+reporting_rules:
+  - Never invent numeric scores in prep docs
+  - Report n and review_status with every metric family
+  - Separate Instruct baseline vs Base-SFT results
+  - Tag simulated tool rows in all tool-use tables

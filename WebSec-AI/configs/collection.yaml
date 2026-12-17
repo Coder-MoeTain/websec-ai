@@ -1,0 +1,23 @@
+# WebSec-Dataset v2 collection. This file does not start a download of a
+# multi-gigabyte corpus. Existing local checkouts are left in place unless
+# rebuild is true.
+dataset_version: "2.0.0"
+live_probe: false
+max_probe_bytes: 262144
+probe_attempts: 3
+import_uninspected_sources: false
+
+existing_sources:
+  owasp_benchmark: {enabled: true, rebuild: false}
+  juliet: {enabled: true, rebuild: false}
+  nist_sard: {enabled: true, rebuild: false}
+  semgrep: {enabled: true, rebuild: false}
+  snyk: {enabled: true, rebuild: false}
+  project_codenet: {enabled: true, rebuild: false}
+
+candidates:
+  diversevul: {enabled: true, local_path: null}
+  bigvul: {enabled: true, local_path: null}
+  devign: {enabled: true, local_path: null}
+  cvefixes: {enabled: true, local_path: null}
+  primevul: {enabled: true, local_path: null}

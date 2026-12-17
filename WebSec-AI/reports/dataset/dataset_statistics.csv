@@ -1,0 +1,16 @@
+dimension,key,count
+records,all,2808
+cwe,CWE-22,357
+cwe,CWE-287,33
+cwe,CWE-327,341
+cwe,CWE-502,40
+cwe,CWE-78,359
+cwe,CWE-79,635
+cwe,CWE-798,176
+cwe,CWE-862,64
+cwe,CWE-89,766
+cwe,CWE-918,37
+language,java,2333
+language,javascript,102
+language,php,247
+language,python,126

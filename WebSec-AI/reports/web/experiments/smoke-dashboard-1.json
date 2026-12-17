@@ -1,0 +1,287 @@
+{
+  "job_id": "smoke-dashboard-1",
+  "archived_at": "2026-11-27T10:02:21.237760+00:00",
+  "progress": {
+    "job_id": "smoke-dashboard-1",
+    "status": "completed",
+    "phase": "completed",
+    "mode": "smoke",
+    "device": "cpu",
+    "epoch": 1,
+    "total_epochs": 3,
+    "batch": 248,
+    "total_batches": 248,
+    "optimizer_step": 2,
+    "total_optimizer_steps": 2,
+    "overall_progress": 100.0,
+    "epoch_progress": 100.0,
+    "train_loss": 0.7553687393665314,
+    "validation_loss": 0.8093884283942836,
+    "validation_accuracy": 0.4853273137697517,
+    "validation_precision": 0.4853273137697517,
+    "validation_recall": 1.0,
+    "validation_f1": 0.6534954407294833,
+    "validation_macro_f1": 0.32674772036474165,
+    "learning_rate": 9.090909090909091e-07,
+    "best_validation_macro_f1": 0.32674772036474165,
+    "elapsed_seconds": 40.33,
+    "estimated_remaining_seconds": 0.0,
+    "train_samples": 1978,
+    "validation_samples": 443,
+    "batch_size": 8,
+    "max_sequence_length": 256,
+    "freeze_encoder": true,
+    "updated_at": "2026-11-27T10:02:21.209448+00:00",
+    "message": "Training completed"
+  },
+  "history": [
+    {
+      "kind": "step",
+      "job_id": "smoke-dashboard-1",
+      "epoch": 1,
+      "batch": 1,
+      "optimizer_step": 1,
+      "train_loss": 0.7069129943847656,
+      "learning_rate": 4.5454545454545457e-07,
+      "overall_progress": 50.0,
+      "recorded_at": "2026-11-27T10:01:37.502210+00:00"
+    },
+    {
+      "kind": "step",
+      "job_id": "smoke-dashboard-1",
+      "epoch": 1,
+      "batch": 2,
+      "optimizer_step": 2,
+      "train_loss": 0.7553687393665314,
+      "learning_rate": 9.090909090909091e-07,
+      "overall_progress": 100.0,
+      "recorded_at": "2026-11-27T10:01:38.367417+00:00"
+    },
+    {
+      "kind": "epoch",
+      "job_id": "smoke-dashboard-1",
+      "epoch": 1,
+      "train_loss": 0.7553687393665314,
+      "validation": {
+        "samples": 443,
+        "accuracy": 0.4853273137697517,
+        "balanced_accuracy": 0.5,
+        "precision": 0.4853273137697517,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6534954407294833,
+        "macro_f1": 0.32674772036474165,
+        "weighted_f1": 0.31715918681002014,
+        "mcc": 0.0,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              0,
+              228
+            ],
+            [
+              0,
+              215
+            ]
+          ]
+        },
+        "true_negative": 0,
+        "false_positive": 228,
+        "false_negative": 0,
+        "true_positive": 215,
+        "loss": 0.8093884283942836
+      },
+      "optimizer_steps": 2,
+      "learning_rate": 9.090909090909091e-07,
+      "recorded_at": "2026-11-27T10:02:16.286588+00:00"
+    }
+  ],
+  "events": [
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "job_created",
+      "timestamp": "2026-11-27T10:01:01.505876+00:00",
+      "mode": "smoke"
+    },
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "dataset_prepare_started",
+      "timestamp": "2026-11-27T10:01:03.403419+00:00"
+    },
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "dataset_prepared",
+      "timestamp": "2026-11-27T10:01:24.419094+00:00",
+      "train_samples": 1978,
+      "validation_samples": 443
+    },
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "model_loaded",
+      "timestamp": "2026-11-27T10:01:27.289218+00:00",
+      "device": "cpu"
+    },
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "epoch_started",
+      "timestamp": "2026-11-27T10:01:36.493107+00:00",
+      "epoch": 1
+    },
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "epoch_completed",
+      "timestamp": "2026-11-27T10:02:16.293116+00:00",
+      "epoch": 1,
+      "validation_macro_f1": 0.32674772036474165
+    },
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "validation_completed",
+      "timestamp": "2026-11-27T10:02:16.298123+00:00",
+      "epoch": 1,
+      "metrics": {
+        "samples": 443,
+        "accuracy": 0.4853273137697517,
+        "balanced_accuracy": 0.5,
+        "precision": 0.4853273137697517,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.6534954407294833,
+        "macro_f1": 0.32674772036474165,
+        "weighted_f1": 0.31715918681002014,
+        "mcc": 0.0,
+        "false_positive_rate": 1.0,
+        "false_negative_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              0,
+              228
+            ],
+            [
+              0,
+              215
+            ]
+          ]
+        },
+        "true_negative": 0,
+        "false_positive": 228,
+        "false_negative": 0,
+        "true_positive": 215,
+        "loss": 0.8093884283942836
+      }
+    },
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "best_checkpoint_saved",
+      "timestamp": "2026-11-27T10:02:16.791306+00:00",
+      "epoch": 1,
+      "path": "E:\\Projects\\WebSec-AI\\models\\finetuned\\codebert-vuln\\classification_head\\head.pt",
+      "macro_f1": 0.32674772036474165
+    },
+    {
+      "job_id": "smoke-dashboard-1",
+      "event": "training_completed",
+      "timestamp": "2026-11-27T10:02:21.231757+00:00",
+      "best_validation_macro_f1": 0.32674772036474165
+    }
+  ],
+  "summary": {
+    "job_id": "smoke-dashboard-1",
+    "status": "completed",
+    "device": {
+      "device": "cpu",
+      "requested": "cpu",
+      "reason": "CPU was requested.",
+      "cuda_available": false,
+      "mps_available": false
+    },
+    "pooling": "pooler_output",
+    "freeze_encoder": true,
+    "mode": "smoke",
+    "best_checkpoint": "E:\\Projects\\WebSec-AI\\models\\finetuned\\codebert-vuln\\classification_head\\head.pt",
+    "last_checkpoint": "E:\\Projects\\WebSec-AI\\models\\finetuned\\codebert-vuln\\classification_head\\last.pt",
+    "best_epoch": 1,
+    "best_validation_macro_f1": 0.32674772036474165,
+    "history": [
+      {
+        "kind": "epoch",
+        "job_id": "smoke-dashboard-1",
+        "epoch": 1,
+        "train_loss": 0.7553687393665314,
+        "validation": {
+          "samples": 443,
+          "accuracy": 0.4853273137697517,
+          "balanced_accuracy": 0.5,
+          "precision": 0.4853273137697517,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "f1": 0.6534954407294833,
+          "macro_f1": 0.32674772036474165,
+          "weighted_f1": 0.31715918681002014,
+          "mcc": 0.0,
+          "false_positive_rate": 1.0,
+          "false_negative_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              0,
+              1
+            ],
+            "matrix": [
+              [
+                0,
+                228
+              ],
+              [
+                0,
+                215
+              ]
+            ]
+          },
+          "true_negative": 0,
+          "false_positive": 228,
+          "false_negative": 0,
+          "true_positive": 215,
+          "loss": 0.8093884283942836
+        },
+        "optimizer_steps": 2,
+        "learning_rate": 9.090909090909091e-07
+      }
+    ],
+    "optimizer_steps": 2,
+    "scheduled_steps_per_epoch": 248,
+    "total_optimizer_steps_planned": 2,
+    "early_stopped": false,
+    "truncated_records": 2119,
+    "region_truncated_records": 0,
+    "truncation_summary": {
+      "max_length": 256,
+      "reported_records": 2119,
+      "truncated_before_focus": 2119,
+      "region_truncated_before_focus": 0,
+      "truncated_after_focus": 2116,
+      "region_truncated_after_focus": 0,
+      "focused_records": 2119,
+      "region_exceeds_window": 2116
+    },
+    "train_records": 1978,
+    "validation_records": 443,
+    "duration_seconds": 40.32622199999969,
+    "peak_memory": {
+      "device": "cpu",
+      "peak_rss_bytes": null
+    },
+    "pretrained_checkpoint_unchanged": true,
+    "note": "Validation macro F1 was used for checkpoint selection. The test split was not read."
+  }
+}

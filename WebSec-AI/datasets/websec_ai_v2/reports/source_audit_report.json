@@ -1,0 +1,52 @@
+{
+  "generated_at_utc": "2026-12-16T16:47:28.853982+00:00",
+  "category_counts": {
+    "knowledge": 220,
+    "reasoning": 200,
+    "security_analysis": 200,
+    "tool_use": 200,
+    "evidence": 177,
+    "refusal_calibration": 227,
+    "preference": 160
+  },
+  "source_counts": {
+    "datasets_training": 220,
+    "websec_lab": 520,
+    "sft_general_v1": 377,
+    "sft_claim_evidence_v2": 267
+  },
+  "license_counts": {
+    "Project-MIT-with-source-terms": 864,
+    "MIT": 520
+  },
+  "annotation_status_counts": {
+    "source_inherited": 797,
+    "machine_curated": 520,
+    "researcher_reviewed": 67
+  },
+  "provenance_method_counts": {
+    "collected": 797,
+    "generated": 520,
+    "human_reviewed": 67
+  },
+  "missing_license": 0,
+  "missing_provenance_method": 0,
+  "sealed_blocklist_n": 1415,
+  "sealed_by_source": {
+    "rag_heldout": 49,
+    "knowledge_test": 741,
+    "expansion_test": 414,
+    "claim_v2_test": 150,
+    "capability_baseline": 86,
+    "rag_dev_cases": 9,
+    "agent_e2e": 15
+  },
+  "sealed_hits_in_train_dev_unassigned": [],
+  "n_sealed_hits": 0,
+  "ok": true,
+  "limitations": [
+    "CWE standalone catalog is not available; CWE content is mapping-derived where used.",
+    "Machine-curated lab templates are not expert-validated.",
+    "OWASP Benchmark derivatives remain GPL-2.0-only restricted."
+  ]
+}

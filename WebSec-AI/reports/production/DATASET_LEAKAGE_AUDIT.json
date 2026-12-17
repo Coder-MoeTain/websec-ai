@@ -1,0 +1,52 @@
+{
+  "status": "completed",
+  "protocol": "cross_project",
+  "sample_size": 98,
+  "sample_size_disclosure": "Cross-project evaluation currently uses 98 records. This is a limited project-level holdout and a SUBSET of the in-domain test split (454 in-domain test records). It is NOT an independent external dataset. Keep cross-project and in-domain metrics separate; do not treat them as statistically independent when combining analyses. Results are directional and should not be over-generalized.",
+  "subset_of_in_domain_test": true,
+  "not_an_independent_external_dataset": true,
+  "in_domain_test_size": 454,
+  "repository_project_count": 93,
+  "repository_level_separation": {
+    "method": "project_id / family_id grouping; cross_project_test = independent nist-sard rows in test",
+    "cross_project_count": 93,
+    "train_val_project_count": 459,
+    "overlap_project_ids": [],
+    "overlap_count": 0,
+    "ok": true
+  },
+  "record_id_overlap": {
+    "with_train_validation": 0,
+    "examples": [],
+    "subset_of_in_domain_test": true,
+    "ok": true
+  },
+  "duplicate_code_overlap": {
+    "exact_source_hash_overlap_with_train_validation": 0,
+    "ok": true
+  },
+  "patch_pair_leakage": {
+    "pair_id_overlap_with_train_validation": 0,
+    "examples": [],
+    "ok": true
+  },
+  "class_balance": {
+    "secure_0": 29,
+    "vulnerable_1": 69
+  },
+  "language_distribution": {
+    "java": 21,
+    "php": 77
+  },
+  "provenance": {
+    "sources": {
+      "nist-sard": 98
+    },
+    "expected": "nist-sard independent test cases held out at project level",
+    "note": "Cross-project rows are a subset of in-domain test by design (held-out repositories reserved into the test partition)."
+  },
+  "leakage_findings": [
+    "No repository, record-ID, pair-ID, or exact-code overlap with train+validation."
+  ],
+  "pass": true
+}

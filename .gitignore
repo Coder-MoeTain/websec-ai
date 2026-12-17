@@ -17,3 +17,27 @@ reports/*.md
 .huggingface/
 *.egg-info/
 .DS_Store
+.websec_local_token
+.env
+.env.*
+!.env.example
+WebSec-AI/.git.nested-backup/
+
+*.zip
+!*.zip.sha256
+
+# Oversized local artifacts (GitHub 100MB limit)
+*.zip
+!*.zip.sha256
+*.pkl
+*.npz
+*.h5
+*.pt
+*.bin
+*.safetensors
+datasets/retrieval/**/dense_svd.pkl
+datasets/retrieval/**/tfidf.pkl
+datasets/retrieval/**/dense.npz
+datasets/retrieval/**/unsw_id_index.json
+datasets/retrieval/**/documents.jsonl
+datasets/retrieval/**/id_index.json

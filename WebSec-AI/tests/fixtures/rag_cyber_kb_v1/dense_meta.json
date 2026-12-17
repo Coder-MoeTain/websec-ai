@@ -1,0 +1,7 @@
+{
+  "method": "truncated_svd_tfidf",
+  "n_components": 6,
+  "n_docs": 7,
+  "explained_variance_ratio_sum": 0.9164297554674097,
+  "random_state": 42
+}

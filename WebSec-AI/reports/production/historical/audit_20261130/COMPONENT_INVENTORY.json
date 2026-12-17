@@ -1,0 +1,156 @@
+{
+  "audited_at": "2026-11-30T15:47:00Z",
+  "application": "WebSec-AI",
+  "version_declared": "1.0.0",
+  "persistence": "file-backed",
+  "auth_present": false,
+  "components": [
+    {
+      "id": "web-app",
+      "path": "src/web/app.py",
+      "type": "fastapi_app",
+      "status": "implemented",
+      "notes": "No middleware for auth, CORS, rate limits, or security headers."
+    },
+    {
+      "id": "web-api",
+      "path": "src/web/api.py",
+      "type": "api_router",
+      "endpoints": [
+        "GET /api/status",
+        "GET /api/dataset/summary",
+        "POST /api/train/start",
+        "POST /api/train/stop",
+        "GET /api/train/status",
+        "GET /api/train/progress",
+        "GET /api/train/history",
+        "GET /api/train/events",
+        "GET /api/train/logs",
+        "GET /api/train/checkpoints",
+        "GET /api/experiments",
+        "GET /api/experiments/{job_id}",
+        "POST /api/evaluate/run",
+        "POST /api/evaluate/stop",
+        "GET /api/evaluate/status",
+        "GET /api/evaluate/logs",
+        "GET /api/evaluate/latest",
+        "GET /api/evaluate/history",
+        "GET /api/evaluate/threshold",
+        "GET /api/experiments/export",
+        "GET /api/detect/checkpoint",
+        "POST /api/detect"
+      ],
+      "auth": "none"
+    },
+    {
+      "id": "web-jobs",
+      "path": "src/web/jobs.py",
+      "type": "process_orchestration",
+      "state_files": [
+        "reports/web/train_job.json",
+        "reports/web/eval_job.json",
+        "reports/web/train_progress.json"
+      ]
+    },
+    {
+      "id": "web-services",
+      "path": "src/web/services.py",
+      "type": "read_models",
+      "notes": "Exposes local paths in payloads."
+    },
+    {
+      "id": "web-static",
+      "path": "src/web/static/",
+      "type": "frontend",
+      "files": ["console.js", "console.css"]
+    },
+    {
+      "id": "training-engine",
+      "path": "src/training/train.py",
+      "type": "finetune",
+      "epochs_default": 3,
+      "early_stopping_patience": 2
+    },
+    {
+      "id": "checkpoint-verify",
+      "path": "src/training/checkpoint_verify.py",
+      "type": "integrity",
+      "gaps": ["shallow architecture checks", "weights_only=False load"]
+    },
+    {
+      "id": "checkpoint-export",
+      "path": "src/packaging/checkpoint_export.py",
+      "type": "packaging",
+      "weights_default": false
+    },
+    {
+      "id": "evaluate",
+      "path": "src/training/evaluate.py",
+      "type": "evaluation"
+    },
+    {
+      "id": "threshold-calibration",
+      "path": "src/training/threshold_calibration.py",
+      "type": "calibration",
+      "split": "validation"
+    },
+    {
+      "id": "inference",
+      "path": "src/model/inference.py",
+      "type": "detect",
+      "notes": "Binary classifier only; optional threshold; no CWE/localization fabrication."
+    },
+    {
+      "id": "juliet-sanitize",
+      "path": "src/dataset/juliet_sanitize.py",
+      "type": "benchmark_hygiene"
+    },
+    {
+      "id": "juliet-benchmark",
+      "path": "src/evaluation/juliet_sanitized_benchmark.py",
+      "type": "external_eval"
+    },
+    {
+      "id": "dataset-validate",
+      "path": "src/dataset/validate.py",
+      "type": "dataset"
+    },
+    {
+      "id": "leakage-audit",
+      "path": "src/reporting/cross_project_leakage_audit.py",
+      "type": "research_report"
+    },
+    {
+      "id": "artifacts-checkpoint",
+      "path": "models/finetuned/codebert-vuln/best.pt",
+      "sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+      "present": true
+    },
+    {
+      "id": "artifacts-juliet-raw",
+      "path": "data/splits/external_juliet.jsonl",
+      "sha256": "93a3b885966b6bbca617818614d706929263399fe17b4075eb99c0bcb897d59f",
+      "present": true
+    },
+    {
+      "id": "artifacts-juliet-sanitized",
+      "path": "data/splits/external_juliet_sanitized.jsonl",
+      "sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
+      "present": true
+    },
+    {
+      "id": "artifacts-juliet-comparison-report",
+      "path": "reports/evaluation/juliet_raw_vs_sanitized.json",
+      "recorded_sanitized_sha256": "bfa51618f3b28f9b1820ce5cae3c8095d721c507b2ad384e19a410542cb8d375",
+      "status": "STALE_RELATIVE_TO_CURRENT_SANITIZED_SPLIT"
+    }
+  ],
+  "missing_for_production": [
+    "src/web/auth.py",
+    "health endpoints",
+    "Dockerfile",
+    "docker-compose.yml",
+    "SBOM",
+    "reports/production/* deliverables beyond this audit"
+  ]
+}

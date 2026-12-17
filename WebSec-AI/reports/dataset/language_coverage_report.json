@@ -1,0 +1,47 @@
+{
+  "php": {
+    "records": 247,
+    "supervised": 244,
+    "synthetic": 64,
+    "by_split": {
+      "train": 155,
+      "test": 46,
+      "validation": 43
+    },
+    "independent_non_synthetic": 180
+  },
+  "python": {
+    "records": 126,
+    "supervised": 64,
+    "synthetic": 64,
+    "by_split": {
+      "train": 30,
+      "validation": 20,
+      "test": 14
+    },
+    "independent_non_synthetic": 0
+  },
+  "javascript": {
+    "records": 102,
+    "supervised": 64,
+    "synthetic": 64,
+    "by_split": {
+      "train": 30,
+      "validation": 20,
+      "test": 14
+    },
+    "independent_non_synthetic": 0
+  },
+  "java": {
+    "records": 2333,
+    "supervised": 2085,
+    "synthetic": 56,
+    "by_split": {
+      "test": 275,
+      "train": 1272,
+      "validation": 279,
+      "external_juliet": 259
+    },
+    "independent_non_synthetic": 2029
+  }
+}

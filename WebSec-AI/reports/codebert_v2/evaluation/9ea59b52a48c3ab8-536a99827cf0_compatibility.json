@@ -1,0 +1,201 @@
+{
+  "checkpoint_sha256": "9ea59b52a48c3ab8e7521b9b2333eb6e218254b493b07b2ab5c03bd905bd86eb",
+  "model_id": "codebert-v2-9ea59b52a48c3ab8e7521b9b2333eb6e218254b493b07b2ab5c03bd905bd86eb",
+  "experiment_id": "codebert-v2-20261211-source-512",
+  "arm": "source-512",
+  "tokenizer_files": {
+    "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+    "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+    "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+  },
+  "source_validation_sha256": "d001041cf3e02894be208b04b93d51ce46973f36c6cce76edbb6d21e840be2aa",
+  "architecture": {
+    "repository": "microsoft/codebert-base",
+    "dropout": 0.1,
+    "num_labels": 2,
+    "pooling": "pooler_output",
+    "hidden_size": 768,
+    "freeze_encoder": false
+  },
+  "dataset_version": "1.0.0",
+  "ordered_calibration_ids_sha256": "6ed412a3f1fcc0e20a3e712c7a6156eb605fad8b6c7529eabcaad4c599d4a60f",
+  "training_split_manifest_sha256": "d46935efc2a495ff43544889fe92043f52411869c6f973492a52bfaaa8824ecd",
+  "training_config_sha256": "8d64d0c6c36c0c37c05da099d9fd7a6cd8bb6a35693470f2cd94c47211fb8113",
+  "input_policy": "source_only_head",
+  "max_length": 512,
+  "label_mapping": {
+    "0": "secure",
+    "1": "vulnerable"
+  },
+  "aggregation": "mean_vulnerable_probability_per_record",
+  "window_overlap_tokens": 0,
+  "threshold_rule": "vulnerable iff score >= threshold",
+  "model_version": "2.0-research",
+  "selection_context_policy_comparison": {
+    "head": {
+      "samples": 336,
+      "accuracy": 0.6190476190476191,
+      "balanced_accuracy": 0.622537207654146,
+      "precision": 0.8,
+      "recall": 0.32941176470588235,
+      "specificity": 0.9156626506024096,
+      "f1": 0.4666666666666667,
+      "macro_f1": 0.5851851851851853,
+      "weighted_f1": 0.5837742504409171,
+      "mcc": 0.3017078719086582,
+      "false_positive_rate": 0.08433734939759036,
+      "false_negative_rate": 0.6705882352941176,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            152,
+            14
+          ],
+          [
+            114,
+            56
+          ]
+        ]
+      },
+      "true_negative": 152,
+      "false_positive": 14,
+      "false_negative": 114,
+      "true_positive": 56,
+      "f2": 0.37333333333333335
+    },
+    "sliding_mean": {
+      "samples": 336,
+      "accuracy": 0.6130952380952381,
+      "balanced_accuracy": 0.6172218284904323,
+      "precision": 0.8846153846153846,
+      "recall": 0.27058823529411763,
+      "specificity": 0.963855421686747,
+      "f1": 0.4144144144144144,
+      "macro_f1": 0.5627627627627627,
+      "weighted_f1": 0.560996710996711,
+      "mcc": 0.32408292506740694,
+      "false_positive_rate": 0.03614457831325301,
+      "false_negative_rate": 0.7294117647058823,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            160,
+            6
+          ],
+          [
+            124,
+            46
+          ]
+        ]
+      },
+      "true_negative": 160,
+      "false_positive": 6,
+      "false_negative": 124,
+      "true_positive": 46,
+      "f2": 0.31420765027322406
+    }
+  },
+  "preprocessing_sha256": "13573ae16d38a2db9b0b452ab1e9e8b71489e10d2379dc734c7695b1b1a360aa",
+  "evaluator_sha256": "91bcf26828380fabc1d2b6acd7e96348a30c26dc0f8367174ae65c295e889e59",
+  "created_utc": "2026-12-11T09:31:33.825734+00:00",
+  "selection_rule": "selection macro-F1, then recall, then precision, then arm ID ascending",
+  "selection_ranking": [
+    {
+      "macro_f1": 0.5851851851851853,
+      "recall": 0.32941176470588235,
+      "precision": 0.8,
+      "arm": "source-512"
+    },
+    {
+      "macro_f1": 0.5824011931394482,
+      "recall": 0.29411764705882354,
+      "precision": 0.9090909090909091,
+      "arm": "sampling-256"
+    },
+    {
+      "macro_f1": 0.539860497388891,
+      "recall": 0.7176470588235294,
+      "precision": 0.5446428571428571,
+      "arm": "source-256"
+    },
+    {
+      "macro_f1": 0.507807386629266,
+      "recall": 0.9529411764705882,
+      "precision": 0.5491525423728814,
+      "arm": "focal-256"
+    },
+    {
+      "macro_f1": 0.5034670910537683,
+      "recall": 0.9411764705882353,
+      "precision": 0.5460750853242321,
+      "arm": "unweighted-256"
+    }
+  ],
+  "selection_metrics": {
+    "macro_f1": 0.5851851851851853,
+    "recall": 0.32941176470588235,
+    "precision": 0.8
+  },
+  "independent_test_access": false,
+  "calibration_revision_sha256": "536a99827cf056a6e9575af192adbfc3c291a6bb502f10b3c1e12350c55ff210",
+  "tolerance_abs": 0.0001,
+  "max_abs_delta": 1.1920928955078125e-07,
+  "label_agreement": true,
+  "status": "VERIFIED",
+  "input_tokens": [
+    45,
+    10919
+  ],
+  "scores": {
+    "cuda": [
+      [
+        0.8602483868598938,
+        0.9911813735961914
+      ],
+      [
+        0.8602483868598938,
+        0.991181492805481
+      ],
+      [
+        0.8602483868598938,
+        0.991181492805481
+      ]
+    ],
+    "cpu": [
+      [
+        0.8602483868598938,
+        0.9911816120147705
+      ],
+      [
+        0.8602483868598938,
+        0.9911816120147705
+      ],
+      [
+        0.8602483868598938,
+        0.9911816120147705
+      ]
+    ]
+  },
+  "seconds": {
+    "cuda": 0.08416473000033875,
+    "cpu": 1.1706346469982236
+  },
+  "python": "3.11.13",
+  "torch": "2.7.1+cu128",
+  "transformers": "4.46.3",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5080",
+  "nvidia_driver": "610.88",
+  "native_windows": "NOT_VERIFIED",
+  "gpu_memory_allocated_after_model_release_bytes": 8519680
+}

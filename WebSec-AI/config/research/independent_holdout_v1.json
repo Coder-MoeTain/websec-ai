@@ -1,0 +1,32 @@
+{
+  "protocol_id": "websec-independent-holdout-v1",
+  "question": "Does syntax-only masking reduce the macro-F1 transfer gap from the in-domain benchmark to later, previously unseen project families relative to raw-code TF-IDF?",
+  "primary_contrast": "(independent syntax F1 - independent raw-code F1) - (in-domain syntax F1 - in-domain raw-code F1)",
+  "primary_metric": "binary macro-F1 with fixed label order [0, 1]",
+  "practical_effect_macro_f1": 0.05,
+  "decision_rule": "Paired 95% bootstrap lower endpoint exceeds the practical effect; otherwise report inconclusive or evidence against the hypothesis. Do not select or refit methods on the independent cohort.",
+  "bootstrap": {
+    "unit": "project family",
+    "cohorts": "resample projects independently between cohorts; use common draws for both models within each cohort",
+    "replicates": 10000,
+    "minimum_valid_replicates": 9500,
+    "seed": 42
+  },
+  "reference_uses": ["train", "validation", "prior_evaluation", "development"],
+  "candidate_min_project_families": 30,
+  "minimum_families_per_class_after_unblinding": 10,
+  "time_rule": "Every independent observation must postdate the latest attested training, validation, prior-evaluation, or development observation. No missing or imputed dates.",
+  "overlap_keys": ["record_id", "repository_id", "project_family", "content_sha256", "clone_group"],
+  "candidate_requirements": [
+    "independent custody and previously unseen labels",
+    "permissions and per-record provenance reviewed",
+    "two independent label reviewers and adjudication of disagreements",
+    "no synthetic examples, ambiguous label scope, or unsupported inputs in the scored cohort"
+  ],
+  "comparators": ["train_majority", "source_language_only", "raw_code_tfidf", "syntax_only_tfidf", "matched_CodeBERT_if_available"],
+  "limitations": [
+    "No claim of disjointness from unknown pretrained-model corpora.",
+    "The minimum project counts are reporting gates, not a power calculation.",
+    "This local protocol draft must be deposited and timestamped by the custodian before unblinding."
+  ]
+}

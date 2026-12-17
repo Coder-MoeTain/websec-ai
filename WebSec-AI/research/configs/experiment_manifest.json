@@ -1,0 +1,171 @@
+{
+  "version": "1.0.0",
+  "generated_note": "Reproducibility manifest for Qwen3.5 SFT prep. No weights downloaded. No training started.",
+  "model_family": "Qwen3.5",
+  "primary_sft_checkpoint": "Qwen/Qwen3.5-9B-Base",
+  "baseline_instruction_checkpoint": "Qwen/Qwen3.5-9B",
+  "license_declared": "Apache-2.0 (verify on download)",
+  "chat_template": {
+    "templates_interchangeable": false,
+    "enable_thinking_for_sft": false,
+    "enable_thinking_for_baseline_eval_default": false
+  },
+  "datasets": {
+    "knowledge": {
+      "train": "datasets/training/train.jsonl",
+      "validation": "datasets/validation/validation.jsonl",
+      "test": "datasets/testing/test.jsonl",
+      "counts": {
+        "train": 5924,
+        "validation": 706,
+        "test": 741
+      }
+    },
+    "expansion_sft_general_v1": {
+      "train": "datasets/expansions/sft_general_v1/splits/train.jsonl",
+      "validation": "datasets/expansions/sft_general_v1/splits/validation.jsonl",
+      "test": "datasets/expansions/sft_general_v1/splits/test.jsonl",
+      "counts": {
+        "train": 2595,
+        "validation": 146,
+        "test": 414
+      },
+      "combined_file": "datasets/expansions/sft_general_v1/combined/expansion_all.jsonl"
+    }
+  },
+  "mixtures": {
+    "knowledge_only": {
+      "train_n": 5924,
+      "config_refs": [
+        "research/configs/experiments/qwen35_9b_knowledge_sft_pilot_5080.yaml",
+        "research/configs/experiments/qwen35_9b_knowledge_sft_h200.yaml"
+      ]
+    },
+    "expansion_only": {
+      "train_n": 2595,
+      "config_refs": [
+        "research/configs/experiments/qwen35_9b_expansion_sft_pilot_5080.yaml",
+        "research/configs/experiments/qwen35_9b_expansion_sft_h200.yaml"
+      ]
+    },
+    "combined": {
+      "train_n": 8519,
+      "merge_on_disk": false,
+      "knowledge_share": 0.6954,
+      "expansion_share": 0.3046,
+      "config_refs": [
+        "research/configs/experiments/qwen35_9b_combined_sft_pilot_5080.yaml",
+        "research/configs/experiments/qwen35_9b_combined_sft_h200.yaml"
+      ]
+    },
+    "future_verified_tool_use": {
+      "train_n_verified": 0,
+      "simulated_available": 6,
+      "status": "BLOCKED",
+      "config_refs": [
+        "research/configs/experiments/qwen35_9b_tool_use_sft_future.yaml"
+      ]
+    }
+  },
+  "baseline": {
+    "config": "research/configs/experiments/qwen35_9b_instruct_baseline.yaml"
+  },
+  "legacy_aliases": {
+    "qwen35_9b_base_sft_pilot_5080.yaml": "Prefer qwen35_9b_knowledge_sft_pilot_5080.yaml or combined explicitly",
+    "qwen35_9b_base_sft_h200.yaml": "Prefer knowledge/expansion/combined H200 configs"
+  },
+  "shared_configs": {
+    "model": "research/configs/model_config.yaml",
+    "tokenizer": "research/configs/tokenizer_config.yaml",
+    "training_pointer": "research/configs/training_config.yaml",
+    "evaluation_metrics": "research/configs/evaluation_metrics_sft.yaml",
+    "dataset_mixture": "research/configs/dataset_mixture.yaml"
+  },
+  "audits": {
+    "combined_sft_audit_md": "datasets/reports/COMBINED_SFT_AUDIT.md",
+    "combined_sft_audit_json": "datasets/reports/COMBINED_SFT_AUDIT.json",
+    "mixture_comparison_csv": "datasets/reports/MIXTURE_COMPARISON.csv",
+    "experiment_matrix_md": "datasets/reports/EXPERIMENT_MATRIX.md",
+    "model_compatibility": "datasets/reports/MODEL_COMPATIBILITY_REPORT.md"
+  },
+  "gates_before_download": [
+    "Upgrade transformers/peft/trl for Qwen3.5",
+    "Confirm text-only load path (vision tower risk on 16GB)",
+    "Resolve LoRA target_modules on hybrid architecture",
+    "Re-verify Apache-2.0 LICENSE + dependency licenses"
+  ],
+  "gates_before_training": [
+    "Tokenizer apply_chat_template smoke with enable_thinking=false",
+    "Single-step VRAM measurement on target GPU",
+    "Confirm orig test IDs absent from selected train mixture",
+    "Tag simulated tools; exclude unreviewed safety from validated claims"
+  ],
+  "policy": {
+    "download_weights": false,
+    "start_training": false,
+    "modify_original_datasets": false,
+    "fabricate_metrics": false
+  },
+  "final_decision": {
+    "knowledge_sft_pilot": "READY_WITH_LIMITATIONS",
+    "expansion_sft_pilot": "READY_WITH_LIMITATIONS",
+    "combined_sft_pilot": "READY_WITH_LIMITATIONS",
+    "future_tool_use_sft": "BLOCKED",
+    "instruct_baseline_eval": "READY_WITH_LIMITATIONS",
+    "general_cybersecurity_assessment_agent_claim": "READY",
+    "overall": "READY_FOR_PILOT",
+    "training_started": false
+  },
+  "claim_evidence": {
+    "plan": "research/documentation/GENERAL_AGENT_CLAIM_EVIDENCE_PLAN.md",
+    "workspace": "datasets/expansions/sft_claim_evidence_v2",
+    "gates": "datasets/expansions/sft_claim_evidence_v2/CLAIM_GATES.json",
+    "fill_report": "datasets/reports/CLAIM_EVIDENCE_V2_FILL_REPORT.md",
+    "pilot_config": "research/configs/experiments/qwen35_9b_claim_evidence_v2_pilot_5080.yaml",
+    "attest_script": "research/scripts/attest_safety_v2.py",
+    "counts": {
+      "cloud_cspm": {
+        "train": 400,
+        "validation": 50,
+        "test": 80
+      },
+      "tool_traces_verified": {
+        "train": 200,
+        "validation": 30,
+        "test": 40
+      },
+      "safety_reviewed": {
+        "train": 100,
+        "validation": 20,
+        "test": 30
+      }
+    },
+    "overall_claim_ready": true,
+    "blocker": null
+  },
+  "hardware": {
+    "research": {
+      "gpu": "NVIDIA_H200_NVL_141GB",
+      "num_gpus": 2,
+      "distributed": "ddp",
+      "accelerate_config": "research/configs/accelerate_h200_x2.yaml",
+      "launch_script": "research/scripts/launch_h200_sft.ps1",
+      "active_experiment": "research/configs/experiments/qwen35_9b_combined_sft_h200.yaml"
+    },
+    "pilot": {
+      "gpu": "NVIDIA_RTX_5080_16GB",
+      "method": "qlora"
+    }
+  },
+  "gates_status": {
+    "safety_attested": true,
+    "transformers_qwen35": true,
+    "weights_downloaded": true,
+    "vram_smoke_5080": "PASS",
+    "recommended_max_seq_length_5080": 2048,
+    "recommended_max_seq_length_h200": 4096,
+    "require_gradient_checkpointing": true,
+    "h200_x2_lora_bf16": true
+  },
+  "updated_at_utc": "2026-12-15T02:45:00+00:00"
+}

@@ -1,0 +1,93 @@
+{
+  "dataset": "WebSec-Dataset",
+  "version": "1.0.0",
+  "generated_at": "2026-12-10T10:07:24.355007+00:00",
+  "sources": [
+    {
+      "name": "owasp-benchmark",
+      "status": "ok",
+      "path": "data/external/owasp-benchmark",
+      "license": "GPL-2.0-only",
+      "validated_records": 1724
+    },
+    {
+      "name": "owasp-benchmark-python",
+      "status": "ok",
+      "path": "data/external/owasp-benchmark-python",
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "license": "GPL-3.0",
+      "note": "expectedresults-0.1.csv",
+      "validated_records": 347
+    },
+    {
+      "name": "zenodo-mlvd",
+      "status": "ok",
+      "path": "data/external/zenodo-mlvd",
+      "doi": "10.5281/zenodo.13870382",
+      "license": "MIT",
+      "version": "2.0",
+      "validated_records": 2230
+    },
+    {
+      "name": "cvefixes",
+      "status": "blocked_size",
+      "url": "https://github.com/secureIT-project/CVEfixes",
+      "zenodo_url": "https://zenodo.org/records/13118970",
+      "path": null,
+      "records": 0,
+      "license": "See CVEfixes LICENSE.txt on Zenodo (dataset redistributes third-party project licenses).",
+      "error": "CVEfixes v1.0.8 SQL dump is approximately 12.7 GB compressed. This pipeline does not download multi-gigabyte corpora. Schema and provenance were inspected from the public repository and Zenodo record; no method-level rows were imported.",
+      "inspection": {
+        "languages_of_interest": [
+          "Java",
+          "PHP",
+          "Python",
+          "JavaScript"
+        ],
+        "granularity": [
+          "commit",
+          "file_change",
+          "method_change"
+        ],
+        "tables": [
+          "cve",
+          "fixes",
+          "commits",
+          "file_change",
+          "method_change",
+          "cwe",
+          "cwe_classification",
+          "repository"
+        ],
+        "record_inspection": "not_performed",
+        "imported_records": 0
+      }
+    },
+    {
+      "name": "nist-sard-api",
+      "status": "ok",
+      "path": "data/raw/nist-sard-api/samples.jsonl"
+    },
+    {
+      "name": "nist-sard-juliet",
+      "status": "ok",
+      "path": "data/raw/nist-sard-juliet/samples.jsonl",
+      "validated_records": 259
+    },
+    {
+      "name": "badass",
+      "status": "ok",
+      "path": "data/external/badass",
+      "license": "MIT",
+      "validated_records": 106
+    },
+    {
+      "name": "semgrep-rules",
+      "status": "ok",
+      "path": "data/external/semgrep-rules",
+      "note": "unverified",
+      "validated_records": 300
+    }
+  ],
+  "validated_record_total": 5740
+}

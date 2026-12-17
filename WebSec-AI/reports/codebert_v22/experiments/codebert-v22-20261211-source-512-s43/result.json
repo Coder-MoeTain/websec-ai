@@ -1,0 +1,7 @@
+{
+  "experiment_id": "codebert-v22-20261211-source-512-s43",
+  "status": "completed",
+  "epoch": 3,
+  "validation_macro_f1": 0.6786248131539612,
+  "checkpoint_sha256": "c90fd2d09a7d00907ee052168f06d79eedea8eabe794f6607302fc1a890ad88c"
+}

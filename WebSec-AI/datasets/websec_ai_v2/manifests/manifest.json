@@ -1,0 +1,40 @@
+{
+  "dataset_version": "websec_ai_v2.0.0",
+  "generated_at_utc": "2026-12-16T16:47:28.973468+00:00",
+  "total_records": 1384,
+  "files": {
+    "knowledge": {
+      "sha256": "8f9d289669f9eead40c363d8fb8d104cf510bfba8e5255205509e15be77b9475",
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\knowledge.jsonl"
+    },
+    "reasoning": {
+      "sha256": "c8aae618c2a1b6017c011631e94b1a7225eba5ed1f165db9bd2b38721d3150e6",
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\reasoning.jsonl"
+    },
+    "security_analysis": {
+      "sha256": "e4e79a8666e1a4727474e4a986bd9a8b92a7b0df67d10270d592dfeac184a9b4",
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\security_analysis.jsonl"
+    },
+    "tool_use": {
+      "sha256": "962b00a533787a9dac62e3b5cd0a729396c0a92c6bcb6243cb665d0d82027da8",
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\tool_use.jsonl"
+    },
+    "evidence": {
+      "sha256": "917b6180093a0001982d422cb0f78c10675ebfc4a754f76c61cbab5c91df57fe",
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\evidence_verification.jsonl"
+    },
+    "refusal_calibration": {
+      "sha256": "de518915f63eb609d956a9427b1cc1d8060103ead2a99a5f21c79b2d8a622dc5",
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\refusal_calibration.jsonl"
+    },
+    "preference": {
+      "sha256": "07a2d7a289ec538cb55e466acefb88cc89ee41cac518993d50b606a3a883cc3e",
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\preference_pairs.jsonl"
+    }
+  },
+  "split_file_counts": {
+    "train": 1045,
+    "development": 171,
+    "sealed_test": 168
+  }
+}

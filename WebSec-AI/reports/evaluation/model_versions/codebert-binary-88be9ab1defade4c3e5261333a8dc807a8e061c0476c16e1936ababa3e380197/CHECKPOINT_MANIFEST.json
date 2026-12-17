@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-10T04:31:23.277352+00:00",
+  "checkpoint_path": "models/finetuned/codebert-vuln/best.pt",
+  "checkpoint_present_on_disk": true,
+  "weights_included_in_package": false,
+  "weights_copy_path": null,
+  "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+  "model_version": "codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+  "training_job_id": null,
+  "checkpoint_epoch": 2,
+  "size_bytes": 498659840,
+  "verification": {
+    "ok": true,
+    "status": "ok",
+    "errors": []
+  },
+  "base_model": {
+    "repository": "microsoft/codebert-base",
+    "local_dir": "models/base/codebert-base",
+    "present": true
+  },
+  "tokenizer": {
+    "identifier": "microsoft/codebert-base",
+    "local_dir": "models/base/codebert-base",
+    "verified_input_sha256": {
+      "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+      "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+      "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+    }
+  },
+  "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "training_config_sha256": "9abeb5aa6183c82be3552c7fb738a7320dfa77dec2a298b91b251307ee664bbf",
+  "classification_threshold": {
+    "accepted": true,
+    "threshold": 0.45,
+    "source": "selected_threshold.json",
+    "errors": [],
+    "artifact_present": true,
+    "name": "max_validation_f1",
+    "criterion": "maximize_validation_f1",
+    "checkpoint_sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+    "validation_sha256": "d001041cf3e02894be208b04b93d51ce46973f36c6cce76edbb6d21e840be2aa",
+    "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+    "config_sha256": "9abeb5aa6183c82be3552c7fb738a7320dfa77dec2a298b91b251307ee664bbf",
+    "label_mapping": {
+      "0": "secure",
+      "1": "vulnerable"
+    },
+    "model_version": "codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+    "input_policy": "source_only"
+  },
+  "training_config_snapshot": "training_config_snapshot.json",
+  "claim": "Checkpoint weights are NOT included. Use --include-weights to export them explicitly.",
+  "git_policy": "Do not commit large model weights to Git by default."
+}

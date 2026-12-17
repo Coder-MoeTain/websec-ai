@@ -1,0 +1,90 @@
+# Combined knowledge + expansion SFT — 2x H200 NVL LoRA bf16
+# Does NOT merge files on disk; dataloader concats paths at train time.
+# Launch: torchrun --nproc_per_node=2 research/scripts/train_qwen35_sft.py --config research/configs/experiments/qwen35_9b_combined_sft_h200.yaml
+version: "1.1.0"
+experiment_name: qwen35-9b-combined-sft-h200
+role: combined_sft_research_scale
+model:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  hf_id: Qwen/Qwen3.5-9B-Base
+  revision: null
+  trust_remote_code: true
+tokenizer:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  apply_chat_template: true
+  chat_template_kwargs:
+    enable_thinking: false
+  templates_interchangeable_with_instruct: false
+method: lora
+precision: bfloat16
+load_in_4bit: false
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  # Includes hybrid attention projections measured on Qwen3.5-9B smoke load
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj", "out_proj"]
+  train_embeddings: false
+dataset:
+  mixture: combined
+  merge_on_disk: false
+  train_sources:
+    - datasets/training/train.jsonl
+    - datasets/expansions/sft_general_v1/splits/train.jsonl
+  validation_sources:
+    - datasets/validation/validation.jsonl
+    - datasets/expansions/sft_general_v1/splits/validation.jsonl
+  test_sources:
+    - datasets/testing/test.jsonl
+    - datasets/expansions/sft_general_v1/splits/test.jsonl
+  expected_counts:
+    train: 8519  # 5924 + 2595
+    validation: 852  # 706 + 146
+    test: 1155  # 741 + 414
+  knowledge_share: 0.6954
+  expansion_share: 0.3046
+  original_files_unmodified: true
+  labels:
+    simulated_tool_output_required: true
+    safety_claim_allowed: false
+training:
+  seed: 42
+  num_train_epochs: 2
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.03
+  # 2 GPUs × batch 8 × accum 2 = effective global batch 32
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 2
+  max_seq_length: 4096
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 100
+  gradient_checkpointing: true
+  optim: adamw_torch
+  ddp_find_unused_parameters: false
+  sampling:
+    strategy: concatenate_no_oversample
+    note: Knowledge dominates (~70%); optional future reweighting is separate experiment
+vram_estimate_gb:
+  weights_bf16_approx: "18-22"
+  lora_adapters: "<1"
+  activations_seq4096_batch8: "15-40"
+  total_peak_estimate_per_gpu: "40-80"
+  fits_h200_nvl_141gb_x2: yes_with_margin
+hardware:
+  gpu: NVIDIA_H200_NVL_141GB
+  num_gpus: 2
+  launch: torchrun
+  nproc_per_node: 2
+  distributed: ddp
+policy:
+  download_weights: false
+  start_training: false
+optional_ablations:
+  - reweight_expansion_to_50_percent
+  - drop_unreviewed_safety_rows
+  - knowledge_vs_combined_delta_on_expansion_test
+  - effective_batch_16_vs_32
+readiness: READY_WITH_LIMITATIONS

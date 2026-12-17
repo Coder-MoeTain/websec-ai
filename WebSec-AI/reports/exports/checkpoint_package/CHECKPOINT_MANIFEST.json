@@ -1,0 +1,27 @@
+{
+  "created_at": "2026-11-30T04:46:12.449869+00:00",
+  "checkpoint_path": "models/finetuned/codebert-vuln/best.pt",
+  "checkpoint_present_on_disk": true,
+  "weights_included_in_package": false,
+  "weights_copy_path": null,
+  "sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+  "size_bytes": 498659456,
+  "verification": {
+    "ok": true,
+    "status": "ok",
+    "errors": []
+  },
+  "base_model": {
+    "repository": "microsoft/codebert-base",
+    "local_dir": "models/base/codebert-base",
+    "present": true
+  },
+  "tokenizer": {
+    "identifier": "microsoft/codebert-base",
+    "local_dir": "models/base/codebert-base"
+  },
+  "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "training_config_snapshot": "training_config_snapshot.json",
+  "claim": "Checkpoint weights are NOT included. Use --include-weights to export them explicitly.",
+  "git_policy": "Do not commit large model weights to Git by default."
+}

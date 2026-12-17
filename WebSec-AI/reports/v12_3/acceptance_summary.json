@@ -1,0 +1,66 @@
+{
+  "release": "V12.3",
+  "verification_date": "2026-12-10",
+  "scope": "Passive and static assessment, using offline fixtures and disposable local infrastructure",
+  "release_decision": "HOLD — PRODUCTION BLOCKERS REMAIN",
+  "report": "docs/V12_3_PRODUCTION_ACCEPTANCE_REPORT.md",
+  "areas": {
+    "model_integrity": {
+      "status": "VERIFIED",
+      "evidence": "reports/v12_3/model_integrity.json",
+      "threshold": 0.45,
+      "checkpoint_sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197"
+    },
+    "mixed_24_hour_soak": {
+      "status": "IMPLEMENTED BUT NOT VERIFIED",
+      "evidence": "reports/v12_3/soak_test_report.json",
+      "outstanding": "Full duration and terminal pass with consistent persisted evidence"
+    },
+    "reviewed_vulnshop_session": {
+      "status": "BLOCKED",
+      "evidence": "docs/V12_3_ZAP_PASSIVE_VERIFICATION.md",
+      "outstanding": "REVIEWED VULNSHOP ZAP SESSION NOT AVAILABLE"
+    },
+    "static_analysis": {
+      "status": "VERIFIED",
+      "evidence": "docs/V12_3_STATIC_ANALYSIS_VERIFICATION.md"
+    },
+    "worker_and_database": {
+      "status": "VERIFIED",
+      "evidence": "docs/V12_3_WORKER_AND_DATABASE_VERIFICATION.md"
+    },
+    "local_cpu_docker": {
+      "status": "VERIFIED",
+      "evidence": "docs/V12_3_DOCKER_ACCEPTANCE_REPORT.md",
+      "outstanding": "GPU Compose profile was not rerun for V12.3"
+    },
+    "deployed_ingress": {
+      "status": "BLOCKED",
+      "evidence": "reports/v12_3/deployment_verification.json",
+      "outstanding": "Approved deployment hostname, effective ingress configuration, and test principals"
+    },
+    "off_host_recovery": {
+      "status": "BLOCKED",
+      "evidence": "reports/v12_3/disaster_recovery.json",
+      "outstanding": "Independent backup destination, recovery host, and key custody"
+    },
+    "windows_native_scoring": {
+      "status": "PARTIAL",
+      "evidence": "docs/V12_3_WINDOWS_NATIVE_DIAGNOSTICS.md",
+      "outstanding": "Native Windows production scoring is excluded on the tested image"
+    },
+    "evidence_integrity": {
+      "status": "VERIFIED",
+      "evidence": "docs/V12_3_EVIDENCE_INTEGRITY_REPORT.md"
+    },
+    "performance": {
+      "status": "PARTIAL",
+      "evidence": "docs/V12_3_PERFORMANCE_REPORT.md",
+      "outstanding": "Actual deployment capacity and extended telemetry"
+    },
+    "regression": {
+      "status": "VERIFIED",
+      "evidence": "reports/v12_3/test_results.json"
+    }
+  }
+}

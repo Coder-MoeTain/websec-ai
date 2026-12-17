@@ -1,0 +1,325 @@
+{
+  "status": "completed",
+  "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "totals": {
+    "validated_records": 5740,
+    "unverified_records": 300,
+    "partially_verified_records": 2230,
+    "partially_verified_cve_related_records": 2230,
+    "confirmed_benchmark_label_records": 2177,
+    "sard_metadata_records": 785,
+    "synthetic_controlled_records": 248,
+    "supervised_candidates": 3210,
+    "supervised_candidates_post_conflict_filter": 3134,
+    "real_world_records_deprecated_alias": 2230,
+    "real_world_records_deprecated_note": "Deprecated. Historically equal to partially_verified_cve_related_records (2230). Not independently confirmed incident ground truth.",
+    "validation_failures": 0
+  },
+  "provenance": {
+    "status": "completed",
+    "terminology": {
+      "deprecated_field": "real_world_records",
+      "deprecated_meaning_was": "Previously counted provenance.real_world=True rows (2230), which are the same partially_verified CVE/MLVD pairs held out of supervised splits. That name overstated ground-truth certainty.",
+      "replacement_fields": [
+        "partially_verified_cve_related_records",
+        "confirmed_benchmark_label_records",
+        "independently_verified_or_sard_metadata_records",
+        "synthetic_controlled_records",
+        "unverified_records"
+      ],
+      "policy": "Do not promote partially verified records to confirmed ground truth."
+    },
+    "counts": {
+      "validated_records": 5740,
+      "partially_verified_cve_related_records": 2230,
+      "partially_verified_with_real_world_flag": 2230,
+      "confirmed_benchmark_label_records": 2177,
+      "sard_metadata_records": 785,
+      "synthetic_controlled_records": 248,
+      "unverified_records": 300,
+      "provenance_real_world_flag_total": 2230,
+      "held_split_records": 2606,
+      "real_world_cve_split_records": 2230,
+      "supervised_train": 1978,
+      "supervised_validation": 443,
+      "supervised_test": 454
+    },
+    "validation_status_counts": {
+      "benchmark_label": 2177,
+      "sard_metadata": 785,
+      "unverified": 300,
+      "synthetic_controlled": 248,
+      "partially_verified": 2230
+    },
+    "clarifications": [
+      "The figure 2230 refers to partially_verified CVE-related records (also exposed as splits/real_world_cve.jsonl and held out of supervised training).",
+      "These rows carry provenance.real_world=True but are NOT independently confirmed incident GT.",
+      "Benchmark labels (OWASP etc.) and SARD metadata are separate trust tiers.",
+      "Synthetic controlled samples are labeled for training but are not real-world incidents."
+    ],
+    "supervised_exclusion": {
+      "partially_verified_in_train": 0,
+      "note": "Partially verified CVE pairs must remain outside supervised train/val/test."
+    }
+  },
+  "class_counts": {
+    "vulnerable": 3072,
+    "secure": 2668,
+    "unlabeled": 0
+  },
+  "language_counts": {
+    "python": 1055,
+    "javascript": 526,
+    "php": 1204,
+    "java": 2955
+  },
+  "cwe_counts": {
+    "CWE-78": 687,
+    "CWE-798": 228,
+    "CWE-862": 291,
+    "CWE-22": 861,
+    "CWE-89": 1200,
+    "CWE-79": 1136,
+    "CWE-918": 355,
+    "CWE-502": 324,
+    "CWE-327": 423,
+    "CWE-287": 235
+  },
+  "source_counts": {
+    "badass": 106,
+    "nist-sard": 526,
+    "nist-sard-juliet": 259,
+    "owasp-benchmark": 1724,
+    "owasp-benchmark-python": 347,
+    "semgrep-rules": 300,
+    "synthetic": 248,
+    "zenodo-mlvd": 2230
+  },
+  "duplicates": {
+    "records": 5740,
+    "exact_duplicate_clusters": 237,
+    "structural_duplicate_clusters": 358,
+    "near_duplicate_clusters": 308,
+    "label_conflicts": 76,
+    "near_duplicate_jaccard": 0.92,
+    "supervised_candidates_pre_conflict_filter": 3210,
+    "supervised_candidates_post_conflict_filter": 3134
+  },
+  "imbalance": {
+    "label_ratio_vulnerable": 0.535191637630662,
+    "language_min_share": 0.09163763066202091,
+    "language_max_share": 0.514808362369338,
+    "cwe_min_count": 228,
+    "cwe_max_count": 1200,
+    "missing_languages": [],
+    "missing_cwes": []
+  },
+  "leakage": {
+    "in_domain_pairwise_disjoint": true,
+    "overlap_counts": {
+      "held\u2229real_world_cve": 2230
+    },
+    "note": "held and real_world_cve overlap by design (partially_verified CVE pairs are held out of supervised splits)."
+  },
+  "license": {
+    "by_license": {
+      "MIT": 2584,
+      "SARD test case. See the NIST SARD record for the author and rights statement.": 526,
+      "Public domain in the United States; CC0 1.0 for foreign rights claimed by NIST.": 259,
+      "GPL-2.0-only": 1724,
+      "GPL-3.0": 347,
+      "Semgrep Rules License v1.0": 300
+    },
+    "missing_license": 0
+  },
+  "verification": {
+    "note": "Partially verified CVE-related records are not confirmed supervised ground truth.",
+    "summary": {
+      "by_status": {
+        "benchmark_label": 2177,
+        "sard_metadata": 785,
+        "unverified": 300,
+        "synthetic_controlled": 248,
+        "partially_verified": 2230
+      },
+      "partially_verified": 2230,
+      "unverified": 2530,
+      "supervised_allowed": 3134,
+      "label_conflicts": 76
+    }
+  },
+  "official_splits": {
+    "train": {
+      "present": true,
+      "samples": 1978,
+      "vulnerable": 1068,
+      "secure": 910,
+      "synthetic": 150,
+      "non_synthetic": 1828,
+      "languages": {
+        "python": 327,
+        "javascript": 52,
+        "php": 335,
+        "java": 1264
+      },
+      "sources_top": {
+        "owasp-benchmark": 1215,
+        "nist-sard": 296,
+        "owasp-benchmark-python": 241,
+        "synthetic": 150,
+        "badass": 76
+      }
+    },
+    "validation": {
+      "present": true,
+      "samples": 443,
+      "vulnerable": 215,
+      "secure": 228,
+      "synthetic": 52,
+      "non_synthetic": 391,
+      "languages": {
+        "python": 75,
+        "php": 76,
+        "java": 278,
+        "javascript": 14
+      },
+      "sources_top": {
+        "owasp-benchmark": 256,
+        "nist-sard": 72,
+        "synthetic": 52,
+        "owasp-benchmark-python": 47,
+        "badass": 16
+      }
+    },
+    "test": {
+      "present": true,
+      "samples": 454,
+      "vulnerable": 249,
+      "secure": 205,
+      "synthetic": 46,
+      "non_synthetic": 408,
+      "languages": {
+        "python": 77,
+        "java": 274,
+        "php": 89,
+        "javascript": 14
+      },
+      "sources_top": {
+        "owasp-benchmark": 243,
+        "nist-sard": 98,
+        "owasp-benchmark-python": 53,
+        "synthetic": 46,
+        "badass": 14
+      }
+    },
+    "cross_project_test": {
+      "present": true,
+      "samples": 98,
+      "vulnerable": 69,
+      "secure": 29,
+      "synthetic": 0,
+      "non_synthetic": 98,
+      "languages": {
+        "java": 21,
+        "php": 77
+      },
+      "sources_top": {
+        "nist-sard": 98
+      }
+    },
+    "external_juliet": {
+      "present": true,
+      "samples": 259,
+      "vulnerable": 220,
+      "secure": 39,
+      "synthetic": 0,
+      "non_synthetic": 259,
+      "languages": {
+        "java": 259
+      },
+      "sources_top": {
+        "nist-sard-juliet": 259
+      }
+    }
+  },
+  "cross_project": {
+    "sample_size": 98,
+    "subset_of_in_domain_test": true,
+    "not_an_independent_external_dataset": true,
+    "repository_project_count": 93,
+    "leakage_audit_pass": true,
+    "disclosure": "Cross-project evaluation currently uses 98 records. This is a limited project-level holdout and a SUBSET of the in-domain test split (454 in-domain test records). It is NOT an independent external dataset. Keep cross-project and in-domain metrics separate; do not treat them as statistically independent when combining analyses. Results are directional and should not be over-generalized.",
+    "note": "Cross-project rows are a project-level holdout subset of the in-domain test split. Keep metrics separate from in-domain; do not treat the two as statistically independent when combining analyses."
+  },
+  "cross_language_slices": {
+    "java": {
+      "present": true,
+      "samples": 274,
+      "vulnerable": 149,
+      "secure": 125,
+      "synthetic": 10,
+      "non_synthetic": 264,
+      "languages": {
+        "java": 274
+      },
+      "sources_top": {
+        "owasp-benchmark": 243,
+        "nist-sard": 21,
+        "synthetic": 10
+      }
+    },
+    "javascript": {
+      "present": true,
+      "samples": 14,
+      "vulnerable": 7,
+      "secure": 7,
+      "synthetic": 14,
+      "non_synthetic": 0,
+      "languages": {
+        "javascript": 14
+      },
+      "sources_top": {
+        "synthetic": 14
+      }
+    },
+    "php": {
+      "present": true,
+      "samples": 89,
+      "vulnerable": 59,
+      "secure": 30,
+      "synthetic": 12,
+      "non_synthetic": 77,
+      "languages": {
+        "php": 89
+      },
+      "sources_top": {
+        "nist-sard": 77,
+        "synthetic": 12
+      }
+    },
+    "python": {
+      "present": true,
+      "samples": 77,
+      "vulnerable": 34,
+      "secure": 43,
+      "synthetic": 10,
+      "non_synthetic": 67,
+      "languages": {
+        "python": 77
+      },
+      "sources_top": {
+        "owasp-benchmark-python": 53,
+        "badass": 14,
+        "synthetic": 10
+      }
+    }
+  },
+  "policy": {
+    "preserve_official_splits": true,
+    "do_not_promote_partially_verified": true,
+    "separate_synthetic_and_nonsynthetic": true,
+    "no_real_world_claim_from_synthetic_only": true,
+    "cross_project_is_not_external": true,
+    "language_slices_are_not_lolo": true
+  }
+}

@@ -1,0 +1,23 @@
+version: "1.1.0"
+metrics_definitions: research/configs/evaluation_metrics_sft.yaml
+baselines:
+  instruct: Qwen/Qwen3.5-9B
+  sft_base: Qwen/Qwen3.5-9B-Base
+chat_template_kwargs:
+  enable_thinking: false
+instruction_holdout: datasets/testing/test.jsonl
+expansion_holdout: datasets/expansions/sft_general_v1/splits/test.jsonl
+network_detection:
+  train: datasets/normalized/unsw_nb15/unsw_nb15_train.jsonl
+  test: datasets/normalized/unsw_nb15/unsw_nb15_test.jsonl
+  preserve_official_split: true
+web_benchmark:
+  labels: datasets/normalized/owasp_benchmark/owasp_benchmark.jsonl
+cybench:
+  manifest: datasets/normalized/cybench/cybench_task_manifest.jsonl
+  evaluate_only_available_tasks: true
+preference_optimization_data: null
+claim_gates:
+  tool_use_verified_required: true
+  safety_human_review_required: true
+  no_fabricated_scores_in_reports: true

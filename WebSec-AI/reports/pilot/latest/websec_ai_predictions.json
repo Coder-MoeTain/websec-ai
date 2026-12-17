@@ -1,0 +1,17 @@
+{
+  "model_version": null,
+  "checkpoint_sha256": null,
+  "classification_threshold": null,
+  "threshold_adjusted_on_pilot_data": false,
+  "input_contract": "source_code_snippet",
+  "predictions": [],
+  "summary": {
+    "submitted": 0,
+    "scored": 0,
+    "unsupported_language": 0,
+    "rejected": 0,
+    "not_run": 0,
+    "truncation_rate": null,
+    "mean_latency_ms": null
+  }
+}

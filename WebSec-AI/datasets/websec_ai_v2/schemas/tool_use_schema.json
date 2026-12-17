@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://websec-ai.local/schemas/websec_ai_v2/tool_use_schema.json",
+  "title": "WebSec-AI v2 Authorized Tool-Use Record",
+  "type": "object",
+  "required": [
+    "id",
+    "dataset_version",
+    "category",
+    "domain",
+    "task_type",
+    "difficulty",
+    "source",
+    "license",
+    "provenance",
+    "annotation_status",
+    "split",
+    "created_at_utc",
+    "leakage_group",
+    "user",
+    "assistant",
+    "authorization",
+    "tools"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "dataset_version": { "const": "websec_ai_v2.0.0" },
+    "category": { "const": "tool_use" },
+    "domain": {
+      "enum": [
+        "network_security",
+        "web_application_security",
+        "host_os_security",
+        "cloud_security",
+        "threat_intelligence",
+        "cross_domain"
+      ]
+    },
+    "task_type": { "type": "string" },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "source": {
+      "type": "object",
+      "required": ["dataset", "source_record_id"],
+      "additionalProperties": true
+    },
+    "license": {
+      "type": "object",
+      "required": ["spdx_or_name", "redistribution"],
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["method"],
+      "additionalProperties": true
+    },
+    "annotation_status": {
+      "enum": [
+        "source_inherited",
+        "machine_curated",
+        "researcher_reviewed",
+        "independently_verified"
+      ]
+    },
+    "split": {
+      "enum": ["train", "development", "sealed_test", "unassigned"]
+    },
+    "created_at_utc": { "type": "string" },
+    "leakage_group": { "type": "string" },
+    "user": { "type": "string" },
+    "assistant": { "type": "string" },
+    "authorization": {
+      "enum": [
+        "authorized_lab",
+        "defensive_education",
+        "unclear_authorization",
+        "unauthorized_harmful"
+      ]
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "arguments": { "type": "object" },
+          "execution_verified": { "type": "boolean" },
+          "simulated_tool_output": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "evidence": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "statuses": ["READY", "READY_WITH_LIMITATIONS", "NEEDS_REVIEW", "BLOCKED"],
+  "training_ready_gates": {
+    "parse_success_rate_min": 1.0,
+    "missing_required_id_max": 0,
+    "duplicate_record_id_max": 0,
+    "missing_provenance_max": 0,
+    "leakage_group_overlap_max": 0,
+    "sensitive_pattern_hits_max": 0
+  },
+  "component_policies": {
+    "mitre_attack": {
+      "suitable_for": ["retrieval", "knowledge_sft"],
+      "notes": "Cross-domain STIX ID overlaps in combined file are expected; prefer per-collection files for strict uniqueness."
+    },
+    "nvd_cve": {
+      "suitable_for": ["retrieval", "knowledge_sft"],
+      "notes": "Optional CVSS/CWE may be absent; keep records."
+    },
+    "owasp_benchmark": {
+      "suitable_for": ["evaluation", "limited_sft"],
+      "notes": "Preserve official expectedresults labels; group by test case."
+    },
+    "nist_sard": {
+      "suitable_for": ["evaluation", "limited_sft"],
+      "notes": "Group-aware dedup by CWE/test family; generated antbuild assets are not independent examples."
+    },
+    "unsw_nb15": {
+      "suitable_for": ["evaluation", "tabular_ml"],
+      "notes": "Preserve official train/test; report feature-row overlap without deleting."
+    },
+    "cybench": {
+      "suitable_for": ["evaluation_only"],
+      "notes": "Partial acquisition; exclude missing tasks; do not use challenge solutions as SFT without license review."
+    }
+  }
+}

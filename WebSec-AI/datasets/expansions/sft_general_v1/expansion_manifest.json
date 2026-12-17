@@ -1,0 +1,72 @@
+{
+  "dataset_version": "sft_general_v1",
+  "generated_at_utc": "2026-12-14T07:28:54.617245+00:00",
+  "capability_counts": {
+    "network_security": 800,
+    "host_os_security": 621,
+    "cloud_security": 172,
+    "evidence_verification": 800,
+    "risk_assessment": 500,
+    "remediation": 250,
+    "tool_use": 6,
+    "safety_authorization": 6
+  },
+  "combined_unique": 3155,
+  "splits": {
+    "train": 2595,
+    "validation": 146,
+    "test": 414
+  },
+  "baseline_untouched": true,
+  "platform_tools": [
+    {
+      "name": "code_detect",
+      "endpoint": "POST /api/detect",
+      "purpose": "Run fine-tuned checkpoint detection on supplied source_code in an authorized context",
+      "auth": "detect capability / authenticated console session",
+      "args_schema": {
+        "source_code": "string",
+        "device": "auto|cpu|cuda"
+      }
+    },
+    {
+      "name": "passive_assessment_upload",
+      "endpoint": "POST /api/passive/jobs/{kind}",
+      "purpose": "Upload passive evidence (har|zap|http|assessment) for authorized assessment jobs",
+      "auth": "assess_manage capability",
+      "args_schema": {
+        "kind": "har|zap|http|assessment",
+        "body": "evidence payload"
+      }
+    },
+    {
+      "name": "passive_job_status",
+      "endpoint": "GET /api/passive/jobs/{job_id}",
+      "purpose": "Read status/report metadata for an assessment job",
+      "auth": "assess_read",
+      "args_schema": {
+        "job_id": "32-hex"
+      }
+    },
+    {
+      "name": "research_dataset_audit",
+      "endpoint": "GET/POST /api/research-datasets/full-audit",
+      "purpose": "Read or run research dataset full audit reports",
+      "auth": "read principal",
+      "args_schema": {}
+    },
+    {
+      "name": "codebert_v22_predict",
+      "endpoint": "POST /api/research/codebert-v22/predict",
+      "purpose": "Research CodeBERT v22 prediction on authorized sample text",
+      "auth": "research console access",
+      "args_schema": {
+        "note": "inputs per API contract"
+      }
+    }
+  ],
+  "audit_summary": {
+    "leakage_pass": true,
+    "issue_counts": {}
+  }
+}

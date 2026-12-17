@@ -1,0 +1,13 @@
+{
+  "tool": "semgrep",
+  "status": "recorded",
+  "version": "1.189.0",
+  "binary": "C:\\Users\\linuxer\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\semgrep.EXE",
+  "commit": null,
+  "config": "config/semgrep/defensive.yaml",
+  "duration_seconds": 6.014999999999418,
+  "exit_code": 0,
+  "findings": [],
+  "reason": null,
+  "errors": []
+}

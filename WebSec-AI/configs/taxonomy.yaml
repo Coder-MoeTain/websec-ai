@@ -1,0 +1,112 @@
+version: "2.0.0"
+description: >
+  Project summary of the ten target categories. These notes are not a copy of
+  the MITRE CWE catalog. A child id is accepted only when it is listed here.
+child_relationships:
+  CWE-22: [CWE-23, CWE-36]
+  CWE-79: [CWE-80, CWE-81, CWE-83]
+  CWE-798: [CWE-259, CWE-321]
+unmapped_examples:
+  - id: CWE-328
+    reason: A reversible or weak hash is not automatically labeled CWE-327.
+categories:
+  CWE-89:
+    name: SQL Injection
+    definition: Untrusted data is concatenated into a query that a database parses as code.
+    detection_characteristics: A string built from request data reaches a query API.
+    required_context: The query construction and the execution call.
+    sources: [request parameter, form field, path segment]
+    sinks: [query execution, stored procedure call built from a string]
+    secure_patterns: [parameterized query, bound parameters]
+    false_positive_scenarios: [a constant query, a parameter that is bound rather than concatenated]
+    validation_strategy: Require the vulnerable or repaired query in the snippet, or withhold the label.
+  CWE-79:
+    name: Cross-Site Scripting
+    definition: Untrusted data is written into a page where a browser can interpret it as markup or script.
+    detection_characteristics: Request data is echoed into HTML, a template, or a script context.
+    required_context: The output call and whether encoding is applied.
+    sources: [query string, form field, stored text rendered to a page]
+    sinks: [HTML response, template variable marked safe, script block]
+    secure_patterns: [contextual output encoding, auto-escaping template]
+    false_positive_scenarios: [data written as plain text with encoding, a Content-Type that is not HTML]
+    validation_strategy: Keep the response construction. Do not label a string that is never rendered.
+  CWE-78:
+    name: OS Command Injection
+    definition: Untrusted data is passed to a shell or process API as part of the command.
+    detection_characteristics: User input reaches a shell or argument list that invokes a command.
+    required_context: The process API and how the command string is built.
+    sources: [request parameter, uploaded filename]
+    sinks: [shell execution, process spawn with a shell]
+    secure_patterns: [argument array without a shell, fixed command name]
+    false_positive_scenarios: [a fixed command with no external input]
+    validation_strategy: Require the process call. A filename alone is not command injection.
+  CWE-22:
+    name: Path Traversal
+    definition: Untrusted data selects a filesystem path outside the intended directory.
+    detection_characteristics: User input is joined to a path and then opened.
+    required_context: The base directory and the open or include call.
+    sources: [filename parameter, archive entry name]
+    sinks: [file open, include, file read]
+    secure_patterns: [basename restriction, allow-list, resolved path checked against a root]
+    false_positive_scenarios: [a fixed path, a name that is looked up in a map]
+    validation_strategy: Require both the path construction and the file operation.
+  CWE-502:
+    name: Insecure Deserialization
+    definition: Untrusted bytes are restored into objects by a deserializer that can run code or change trusted state.
+    detection_characteristics: A request body or file is passed to a native object deserializer.
+    required_context: The deserializer and the origin of the bytes.
+    sources: [request body, uploaded file, message queue payload]
+    sinks: [native object deserialization]
+    secure_patterns: [a data-only parser with an explicit schema]
+    false_positive_scenarios: [JSON parsed into dicts or lists without object instantiation]
+    validation_strategy: Do not treat ordinary JSON parsing as deserialization.
+  CWE-918:
+    name: Server-Side Request Forgery
+    definition: The server fetches a URL that an attacker can choose.
+    detection_characteristics: Request data is inserted into a URL that the server then requests.
+    required_context: The outbound request and the source of the URL.
+    sources: [url parameter, webhook address]
+    sinks: [HTTP client request]
+    secure_patterns: [allow-listed host, fixed destination]
+    false_positive_scenarios: [a constant URL, a user-facing link that the server does not fetch]
+    validation_strategy: Require the outbound call. A stored URL that is never requested stays unlabeled.
+  CWE-287:
+    name: Improper Authentication
+    definition: The program accepts an identity without a check that is strong enough for the action that follows.
+    detection_characteristics: A login or token check is missing, commented out, or compared against a constant.
+    required_context: The authentication decision and the action it is supposed to protect. A single helper can be insufficient.
+    sources: [password, token, session identifier]
+    sinks: [authentication decision, session creation]
+    secure_patterns: [verified password hash, validated token, server-side session]
+    false_positive_scenarios: [a helper that is called by an unseen middleware, a public page that is intentionally unauthenticated]
+    validation_strategy: Prefer a repository or multi-file annotation. Keep isolated snippets partially verified.
+  CWE-862:
+    name: Missing Authorization
+    definition: An authenticated or identified user reaches an action without a check that they are allowed to perform it.
+    detection_characteristics: An object id from the request is used to read or change data with no permission check.
+    required_context: The actor, the object, and the missing check. One function often cannot show this.
+    sources: [object id, account id]
+    sinks: [read, update, or delete of another principal's data]
+    secure_patterns: [owner check, permission check before the action]
+    false_positive_scenarios: [authorization performed in middleware that is not in the snippet]
+    validation_strategy: Mark single-function examples partially verified unless the check is visibly absent beside the action.
+  CWE-798:
+    name: Hardcoded Credentials
+    definition: A password, token, or key is stored in source code.
+    detection_characteristics: A credential literal is passed to a login, client, or comparison.
+    required_context: The literal and the use that makes it a credential.
+    sources: [source literal]
+    sinks: [authentication API, database connection, signing key]
+    secure_patterns: [secret loaded from a credential store or environment configured outside the repository]
+    false_positive_scenarios: [an example placeholder in documentation, a public test fixture that is not a credential]
+    validation_strategy: Require the literal in the code. Do not infer a credential from a variable name alone.
+  CWE-327:
+    name: Weak Cryptography
+    definition: The program uses a cryptographic algorithm or mode that is not adequate for the security decision it supports.
+    detection_characteristics: A known weak algorithm or mode is used for password storage, encryption, or integrity.
+    required_context: The algorithm and the security purpose.
+    sources: [password, token, ciphertext]
+    sinks: [hash, encryption, signature]
+    secure_patterns: [a current password hash, an authenticated encryption mode]
+    false_positive_scenarios: [a weak hash used only as a non-security cache key]
+    validation_strategy: Keep CWE-328 unmapped unless the record states the cryptographic purpose.

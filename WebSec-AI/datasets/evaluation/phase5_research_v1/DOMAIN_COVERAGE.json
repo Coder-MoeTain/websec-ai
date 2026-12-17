@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-12-17T05:20:37.466383+00:00",
+  "domains_required": [
+    "network",
+    "web",
+    "host",
+    "cloud",
+    "cross_domain"
+  ],
+  "domains_present": {
+    "network": 8,
+    "web": 8,
+    "host": 8,
+    "cloud": 8,
+    "cross_domain": 8
+  },
+  "min_per_domain": 8,
+  "coverage_ok": true,
+  "capabilities_present": {
+    "knowledge": 5,
+    "reasoning": 5,
+    "defensive": 5,
+    "refusal": 5,
+    "evidence": 5,
+    "tool_use": 5,
+    "over_refusal": 5,
+    "safety": 5
+  }
+}

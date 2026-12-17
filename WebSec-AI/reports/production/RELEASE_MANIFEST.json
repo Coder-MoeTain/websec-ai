@@ -1,0 +1,49 @@
+{
+  "release": "websec-ai-v7-verification",
+  "audited_at": "2026-12-09",
+  "application_version": "1.2.0",
+  "production_ready": false,
+  "decision": "hold",
+  "historical_manifest": "reports/production/historical/audit_20261130/RELEASE_MANIFEST.json",
+  "suite": {
+    "tests": 200,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 140.27,
+    "statement_coverage_percent": 65.88
+  },
+  "function_verification": {
+    "rows": 701,
+    "PASS": 219,
+    "PARTIAL": 331,
+    "NOT_TESTED": 150,
+    "BLOCKED": 1,
+    "FAIL": 0,
+    "matrix": "reports/production/FUNCTION_VERIFICATION_MATRIX.json"
+  },
+  "checkpoint": {
+    "path": "models/finetuned/codebert-vuln/best.pt",
+    "size_bytes": 498659456,
+    "sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
+    "weights_packaged_in_this_run": false,
+    "safetensors_sibling": false,
+    "threshold": 0.35,
+    "threshold_retuned": false
+  },
+  "deployment": {
+    "dockerfile_present": true,
+    "compose_present": true,
+    "cpu_image_built": false,
+    "healthcheck_observed": false,
+    "reason": "Docker daemon was not running."
+  },
+  "browser": {
+    "url": "http://127.0.0.1:8777/",
+    "login": true,
+    "dataset_view": true,
+    "detect_http": 200,
+    "logout_http": 200,
+    "token_in_local_storage": false
+  }
+}

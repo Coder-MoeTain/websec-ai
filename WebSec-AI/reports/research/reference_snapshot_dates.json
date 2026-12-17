@@ -1,0 +1,96 @@
+{
+  "status": "PARTIAL_LOCAL_REVISION_DATES",
+  "split_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "records": 2875,
+  "records_with_local_commit_date": 2161,
+  "observed_on_inferred": false,
+  "scope": "A commit date is revision evidence only, not a row observation or label-review date.",
+  "revisions": [
+    {
+      "source": "badass",
+      "commit": "acb1d19a6ce77cacb9d51b8086c0fc3a28e2d1d7",
+      "committed_at": "2026-11-22T18:28:15+01:00",
+      "frozen_records": 106
+    },
+    {
+      "source": "owasp-benchmark",
+      "commit": "10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17",
+      "committed_at": "2026-11-19T11:01:33-05:00",
+      "frozen_records": 1714
+    },
+    {
+      "source": "owasp-benchmark-python",
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "committed_at": "2026-05-19T18:36:24-04:00",
+      "frozen_records": 341
+    }
+  ],
+  "by_split_and_source": {
+    "test": {
+      "badass": {
+        "records_with_local_commit_date": 14,
+        "records": 14
+      },
+      "nist-sard": {
+        "records_with_local_commit_date": 0,
+        "records": 98
+      },
+      "owasp-benchmark": {
+        "records_with_local_commit_date": 243,
+        "records": 243
+      },
+      "owasp-benchmark-python": {
+        "records_with_local_commit_date": 53,
+        "records": 53
+      },
+      "synthetic": {
+        "records_with_local_commit_date": 0,
+        "records": 46
+      }
+    },
+    "train": {
+      "badass": {
+        "records_with_local_commit_date": 76,
+        "records": 76
+      },
+      "nist-sard": {
+        "records_with_local_commit_date": 0,
+        "records": 296
+      },
+      "owasp-benchmark": {
+        "records_with_local_commit_date": 1215,
+        "records": 1215
+      },
+      "owasp-benchmark-python": {
+        "records_with_local_commit_date": 241,
+        "records": 241
+      },
+      "synthetic": {
+        "records_with_local_commit_date": 0,
+        "records": 150
+      }
+    },
+    "validation": {
+      "badass": {
+        "records_with_local_commit_date": 16,
+        "records": 16
+      },
+      "nist-sard": {
+        "records_with_local_commit_date": 0,
+        "records": 72
+      },
+      "owasp-benchmark": {
+        "records_with_local_commit_date": 256,
+        "records": 256
+      },
+      "owasp-benchmark-python": {
+        "records_with_local_commit_date": 47,
+        "records": 47
+      },
+      "synthetic": {
+        "records_with_local_commit_date": 0,
+        "records": 52
+      }
+    }
+  }
+}

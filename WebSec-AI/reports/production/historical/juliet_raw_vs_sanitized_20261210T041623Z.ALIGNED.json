@@ -1,0 +1,7 @@
+{
+  "status": "ALIGNED",
+  "marked_at": "2026-12-10T04:16:23.075336+00:00",
+  "reported_sanitized_sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
+  "current_sanitized_sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
+  "note": "Historical evaluation artifact preserved; do not overwrite in place."
+}

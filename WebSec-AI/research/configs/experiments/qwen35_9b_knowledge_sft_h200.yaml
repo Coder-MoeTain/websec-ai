@@ -1,0 +1,64 @@
+# Original knowledge SFT — 2x H200 NVL LoRA bf16
+version: "1.1.0"
+experiment_name: qwen35-9b-knowledge-sft-h200
+role: knowledge_sft_research_scale
+model:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  hf_id: Qwen/Qwen3.5-9B-Base
+  revision: null
+  trust_remote_code: true
+tokenizer:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  apply_chat_template: true
+  chat_template_kwargs:
+    enable_thinking: false
+  templates_interchangeable_with_instruct: false
+method: lora
+precision: bfloat16
+load_in_4bit: false
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj", "out_proj"]
+  train_embeddings: false
+dataset:
+  mixture: knowledge_only
+  train_sources:
+    - datasets/training/train.jsonl
+  validation_sources:
+    - datasets/validation/validation.jsonl
+  test_sources:
+    - datasets/testing/test.jsonl
+  expected_counts: {train: 5924, validation: 706, test: 741}
+  unchanged: true
+  exclude_expansion: true
+training:
+  seed: 42
+  num_train_epochs: 2
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 8
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 2
+  max_seq_length: 4096
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 100
+  gradient_checkpointing: true
+  optim: adamw_torch
+  ddp_find_unused_parameters: false
+vram_estimate_gb:
+  total_peak_estimate_per_gpu: "40-80"
+  fits_h200_nvl_141gb_x2: yes_with_margin
+hardware:
+  gpu: NVIDIA_H200_NVL_141GB
+  num_gpus: 2
+  launch: torchrun
+  nproc_per_node: 2
+  distributed: ddp
+policy:
+  download_weights: false
+  start_training: false
+readiness: READY_WITH_LIMITATIONS

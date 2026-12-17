@@ -1,0 +1,10 @@
+{
+  "max_length": 256,
+  "reported_records": 2119,
+  "truncated_before_focus": 2119,
+  "region_truncated_before_focus": 0,
+  "truncated_after_focus": 2116,
+  "region_truncated_after_focus": 0,
+  "focused_records": 2119,
+  "region_exceeds_window": 2116
+}

@@ -1,0 +1,82 @@
+x-console-environment: &console-environment
+  WEBSEC_API_TOKEN: ${WEBSEC_API_TOKEN:?set WEBSEC_API_TOKEN}
+  WEBSEC_API_ROLE: ${WEBSEC_API_ROLE:-admin}
+  WEBSEC_ALLOW_PUBLIC_BIND: "1"
+
+x-console-volumes: &console-volumes
+  - ./data:/app/data
+  - ./models:/app/models
+  - ./reports:/app/reports
+  - ./config:/app/config
+  - passive-state:/var/lib/websec
+
+x-console-health: &console-health
+  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health/live', timeout=3)"]
+  interval: 10s
+  timeout: 5s
+  retries: 3
+  start_period: 15s
+
+services:
+  websec-cpu:
+    profiles: ["cpu", "research", "dev"]
+    build:
+      context: .
+      target: console
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEBSEC_HOST_PORT:-8765}:8765"
+    environment: *console-environment
+    volumes: *console-volumes
+    command: ["python", "-m", "src.web", "--host", "0.0.0.0", "--port", "8765"]
+    mem_limit: 8g
+    healthcheck: *console-health
+
+  websec-gpu:
+    profiles: ["gpu"]
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    init: true
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    ports:
+      - "127.0.0.1:${WEBSEC_HOST_PORT:-8765}:8765"
+    environment:
+      <<: *console-environment
+      NVIDIA_VISIBLE_DEVICES: all
+    volumes: *console-volumes
+    command: ["python", "-m", "src.web", "--host", "0.0.0.0", "--port", "8765"]
+    healthcheck: *console-health
+
+  passive-worker:
+    profiles: ["passive"]
+    build:
+      context: .
+      target: passive-worker
+    init: true
+    network_mode: none
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    volumes:
+      - passive-state:/var/lib/websec
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test: ["CMD", "python", "-m", "src.pilot.passive_cli", "health", "--require-worker"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  passive-state:
+    driver: local

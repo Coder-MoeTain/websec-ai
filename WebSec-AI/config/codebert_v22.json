@@ -1,0 +1,13 @@
+{
+  "model_version": "codebert-v2.2",
+  "run_tag": "20261211",
+  "training_arms": ["source-256", "source-512"],
+  "seeds": [42, 43, 44],
+  "registered_seed": 42,
+  "selection_policy": ["mean_mcc", "mean_macro_f1", "mean_average_precision"],
+  "calibration_policy": "raw_max_f1_then_mcc_then_highest_threshold",
+  "baseline_policy": "head256",
+  "sliding_overlap_fraction": 0.25,
+  "top_k": 3,
+  "note": "Policy and recipe rank on mean group-disjoint selection metrics across matching seeds; fixed seed 42 provides the checkpoint to calibrate. No product acceptance floors are implied."
+}

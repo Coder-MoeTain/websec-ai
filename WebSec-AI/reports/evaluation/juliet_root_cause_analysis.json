@@ -1,0 +1,669 @@
+{
+  "status": "completed",
+  "policy": {
+    "do_not_flip_labels": true,
+    "do_not_tune_threshold_on_juliet": true,
+    "do_not_drop_difficult_samples": true
+  },
+  "summary": {
+    "samples": 259,
+    "secure": 39,
+    "vulnerable": 220,
+    "roc_auc": 0.27966200466200464,
+    "pr_auc": 0.7636209113548091,
+    "threshold": 0.35,
+    "true_negative": 0,
+    "false_positive": 39,
+    "false_negative": 18,
+    "true_positive": 202,
+    "secure_mean_p_vulnerable": 0.7994184310619648,
+    "vulnerable_mean_p_vulnerable": 0.6804473118348555
+  },
+  "preprocessing_comparison": {
+    "training": {
+      "tokenizer": "CodeTokenizer(base_model_dir, max_length=training.max_sequence_length)",
+      "preserve_vulnerable_region": true,
+      "focus_crop": "preserve_region when code_location present",
+      "class_ids": {
+        "0": "secure",
+        "1": "vulnerable"
+      },
+      "loss": "CrossEntropy with inverse-frequency class weights"
+    },
+    "juliet_evaluation": {
+      "tokenizer": "Same CodeTokenizer + same max_sequence_length",
+      "preserve_vulnerable_region": "Evaluation encodes source_code as stored (location spans whole extract)",
+      "probability": "softmax(logits)[1] as p_vulnerable",
+      "threshold": "validation-selected (not Juliet-tuned)"
+    },
+    "confirmed": [
+      "Training and evaluation share the same tokenizer class, base model directory, label mapping, and softmax[:,1] contract.",
+      "Juliet records were never present in train/validation (0 Juliet-derived training rows)."
+    ],
+    "difference": [
+      "Training may focus-crop using annotated vulnerability locations; Juliet extracts typically set code_location to the full wrapped method unit.",
+      "Juliet extraction prepends the Java class header/template comments before the selected method body."
+    ]
+  },
+  "tokenization_comparison": {
+    "status": "computed",
+    "max_sequence_length": 256,
+    "tokenizer_dir": "E:/Projects/WebSec-AI/models/base/codebert-base",
+    "examples": [
+      {
+        "role": "juliet_secure",
+        "sample_id": "WSA-000700",
+        "label": 0,
+        "chars": 2256,
+        "token_count_untruncated": 906,
+        "truncated": true,
+        "input_ids_head": [
+          0,
+          49051,
+          255,
+          5330,
+          7205,
+          8625,
+          32520,
+          2076,
+          5161,
+          255,
+          1723,
+          6078,
+          24199,
+          9070,
+          50121,
+          50118,
+          49646,
+          35,
+          230,
+          9112,
+          30111,
+          1215,
+          31574,
+          1215
+        ],
+        "attention_mask_sum": 256,
+        "attention_mask_len": 256
+      },
+      {
+        "role": "juliet_vulnerable",
+        "sample_id": "WSA-000633",
+        "label": 1,
+        "chars": 3644,
+        "token_count_untruncated": 2053,
+        "truncated": true,
+        "input_ids_head": [
+          0,
+          49051,
+          255,
+          5330,
+          7205,
+          8625,
+          32520,
+          2076,
+          5161,
+          255,
+          1723,
+          6078,
+          24199,
+          9070,
+          50121,
+          50118,
+          49646,
+          35,
+          230,
+          9112,
+          1922,
+          1215,
+          29806,
+          3693
+        ],
+        "attention_mask_sum": 256,
+        "attention_mask_len": 256
+      },
+      {
+        "role": "train_java",
+        "sample_id": "WSA-000111",
+        "label": 1,
+        "chars": 36718,
+        "token_count_untruncated": 18310,
+        "truncated": true,
+        "input_ids_head": [
+          0,
+          42326,
+          44793,
+          48332,
+          47463,
+          50118,
+          42326,
+          1894,
+          29272,
+          12,
+          34972,
+          17457,
+          1501,
+          18330,
+          221,
+          2553,
+          4,
+          2043,
+          4,
+          50118,
+          42326,
+          29483,
+          49198,
+          50118
+        ],
+        "attention_mask_sum": 256,
+        "attention_mask_len": 256
+      }
+    ],
+    "confirmed": [
+      "Juliet and training rows are tokenized with the same CodeTokenizer and max_length.",
+      "Juliet extracts commonly truncate under the 256-token window because template headers inflate token count."
+    ]
+  },
+  "extraction_audit": {
+    "method_extraction_rule": "bad* + POTENTIAL FLAW without FIX \u2192 label 1; good* + FIX without POTENTIAL FLAW \u2192 label 0; goodG2B skipped at extract time when ambiguous",
+    "secure_count": 39,
+    "vulnerable_count": 220,
+    "secure_with_goodG2B_in_source": 13,
+    "secure_with_BadSource_or_BadSink_comments": 39,
+    "secure_with_INCIDENTAL_comments": 10,
+    "all_records_have_TEMPLATE_GENERATED": true,
+    "confirmed": [
+      "All 39 secure extracts retain BadSource/BadSink template header vocabulary in 39/39 cases.",
+      "13/39 secure extracts still contain goodG2B* identifiers in the wrapped unit.",
+      "Vulnerable extracts are longer on average and contain the bad() method body with POTENTIAL FLAW."
+    ]
+  },
+  "length_provenance": {
+    "juliet_language": {
+      "java": 259
+    },
+    "juliet_cwe": {
+      "CWE-22": 50,
+      "CWE-798": 54,
+      "CWE-327": 26,
+      "CWE-78": 25,
+      "CWE-79": 79,
+      "CWE-89": 25
+    },
+    "secure_mean_chars": 1672.5128205128206,
+    "vulnerable_mean_chars": 3410.581818181818,
+    "train_java_mean_chars": 4034.5640822784812,
+    "train_java_sources": {
+      "nist-sard": 19,
+      "owasp-benchmark": 1215,
+      "synthetic": 30
+    },
+    "juliet_derived_in_training": 0,
+    "train_template_generated_count": 0,
+    "train_potential_flaw_count": 0,
+    "confirmed": [
+      "Juliet-derived examples in training: 0.",
+      "Training Java is dominated by OWASP Benchmark style, not NIST Juliet templates.",
+      "Zero TEMPLATE GENERATED / POTENTIAL FLAW markers in the training split."
+    ]
+  },
+  "error_analysis": {
+    "false_positives": [
+      {
+        "sample_id": "WSA-000700",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.8115715384483337,
+        "cwe_id": "CWE-798",
+        "chars": 2256,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_21.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-21.tmpl.java\n*/\n/*\n * @descriptio"
+      },
+      {
+        "sample_id": "WSA-000701",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.8115715384483337,
+        "cwe_id": "CWE-798",
+        "chars": 2248,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_21.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-21.tmpl.java\n*/\n/*\n * @descriptio"
+      },
+      {
+        "sample_id": "WSA-000703",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.7661085724830627,
+        "cwe_id": "CWE-798",
+        "chars": 2225,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_22b.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-22b.tmpl.java\n*/\n/*\n * @descript"
+      },
+      {
+        "sample_id": "WSA-000704",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.7661085724830627,
+        "cwe_id": "CWE-798",
+        "chars": 2217,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_22b.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-22b.tmpl.java\n*/\n/*\n * @descript"
+      },
+      {
+        "sample_id": "WSA-000706",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.7288345098495483,
+        "cwe_id": "CWE-798",
+        "chars": 1872,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_41.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-41.tmpl.java\n*/\n/*\n * @descriptio"
+      },
+      {
+        "sample_id": "WSA-000708",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.7545823454856873,
+        "cwe_id": "CWE-798",
+        "chars": 1859,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_42.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-42.tmpl.java\n*/\n/*\n * @descriptio"
+      },
+      {
+        "sample_id": "WSA-000709",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.7557948231697083,
+        "cwe_id": "CWE-798",
+        "chars": 1931,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_45.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-45.tmpl.java\n*/\n/*\n * @descriptio"
+      },
+      {
+        "sample_id": "WSA-000710",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.7283651828765869,
+        "cwe_id": "CWE-798",
+        "chars": 1883,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_51a.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-51a.tmpl.java\n*/\n/*\n * @descript"
+      },
+      {
+        "sample_id": "WSA-000711",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.7928318381309509,
+        "cwe_id": "CWE-798",
+        "chars": 1911,
+        "has_BadSink_comment": true,
+        "has_goodG2B": true,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE321_Hard_Coded_Cryptographic_Key__basic_52a.java\nLabel Definition File: CWE321_Hard_Coded_Cryptographic_Key__basic.label.xml\nTemplate File: sources-sink-52a.tmpl.java\n*/\n/*\n * @descript"
+      },
+      {
+        "sample_id": "WSA-000712",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.8802446126937866,
+        "cwe_id": "CWE-327",
+        "chars": 1429,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE327_Use_Broken_Crypto__3DES_01.java\nLabel Definition File: CWE327_Use_Broken_Crypto.label.xml\nTemplate File: point-flaw-01.tmpl.java\n*/\n/*\n* @description\n* CWE: 327 Use of Broken or Ri"
+      },
+      {
+        "sample_id": "WSA-000713",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.8496868014335632,
+        "cwe_id": "CWE-327",
+        "chars": 1521,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE327_Use_Broken_Crypto__3DES_02.java\nLabel Definition File: CWE327_Use_Broken_Crypto.label.xml\nTemplate File: point-flaw-02.tmpl.java\n*/\n/*\n* @description\n* CWE: 327 Use of Broken or Ri"
+      },
+      {
+        "sample_id": "WSA-000714",
+        "y_true": 0,
+        "y_pred": 1,
+        "p_vulnerable": 0.7869630455970764,
+        "cwe_id": "CWE-327",
+        "chars": 1522,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": false,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE327_Use_Broken_Crypto__3DES_03.java\nLabel Definition File: CWE327_Use_Broken_Crypto.label.xml\nTemplate File: point-flaw-03.tmpl.java\n*/\n/*\n* @description\n* CWE: 327 Use of Broken or Ri"
+      }
+    ],
+    "false_negatives": [
+      {
+        "sample_id": "WSA-000841",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.27896034717559814,
+        "cwe_id": "CWE-79",
+        "chars": 4217,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_02.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-02.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000842",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.20180143415927887,
+        "cwe_id": "CWE-79",
+        "chars": 4218,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_03.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-03.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000843",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.16778884828090668,
+        "cwe_id": "CWE-79",
+        "chars": 4280,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_04.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-04.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000844",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.2700349986553192,
+        "cwe_id": "CWE-79",
+        "chars": 4238,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_05.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-05.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000845",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.18506671488285065,
+        "cwe_id": "CWE-79",
+        "chars": 4290,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_06.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-06.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000846",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.18572066724300385,
+        "cwe_id": "CWE-79",
+        "chars": 4248,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_07.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-07.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000847",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.24009969830513,
+        "cwe_id": "CWE-79",
+        "chars": 4265,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_08.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-08.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000848",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.20838160812854767,
+        "cwe_id": "CWE-79",
+        "chars": 4265,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_09.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-09.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000849",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.2423170953989029,
+        "cwe_id": "CWE-79",
+        "chars": 4244,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_10.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-10.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000850",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.24015268683433533,
+        "cwe_id": "CWE-79",
+        "chars": 4271,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_11.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-11.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000851",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.1781705617904663,
+        "cwe_id": "CWE-79",
+        "chars": 4275,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_13.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-13.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      },
+      {
+        "sample_id": "WSA-000852",
+        "y_true": 1,
+        "y_pred": 0,
+        "p_vulnerable": 0.2188953459262848,
+        "cwe_id": "CWE-79",
+        "chars": 4254,
+        "has_BadSink_comment": true,
+        "has_goodG2B": false,
+        "has_POTENTIAL_FLAW": true,
+        "source_head": "/* TEMPLATE GENERATED TESTCASE FILE\nFilename: CWE83_XSS_Attribute__Servlet_File_14.java\nLabel Definition File: CWE83_XSS_Attribute__Servlet.label.xml\nTemplate File: sources-sink-14.tmpl.java\n*/\n/*\n* @description\n* CWE: 83 Cross Site "
+      }
+    ],
+    "fp_cwe": {
+      "CWE-798": 9,
+      "CWE-327": 3
+    },
+    "fn_cwe": {
+      "CWE-79": 12
+    },
+    "confirmed": [
+      "All secure Juliet records are false positives at the applied threshold (TN=0).",
+      "False negatives concentrate on CWE-79 XSS variants among vulnerable rows.",
+      "False positives concentrate on CWE-327 / CWE-798 secure extracts that still carry BadSink/BadSource headers."
+    ]
+  },
+  "shortcut_learning": {
+    "marker_prevalence_and_mean_score": {
+      "TEMPLATE GENERATED": {
+        "count": 259,
+        "mean_p_vulnerable": 0.6983618819115245
+      },
+      "Label Definition File": {
+        "count": 259,
+        "mean_p_vulnerable": 0.6983618819115245
+      },
+      "BadSource": {
+        "count": 233,
+        "mean_p_vulnerable": 0.683436628830791
+      },
+      "GoodSource": {
+        "count": 233,
+        "mean_p_vulnerable": 0.683436628830791
+      },
+      "BadSink": {
+        "count": 259,
+        "mean_p_vulnerable": 0.6983618819115245
+      },
+      "GoodSink": {
+        "count": 51,
+        "mean_p_vulnerable": 0.8389322348669463
+      },
+      "POTENTIAL FLAW": {
+        "count": 220,
+        "mean_p_vulnerable": 0.6804473118348555
+      },
+      "FIX:": {
+        "count": 39,
+        "mean_p_vulnerable": 0.7994184310619648
+      },
+      "AbstractTestCase": {
+        "count": 257,
+        "mean_p_vulnerable": 0.697834670311746
+      },
+      "INCIDENTAL:": {
+        "count": 110,
+        "mean_p_vulnerable": 0.6014275813644583
+      }
+    },
+    "secure_mean_p": 0.7994184310619648,
+    "vulnerable_mean_p": 0.6804473118348555,
+    "confirmed": [
+      "Juliet secure extracts systematically include template prose describing BadSource/BadSink even when the method itself is a FIX path.",
+      "Training data lacks these template markers, so the model never learned to ignore them."
+    ],
+    "hypotheses": [
+      "The model may treat BadSink/CWE template headers as vulnerability cues, inflating p_vulnerable on secure extracts.",
+      "Length/CWE imbalance (many long XSS vulnerable samples vs shorter crypto-key secure samples) may contribute to inverted means.",
+      "Class weighting / low threshold (0.35) amplify FPs but cannot alone create ROC-AUC < 0.5; ranking inversion is score-order, not threshold."
+    ]
+  },
+  "window_consistency": {
+    "status": "probed",
+    "existing_eval_note": "Existing full Juliet evaluation skipped overlapping windows (--skip-windows or equivalent).",
+    "probe_size": 8,
+    "threshold": 0.35,
+    "full_context_macro_f1": 0.0,
+    "window_protocol_macro_f1": 0.3333333333333333,
+    "full_context_window_agreement": 0.5,
+    "comparisons": [
+      {
+        "sample_id": "WSA-000700",
+        "label": 0,
+        "full_p_vulnerable": 0.8115715384483337,
+        "full_pred": 1
+      },
+      {
+        "sample_id": "WSA-000701",
+        "label": 0,
+        "full_p_vulnerable": 0.8115715384483337,
+        "full_pred": 1
+      },
+      {
+        "sample_id": "WSA-000703",
+        "label": 0,
+        "full_p_vulnerable": 0.7661085724830627,
+        "full_pred": 1
+      },
+      {
+        "sample_id": "WSA-000704",
+        "label": 0,
+        "full_p_vulnerable": 0.7661085724830627,
+        "full_pred": 1
+      },
+      {
+        "sample_id": "WSA-000841",
+        "label": 1,
+        "full_p_vulnerable": 0.27896034717559814,
+        "full_pred": 0
+      },
+      {
+        "sample_id": "WSA-000842",
+        "label": 1,
+        "full_p_vulnerable": 0.20180143415927887,
+        "full_pred": 0
+      },
+      {
+        "sample_id": "WSA-000843",
+        "label": 1,
+        "full_p_vulnerable": 0.16778884828090668,
+        "full_pred": 0
+      },
+      {
+        "sample_id": "WSA-000844",
+        "label": 1,
+        "full_p_vulnerable": 0.2700349986553192,
+        "full_pred": 0
+      }
+    ],
+    "confirmed": [
+      "Existing full Juliet evaluation skipped overlapping windows (--skip-windows or equivalent).",
+      "Probe of 8 FP/FN-focused records: full vs window agreement=0.5."
+    ],
+    "hypothesis": [
+      "If agreement is high while ranking remains inverted, the failure is not caused by windowing alone."
+    ]
+  },
+  "confirmed_findings": [
+    "Training and evaluation share the same tokenizer class, base model directory, label mapping, and softmax[:,1] contract.",
+    "Juliet records were never present in train/validation (0 Juliet-derived training rows).",
+    "All 39 secure extracts retain BadSource/BadSink template header vocabulary in 39/39 cases.",
+    "13/39 secure extracts still contain goodG2B* identifiers in the wrapped unit.",
+    "Vulnerable extracts are longer on average and contain the bad() method body with POTENTIAL FLAW.",
+    "Juliet-derived examples in training: 0.",
+    "Training Java is dominated by OWASP Benchmark style, not NIST Juliet templates.",
+    "Zero TEMPLATE GENERATED / POTENTIAL FLAW markers in the training split.",
+    "All secure Juliet records are false positives at the applied threshold (TN=0).",
+    "False negatives concentrate on CWE-79 XSS variants among vulnerable rows.",
+    "False positives concentrate on CWE-327 / CWE-798 secure extracts that still carry BadSink/BadSource headers.",
+    "Juliet secure extracts systematically include template prose describing BadSource/BadSink even when the method itself is a FIX path.",
+    "Training data lacks these template markers, so the model never learned to ignore them.",
+    "Existing full Juliet evaluation skipped overlapping windows (--skip-windows or equivalent).",
+    "Probe of 8 FP/FN-focused records: full vs window agreement=0.5.",
+    "Juliet and training rows are tokenized with the same CodeTokenizer and max_length.",
+    "Juliet extracts commonly truncate under the 256-token window because template headers inflate token count."
+  ],
+  "hypotheses": [
+    "The model may treat BadSink/CWE template headers as vulnerability cues, inflating p_vulnerable on secure extracts.",
+    "Length/CWE imbalance (many long XSS vulnerable samples vs shorter crypto-key secure samples) may contribute to inverted means.",
+    "Class weighting / low threshold (0.35) amplify FPs but cannot alone create ROC-AUC < 0.5; ranking inversion is score-order, not threshold.",
+    "If agreement is high while ranking remains inverted, the failure is not caused by windowing alone."
+  ],
+  "ruled_out": [
+    "Label reversal relative to POTENTIAL FLAW / FIX conventions (0 mismatches in prior diagnostic).",
+    "Wrong softmax column (p_vulnerable uses index 1 consistently).",
+    "Misaligned prediction arrays vs split order (lengths and labels match).",
+    "Threshold selection on Juliet (threshold comes from validation max-F1)."
+  ],
+  "primary_conclusion": "The Juliet failure is best explained as severe distribution shift plus template-header shortcut cues in secure extracts (BadSource/BadSink prose), not as a label-mapping bug. Secure extracts receive higher mean vulnerability scores than vulnerable extracts, producing ROC-AUC < 0.5. This is a model generalization / representation failure on NIST Juliet style, not an evaluation bookkeeping error."
+}

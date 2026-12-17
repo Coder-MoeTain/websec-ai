@@ -1,0 +1,7 @@
+{
+  "experiment_id": "codebert-v2-20261211-screen-reference",
+  "status": "completed",
+  "epoch": 1,
+  "validation_macro_f1": 0.4853142252058681,
+  "checkpoint_sha256": "eb4ef8c147aa8a90351ca2fdd7a771ee59ec68e87ffd91dfefac1efb96a294e6"
+}

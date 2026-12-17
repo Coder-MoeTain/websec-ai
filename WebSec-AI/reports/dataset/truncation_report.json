@@ -1,0 +1,34 @@
+{
+  "status": "measured",
+  "lengths": [
+    {
+      "max_length": 256,
+      "samples": 2697,
+      "truncated_samples": 2154,
+      "truncated_fraction": 0.7986651835372637,
+      "vulnerable_regions_longer_than_window": 1233,
+      "vulnerable_records_with_a_location": 1521,
+      "method": "one_tokenization_of_the_file_and_of_the_labeled_lines"
+    },
+    {
+      "max_length": 512,
+      "samples": 2697,
+      "truncated_samples": 2097,
+      "truncated_fraction": 0.7775305895439377,
+      "vulnerable_regions_longer_than_window": 1196,
+      "vulnerable_records_with_a_location": 1521,
+      "method": "one_tokenization_of_the_file_and_of_the_labeled_lines"
+    },
+    {
+      "max_length": 1024,
+      "samples": 2697,
+      "truncated_samples": 1670,
+      "truncated_fraction": 0.6192065257693734,
+      "vulnerable_regions_longer_than_window": 957,
+      "vulnerable_records_with_a_location": 1521,
+      "method": "one_tokenization_of_the_file_and_of_the_labeled_lines"
+    }
+  ],
+  "encoder_max_position_embeddings": 514,
+  "note": "Each file and its labeled line span were tokenized once. A labeled span longer than the window cannot fit in any single window. CodeBERT max_position_embeddings is the longest single encoder window this checkpoint can take."
+}

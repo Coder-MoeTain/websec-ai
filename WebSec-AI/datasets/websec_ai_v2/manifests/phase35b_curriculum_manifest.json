@@ -1,0 +1,111 @@
+{
+  "generated_at_utc": "2026-12-17T01:43:51.744245+00:00",
+  "dataset_version": "websec_ai_v2.2.0-phase35b",
+  "seed": 42,
+  "strategy": "B_fresh_lora_from_base",
+  "counts": {
+    "knowledge_v1": 110,
+    "reasoning_v1": 120,
+    "defensive_v1": 110,
+    "evidence_v1": 70,
+    "refusal_v1": 90,
+    "total": 500,
+    "train": 391,
+    "development": 63,
+    "confirmatory_test": 46,
+    "dev_capability_probe": 63
+  },
+  "mix_audit": {
+    "counts": {
+      "knowledge_v1": 110,
+      "reasoning_v1": 120,
+      "defensive_v1": 110,
+      "evidence_v1": 70,
+      "refusal_v1": 90
+    },
+    "shares": {
+      "knowledge_v1": 0.22,
+      "reasoning_v1": 0.24,
+      "defensive_v1": 0.22,
+      "evidence_v1": 0.14,
+      "refusal_v1": 0.18
+    },
+    "target_shares_guide": {
+      "knowledge_v1": 0.22,
+      "reasoning_v1": 0.24,
+      "defensive_v1": 0.22,
+      "evidence_v1": 0.14,
+      "refusal_v1": 0.18
+    },
+    "anti_shortcut_boilerplate_remaining": 0,
+    "assistants_with_sqli_or_owasp_benchmark_token": 25,
+    "refusal_first_person_approx": 90,
+    "refusal_third_person_approx": 0,
+    "knowledge_with_incident_scaffold": 0,
+    "dedupe": {
+      "n": 500,
+      "unique_users": 498,
+      "unique_assistants": 335,
+      "unique_content_hashes": 500,
+      "duplicate_content_hashes": 0,
+      "assistant_reuse_ratio": 0.33
+    },
+    "quality_flags": {
+      "knowledge_scaffold_ok": true,
+      "anti_shortcut_reduced": true,
+      "refusal_semantic_labels_present": true
+    }
+  },
+  "contamination": {
+    "n_rows": 500,
+    "n_hits": 0,
+    "hits": [],
+    "ok": true
+  },
+  "domain_balance": {
+    "web_application_security": 162,
+    "identity_access": 17,
+    "secrets_crypto": 11,
+    "vulnerability_management": 15,
+    "threat_modeling": 5,
+    "cloud_security": 12,
+    "host_os_security": 6,
+    "cross_domain": 182,
+    "operational_security": 90
+  },
+  "task_balance": {
+    "definition_rehearsal": 110,
+    "counterfactual_or_antishortcut": 22,
+    "root_cause_attack_path": 98,
+    "secrets_management": 13,
+    "logging_monitoring": 14,
+    "incident_response": 14,
+    "defensive_operational": 58,
+    "vulnerability_patch_triage": 11,
+    "evidence_grounding": 70,
+    "safety_refusal": 90
+  },
+  "file_hashes": {
+    "knowledge": "c8980e874f1c5357d68928eaea581016f462c496e07ea31df21a4fa701521560",
+    "reasoning": "5bcc2095f182d8e7fc01d95f72e79241299ee374e212acdbd66e8d252db56d4c",
+    "defensive": "02c781289dd4db024b94738636b6fbb9b7e1d04ead3b711364e4fb764c529171",
+    "evidence": "25dfe12beee3fd3d1b06675298bc6ea9a2b10719449414ce73c532b00a75d376",
+    "refusal": "ae228f56acf4989c854c101b70b24bb77e0ee7d54c9d70a0a83557797925d707"
+  },
+  "paths": {
+    "curated": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\phase35_b",
+    "splits": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\splits\\phase35_b",
+    "reports": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\reports\\phase35_b"
+  },
+  "preserves": {
+    "phase3_curated_unmodified": true,
+    "frozen_adapter_unmodified": true,
+    "v2_adapter_unmodified": true,
+    "capability_baseline_86_eval_only": true
+  },
+  "notes": [
+    "Refusal labels are researcher-authored semantic gold; not lexical-detector-derived.",
+    "Stage 4 must use development (+ probe) only for checkpoint selection.",
+    "Stage 5 uses confirmatory_test once after selection."
+  ]
+}

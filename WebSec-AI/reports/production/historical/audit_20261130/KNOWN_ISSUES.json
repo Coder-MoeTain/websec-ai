@@ -1,0 +1,159 @@
+{
+  "audited_at": "2026-11-30T15:47:00Z",
+  "issues": [
+    {
+      "id": "SEC-001",
+      "severity": "P0",
+      "affected_file": "src/web/api.py",
+      "title": "Unauthenticated public control plane",
+      "reproduction": "curl -X POST http://127.0.0.1:8765/api/train/start -d '{\"confirm\":true}' without credentials succeeds when server is up.",
+      "root_cause": "No authentication dependency or middleware on API routes.",
+      "proposed_fix": "Bearer token + optional session cookie auth with RBAC.",
+      "test_required": "test_unauthenticated_api_returns_401",
+      "acceptance_criteria": "Protected /api routes return 401 without token; roles enforced with 403."
+    },
+    {
+      "id": "SEC-002",
+      "severity": "P0",
+      "affected_file": "src/web/api.py",
+      "title": "No RBAC on train/eval/detect/export",
+      "reproduction": "Any caller can start training, evaluation, detect, and export.",
+      "root_cause": "No role checks.",
+      "proposed_fix": "Roles viewer/analyst/researcher/admin with capability matrix.",
+      "test_required": "test_rbac_forbidden_operations",
+      "acceptance_criteria": "viewer cannot train; analyst can detect; researcher can eval; admin can train/export."
+    },
+    {
+      "id": "SEC-003",
+      "severity": "P0",
+      "affected_file": "src/web/app.py",
+      "title": "Missing rate limits, body limits, security headers, CORS allowlist",
+      "reproduction": "Inspect create_app(); no middleware for these controls.",
+      "root_cause": "Research console shipped without production middleware.",
+      "proposed_fix": "Add request-id, body size limit, token bucket, security headers, CORS from env.",
+      "test_required": "test_oversized_body_and_rate_limit",
+      "acceptance_criteria": "Oversized bodies rejected; repeated bursts rate-limited; security headers present."
+    },
+    {
+      "id": "SEC-004",
+      "severity": "P1",
+      "affected_file": "src/web/api.py",
+      "title": "Internal exception text leaked to clients",
+      "reproduction": "Force detect failure; response includes str(exc).",
+      "root_cause": "HTTPException detail uses raw exception strings.",
+      "proposed_fix": "Stable error codes; log internals server-side only.",
+      "test_required": "test_detect_error_no_path_leak",
+      "acceptance_criteria": "Client responses omit absolute paths and stack traces."
+    },
+    {
+      "id": "SEC-005",
+      "severity": "P1",
+      "affected_file": "src/web/services.py",
+      "title": "Local filesystem paths exposed in API payloads",
+      "reproduction": "GET /api/status returns absolute model/report paths.",
+      "root_cause": "Debug-oriented status payloads.",
+      "proposed_fix": "Return relative paths or opaque IDs externally.",
+      "test_required": "test_status_paths_not_absolute_when_hardened",
+      "acceptance_criteria": "Public status does not expose drive-letter absolute paths."
+    },
+    {
+      "id": "CKPT-001",
+      "severity": "P1",
+      "affected_file": "src/training/checkpoint_verify.py",
+      "title": "Shallow checkpoint verification",
+      "reproduction": "verify_checkpoint() does not assert head dims / tokenizer identity binding.",
+      "root_cause": "Heuristic checks only.",
+      "proposed_fix": "Authoritative verify with required metadata and architecture checks.",
+      "test_required": "test_verify_rejects_incompatible_head",
+      "acceptance_criteria": "Incompatible checkpoints marked invalid; detect/eval refuse invalid."
+    },
+    {
+      "id": "CKPT-002",
+      "severity": "P1",
+      "affected_file": "src/model/inference.py",
+      "title": "Unsafe pickle checkpoint load (weights_only=False)",
+      "reproduction": "torch.load(..., weights_only=False) in inference/eval/verify.",
+      "root_cause": "Legacy .pt format with TorchVersion metadata.",
+      "proposed_fix": "Document trust boundary; add safetensors export/load path; restrict loads to trusted dirs.",
+      "test_required": "test_safetensors_roundtrip_or_trust_doc",
+      "acceptance_criteria": "Safetensors export exists; legacy load documented and path-restricted."
+    },
+    {
+      "id": "JUL-001",
+      "severity": "P1",
+      "affected_file": "reports/evaluation/juliet_raw_vs_sanitized.json",
+      "title": "Stale sanitized dataset hash in comparison report",
+      "reproduction": "Report sanitization.destination_sha256=bfa516…; current split sha256=5157add…",
+      "root_cause": "Sanitizer repaired after evaluation; historical report not marked STALE.",
+      "proposed_fix": "Mark HISTORICAL/STALE; re-run comparison into reports/production/ with matching hashes.",
+      "test_required": "test_juliet_report_hash_alignment_gate",
+      "acceptance_criteria": "New production comparison binds identical ckpt/raw/sanitized/threshold hashes."
+    },
+    {
+      "id": "INF-001",
+      "severity": "P1",
+      "affected_file": "src/model/inference.py",
+      "title": "Detect may use argmax when threshold omitted",
+      "reproduction": "predict_label without threshold uses argmax; eval uses 0.35.",
+      "root_cause": "Optional threshold parameter.",
+      "proposed_fix": "Detect always resolves validation threshold; include in response.",
+      "test_required": "test_detect_applies_selected_threshold",
+      "acceptance_criteria": "Detect response always includes classification_threshold from validation source."
+    },
+    {
+      "id": "OPS-001",
+      "severity": "P1",
+      "affected_file": "src/web/app.py",
+      "title": "No /health/live|/ready|/model|/storage endpoints",
+      "reproduction": "Only GET /api/status exists.",
+      "root_cause": "Ops endpoints not implemented.",
+      "proposed_fix": "Add health routers; ready independent of GPU.",
+      "test_required": "test_health_endpoints",
+      "acceptance_criteria": "live/ready/model/storage return structured JSON; ready OK on CPU."
+    },
+    {
+      "id": "OPS-002",
+      "severity": "P2",
+      "affected_file": "src/web/__main__.py",
+      "title": "Public bind not gated on auth",
+      "reproduction": "python -m src.web --host 0.0.0.0 possible without auth.",
+      "root_cause": "No bind guard.",
+      "proposed_fix": "Refuse non-localhost unless WEBSEC_ALLOW_PUBLIC_BIND=1 and auth configured.",
+      "test_required": "test_public_bind_requires_auth",
+      "acceptance_criteria": "0.0.0.0 refused without auth + allow flag."
+    },
+    {
+      "id": "DATA-001",
+      "severity": "P1",
+      "affected_file": "src/dataset/validate.py",
+      "title": "Leakage audit not enforced as release gate",
+      "reproduction": "validate.py does not fail CI on forbidden cross-split overlap.",
+      "root_cause": "Reporting-only leakage tooling.",
+      "proposed_fix": "Production leakage gate script with failing tests on forbidden overlap.",
+      "test_required": "test_leakage_gate_fails_on_forbidden_overlap",
+      "acceptance_criteria": "Synthetic overlapping fixture fails the gate."
+    },
+    {
+      "id": "DEP-001",
+      "severity": "P2",
+      "affected_file": "(missing) Dockerfile",
+      "title": "No production container artifacts",
+      "reproduction": "No root Dockerfile/docker-compose.",
+      "root_cause": "Research workstation workflow only.",
+      "proposed_fix": "Dockerfile + compose profiles cpu/gpu/dev/research.",
+      "test_required": "dockerfile_lint_or_compose_config_test",
+      "acceptance_criteria": "Non-root Dockerfile and compose healthcheck present."
+    },
+    {
+      "id": "THR-001",
+      "severity": "P2",
+      "affected_file": "reports/selected_threshold.json",
+      "title": "Threshold artifact missing validation split hash",
+      "reproduction": "selected_threshold.json has checkpoint hash but not validation dataset hash.",
+      "root_cause": "Incomplete provenance binding.",
+      "proposed_fix": "Embed validation split sha256 and config hash.",
+      "test_required": "test_threshold_artifact_includes_validation_hash",
+      "acceptance_criteria": "New calibrations write validation_sha256 field."
+    }
+  ]
+}

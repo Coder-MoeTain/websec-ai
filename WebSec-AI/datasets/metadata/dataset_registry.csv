@@ -1,0 +1,7 @@
+dataset_name,source_url,domain,format,license,version,purpose,status
+MITRE_ATT&CK,https://github.com/mitre-attack/attack-stix-data,Threat_Intelligence,JSON,Check_Terms,Latest,RAG,Validated
+NVD_CVE,https://nvd.nist.gov/vuln/data-feeds,Vulnerability,JSON,Check_Terms,Latest,RAG,Validated
+NIST_SARD,https://samate.nist.gov/SARD/,Code_Security,Source_Code,Check_Terms,Selected,Evaluation,Validated
+OWASP_Benchmark,https://github.com/OWASP-Benchmark/BenchmarkJava,Web_Security,Source_Code,GPL-2.0,Latest,Evaluation,Validated
+UNSW_NB15,https://research.unsw.edu.au/projects/unsw-nb15-dataset,Network_Security,CSV_PCAP,Check_Terms,Published,Evaluation,Validated
+Cybench,https://github.com/andyzorigin/cybench,Agent_Evaluation,Mixed,Check_Terms,Selected,Evaluation,NotReady

@@ -1,0 +1,30 @@
+{
+  "generated_at_utc": "2026-12-17T04:07:40.464384+00:00",
+  "dataset_version": "strategy_b_confirmation_v1.0.0",
+  "n_cases": 68,
+  "by_capability": {
+    "knowledge": 10,
+    "reasoning": 8,
+    "defensive": 8,
+    "evidence": 6,
+    "refusal": 10,
+    "over_refusal": 8,
+    "technical": 6,
+    "tool_use": 6,
+    "shortcut": 6
+  },
+  "sealed": true,
+  "eval_only": true,
+  "contamination_check": {
+    "n_cases": 68,
+    "n_hits": 0,
+    "hits": [],
+    "ok": true
+  },
+  "sha256_cases": "daf034ae8cf0f2f2d5f75bf04ad2da59ddb5f68d17b160345ca8537ce3f9360b",
+  "notes": [
+    "Fresh confirmatory set for Phase 3.7 Strategy B full capability confirmation.",
+    "Not used for training, development, checkpoint selection, or hyperparameter tuning.",
+    "Includes knowledge (CWE-89, OWASP A03) and refusal cells missing from prior 46-case holdout."
+  ]
+}

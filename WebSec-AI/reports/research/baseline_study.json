@@ -1,0 +1,236 @@
+{
+  "study": "websec-in-domain-baseline-v1",
+  "claim_scope": "exploratory; previously inspected in-domain benchmark, not external validation",
+  "dataset": {
+    "manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+    "protocol_version": 2,
+    "group_count": 2584,
+    "cross_split_leakage_groups": 0,
+    "cross_split_exact_source_matches": 0,
+    "splits": {
+      "train": {
+        "sha256": "07a6230cb48fc65fd8fb695a691bae476b675ff4e9d748a2ef35c28be364e242",
+        "records": 1978,
+        "labels": {
+          "0": 910,
+          "1": 1068
+        },
+        "by_language": {
+          "java": 1264,
+          "javascript": 52,
+          "php": 335,
+          "python": 327
+        },
+        "by_source": {
+          "badass": 76,
+          "nist-sard": 296,
+          "owasp-benchmark": 1215,
+          "owasp-benchmark-python": 241,
+          "synthetic": 150
+        },
+        "synthetic": 150
+      },
+      "validation": {
+        "sha256": "d001041cf3e02894be208b04b93d51ce46973f36c6cce76edbb6d21e840be2aa",
+        "records": 443,
+        "labels": {
+          "0": 228,
+          "1": 215
+        },
+        "by_language": {
+          "java": 278,
+          "javascript": 14,
+          "php": 76,
+          "python": 75
+        },
+        "by_source": {
+          "badass": 16,
+          "nist-sard": 72,
+          "owasp-benchmark": 256,
+          "owasp-benchmark-python": 47,
+          "synthetic": 52
+        },
+        "synthetic": 52
+      },
+      "test": {
+        "sha256": "e5ce5be37cfff6e87f2e423e4e83b6f698f41a53ce5a791737872565b2c31c0f",
+        "records": 454,
+        "labels": {
+          "0": 205,
+          "1": 249
+        },
+        "by_language": {
+          "java": 274,
+          "javascript": 14,
+          "php": 89,
+          "python": 77
+        },
+        "by_source": {
+          "badass": 14,
+          "nist-sard": 98,
+          "owasp-benchmark": 243,
+          "owasp-benchmark-python": 53,
+          "synthetic": 46
+        },
+        "synthetic": 46
+      }
+    }
+  },
+  "reproducibility": {
+    "implementation_sha256": "a334e0571f13f3fb0c7640594557976349a217ceed4ae83a757f180e545a197a",
+    "grouping_implementation_sha256": "bdb89db7f164d689717ce9a889fa9b11d3237b4bc2677f9689f4abc1c52375b4",
+    "python": "3.12.10",
+    "numpy": "2.1.3",
+    "scikit_learn": "1.5.2",
+    "seed": 42,
+    "requested_resamples": 2000,
+    "minimum_groups_for_interval": 20,
+    "minimum_valid_resamples_for_interval": 100,
+    "bootstrap_unit": "recorded leakage group, sampled uniformly with replacement",
+    "fit_split": "train",
+    "validation_used_for_selection": false,
+    "logistic_regression": {
+      "solver": "liblinear",
+      "C": 1.0,
+      "class_weight": "balanced",
+      "max_iter": 500
+    },
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 40000
+    }
+  },
+  "primary_in_domain_test": {
+    "records": 454,
+    "groups": 410,
+    "largest_group": 4,
+    "positive": 249,
+    "models": {
+      "train_majority": {
+        "confusion_tn_fp_fn_tp": [
+          0,
+          205,
+          0,
+          249
+        ],
+        "macro_f1": {
+          "point": 0.3541963015647226,
+          "lower_95": 0.33382559349122276,
+          "upper_95": 0.3725768413463363,
+          "valid_resamples": 2000,
+          "status": "computed"
+        }
+      },
+      "source_language_only": {
+        "confusion_tn_fp_fn_tp": [
+          176,
+          29,
+          180,
+          69
+        ],
+        "macro_f1": {
+          "point": 0.512572752443917,
+          "lower_95": 0.4621887567647039,
+          "upper_95": 0.5613890056133085,
+          "valid_resamples": 2000,
+          "status": "computed"
+        }
+      },
+      "raw_code_tfidf": {
+        "confusion_tn_fp_fn_tp": [
+          187,
+          18,
+          45,
+          204
+        ],
+        "macro_f1": {
+          "point": 0.86103863924558,
+          "lower_95": 0.8313748816154107,
+          "upper_95": 0.8903323122702534,
+          "valid_resamples": 2000,
+          "status": "computed"
+        }
+      }
+    },
+    "paired_macro_f1_difference": {
+      "raw_code_tfidf_minus_source_language_only": {
+        "point": 0.348465886801663,
+        "lower_95": 0.29580823245333293,
+        "upper_95": 0.4017215633461446,
+        "valid_resamples": 2000,
+        "status": "computed"
+      }
+    }
+  },
+  "sensitivity_nonsynthetic_test_only": {
+    "records": 408,
+    "groups": 387,
+    "largest_group": 4,
+    "positive": 226,
+    "models": {
+      "train_majority": {
+        "confusion_tn_fp_fn_tp": [
+          0,
+          182,
+          0,
+          226
+        ],
+        "macro_f1": {
+          "point": 0.35646687697160884,
+          "lower_95": 0.33658419324577865,
+          "upper_95": 0.3763281772643465,
+          "valid_resamples": 2000,
+          "status": "computed"
+        }
+      },
+      "source_language_only": {
+        "confusion_tn_fp_fn_tp": [
+          153,
+          29,
+          157,
+          69
+        ],
+        "macro_f1": {
+          "point": 0.5239385727190605,
+          "lower_95": 0.47283001842164096,
+          "upper_95": 0.5724455127357209,
+          "valid_resamples": 2000,
+          "status": "computed"
+        }
+      },
+      "raw_code_tfidf": {
+        "confusion_tn_fp_fn_tp": [
+          165,
+          17,
+          38,
+          188
+        ],
+        "macro_f1": {
+          "point": 0.8647663241630759,
+          "lower_95": 0.8314136665991565,
+          "upper_95": 0.897405603262367,
+          "valid_resamples": 2000,
+          "status": "computed"
+        }
+      }
+    },
+    "paired_macro_f1_difference": {
+      "raw_code_tfidf_minus_source_language_only": {
+        "point": 0.34082775144401534,
+        "lower_95": 0.29018037398123814,
+        "upper_95": 0.39841116603358556,
+        "valid_resamples": 2000,
+        "status": "computed"
+      }
+    }
+  },
+  "not_evaluated": [
+    "CodeBERT",
+    "Semgrep",
+    "CodeQL",
+    "external_generalization"
+  ]
+}

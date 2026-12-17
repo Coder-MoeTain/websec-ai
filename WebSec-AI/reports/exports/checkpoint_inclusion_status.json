@@ -1,0 +1,7 @@
+{
+  "weights_included": false,
+  "checkpoint_present_on_disk": true,
+  "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+  "claim": "Checkpoint weights are NOT included. Use --include-weights to export them explicitly.",
+  "manifest": "reports/evaluation/model_versions/codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197/CHECKPOINT_MANIFEST.json"
+}

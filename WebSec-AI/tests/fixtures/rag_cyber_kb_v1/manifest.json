@@ -1,0 +1,18 @@
+{
+  "built_at_utc": "2026-12-15T00:00:00+00:00",
+  "schema_version": "rag_index_v1.1.0",
+  "n_documents": 7,
+  "stats": {
+    "fixture": true
+  },
+  "availability": {
+    "nvd_cve": true,
+    "cwe_standalone_catalog": false
+  },
+  "files": {
+    "documents": "documents.jsonl",
+    "id_index": "id_index.json",
+    "unsw_id_index": "unsw_id_index.json",
+    "tfidf": "tfidf.pkl"
+  }
+}

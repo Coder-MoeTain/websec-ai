@@ -1,0 +1,85 @@
+# Combined knowledge + expansion SFT — RTX 5080 QLoRA pilot
+# Does NOT merge files on disk; dataloader must concat paths at train time.
+version: "1.0.0"
+experiment_name: qwen35-9b-combined-sft-pilot-5080
+role: combined_sft_pilot
+model:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  hf_id: Qwen/Qwen3.5-9B-Base
+  revision: null
+  trust_remote_code: true
+tokenizer:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  apply_chat_template: true
+  chat_template_kwargs:
+    enable_thinking: false
+  templates_interchangeable_with_instruct: false
+method: qlora
+precision: bf16_compute_4bit_weights
+load_in_4bit: true
+bnb_4bit:
+  quant_type: nf4
+  double_quant: true
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  # Measured on RTX 5080 smoke load
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj", "out_proj"]
+  train_embeddings: false
+
+dataset:
+  mixture: combined
+  merge_on_disk: false
+  train_sources:
+    - datasets/training/train.jsonl
+    - datasets/expansions/sft_general_v1/splits/train.jsonl
+  validation_sources:
+    - datasets/validation/validation.jsonl
+    - datasets/expansions/sft_general_v1/splits/validation.jsonl
+  test_sources:
+    - datasets/testing/test.jsonl
+    - datasets/expansions/sft_general_v1/splits/test.jsonl
+  expected_counts:
+    train: 8519  # 5924 + 2595
+    validation: 852  # 706 + 146
+    test: 1155  # 741 + 414
+  knowledge_share: 0.6954
+  expansion_share: 0.3046
+  original_files_unmodified: true
+  leakage_gates:
+    orig_test_ids_in_train: 0
+    orig_test_groups_in_train: 0
+    cross_example_id_overlap: 0
+  labels:
+    simulated_tool_output_required: true
+    safety_claim_allowed: false
+    related_entity_reuse_documented: true
+training:
+  seed: 42
+  num_train_epochs: 1
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  max_seq_length: 2048
+  logging_steps: 10
+  eval_steps: 200
+  save_steps: 200
+  gradient_checkpointing: true
+  optim: paged_adamw_8bit
+  sampling:
+    strategy: concatenate_no_oversample
+    note: Knowledge dominates (~70%); optional future reweighting is separate experiment
+vram_estimate_gb:
+  total_peak_estimate: "14.5 allocated / 15.5 reserved @ seq2048 (measured)"
+  fits_rtx_5080_16gb: true_with_qlora_and_grad_checkpoint
+  note: gradient_checkpointing required for seq2048 on 16GB
+hardware:
+  gpu: NVIDIA_RTX_5080_16GB
+policy:
+  download_weights: false
+  start_training: true
+readiness: TRAINING
+

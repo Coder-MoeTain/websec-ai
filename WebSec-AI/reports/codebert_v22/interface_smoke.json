@@ -1,0 +1,92 @@
+{
+  "status": "VERIFIED",
+  "research_route": "/api/research/codebert-v22/predict",
+  "scores": {
+    "cpu": {
+      "model_version": "codebert-v2.2",
+      "checkpoint_sha256": "5c0b6b86fb66c801926e613a6ee137ee11ec6d6fa54ea6b43c90498caa4f0f22",
+      "advisory_only": true,
+      "confirmed_vulnerability": false,
+      "threshold": 0.3524026423692703,
+      "probability": 0.5571630001068115,
+      "predicted_label": "vulnerable",
+      "context_strategy": "sliding_max",
+      "max_sequence_length": 512,
+      "language": "python",
+      "source_file": "fixture.py",
+      "function_fallback": false,
+      "function_count": 0,
+      "content_tokens": 17,
+      "truncated": false,
+      "omitted_head_tokens": 0,
+      "window_count": 1,
+      "device": "cpu",
+      "window_scores": [
+        {
+          "start_char": 0,
+          "end_char_exclusive": 45,
+          "start_line": 1,
+          "end_line": 2,
+          "roles": [
+            "file"
+          ],
+          "function": null,
+          "function_char_range": null,
+          "function_line_range": null,
+          "raw_window_probability": 0.5571630001068115
+        }
+      ],
+      "confidence": {
+        "distance_from_threshold": 0.2047603577375412,
+        "interpretation": "Score margin, not independent evidence of correctness."
+      },
+      "limitations": [
+        "Development-only threshold; unseen-project accuracy is unverified.",
+        "Window scores explain context coverage, not exact defect location or CWE."
+      ]
+    },
+    "cuda": {
+      "model_version": "codebert-v2.2",
+      "checkpoint_sha256": "5c0b6b86fb66c801926e613a6ee137ee11ec6d6fa54ea6b43c90498caa4f0f22",
+      "advisory_only": true,
+      "confirmed_vulnerability": false,
+      "threshold": 0.3524026423692703,
+      "probability": 0.5571630001068115,
+      "predicted_label": "vulnerable",
+      "context_strategy": "sliding_max",
+      "max_sequence_length": 512,
+      "language": "python",
+      "source_file": "fixture.py",
+      "function_fallback": false,
+      "function_count": 0,
+      "content_tokens": 17,
+      "truncated": false,
+      "omitted_head_tokens": 0,
+      "window_count": 1,
+      "device": "cuda",
+      "window_scores": [
+        {
+          "start_char": 0,
+          "end_char_exclusive": 45,
+          "start_line": 1,
+          "end_line": 2,
+          "roles": [
+            "file"
+          ],
+          "function": null,
+          "function_char_range": null,
+          "function_line_range": null,
+          "raw_window_probability": 0.5571630001068115
+        }
+      ],
+      "confidence": {
+        "distance_from_threshold": 0.2047603577375412,
+        "interpretation": "Score margin, not independent evidence of correctness."
+      },
+      "limitations": [
+        "Development-only threshold; unseen-project accuracy is unverified.",
+        "Window scores explain context coverage, not exact defect location or CWE."
+      ]
+    }
+  }
+}

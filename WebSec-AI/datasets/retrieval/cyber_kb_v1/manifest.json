@@ -1,0 +1,47 @@
+{
+  "built_at_utc": "2026-12-15T15:51:13.632905+00:00",
+  "schema_version": "rag_index_v1.1.0",
+  "out_dir": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\retrieval\\cyber_kb_v1",
+  "n_documents": 303300,
+  "n_id_keys": 993987,
+  "n_unsw_lookup_keys": 690687,
+  "stats": {
+    "nvd_cve": 298561,
+    "mitre_attack": 1184,
+    "owasp_benchmark": 2740,
+    "cwe": 795,
+    "unsw_nb15_category": 20,
+    "unsw_nb15_rows": 257673,
+    "skipped": 0,
+    "missing_sources": []
+  },
+  "availability": {
+    "nvd_cve": true,
+    "mitre_attack": true,
+    "owasp_benchmark": true,
+    "unsw_nb15_train": true,
+    "unsw_nb15_test": true,
+    "cwe_standalone_catalog": false,
+    "cwe_from_cve_mapping": true,
+    "notes": [
+      "No standalone normalized CWE catalog is present; CWE docs are derived from cve_cwe_mapping.",
+      "UNSW per-row evidence is served via unsw_id_index.json exact lookup by default."
+    ]
+  },
+  "sources": {
+    "nvd_cve": "datasets/normalized/nvd_cve/nvd_cve.jsonl",
+    "mitre_attack": "datasets/normalized/mitre_attack/mitre_attack_all.jsonl",
+    "owasp_benchmark": "datasets/normalized/owasp_benchmark/owasp_benchmark.jsonl",
+    "cwe": "datasets/processed/cve_cwe_attack/cve_cwe_mapping.jsonl",
+    "unsw_nb15_train": "datasets/normalized/unsw_nb15/unsw_nb15_train.jsonl",
+    "unsw_nb15_test": "datasets/normalized/unsw_nb15/unsw_nb15_test.jsonl"
+  },
+  "files": {
+    "documents": "documents.jsonl",
+    "id_index": "id_index.json",
+    "unsw_id_index": "unsw_id_index.json",
+    "tfidf": "tfidf.pkl"
+  },
+  "unsw_mode": "categories",
+  "read_only": true
+}

@@ -1,0 +1,30 @@
+{
+  "majority_bootstrap": {
+    "status": "insufficient_data",
+    "reason": "Macro F1 is undefined for this prediction."
+  },
+  "logreg_seeds": {
+    "status": "computed",
+    "seeds": 3,
+    "mean": 0.9048315525917846,
+    "std": 0.0,
+    "scores": [
+      0.9048315525917846,
+      0.9048315525917846,
+      0.9048315525917846
+    ]
+  },
+  "majority_versus_logreg": {
+    "status": "computed",
+    "test": "mcnemar_continuity_correction",
+    "first_correct_second_wrong": 16,
+    "second_correct_first_wrong": 144,
+    "statistic": 100.80625,
+    "p_value": 1.0143574407390492e-23,
+    "effect_size_cohens_h": -0.8682271028742805
+  },
+  "neural_seeds": {
+    "status": "not_run",
+    "reason": "The multi-task CodeBERT model was not trained."
+  }
+}

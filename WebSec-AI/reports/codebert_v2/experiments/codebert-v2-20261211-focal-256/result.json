@@ -1,0 +1,7 @@
+{
+  "experiment_id": "codebert-v2-20261211-focal-256",
+  "status": "completed",
+  "epoch": 3,
+  "validation_macro_f1": 0.507807386629266,
+  "checkpoint_sha256": "aaf94496cda08367372f4567152fd44f0341006faeb8f22ab7fffc54460693d7"
+}

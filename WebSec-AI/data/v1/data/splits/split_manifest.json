@@ -1,0 +1,108 @@
+{
+  "dataset_version": "1.0.0",
+  "random_seed": 42,
+  "grouping_method": "project",
+  "grouping_note": "Each source project is an indivisible group. Near-duplicate clusters that cross projects are merged before assignment. Test records must not be used for training, feature selection, or hyperparameter tuning.",
+  "group_count": 124,
+  "largest_group": 1724,
+  "sample_counts": {
+    "train": 1724,
+    "validation": 227,
+    "test": 259
+  },
+  "held_out_of_splits": 351,
+  "class_distributions": {
+    "train": {
+      "0": 817,
+      "1": 907
+    },
+    "validation": {
+      "0": 102,
+      "1": 125
+    },
+    "test": {
+      "0": 39,
+      "1": 220
+    }
+  },
+  "language_distributions": {
+    "train": {
+      "php": 0,
+      "python": 0,
+      "javascript": 0,
+      "java": 1724
+    },
+    "validation": {
+      "php": 61,
+      "python": 40,
+      "javascript": 40,
+      "java": 86
+    },
+    "test": {
+      "php": 0,
+      "python": 0,
+      "javascript": 0,
+      "java": 259
+    }
+  },
+  "cwe_distributions": {
+    "train": {
+      "CWE-89": 504,
+      "CWE-79": 455,
+      "CWE-78": 251,
+      "CWE-22": 268,
+      "CWE-502": 0,
+      "CWE-918": 0,
+      "CWE-287": 0,
+      "CWE-862": 0,
+      "CWE-798": 0,
+      "CWE-327": 246
+    },
+    "validation": {
+      "CWE-89": 33,
+      "CWE-79": 37,
+      "CWE-78": 28,
+      "CWE-22": 24,
+      "CWE-502": 17,
+      "CWE-918": 16,
+      "CWE-287": 16,
+      "CWE-862": 20,
+      "CWE-798": 16,
+      "CWE-327": 20
+    },
+    "test": {
+      "CWE-89": 25,
+      "CWE-79": 79,
+      "CWE-78": 25,
+      "CWE-22": 50,
+      "CWE-502": 0,
+      "CWE-918": 0,
+      "CWE-287": 0,
+      "CWE-862": 0,
+      "CWE-798": 54,
+      "CWE-327": 26
+    }
+  },
+  "files": {
+    "train": {
+      "path": "E:\\Projects\\WebSec-AI\\data\\splits\\train.jsonl",
+      "sha256": "7cf2be5c37f303cc39114b1c5179327d5bc7542b2a4572f1168e6f6319570d85",
+      "records": 1724
+    },
+    "validation": {
+      "path": "E:\\Projects\\WebSec-AI\\data\\splits\\validation.jsonl",
+      "sha256": "4c7da5122cc60e89bada4dd7bee8c513612cd82eaa6668d8faf9f75dbf4f7786",
+      "records": 227
+    },
+    "test": {
+      "path": "E:\\Projects\\WebSec-AI\\data\\splits\\test.jsonl",
+      "sha256": "da466d2cdb81c9bf981b1bf4b4540d72a16933ef5186c1b4f55048dfd35a939c",
+      "records": 259
+    }
+  },
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  }
+}

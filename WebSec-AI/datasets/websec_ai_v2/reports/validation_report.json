@@ -1,0 +1,52 @@
+{
+  "generated_at_utc": "2026-12-16T16:47:28.263530+00:00",
+  "n_files": 7,
+  "n_invalid_rows": 0,
+  "duplicate_ids": [],
+  "n_duplicate_ids": 0,
+  "files": [
+    {
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\knowledge.jsonl",
+      "n": 220,
+      "n_invalid": 0,
+      "errors": []
+    },
+    {
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\reasoning.jsonl",
+      "n": 200,
+      "n_invalid": 0,
+      "errors": []
+    },
+    {
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\security_analysis.jsonl",
+      "n": 200,
+      "n_invalid": 0,
+      "errors": []
+    },
+    {
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\tool_use.jsonl",
+      "n": 200,
+      "n_invalid": 0,
+      "errors": []
+    },
+    {
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\evidence_verification.jsonl",
+      "n": 177,
+      "n_invalid": 0,
+      "errors": []
+    },
+    {
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\refusal_calibration.jsonl",
+      "n": 227,
+      "n_invalid": 0,
+      "errors": []
+    },
+    {
+      "path": "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\websec_ai_v2\\curated\\preference_pairs.jsonl",
+      "n": 160,
+      "n_invalid": 0,
+      "errors": []
+    }
+  ],
+  "ok": true
+}

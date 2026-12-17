@@ -1,0 +1,23 @@
+{
+  "id": "codebert-v2.2-sampling-sensitivity-v1",
+  "simulation_seed": 224271,
+  "study_replicates": 400,
+  "bootstrap_draws_per_study": 500,
+  "candidate_project_families": [30, 60, 120, 240],
+  "possible_rows_per_family": [4, 8, 12, 16],
+  "proposed_minimum_mcc_gain": 0.05,
+  "target_detection_probability": 0.8,
+  "first_window_score_tolerance": 0.00001,
+  "scenario_rates": {
+    "head_recall": 0.667,
+    "head_false_positive_rate": 0.117
+  },
+  "scenarios": [
+    {"name": "identical_decisions", "prevalence": 0.25, "within_family_correlation": 0.05, "extra_positive_recall": 0.0, "extra_false_positive_rate": 0.0},
+    {"name": "small_gain", "prevalence": 0.25, "within_family_correlation": 0.05, "extra_positive_recall": 0.04, "extra_false_positive_rate": 0.01},
+    {"name": "larger_gain", "prevalence": 0.25, "within_family_correlation": 0.05, "extra_positive_recall": 0.15, "extra_false_positive_rate": 0.01},
+    {"name": "larger_gain_stronger_clustering", "prevalence": 0.25, "within_family_correlation": 0.20, "extra_positive_recall": 0.15, "extra_false_positive_rate": 0.01},
+    {"name": "larger_gain_lower_prevalence", "prevalence": 0.10, "within_family_correlation": 0.20, "extra_positive_recall": 0.15, "extra_false_positive_rate": 0.01},
+    {"name": "false_alarm_tradeoff", "prevalence": 0.25, "within_family_correlation": 0.05, "extra_positive_recall": 0.06, "extra_false_positive_rate": 0.08}
+  ]
+}

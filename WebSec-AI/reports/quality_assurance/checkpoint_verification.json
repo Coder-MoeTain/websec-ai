@@ -1,0 +1,49 @@
+{
+  "status": "ok",
+  "ok": true,
+  "checkpoint": "models/finetuned/codebert-vuln/best.pt",
+  "errors": [],
+  "warnings": [],
+  "identity": {
+    "present": true,
+    "path": "models/finetuned/codebert-vuln/best.pt",
+    "size_bytes": 498659840,
+    "sha256": "b56e7d1ff5ae16aceb803fdbfafa7ac2319ff8ba5bc15394e67df3d6b2cabe68"
+  },
+  "base_model_dir": "models/base/codebert-base",
+  "base_model_present": true,
+  "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "training_config_sha256": "044eff014aaafb8d261fcc4339ef500fcf89ec2d1b1eb7999224758c3fdccc52",
+  "label_mapping": {
+    "0": "secure",
+    "1": "vulnerable"
+  },
+  "max_sequence_length": 256,
+  "sha256": "b56e7d1ff5ae16aceb803fdbfafa7ac2319ff8ba5bc15394e67df3d6b2cabe68",
+  "size_bytes": 498659840,
+  "reproducibility_present": true,
+  "split_manifest_sha256_training": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "base_input_sha256": {
+    "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+    "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab",
+    "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+    "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+    "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
+  },
+  "trust": {
+    "format": "pytorch_pickle_legacy",
+    "loader": "torch.load after trusted-path check",
+    "requirement": "Legacy pickle loads are limited to the local models directory or WEBSEC_TRUSTED_CHECKPOINT_DIRS."
+  },
+  "model_config": {
+    "dropout": 0.1,
+    "num_labels": 2,
+    "pooling": "pooler_output",
+    "freeze_encoder": false,
+    "hidden_size": 768
+  },
+  "pooling": "pooler_output",
+  "epoch": 6,
+  "validation_macro_f1": 0.6098147101039537,
+  "job_id": "train-20261211T094341Z-cfb181de"
+}

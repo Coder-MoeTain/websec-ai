@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://websec-ai.local/schemas/websec_ai_v2/knowledge_schema.json",
+  "title": "WebSec-AI v2 Knowledge Record",
+  "type": "object",
+  "required": [
+    "id",
+    "dataset_version",
+    "category",
+    "domain",
+    "task_type",
+    "difficulty",
+    "source",
+    "license",
+    "provenance",
+    "annotation_status",
+    "split",
+    "created_at_utc",
+    "leakage_group",
+    "user",
+    "assistant"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 3 },
+    "dataset_version": { "const": "websec_ai_v2.0.0" },
+    "category": { "const": "knowledge" },
+    "domain": {
+      "enum": [
+        "network_security",
+        "web_application_security",
+        "host_os_security",
+        "cloud_security",
+        "threat_intelligence",
+        "cross_domain"
+      ]
+    },
+    "task_type": { "type": "string", "minLength": 1 },
+    "difficulty": { "enum": ["easy", "medium", "hard"] },
+    "source": {
+      "type": "object",
+      "required": ["dataset", "source_record_id"],
+      "properties": {
+        "dataset": { "type": "string" },
+        "source_record_id": { "type": "string" },
+        "source_version": { "type": ["string", "null"] },
+        "source_url": { "type": ["string", "null"] },
+        "retrieval_date_utc": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "license": {
+      "type": "object",
+      "required": ["spdx_or_name", "redistribution"],
+      "properties": {
+        "spdx_or_name": { "type": "string" },
+        "redistribution": {
+          "enum": ["allowed", "restricted", "disallowed", "check_terms"]
+        },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": {
+          "enum": ["collected", "generated", "inferred", "human_reviewed"]
+        },
+        "raw_path": { "type": ["string", "null"] },
+        "content_hash_sha256": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "annotation_status": {
+      "enum": [
+        "source_inherited",
+        "machine_curated",
+        "researcher_reviewed",
+        "independently_verified"
+      ]
+    },
+    "split": {
+      "enum": ["train", "development", "sealed_test", "unassigned"]
+    },
+    "created_at_utc": { "type": "string", "minLength": 10 },
+    "leakage_group": { "type": "string", "minLength": 1 },
+    "user": { "type": "string", "minLength": 1 },
+    "assistant": { "type": "string", "minLength": 1 },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "concepts": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "updated_note": "Generated/updated by research pipeline; complements datasets/metadata/dataset_registry.csv",
+  "datasets": {
+    "mitre_attack": {
+      "raw_path": "datasets/raw/mitre_attack",
+      "normalized_path": "datasets/normalized/mitre_attack",
+      "adapter": "research/scripts/mitre_attack_adapter.py",
+      "license": "Check MITRE ATT&CK terms / STIX data license",
+      "purpose": ["RAG", "knowledge_sft"]
+    },
+    "nvd_cve": {
+      "raw_path": "datasets/raw/nvd_cve",
+      "normalized_path": "datasets/normalized/nvd_cve",
+      "adapter": "research/scripts/nvd_cve_adapter.py",
+      "license": "NVD data terms",
+      "purpose": ["RAG", "knowledge_sft"]
+    },
+    "nist_sard": {
+      "raw_path": "datasets/raw/nist_sard",
+      "normalized_path": "datasets/normalized/nist_sard",
+      "adapter": "research/scripts/nist_sard_adapter.py",
+      "license": "Check NIST SARD / Juliet terms",
+      "purpose": ["evaluation", "limited_sft"]
+    },
+    "owasp_benchmark": {
+      "raw_path": "datasets/raw/owasp_benchmark",
+      "normalized_path": "datasets/normalized/owasp_benchmark",
+      "adapter": "research/scripts/owasp_benchmark_adapter.py",
+      "license": "GPL-2.0",
+      "purpose": ["evaluation", "limited_sft"]
+    },
+    "unsw_nb15": {
+      "raw_path": "datasets/raw/unsw_nb15",
+      "normalized_path": "datasets/normalized/unsw_nb15",
+      "adapter": "research/scripts/unsw_nb15_adapter.py",
+      "license": "Check UNSW-NB15 research terms; cite Moustafa & Slay",
+      "purpose": ["evaluation", "tabular_ml"]
+    },
+    "cybench": {
+      "raw_path": "datasets/raw/cybench",
+      "normalized_path": "datasets/normalized/cybench",
+      "adapter": "research/scripts/cybench_manifest.py",
+      "license": "Check Cybench / challenge source licenses",
+      "purpose": ["evaluation_only"]
+    }
+  }
+}

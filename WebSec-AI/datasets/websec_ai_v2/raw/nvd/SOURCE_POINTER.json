@@ -1,0 +1,6 @@
+{
+  "pointer": true,
+  "source_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/normalized/nvd_cve/nvd_cve.jsonl",
+  "exists": true,
+  "note": "Raw inputs are referenced, not copied, to avoid duplicating large corpora"
+}

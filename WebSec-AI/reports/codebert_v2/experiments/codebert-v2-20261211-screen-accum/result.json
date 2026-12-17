@@ -1,0 +1,7 @@
+{
+  "experiment_id": "codebert-v2-20261211-screen-accum",
+  "status": "completed",
+  "epoch": 1,
+  "validation_macro_f1": 0.4629842731108554,
+  "checkpoint_sha256": "d5ea64a5c44bbb87af744dd1871023e85b565f16674a0decf9fe2b6df090ff46"
+}

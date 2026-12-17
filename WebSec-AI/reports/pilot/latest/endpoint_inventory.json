@@ -1,0 +1,19 @@
+{
+  "application": "WebSec-AI workspace",
+  "endpoints": [],
+  "in_scope": [],
+  "refused": [],
+  "in_scope_count": 0,
+  "refused_count": 0,
+  "counts": {
+    "discovered": 0,
+    "in_scope": 0,
+    "queued": 0,
+    "scan_started": 0,
+    "scanned": 0,
+    "scan_failed": 0,
+    "excluded": 0,
+    "not_tested": 0
+  },
+  "note": "An in-scope URL stays not_tested until a completed scan request or evidence reference exists."
+}

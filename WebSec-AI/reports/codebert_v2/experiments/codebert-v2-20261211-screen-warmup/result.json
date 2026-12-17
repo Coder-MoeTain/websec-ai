@@ -1,0 +1,7 @@
+{
+  "experiment_id": "codebert-v2-20261211-screen-warmup",
+  "status": "completed",
+  "epoch": 1,
+  "validation_macro_f1": 0.4947988585105404,
+  "checkpoint_sha256": "b38def1ba12cdf45c1b9c5c164246444771551894ccc9e9c3e21377868942efd"
+}

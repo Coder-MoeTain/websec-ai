@@ -1,0 +1,103 @@
+{
+  "job_id": "codebert-v2-20261211-screen-accum",
+  "status": "completed",
+  "device": {
+    "device": "cuda",
+    "requested": "cuda",
+    "reason": "CUDA is available.",
+    "cuda_available": true,
+    "mps_available": false,
+    "torch_version": "2.7.1+cu128",
+    "torch_cuda_version": "12.8",
+    "torch_cpu_only_build": false,
+    "hint": null,
+    "gpu_name": "NVIDIA GeForce RTX 5080",
+    "gpu_capability": [
+      12,
+      0
+    ],
+    "cuda_device_count": 1,
+    "cudnn_benchmark": true
+  },
+  "pooling": "pooler_output",
+  "freeze_encoder": false,
+  "mode": "full_finetune",
+  "best_checkpoint": "/study/experiments/codebert-v2-20261211-screen-accum/checkpoints/best.pt",
+  "last_checkpoint": "/study/experiments/codebert-v2-20261211-screen-accum/checkpoints/last.pt",
+  "epochs": 1,
+  "best_epoch": 1,
+  "best_validation_macro_f1": 0.4629842731108554,
+  "history": [
+    {
+      "kind": "epoch",
+      "job_id": "codebert-v2-20261211-screen-accum",
+      "epoch": 1,
+      "train_loss": 0.679146861957927,
+      "epoch_mean_train_loss": 0.679146861957927,
+      "validation_loss": 0.6443369335361889,
+      "validation": {
+        "samples": 336,
+        "accuracy": 0.5535714285714286,
+        "balanced_accuracy": 0.5585400425230334,
+        "precision": 0.8571428571428571,
+        "recall": 0.1411764705882353,
+        "specificity": 0.9759036144578314,
+        "f1": 0.24242424242424243,
+        "macro_f1": 0.4629842731108554,
+        "weighted_f1": 0.4603585584598243,
+        "mcc": 0.21179083374383473,
+        "false_positive_rate": 0.024096385542168676,
+        "false_negative_rate": 0.8588235294117647,
+        "confusion_matrix": {
+          "labels": [
+            0,
+            1
+          ],
+          "matrix": [
+            [
+              162,
+              4
+            ],
+            [
+              146,
+              24
+            ]
+          ]
+        },
+        "true_negative": 162,
+        "false_positive": 4,
+        "false_negative": 146,
+        "true_positive": 24,
+        "loss": 0.6443369335361889
+      },
+      "optimizer_steps": 124,
+      "learning_rate": 0.0,
+      "loss_scope": "epoch_mean"
+    }
+  ],
+  "optimizer_steps": 124,
+  "scheduled_steps_per_epoch": 124,
+  "total_optimizer_steps_planned": 124,
+  "early_stopped": false,
+  "truncated_records": 2043,
+  "region_truncated_records": 0,
+  "truncation_summary": {
+    "max_length": 256,
+    "reported_records": 2043,
+    "truncated_before_focus": 2043,
+    "region_truncated_before_focus": 0,
+    "truncated_after_focus": 2043,
+    "region_truncated_after_focus": 0,
+    "focused_records": 0,
+    "region_exceeds_window": 0
+  },
+  "train_records": 1978,
+  "validation_records": 336,
+  "duration_seconds": 24.12416340100026,
+  "peak_memory": {
+    "device": "cuda",
+    "peak_allocated_bytes": 3338101760
+  },
+  "pretrained_checkpoint_unchanged": true,
+  "note": "Validation macro F1 was used for checkpoint selection. The test split was not read."
+}

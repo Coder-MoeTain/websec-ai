@@ -1,0 +1,153 @@
+{
+  "status": "completed",
+  "split": "validation",
+  "isolation": {
+    "uses_validation_only": true,
+    "test_used": false,
+    "juliet_used": false,
+    "note": "Thresholds were selected using the validation split only. The test split was not used."
+  },
+  "label_counts": {
+    "secure": 228,
+    "vulnerable": 215
+  },
+  "sample_count": 443,
+  "comparison": {
+    "0.35": {
+      "threshold": 0.35,
+      "status": "computed",
+      "precision": 0.5568513119533528,
+      "vulnerable_recall": 0.8883720930232558,
+      "secure_recall": 0.3333333333333333,
+      "macro_f1": 0.5740012238832066,
+      "f1": 0.6845878136200717,
+      "false_positive_rate": 0.6666666666666666,
+      "false_negative_rate": 0.11162790697674418,
+      "true_negative": 76,
+      "false_positive": 152,
+      "false_negative": 24,
+      "true_positive": 191
+    },
+    "0.5": {
+      "threshold": 0.5,
+      "status": "computed",
+      "precision": 0.562874251497006,
+      "vulnerable_recall": 0.8744186046511628,
+      "secure_recall": 0.35964912280701755,
+      "macro_f1": 0.5857642435936934,
+      "f1": 0.6848816029143898,
+      "false_positive_rate": 0.6403508771929824,
+      "false_negative_rate": 0.12558139534883722,
+      "true_negative": 82,
+      "false_positive": 146,
+      "false_negative": 27,
+      "true_positive": 188
+    }
+  },
+  "selected_thresholds": {
+    "default_0_5": {
+      "criterion": "fixed_default",
+      "threshold": 0.5,
+      "precision": 0.562874251497006,
+      "recall": 0.8744186046511628,
+      "f1": 0.6848816029143898,
+      "macro_f1": 0.5857642435936934,
+      "false_negative_rate": 0.12558139534883722,
+      "false_positive_rate": 0.6403508771929824,
+      "false_negative": 27,
+      "false_positive": 146,
+      "true_positive": 188,
+      "true_negative": 82,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            82,
+            146
+          ],
+          [
+            27,
+            188
+          ]
+        ]
+      }
+    },
+    "max_validation_f1": {
+      "criterion": "maximize_validation_f1",
+      "threshold": 0.45,
+      "precision": 0.5637982195845698,
+      "recall": 0.8837209302325582,
+      "f1": 0.6884057971014492,
+      "macro_f1": 0.5867178686106048,
+      "false_negative_rate": 0.11627906976744186,
+      "false_positive_rate": 0.6447368421052632,
+      "false_negative": 25,
+      "false_positive": 147,
+      "true_positive": 190,
+      "true_negative": 81,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            81,
+            147
+          ],
+          [
+            25,
+            190
+          ]
+        ]
+      }
+    },
+    "recall_constrained": {
+      "criterion": "min_recall>=0.6; maximize_precision",
+      "threshold": 0.45,
+      "precision": 0.5637982195845698,
+      "recall": 0.8837209302325582,
+      "f1": 0.6884057971014492,
+      "macro_f1": 0.5867178686106048,
+      "false_negative_rate": 0.11627906976744186,
+      "false_positive_rate": 0.6447368421052632,
+      "false_negative": 25,
+      "false_positive": 147,
+      "true_positive": 190,
+      "true_negative": 81,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            81,
+            147
+          ],
+          [
+            25,
+            190
+          ]
+        ]
+      }
+    }
+  },
+  "calibration": {
+    "reliability_diagram": null,
+    "note": "See threshold_calibration.json for full reliability/ECE artifacts when present.",
+    "source_file": "reports/evaluation/threshold_calibration.json"
+  },
+  "class_behavior_notes": [
+    "Threshold 0.35 was selected to maximize validation F1 and trades higher recall for higher FPR.",
+    "Threshold 0.5 is the default decision boundary; compare side-by-side on validation only.",
+    "Class weighting during training can shift score mass toward the vulnerable class; this is a hypothesis for elevated FPR, not a Juliet-tuned claim."
+  ],
+  "policy": {
+    "do_not_retrain_automatically": true,
+    "do_not_select_on_test_or_juliet": true
+  }
+}

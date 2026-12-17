@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://websec-ai.local/schemas/canonical_record_v1.json",
+  "title": "WebSec-AI Canonical Research Record",
+  "description": "Compatible with existing MITRE/NVD adapters (schema_version 1.0.0). Extension fields (annotation) are optional for backward compatibility.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "schema_version",
+    "source",
+    "domain",
+    "task_type",
+    "input",
+    "provenance"
+  ],
+  "properties": {
+    "record_id": { "type": "string", "minLength": 1 },
+    "schema_version": { "type": "string" },
+    "task_id": { "type": ["string", "null"] },
+    "source": {
+      "type": "object",
+      "required": ["dataset", "source_record_id"],
+      "properties": {
+        "dataset": { "type": "string" },
+        "source_record_id": { "type": ["string", "null"] },
+        "source_version": {},
+        "collection": { "type": "string" },
+        "source_object_type": { "type": "string" }
+      }
+    },
+    "domain": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    },
+    "task_type": { "type": "string" },
+    "input": { "type": "object" },
+    "target": { "type": "object" },
+    "finding": { "type": "object" },
+    "evidence": { "type": "array" },
+    "relationships": { "type": "array" },
+    "recommendation": { "type": "array" },
+    "labels": { "type": "object" },
+    "provenance": {
+      "type": "object",
+      "required": ["raw_path"],
+      "properties": {
+        "raw_path": { "type": ["string", "null"] },
+        "content_hash": { "type": ["string", "null"] },
+        "hash_algorithm": { "type": "string" },
+        "license": { "type": ["string", "null"] },
+        "dataset": { "type": "string" },
+        "collection_date": { "type": "string" }
+      }
+    },
+    "annotation": {
+      "type": "object",
+      "properties": {
+        "method": { "type": "string" },
+        "confidence": { "type": ["number", "string", "null"] },
+        "review_status": { "type": "string" }
+      }
+    },
+    "split": { "type": ["string", "null"] },
+    "safety": { "type": "object" }
+  },
+  "additionalProperties": true
+}

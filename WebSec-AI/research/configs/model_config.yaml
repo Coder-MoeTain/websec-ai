@@ -1,0 +1,56 @@
+# WebSec-AI primary research model selection (no weights downloaded by this file).
+version: "1.1.0"
+model_family: Qwen3.5
+primary_sft_checkpoint: Qwen/Qwen3.5-9B-Base
+baseline_instruction_checkpoint: Qwen/Qwen3.5-9B
+license:
+  declared_on_model_card: Apache-2.0
+  license_link: https://huggingface.co/Qwen/Qwen3.5-9B-Base/blob/main/LICENSE
+  verification_note: >
+    Verify LICENSE and NOTICE on download; also verify dependency licenses
+    (transformers, vision stack, CUDA wheels) before redistribution.
+revision: null  # pin commit SHA after first verified download
+tokenizer: Qwen/Qwen3.5-9B-Base
+chat_template:
+  sft_source: use_tokenizer_chat_template_from_instruct_or_official_jinja
+  sft_checkpoint: Qwen/Qwen3.5-9B-Base
+  baseline_eval_checkpoint: Qwen/Qwen3.5-9B
+  templates_interchangeable: false
+  enable_thinking_for_sft: false
+  enable_thinking_for_baseline_eval_default: false
+trust_remote_code: false
+# Architecture notes from model card (verify on download):
+architecture:
+  type: causal_lm_with_vision_encoder
+  parameters_approx: 9B
+  vocab_size_padded: 248320
+  hybrid: gated_deltanet_plus_gated_attention
+  native_context: 262144
+load_in_4bit: true
+attn_implementation: sdpa
+hardware:
+  development_gpu: NVIDIA_RTX_5080_16GB
+  research_gpu: NVIDIA_H200_NVL_141GB
+  research_gpu_count: 2
+  research_distributed: ddp
+download_policy: downloaded
+training_policy: do_not_auto_start_training
+local_paths:
+  primary_sft: models/qwen35/Qwen3.5-9B-Base
+  baseline_instruct: models/qwen35/Qwen3.5-9B
+vram_smoke_5080:
+  status: PASS
+  recommended_max_seq_length: 2048
+  require_gradient_checkpointing: true
+  peak_allocated_gb_seq2048: 14.468
+  lora_target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+    - in_proj
+    - out_proj
+

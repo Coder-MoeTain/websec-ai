@@ -1,0 +1,58 @@
+# Original knowledge SFT only — RTX 5080 QLoRA pilot
+version: "1.0.0"
+experiment_name: qwen35-9b-knowledge-sft-pilot-5080
+role: knowledge_sft_pilot
+model:
+  name_or_path: Qwen/Qwen3.5-9B-Base
+  revision: null
+  trust_remote_code: false
+tokenizer:
+  name_or_path: Qwen/Qwen3.5-9B-Base
+  apply_chat_template: true
+  chat_template_kwargs:
+    enable_thinking: false
+  templates_interchangeable_with_instruct: false
+method: qlora
+precision: bf16_compute_4bit_weights
+load_in_4bit: true
+bnb_4bit:
+  quant_type: nf4
+  double_quant: true
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_modules_candidate: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  train_embeddings: false
+dataset:
+  mixture: knowledge_only
+  train: datasets/training/train.jsonl
+  validation: datasets/validation/validation.jsonl
+  test: datasets/testing/test.jsonl
+  expected_counts: {train: 5924, validation: 706, test: 741}
+  unchanged: true
+  exclude_expansion: true
+training:
+  seed: 42
+  num_train_epochs: 1
+  learning_rate: 2.0e-4
+  warmup_ratio: 0.03
+  weight_decay: 0.0
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 16
+  max_seq_length: 2048
+  logging_steps: 10
+  eval_steps: 200
+  save_steps: 200
+  gradient_checkpointing: true
+  optim: paged_adamw_8bit
+vram_estimate_gb:
+  total_peak_estimate: "10-15"
+  fits_rtx_5080_16gb: conditional
+hardware:
+  gpu: NVIDIA_RTX_5080_16GB
+policy:
+  download_weights: false
+  start_training: false
+readiness: READY_WITH_LIMITATIONS

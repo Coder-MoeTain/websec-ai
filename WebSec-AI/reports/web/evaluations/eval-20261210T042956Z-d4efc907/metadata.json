@@ -1,0 +1,39 @@
+{
+  "evaluation_id": "eval-20261210T042956Z-d4efc907",
+  "evaluated_at": "2026-12-10T04:29:56.178811+00:00",
+  "checkpoint_sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+  "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
+  "model_identity": {
+    "kind": "finetuned_checkpoint",
+    "checkpoint": {
+      "present": true,
+      "path": "models/finetuned/codebert-vuln/best.pt",
+      "size_bytes": 498659840,
+      "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197"
+    },
+    "verification": {
+      "status": "ok",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    "base_model_dir": "models/base/codebert-base",
+    "model_config": {
+      "dropout": 0.1,
+      "num_labels": 2,
+      "pooling": "pooler_output",
+      "freeze_encoder": false,
+      "hidden_size": 768
+    },
+    "training_job_id": null,
+    "tokenizer_identifier": "E:/Projects/WebSec-AI/models/base/codebert-base",
+    "label_mapping": {
+      "0": "secure",
+      "1": "vulnerable"
+    }
+  },
+  "protocols": [
+    "in_domain",
+    "leave_one_language_out"
+  ]
+}

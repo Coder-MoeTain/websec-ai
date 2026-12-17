@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "registry_scope": "offline research; live model and threshold resolution do not use this registry",
+  "automatic_promotion": false,
+  "models": [
+    {
+      "model_id": "codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+      "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+      "status": "PRODUCTION",
+      "status_scope": "historical pinned baseline only; weights unavailable in this workspace",
+      "checkpoint": null,
+      "checkpoint_available": false,
+      "rollback_verified": false,
+      "epoch": 2,
+      "training_job_id": null,
+      "training_job_corroboration": "train-20261210T030349Z-15bd682c",
+      "threshold": 0.45,
+      "max_length": 256
+    },
+    {
+      "model_id": "codebert-binary-4c46df6fac8bb8e91d7175b73cf398066292befb774af5f00fd214df590f3b4d",
+      "sha256": "4c46df6fac8bb8e91d7175b73cf398066292befb774af5f00fd214df590f3b4d",
+      "status": "CALIBRATION_REQUIRED",
+      "checkpoint": "models/codebert_v2_vault/weights/4c46df6fac8bb8e91d7175b73cf398066292befb774af5f00fd214df590f3b4d/best.pt",
+      "checkpoint_available": true,
+      "epoch": 3,
+      "training_job_id": null,
+      "threshold": null,
+      "max_length": 256
+    },
+    {
+      "model_id": "codebert-binary-73fd67056994bd7979513e45fb33c73c8b0432ab2428bcac007d81ad821a4b0a",
+      "sha256": "73fd67056994bd7979513e45fb33c73c8b0432ab2428bcac007d81ad821a4b0a",
+      "status": "RESEARCH",
+      "checkpoint": "models/codebert_v2_vault/weights/73fd67056994bd7979513e45fb33c73c8b0432ab2428bcac007d81ad821a4b0a/best.pt",
+      "checkpoint_available": true,
+      "epoch": 7,
+      "training_job_id": "train-20261211T085026Z-bd793ec0",
+      "threshold": null,
+      "max_length": 256
+    }
+  ]
+}

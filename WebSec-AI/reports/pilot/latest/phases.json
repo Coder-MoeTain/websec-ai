@@ -1,0 +1,68 @@
+{
+  "decision": "experimental",
+  "phases": [
+    {
+      "phase": 1,
+      "name": "application_discovery",
+      "status": "recorded",
+      "detail": "In-scope and refused URLs from the supplied list.",
+      "counts": {
+        "in_scope": 0,
+        "refused": 0
+      }
+    },
+    {
+      "phase": 2,
+      "name": "passive_dast",
+      "status": "not_run",
+      "detail": "Passive DAST evidence is imported. This phase does not start a scanner.",
+      "counts": {
+        "findings": 0
+      }
+    },
+    {
+      "phase": 3,
+      "name": "active_dast",
+      "status": "not_run",
+      "detail": "Active DAST evidence is imported only after approval, at low intensity, inside the request budget.",
+      "counts": {
+        "findings": 0
+      }
+    },
+    {
+      "phase": 4,
+      "name": "static_analysis_and_ai",
+      "status": "recorded",
+      "detail": "Static findings are imported. Source snippets are scored only when a predictor is supplied.",
+      "counts": {
+        "static_findings": 0,
+        "snippets_scored": 0
+      }
+    },
+    {
+      "phase": 5,
+      "name": "correlation",
+      "status": "recorded",
+      "detail": "DAST, static analysis, and model confidence stay separate.",
+      "counts": {}
+    },
+    {
+      "phase": 6,
+      "name": "manual_validation",
+      "status": "not_run",
+      "detail": "No manual reviews were supplied.",
+      "counts": {
+        "reviews": 0
+      }
+    },
+    {
+      "phase": 7,
+      "name": "evaluation",
+      "status": "not_run",
+      "detail": "Adjudicated labels were not supplied, so model metrics were not computed.",
+      "counts": {
+        "ai_status": "not_run"
+      }
+    }
+  ]
+}

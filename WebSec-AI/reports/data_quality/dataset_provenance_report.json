@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "terminology": {
+    "deprecated_field": "real_world_records",
+    "deprecated_meaning_was": "Previously counted provenance.real_world=True rows (2230), which are the same partially_verified CVE/MLVD pairs held out of supervised splits. That name overstated ground-truth certainty.",
+    "replacement_fields": [
+      "partially_verified_cve_related_records",
+      "confirmed_benchmark_label_records",
+      "independently_verified_or_sard_metadata_records",
+      "synthetic_controlled_records",
+      "unverified_records"
+    ],
+    "policy": "Do not promote partially verified records to confirmed ground truth."
+  },
+  "counts": {
+    "validated_records": 5740,
+    "partially_verified_cve_related_records": 2230,
+    "partially_verified_with_real_world_flag": 2230,
+    "confirmed_benchmark_label_records": 2177,
+    "sard_metadata_records": 785,
+    "synthetic_controlled_records": 248,
+    "unverified_records": 300,
+    "provenance_real_world_flag_total": 2230,
+    "held_split_records": 2606,
+    "real_world_cve_split_records": 2230,
+    "supervised_train": 1978,
+    "supervised_validation": 443,
+    "supervised_test": 454
+  },
+  "validation_status_counts": {
+    "benchmark_label": 2177,
+    "sard_metadata": 785,
+    "unverified": 300,
+    "synthetic_controlled": 248,
+    "partially_verified": 2230
+  },
+  "clarifications": [
+    "The figure 2230 refers to partially_verified CVE-related records (also exposed as splits/real_world_cve.jsonl and held out of supervised training).",
+    "These rows carry provenance.real_world=True but are NOT independently confirmed incident GT.",
+    "Benchmark labels (OWASP etc.) and SARD metadata are separate trust tiers.",
+    "Synthetic controlled samples are labeled for training but are not real-world incidents."
+  ],
+  "supervised_exclusion": {
+    "partially_verified_in_train": 0,
+    "note": "Partially verified CVE pairs must remain outside supervised train/val/test."
+  }
+}
