@@ -88,6 +88,9 @@
       <label><input type="checkbox" id="stream" checked /> Stream tokens</label>
       <button type="button" id="loadBtn" class="secondary" style="width:100%;margin-top:0.5rem">Load FROZEN model</button>
       <button type="button" id="workflowBtn" style="width:100%;margin-top:0.35rem;background:#2a9d6e">Safe workflow</button>
+      <button type="button" id="dryRunBtn" class="secondary" style="width:100%;margin-top:0.35rem">Agent dry-run plan</button>
+      <h2>Agent foundation</h2>
+      <div id="foundationStatus" class="status">dry-run only · active blocked</div>
       <h2>Stream status</h2>
       <div id="streamStatus" class="status">idle</div>
       <h2>Evidence</h2>
@@ -323,6 +326,35 @@
         evidenceEl.textContent = JSON.stringify({ evidence: j.evidence, verification: j.verification, audit: j.audit }, null, 2);
         banner.innerHTML = '';
       } catch (e) {
+        banner.innerHTML = `<div class="banner errbox">${e}</div>`;
+      }
+    };
+
+    document.getElementById('dryRunBtn').onclick = async () => {
+      const msg = document.getElementById('input').value.trim() || 'Explain SQL Injection defensively.';
+      const foundationStatus = document.getElementById('foundationStatus');
+      foundationStatus.textContent = 'running dry-run…';
+      banner.innerHTML = '<div class="banner">Agent foundation dry-run (no live scan)…</div>';
+      try {
+        const r = await fetch('/api/agent/foundation/dry-run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: msg, force_live: false }),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(JSON.stringify(j));
+        const rep = (j.session && j.session.report) || {};
+        addBubble('assistant', rep.executive_summary || JSON.stringify(j).slice(0, 800), 'foundation dry-run');
+        evidenceEl.textContent = JSON.stringify({
+          tools: rep.methods_and_tools,
+          distinctions: rep.distinctions,
+          findings: (rep.findings || []).slice(0, 8),
+          audit: (j.session && j.session.audit_events) || [],
+        }, null, 2);
+        foundationStatus.textContent = `dry-run ${j.session && j.session.state} · active blocked`;
+        banner.innerHTML = '';
+      } catch (e) {
+        foundationStatus.textContent = 'dry-run error';
         banner.innerHTML = `<div class="banner errbox">${e}</div>`;
       }
     };

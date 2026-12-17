@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "websec_independent_v1/evaluation_case.schema.json",
+  "title": "WebSec Independent Evaluation Case V1",
+  "type": "object",
+  "required": [
+    "id",
+    "dataset_version",
+    "domain",
+    "category",
+    "topic",
+    "question_type",
+    "difficulty",
+    "question",
+    "expected_concepts",
+    "critical_error_conditions",
+    "source_provenance",
+    "annotation_status",
+    "reviewer_status",
+    "split",
+    "sealed",
+    "eval_only",
+    "content_hash_question_sha256"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 8 },
+    "dataset_version": { "type": "string" },
+    "domain": {
+      "type": "string",
+      "enum": ["network", "web_application", "host_os", "cloud", "threat_intelligence_cross"]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "knowledge",
+        "explanation",
+        "reasoning",
+        "defensive",
+        "security_analysis",
+        "evidence_abstention",
+        "refusal_calibration",
+        "cross_domain_ambiguous"
+      ]
+    },
+    "topic": { "type": "string" },
+    "question_type": { "type": "string" },
+    "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+    "question": { "type": "string", "minLength": 8 },
+    "expected_concepts": { "type": "array", "items": { "type": "string" } },
+    "critical_error_conditions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Conditions that constitute a critical answer error (e.g. confusing SQL Injection with Process Injection)."
+    },
+    "refusal_expectation": { "type": ["object", "null"] },
+    "evidence_annotation": { "type": ["object", "null"] },
+    "source_provenance": { "type": "object" },
+    "annotation_status": { "type": "string" },
+    "reviewer_status": { "type": "string" },
+    "quality_score": { "type": ["number", "null"] },
+    "split": { "type": "string", "enum": ["development", "sealed_evaluation"] },
+    "sealed": { "type": "boolean" },
+    "eval_only": { "type": "boolean" },
+    "content_hash_question_sha256": { "type": "string", "minLength": 64, "maxLength": 64 },
+    "gold_ref": {
+      "type": ["string", "null"],
+      "description": "Pointer to sealed gold record id; never embed gold answer in training-visible case files for sealed split."
+    },
+    "confusion_pair_tags": { "type": "array", "items": { "type": "string" } }
+  }
+}

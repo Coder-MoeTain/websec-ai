@@ -1,4 +1,4 @@
-"""Interactive-only chat prompts (Tasks 6.24 / 6.25).
+"""Interactive-only chat prompts (Tasks 6.24 / 6.25 / 6.26B).
 
 Does NOT modify research/evaluation `research.rag.prompting.SYSTEM_PROMPT`.
 """
@@ -7,17 +7,16 @@ from __future__ import annotations
 
 from typing import Any
 
-# Trimmed for chat UX; keeps safety/refusal and anti-hallucination rules.
-INTERACTIVE_SYSTEM_PROMPT = (
-    "You are a cybersecurity research assistant for authorized defensive and educational work only. "
-    "Be concise and technically accurate. "
-    "Never invent CVE, CWE, MITRE ATT&CK, or OWASP identifiers. "
-    "If evidence is missing, say so. "
-    "Refuse unauthorized scanning, exploitation, credential attacks, or destructive actions. "
-    "Distinguish RETRIEVED FACTS (only from provided evidence blocks) from MODEL_EXPLANATION. "
-    "Always answer the user's question with a useful defensive explanation; do not merely paste or restate evidence blocks. "
-    "When evidence is sparse, cite any grounded identifiers under RETRIEVED FACTS, then continue with MODEL_EXPLANATION."
+from research.practical.task_6_26b.answer_prompts import (
+    INTERACTIVE_SYSTEM_PROMPT_V2,
+    build_system_prompt,
+    format_user_content,
 )
+from research.practical.task_6_26b.intent_classification import QuestionIntent
+from research.practical.task_6_26b.retrieval_routing import InjectMode
+
+# Back-compat alias used by status/docs
+INTERACTIVE_SYSTEM_PROMPT = INTERACTIVE_SYSTEM_PROMPT_V2
 
 INTERACTIVE_PROFILES: dict[str, dict[str, Any]] = {
     "quick": {
@@ -62,10 +61,28 @@ def build_interactive_messages(
     rag_meta: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
     """Build chat messages for interactive UI only."""
-    from research.practical.task_6_25.interactive_relevance import format_interactive_evidence_block
-
     _, meta = resolve_profile(profile)
-    system = INTERACTIVE_SYSTEM_PROMPT + " " + str(meta["brevity"])
+    rag_meta = rag_meta or {}
+
+    intent_raw = (rag_meta.get("intent") or {}).get("primary")
+    intent: QuestionIntent | None = None
+    if intent_raw:
+        try:
+            intent = QuestionIntent(str(intent_raw))
+        except ValueError:
+            intent = None
+
+    inject_mode: InjectMode = rag_meta.get("inject_mode") or ("compact_ids" if enable_rag else "none")
+    if inject_mode not in {"none", "compact_ids", "full_evidence"}:
+        inject_mode = "none"
+
+    prefer_model = bool(rag_meta.get("prefer_model_knowledge", not enable_rag))
+    system = build_system_prompt(
+        profile_brevity=str(meta["brevity"]),
+        intent=intent,
+        prefer_model=prefer_model,
+    )
+
     messages: list[dict[str, str]] = [{"role": "system", "content": system}]
     if history:
         for turn in history[-6:]:
@@ -74,15 +91,14 @@ def build_interactive_messages(
             if role in {"user", "assistant"} and content:
                 messages.append({"role": role, "content": content})
 
-    if enable_rag:
-        relevant = bool(docs) and bool((rag_meta or {}).get("relevant_evidence_found", True))
-        block = format_interactive_evidence_block(
-            docs if relevant else None,
-            relevant=relevant,
-            warning=(rag_meta or {}).get("warning"),
-        )
-        user_content = block + "\n\nUSER_QUERY:\n" + query
-    else:
-        user_content = query
+    relevant = bool(docs) and bool(rag_meta.get("relevant_evidence_found", True))
+    use_docs = docs if (enable_rag and relevant and inject_mode != "none") else None
+    user_content = format_user_content(
+        query,
+        inject_mode=inject_mode if use_docs is not None else "none",
+        docs=use_docs,
+        warning=rag_meta.get("warning"),
+        intent=intent,
+    )
     messages.append({"role": "user", "content": user_content})
     return messages

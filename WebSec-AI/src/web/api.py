@@ -32,6 +32,7 @@ from src.web.auth import (
     revoke_session,
 )
 from src.web import jobs
+from research.agent.foundation.api import router as foundation_router
 from src.web.agent_api import router as agent_router
 from src.web.dashboard import router as dashboard_router
 from src.web.rag_api import router as rag_router
@@ -44,6 +45,7 @@ router.include_router(dashboard_router)
 router.include_router(research_datasets_router)
 router.include_router(rag_router)
 router.include_router(agent_router)
+router.include_router(foundation_router)
 
 
 def _request_id(request: Request) -> str:

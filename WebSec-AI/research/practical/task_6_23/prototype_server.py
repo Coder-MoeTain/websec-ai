@@ -117,7 +117,7 @@ def _tokens_for_body(body: ChatBody) -> tuple[str, int]:
 
 
 def _retrieve(query: str, enable_rag: bool):
-    """Interactive chat retrieval with topic relevance filter (Task 6.25).
+    """Interactive chat retrieval with intent routing (6.26B) + relevance (6.25).
 
     Research/eval callers must continue using CyberRetriever.retrieve directly.
     """
@@ -126,21 +126,65 @@ def _retrieve(query: str, enable_rag: bool):
     rag_s = None
     docs = None
     rag_meta: dict[str, Any] | None = None
-    if enable_rag:
+    try:
+        from research.practical.task_6_26b.intent_classification import intent_to_dict
+        from research.practical.task_6_26b.retrieval_routing import decide_retrieval_route, route_to_dict
+
+        route = decide_retrieval_route(query, enable_rag=enable_rag)
+        rag_meta = route_to_dict(route)
+        rag_meta["relevant_evidence_found"] = False
+    except Exception as exc:  # noqa: BLE001
+        route = None
+        rag_meta = {
+            "use_retrieval": bool(enable_rag),
+            "inject_mode": "compact_ids" if enable_rag else "none",
+            "reason": f"routing_fallback:{type(exc).__name__}",
+            "prefer_model_knowledge": True,
+            "relevant_evidence_found": False,
+        }
+
+    should_retrieve = bool(enable_rag and rag_meta.get("use_retrieval"))
+    if should_retrieve:
         try:
             from research.practical.task_6_25.interactive_relevance import interactive_retrieve
             from research.rag.retrieve import CyberRetriever, docs_to_evidence_items
 
             retriever = CyberRetriever(ROOT / "datasets" / "retrieval" / "cyber_kb_v1")
             t_r0 = time.perf_counter()
-            docs, rag_meta = interactive_retrieve(retriever, query, top_k=5)
+            docs, rel_meta = interactive_retrieve(retriever, query, top_k=5)
             rag_s = time.perf_counter() - t_r0
             evidence = docs_to_evidence_items(docs) if docs else []
-            if rag_meta and rag_meta.get("warning"):
+            rag_meta = {**(rag_meta or {}), **(rel_meta or {})}
+            # Preserve routing fields
+            if route is not None:
+                rag_meta.update(route_to_dict(route))
+                rag_meta["intent"] = intent_to_dict(route.intent)
+            rag_meta["relevant_evidence_found"] = bool((rel_meta or {}).get("relevant_evidence_found"))
+            if not rag_meta.get("relevant_evidence_found"):
+                docs = []
+                evidence = []
+                rag_meta["inject_mode"] = "none"
+            if rag_meta.get("warning"):
                 rag_warning = str(rag_meta["warning"])
         except Exception as exc:  # noqa: BLE001
             rag_warning = f"RAG retrieve failed: {type(exc).__name__}: {exc}"
-            rag_meta = {"relevant_evidence_found": False, "error": rag_warning}
+            rag_meta = {
+                **(rag_meta or {}),
+                "relevant_evidence_found": False,
+                "inject_mode": "none",
+                "error": rag_warning,
+            }
+            docs = None
+            evidence = None
+    elif enable_rag and rag_meta is not None:
+        # User enabled RAG but router chose direct model answer for known concepts.
+        rag_meta["skipped_retrieval"] = True
+        rag_meta["relevant_evidence_found"] = False
+        if route is not None:
+            rag_meta["intent"] = intent_to_dict(route.intent)
+    elif rag_meta is not None and route is not None:
+        rag_meta["intent"] = intent_to_dict(route.intent)
+
     return docs, evidence, rag_warning, rag_s, rag_meta
 
 
@@ -148,17 +192,19 @@ def create_prototype_app() -> FastAPI:
     os.environ.setdefault("WEBSEC_OPEN_ACCESS", "1")
     os.environ.setdefault("WEBSEC_RAG_LLM", "1")
 
-    app = FastAPI(title="WebSec-AI Practical Prototype", version="6.25.0")
+    app = FastAPI(title="WebSec-AI Practical Prototype", version="6.26.1")
     app.mount("/static", StaticFiles(directory=str(STATIC)), name="static")
 
     from fastapi import APIRouter
 
+    from research.agent.foundation.api import router as foundation_router
     from src.web.agent_api import router as agent_router
     from src.web.rag_api import router as rag_router
 
     api_root = APIRouter(prefix="/api")
     api_root.include_router(rag_router)
     api_root.include_router(agent_router)
+    api_root.include_router(foundation_router)
     app.include_router(api_root)
 
     @app.get("/", response_class=HTMLResponse)
@@ -202,6 +248,18 @@ def create_prototype_app() -> FastAPI:
                 "enabled": True,
                 "module": "research.practical.task_6_25.interactive_relevance",
                 "research_eval_retrieval_unchanged": True,
+            },
+            "agent_foundation": {
+                "enabled": True,
+                "task": "6.26",
+                "dry_run_only": True,
+                "active_execution_blocked": True,
+                "task_6_6_authorization": "deferred",
+                "endpoints": {
+                    "registry": "/api/agent/foundation/registry",
+                    "plan": "/api/agent/foundation/plan",
+                    "dry_run": "/api/agent/foundation/dry-run",
+                },
             },
             "policy": {
                 "frozen_only": True,

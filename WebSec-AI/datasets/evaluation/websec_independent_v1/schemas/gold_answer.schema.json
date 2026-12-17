@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "websec_independent_v1/gold_answer.schema.json",
+  "title": "Sealed Gold Answer (restricted)",
+  "type": "object",
+  "required": ["case_id", "gold_answer", "expected_concepts", "reviewer_status", "content_hash_sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "case_id": { "type": "string" },
+    "gold_answer": { "type": "string" },
+    "expected_concepts": { "type": "array", "items": { "type": "string" } },
+    "critical_error_conditions": { "type": "array", "items": { "type": "string" } },
+    "scoring_notes": { "type": "string" },
+    "reviewer_status": { "type": "string" },
+    "reviewer_annotations": { "type": "array" },
+    "adjudication": { "type": ["object", "null"] },
+    "content_hash_sha256": { "type": "string" },
+    "access_class": { "type": "string", "const": "sealed_gold" }
+  }
+}
