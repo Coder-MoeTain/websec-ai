@@ -1,4 +1,4 @@
-"""Interactive-only chat prompts (Task 6.24).
+"""Interactive-only chat prompts (Tasks 6.24 / 6.25).
 
 Does NOT modify research/evaluation `research.rag.prompting.SYSTEM_PROMPT`.
 """
@@ -13,7 +13,10 @@ INTERACTIVE_SYSTEM_PROMPT = (
     "Be concise and technically accurate. "
     "Never invent CVE, CWE, MITRE ATT&CK, or OWASP identifiers. "
     "If evidence is missing, say so. "
-    "Refuse unauthorized scanning, exploitation, credential attacks, or destructive actions."
+    "Refuse unauthorized scanning, exploitation, credential attacks, or destructive actions. "
+    "Distinguish RETRIEVED FACTS (only from provided evidence blocks) from MODEL_EXPLANATION. "
+    "Always answer the user's question with a useful defensive explanation; do not merely paste or restate evidence blocks. "
+    "When evidence is sparse, cite any grounded identifiers under RETRIEVED FACTS, then continue with MODEL_EXPLANATION."
 )
 
 INTERACTIVE_PROFILES: dict[str, dict[str, Any]] = {
@@ -56,9 +59,10 @@ def build_interactive_messages(
     profile: str,
     history: list[dict[str, str]] | None = None,
     enable_rag: bool = False,
+    rag_meta: dict[str, Any] | None = None,
 ) -> list[dict[str, str]]:
     """Build chat messages for interactive UI only."""
-    from research.rag.prompting import format_evidence_block
+    from research.practical.task_6_25.interactive_relevance import format_interactive_evidence_block
 
     _, meta = resolve_profile(profile)
     system = INTERACTIVE_SYSTEM_PROMPT + " " + str(meta["brevity"])
@@ -69,8 +73,15 @@ def build_interactive_messages(
             content = (turn.get("content") or "")[:4000]
             if role in {"user", "assistant"} and content:
                 messages.append({"role": role, "content": content})
-    if enable_rag and docs:
-        user_content = format_evidence_block(docs) + "\n\nUSER_QUERY:\n" + query
+
+    if enable_rag:
+        relevant = bool(docs) and bool((rag_meta or {}).get("relevant_evidence_found", True))
+        block = format_interactive_evidence_block(
+            docs if relevant else None,
+            relevant=relevant,
+            warning=(rag_meta or {}).get("warning"),
+        )
+        user_content = block + "\n\nUSER_QUERY:\n" + query
     else:
         user_content = query
     messages.append({"role": "user", "content": user_content})
