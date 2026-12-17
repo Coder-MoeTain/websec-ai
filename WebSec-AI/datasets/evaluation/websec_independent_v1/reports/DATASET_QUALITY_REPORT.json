@@ -1,0 +1,71 @@
+{
+  "timestamp_utc": "2026-12-17T14:11:20.152273+00:00",
+  "dataset_version": "websec_independent_v1.0.0-draft",
+  "n_cases": 28,
+  "n_development": 6,
+  "n_sealed": 22,
+  "n_reviewed": 0,
+  "eval_target": 800,
+  "eval_dev_target": 160,
+  "eval_sealed_target": 640,
+  "shortfall_vs_reviewed_target": 800,
+  "shortfall_vs_any_case_target": 772,
+  "unique_id_violations": [],
+  "exact_duplicate_question_groups": {},
+  "near_duplicate_pairs_n": 0,
+  "historical_question_contamination_ids": [],
+  "train_question_overlap_ids": [],
+  "train_overlap_note": "Eval uses dedicated eval_seed_bank; exact overlap with train should be empty unless Phase-2-derived train text collides.",
+  "schema_error_n": 0,
+  "schema_errors_sample": [],
+  "balance": {
+    "n": 28,
+    "category_counts": {
+      "knowledge": 6,
+      "explanation": 4,
+      "reasoning": 3,
+      "defensive": 4,
+      "security_analysis": 4,
+      "evidence_abstention": 2,
+      "refusal_calibration": 3,
+      "cross_domain_ambiguous": 2
+    },
+    "domain_counts": {
+      "web_application": 9,
+      "host_os": 4,
+      "network": 5,
+      "cloud": 4,
+      "threat_intelligence_cross": 6
+    },
+    "category_shortfall_vs_target": {
+      "knowledge": 114,
+      "explanation": 116,
+      "reasoning": 117,
+      "defensive": 116,
+      "security_analysis": 96,
+      "evidence_abstention": 98,
+      "refusal_calibration": 57,
+      "cross_domain_ambiguous": 58
+    },
+    "domain_share": {
+      "network": 0.1786,
+      "web_application": 0.3214,
+      "host_os": 0.1429,
+      "cloud": 0.1429,
+      "threat_intelligence_cross": 0.2143
+    },
+    "domain_target_share": {
+      "network": 0.2,
+      "web_application": 0.3,
+      "host_os": 0.2,
+      "cloud": 0.15,
+      "threat_intelligence_cross": 0.15
+    }
+  },
+  "notes": [
+    "Sealed gold only under sealed/gold/; training must not load it.",
+    "author_draft != researcher_reviewed; do not claim 800 reviewed completion.",
+    "Not a silent relabel of Phase 5/6 sealed sets.",
+    "Insufficient reviewed cases vs 800 target — shortfall reported honestly."
+  ]
+}

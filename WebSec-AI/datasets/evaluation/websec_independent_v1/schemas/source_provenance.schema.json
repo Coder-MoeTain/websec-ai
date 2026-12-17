@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "websec_independent_v1/source_provenance.schema.json",
+  "title": "Source Provenance (evaluation)",
+  "type": "object",
+  "required": ["source_type", "license", "retrieval_date_utc", "machine_generated"],
+  "additionalProperties": false,
+  "properties": {
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "owasp",
+        "nist",
+        "mitre_attack",
+        "cwe",
+        "nvd",
+        "portswigger",
+        "researcher_authored",
+        "machine_generated",
+        "derived_internal"
+      ]
+    },
+    "source_url": { "type": ["string", "null"] },
+    "source_version": { "type": ["string", "null"] },
+    "retrieval_date_utc": { "type": "string" },
+    "license": { "type": "string" },
+    "record_id": { "type": ["string", "null"] },
+    "content_hash": { "type": ["string", "null"] },
+    "redistributable": { "type": "boolean" },
+    "lineage_dataset": { "type": ["string", "null"] },
+    "lineage_record_id": { "type": ["string", "null"] },
+    "machine_generated": { "type": "boolean" }
+  }
+}

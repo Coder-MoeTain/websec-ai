@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-12-17T15:04:11.875723+00:00",
+  "train_n": 242,
+  "eval_n": 28,
+  "exact_question_overlap_n": 0,
+  "exact_question_overlap_sample": [],
+  "sealed_gold_blocked_for_training_caller": true,
+  "sealed_gold_n": 22,
+  "near_dup_train": 0,
+  "near_dup_eval": 0,
+  "notes": [
+    "Eval uses dedicated eval_seed_bank; exact train↔eval question overlap should be empty.",
+    "Historical Phase 5/6 sealed sets were not imported as independent cases.",
+    "Near-duplicate pairs among Phase-2-derived train candidates require human triage before reviewed release."
+  ]
+}

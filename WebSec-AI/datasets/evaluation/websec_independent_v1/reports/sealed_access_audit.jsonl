@@ -1,0 +1,6 @@
+{"event": "load_sealed_gold", "caller": "task_6_32_contamination_audit", "reason": "audit_count_only", "n_records": 22, "allow_training": false, "timestamp_utc": "2026-12-17T14:11:21.135678+00:00"}
+{"event": "load_sealed_gold", "caller": "task_6_32_contamination_audit", "reason": "audit_count_only", "n_records": 22, "allow_training": false, "timestamp_utc": "2026-12-17T14:11:35.797092+00:00"}
+{"event": "load_sealed_gold", "caller": "task_6_32_contamination_audit", "reason": "audit_count_only", "n_records": 22, "allow_training": false, "timestamp_utc": "2026-12-17T14:59:17.875722+00:00"}
+{"event": "load_sealed_gold", "caller": "task_6_32_contamination_audit", "reason": "audit_count_only", "n_records": 22, "allow_training": false, "timestamp_utc": "2026-12-17T14:59:35.939335+00:00"}
+{"event": "load_sealed_gold", "caller": "task_6_32_contamination_audit", "reason": "audit_count_only", "n_records": 22, "allow_training": false, "timestamp_utc": "2026-12-17T15:03:36.722629+00:00"}
+{"event": "load_sealed_gold", "caller": "task_6_32_contamination_audit", "reason": "audit_count_only", "n_records": 22, "allow_training": false, "timestamp_utc": "2026-12-17T15:04:11.875569+00:00"}

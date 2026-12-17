@@ -9,6 +9,14 @@ Commands (dataset infrastructure only — no model training):
   python -m research.datasets.answer_quality_v3 build-evaluation
   python -m research.datasets.answer_quality_v3 validate
   python -m research.datasets.answer_quality_v3 contamination-audit
+  python -m research.datasets.answer_quality_v3 triage-near-duplicates
+  python -m research.datasets.answer_quality_v3 review-candidates
+  python -m research.datasets.answer_quality_v3 readiness-gates
+  python -m research.datasets.answer_quality_v3 apply-curation
+  python -m research.datasets.answer_quality_v3 pass2
+  python -m research.datasets.answer_quality_v3 pass3
+  python -m research.datasets.answer_quality_v3 pass4
+  python -m research.datasets.answer_quality_v3 pass5
   python -m research.datasets.answer_quality_v3 manifest
 """
 
@@ -16,7 +24,6 @@ from __future__ import annotations
 
 import json
 import sys
-from pathlib import Path
 
 
 def _usage() -> None:
@@ -73,6 +80,80 @@ def main() -> None:
         from research.datasets.answer_quality_v3.validate import contamination_audit
 
         print(json.dumps(contamination_audit(), indent=2, default=str))
+        return
+
+    if cmd in {"triage-near-duplicates", "triage", "near-duplicates"}:
+        from research.datasets.answer_quality_v3.triage_near_duplicates import triage
+
+        threshold = 0.92
+        for i, a in enumerate(rest):
+            if a == "--threshold" and i + 1 < len(rest):
+                threshold = float(rest[i + 1])
+        print(json.dumps(triage(threshold=threshold), indent=2))
+        return
+
+    if cmd in {"review-candidates", "review"}:
+        from research.datasets.answer_quality_v3.review_candidates import ensure_disagreement_log, review_pass
+
+        ensure_disagreement_log()
+        print(json.dumps(review_pass(), indent=2, default=str))
+        return
+
+    if cmd in {"apply-curation", "apply_curation", "curate"}:
+        from research.datasets.answer_quality_v3.apply_curation import apply
+
+        print(json.dumps(apply(), indent=2))
+        return
+
+    if cmd in {"pass2", "pass-2", "curation-pass2"}:
+        from research.datasets.answer_quality_v3.pass2_curation import main as pass2_main
+
+        pass2_main()
+        return
+
+    if cmd in {"pass3", "pass-3", "curation-pass3"}:
+        from research.datasets.answer_quality_v3.pass3_integrity import main as pass3_main
+
+        pass3_main()
+        return
+
+    if cmd in {"pass4", "pass-4", "curation-pass4"}:
+        from research.datasets.answer_quality_v3.pass4_expansion import main as pass4_main
+
+        pass4_main()
+        return
+
+    if cmd in {"pass5", "pass-5", "external-pilot", "task-6.34"}:
+        from research.datasets.answer_quality_v3.pass5_external_pilot import main as pass5_main
+
+        pass5_main()
+        return
+
+    if cmd in {"readiness-gates", "gates", "training-readiness"}:
+        from research.datasets.answer_quality_v3.review_candidates import isolation_and_gates
+        from research.datasets.answer_quality_v3.validate import contamination_audit
+
+        contam = contamination_audit()
+        gates = isolation_and_gates()
+        # Update contamination gate from live audit
+        gates["checklist"]["no_train_dev_sealed_contamination"] = {
+            "met": contam.get("exact_question_overlap_n", 1) == 0 and contam.get("sealed_gold_blocked_for_training_caller") is True,
+            "detail": (
+                f"exact_overlap={contam.get('exact_question_overlap_n')}; "
+                f"sealed_blocked={contam.get('sealed_gold_blocked_for_training_caller')}"
+            ),
+        }
+        gates["all_gates_met"] = all(v["met"] is True for v in gates["checklist"].values())
+        gates["contamination_audit"] = {
+            "exact_question_overlap_n": contam.get("exact_question_overlap_n"),
+            "sealed_gold_blocked_for_training_caller": contam.get("sealed_gold_blocked_for_training_caller"),
+        }
+        from research.datasets.answer_quality_v3.paths import REPORT_ROOT, TRAIN_REPORTS
+        from research.datasets.io_utils import write_json
+
+        write_json(TRAIN_REPORTS / "TRAINING_READINESS_CHECKLIST.json", gates)
+        write_json(REPORT_ROOT / "TRAINING_READINESS_CHECKLIST.json", gates)
+        print(json.dumps(gates, indent=2, default=str))
         return
 
     if cmd in {"manifest", "manifests"}:

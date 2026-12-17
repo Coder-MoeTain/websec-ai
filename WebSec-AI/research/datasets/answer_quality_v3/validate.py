@@ -9,12 +9,9 @@ from typing import Any
 from research.datasets.answer_quality_v3.paths import (
     EVAL_CASE_SCHEMA,
     EVAL_DEV,
-    EVAL_MANIFESTS,
     EVAL_REPORTS,
     EVAL_SEALED_CASES,
-    EVAL_SEALED_GOLD,
     REPORT_ROOT,
-    TRAIN_MANIFESTS,
     TRAIN_RECORDS,
     TRAIN_REPORTS,
     TRAIN_SCHEMA,
@@ -95,8 +92,9 @@ def contamination_audit() -> dict[str, Any]:
         "near_dup_train": len(near_duplicate_pairs(train)),
         "near_dup_eval": len(near_duplicate_pairs(cases, text_key="question")),
         "notes": [
-            "Overlap between seed-derived train and eval questions is expected in draft; rewrite before final seal.",
+            "Eval uses dedicated eval_seed_bank; exact train↔eval question overlap should be empty.",
             "Historical Phase 5/6 sealed sets were not imported as independent cases.",
+            "Near-duplicate pairs among Phase-2-derived train candidates require human triage before reviewed release.",
         ],
     }
     write_json(EVAL_REPORTS / "DUPLICATE_AND_CONTAMINATION_AUDIT.json", report)
