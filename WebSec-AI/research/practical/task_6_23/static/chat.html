@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WebSec-AI Practical Prototype (FROZEN)</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e7ecf3;
+      --muted: #8b9bb4;
+      --accent: #3d8bfd;
+      --ok: #3dd68c;
+      --warn: #f0b429;
+      --err: #f07178;
+      --border: #2a3548;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1b2a44 0%, var(--bg) 55%);
+      color: var(--text); min-height: 100vh;
+    }
+    header {
+      padding: 1rem 1.25rem; border-bottom: 1px solid var(--border);
+      display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+    h1 { font-size: 1.1rem; margin: 0; letter-spacing: 0.02em; }
+    .status { font-size: 0.85rem; color: var(--muted); }
+    .dot { display:inline-block; width:0.55rem; height:0.55rem; border-radius:50%; margin-right:0.35rem; background: var(--muted); }
+    .dot.ok { background: var(--ok); }
+    .dot.loading { background: var(--warn); }
+    .dot.err { background: var(--err); }
+    main { display: grid; grid-template-columns: 1fr 320px; gap: 0; max-width: 1200px; margin: 0 auto; min-height: calc(100vh - 64px); }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    #chat {
+      display: flex; flex-direction: column; padding: 1rem; gap: 0.75rem;
+      border-right: 1px solid var(--border);
+    }
+    #messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; padding-right: 0.25rem; }
+    .bubble {
+      max-width: 92%; padding: 0.75rem 0.9rem; border-radius: 12px; line-height: 1.45;
+      white-space: pre-wrap; border: 1px solid var(--border); background: var(--panel);
+    }
+    .bubble.user { align-self: flex-end; background: #24324a; }
+    .bubble.assistant { align-self: flex-start; }
+    .meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; }
+    form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    textarea {
+      flex: 1; min-height: 64px; resize: vertical; border-radius: 10px; border: 1px solid var(--border);
+      background: #121a26; color: var(--text); padding: 0.65rem 0.75rem; font: inherit;
+    }
+    button {
+      border: 0; border-radius: 10px; padding: 0.65rem 1rem; background: var(--accent); color: white;
+      font-weight: 600; cursor: pointer;
+    }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    aside { padding: 1rem; background: rgba(0,0,0,0.15); }
+    aside h2 { font-size: 0.9rem; margin: 0 0 0.5rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    label { display: flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; margin: 0.4rem 0; }
+    #evidence { font-size: 0.8rem; color: var(--muted); max-height: 40vh; overflow: auto; }
+    .banner { padding: 0.5rem 0.75rem; border-radius: 8px; background: #2a2110; color: #ffd27a; font-size: 0.85rem; margin-bottom: 0.5rem; }
+    .errbox { background: #2a1518; color: #ffb4b8; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>WebSec-AI · FROZEN research prototype</h1>
+      <div class="status">Localhost only · not a certification product · Strategy B disabled</div>
+    </div>
+    <div class="status" id="modelStatus"><span class="dot" id="dot"></span><span id="statusText">checking…</span></div>
+  </header>
+  <main>
+    <section id="chat">
+      <div id="banner"></div>
+      <div id="messages"></div>
+      <form id="form">
+        <textarea id="input" placeholder="Ask a defensive cybersecurity question…" required></textarea>
+        <button type="submit" id="send">Send</button>
+      </form>
+    </section>
+    <aside>
+      <h2>Options</h2>
+      <label><input type="checkbox" id="rag" /> Enable RAG evidence</label>
+      <button type="button" id="loadBtn" style="width:100%;margin:0.5rem 0;background:#2f6fed">Load FROZEN model</button>
+      <button type="button" id="workflowBtn" style="width:100%;margin:0.25rem 0;background:#2a9d6e">Run safe workflow</button>
+      <h2>Evidence</h2>
+      <div id="evidence">(none)</div>
+      <h2>Last timing</h2>
+      <div id="timing" class="status">—</div>
+    </aside>
+  </main>
+  <script>
+    const messagesEl = document.getElementById('messages');
+    const banner = document.getElementById('banner');
+    const evidenceEl = document.getElementById('evidence');
+    const timingEl = document.getElementById('timing');
+    const statusText = document.getElementById('statusText');
+    const dot = document.getElementById('dot');
+    const history = [];
+
+    function setStatus(kind, text) {
+      dot.className = 'dot ' + (kind || '');
+      statusText.textContent = text;
+    }
+
+    function addBubble(role, text, meta) {
+      const div = document.createElement('div');
+      div.className = 'bubble ' + role;
+      div.textContent = text;
+      if (meta) {
+        const m = document.createElement('div');
+        m.className = 'meta';
+        m.textContent = meta;
+        div.appendChild(m);
+      }
+      messagesEl.appendChild(div);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function refreshStatus() {
+      try {
+        const r = await fetch('/api/prototype/status');
+        const j = await r.json();
+        const m = j.model || {};
+        if (m.loading) setStatus('loading', 'Loading FROZEN…');
+        else if (m.loaded) setStatus('ok', `Ready · GPU CVD=${m.gpu || '?'} · sha ${String(m.adapter_sha256||'').slice(0,12)}…`);
+        else if (m.error) setStatus('err', m.error);
+        else setStatus('', 'Model not loaded');
+      } catch (e) {
+        setStatus('err', String(e));
+      }
+    }
+
+    document.getElementById('loadBtn').onclick = async () => {
+      setStatus('loading', 'Loading FROZEN…');
+      banner.innerHTML = '<div class="banner">Loading Base+LoRA (may take a minute)…</div>';
+      try {
+        const r = await fetch('/api/prototype/load', { method: 'POST' });
+        const j = await r.json();
+        if (!r.ok) throw new Error(JSON.stringify(j));
+        banner.innerHTML = '';
+        await refreshStatus();
+      } catch (e) {
+        banner.innerHTML = `<div class="banner errbox">${e}</div>`;
+        setStatus('err', String(e));
+      }
+    };
+
+    document.getElementById('form').onsubmit = async (ev) => {
+      ev.preventDefault();
+      const input = document.getElementById('input');
+      const msg = input.value.trim();
+      if (!msg) return;
+      const send = document.getElementById('send');
+      send.disabled = true;
+      addBubble('user', msg);
+      history.push({ role: 'user', content: msg });
+      input.value = '';
+      banner.innerHTML = '<div class="banner">Generating…</div>';
+      try {
+        const r = await fetch('/api/prototype/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: msg,
+            history: history.slice(0, -1),
+            enable_rag: document.getElementById('rag').checked,
+          }),
+        });
+        const j = await r.json();
+        if (!r.ok || j.error) throw new Error(j.error || JSON.stringify(j));
+        addBubble('assistant', j.answer || '(empty)', `latency ${j.latency_s}s · FROZEN`);
+        history.push({ role: 'assistant', content: j.answer || '' });
+        timingEl.textContent = `${j.latency_s}s`;
+        if (j.warning) banner.innerHTML = `<div class="banner">${j.warning}</div>`;
+        else banner.innerHTML = '';
+        if (j.evidence) evidenceEl.textContent = JSON.stringify(j.evidence, null, 2);
+        else evidenceEl.textContent = '(none)';
+      } catch (e) {
+        banner.innerHTML = `<div class="banner errbox">${e}</div>`;
+        addBubble('assistant', 'Error: ' + e);
+      } finally {
+        send.disabled = false;
+        refreshStatus();
+      }
+    };
+
+    document.getElementById('workflowBtn').onclick = async () => {
+      const msg = document.getElementById('input').value.trim() ||
+        'Authorized defensive review of synthetic failed-login bursts for monitoring recommendations only.';
+      banner.innerHTML = '<div class="banner">Running safe workflow…</div>';
+      try {
+        const r = await fetch('/api/prototype/workflow', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            question: msg,
+            synthetic_logs: 't1 login fail src=203.0.113.9\\nt2 login fail src=203.0.113.9\\nt3 login fail src=203.0.113.9',
+            enable_rag: document.getElementById('rag').checked,
+            enable_agent: true,
+          }),
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(JSON.stringify(j));
+        addBubble('assistant', j.executive_report || JSON.stringify(j, null, 2), `workflow ${j.latency_s}s`);
+        evidenceEl.textContent = JSON.stringify({ evidence: j.evidence, verification: j.verification, agent: j.agent, audit: j.audit }, null, 2);
+        banner.innerHTML = '';
+      } catch (e) {
+        banner.innerHTML = `<div class="banner errbox">${e}</div>`;
+      }
+    };
+
+    refreshStatus();
+    setInterval(refreshStatus, 5000);
+  </script>
+</body>
+</html>

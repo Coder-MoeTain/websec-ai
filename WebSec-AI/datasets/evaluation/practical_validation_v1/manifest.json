@@ -1,0 +1,8 @@
+{
+  "dataset_version": "practical_validation_v1.0.0",
+  "n_cases": 12,
+  "created_utc": "2026-12-17T12:09:50.325447+00:00",
+  "independent_of_sealed_phase5_phase6": true,
+  "model_policy": "FROZEN_only",
+  "note": "New versioned practical set; does not overwrite sealed datasets."
+}
