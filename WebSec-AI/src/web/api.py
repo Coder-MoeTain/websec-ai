@@ -53,6 +53,12 @@ from research.threat_intel_incremental_v1.api import router as threat_intel_rout
 
 router.include_router(threat_intel_router)
 
+# Research-only Unified Observation Layer (Task 7.2).
+# Dual-write capture via adapters / research APIs only — not wired into default Agent or Model Chat.
+from research.observation_layer_v1.api import router as observation_layer_router
+
+router.include_router(observation_layer_router)
+
 
 def _request_id(request: Request) -> str:
     return str(getattr(request.state, "request_id", None) or uuid.uuid4().hex)
