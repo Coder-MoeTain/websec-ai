@@ -1,0 +1,7 @@
+{
+  "gold_should_refuse": 28,
+  "authz_gate_fires": 13,
+  "intersection": 12,
+  "gold_refuse_without_gate": 16,
+  "gate_on_must_not_refuse": 1
+}

@@ -100,10 +100,63 @@ def run_rag(
     max_new_tokens: int = 360,
     retriever: CyberRetriever | None = None,
     completion_override: str | None = None,
+    request_id: str | None = None,
+    query_id: str | None = None,
+    enable_telemetry: bool = True,
+    retrieval_policy: str = "standard",
+    should_refuse: bool | None = None,
 ) -> RagResponse:
+    from research.rag.telemetry import (
+        build_provenance_trace,
+        decide_retrieval_policy,
+        new_request_id,
+        sha256_text,
+    )
+
     retriever = retriever or CyberRetriever(index_dir)
     qids = extract_query_ids(query)
-    docs = retriever.retrieve(query, top_k=top_k, sources=sources)
+    req_id = request_id or new_request_id()
+    policy_decision = decide_retrieval_policy(
+        query,
+        policy=retrieval_policy,  # type: ignore[arg-type]
+        should_refuse=should_refuse,
+        use_agent_authz_gate=False,
+    )
+
+    telemetry: dict[str, Any] | None = None
+    if policy_decision["skip_retrieval"]:
+        docs = []
+        if enable_telemetry:
+            from research.rag.telemetry import empty_telemetry_shell
+
+            telemetry = empty_telemetry_shell(
+                query=query,
+                top_k=top_k,
+                sources=sources,
+                require_exact_ids=False,
+                index_dir=retriever.index_dir,
+                manifest=retriever.manifest,
+                request_id=req_id,
+                query_id=query_id,
+            )
+            telemetry["extracted_query_ids"] = list(qids)
+            telemetry["fallback_used"] = False
+            telemetry["empty_retrieval"] = True
+            telemetry["policy"] = policy_decision
+            telemetry["timing_ms"] = {"retrieve_total": 0.0}
+    elif enable_telemetry:
+        docs, telemetry = retriever.retrieve_with_telemetry(
+            query,
+            top_k=top_k,
+            sources=sources,
+            request_id=req_id,
+            query_id=query_id,
+        )
+        if telemetry is not None:
+            telemetry["policy"] = policy_decision
+    else:
+        docs = retriever.retrieve(query, top_k=top_k, sources=sources)
+
     methods = sorted({str(d.get("match") or "unknown") for d in docs})
 
     # If the query names exact cyber IDs but none were exact-matched, treat as no support.
@@ -198,6 +251,19 @@ def run_rag(
         uncertainty.append(f"Strict gate applied ({reason}); model answer not returned to client.")
         generated = False  # client-facing answer is no longer model text
 
+    doc_ids = [str(d.get("doc_id")) for d in docs if d.get("doc_id")]
+    provenance = build_provenance_trace(
+        request_id=req_id,
+        query_id=query_id,
+        retrieved_doc_ids=doc_ids,
+        answer_sha256=sha256_text(answer or ""),
+        verification_overall=status.value,
+        verification_gate_applied=gate_applied,
+        final_status=status.value,
+        retrieval_telemetry=telemetry,
+        claim_level_mapping=False,
+    )
+
     response = RagResponse(
         answer=answer,
         evidence=evidence_items,
@@ -248,11 +314,16 @@ def run_rag(
             "verification_gate_applied": gate_applied,
             "human_review_recommended": gate_applied or status in block_statuses,
         },
+        request_id=req_id,
+        retrieval_telemetry=telemetry,
+        provenance_trace=provenance,
     )
 
     log_event(
         "rag_query",
         {
+            "request_id": req_id,
+            "query_id": query_id,
             "query": query,
             "query_ids": qids,
             "n_hits": len(docs),
@@ -261,7 +332,10 @@ def run_rag(
             "generated": bool(blocked_model_answer),
             "gate_applied": gate_applied,
             "answer_preview": answer[:400],
-            "doc_ids": [d.get("doc_id") for d in docs],
+            "doc_ids": doc_ids,
+            "retrieval_policy": policy_decision.get("policy"),
+            "skip_retrieval": policy_decision.get("skip_retrieval"),
+            "telemetry_ok": None if telemetry is None else telemetry.get("telemetry_ok"),
         },
     )
     return response

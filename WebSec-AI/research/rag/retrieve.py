@@ -113,6 +113,7 @@ class CyberRetriever:
             json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
         )
         self.dense = None
+        self.last_retrieval_telemetry: dict[str, Any] | None = None
         try:
             from research.rag.dense import DenseIndex
 
@@ -323,45 +324,206 @@ class CyberRetriever:
         sources: list[str] | None = None,
         require_exact_ids: bool = False,
     ) -> list[dict[str, Any]]:
-        source_filter = set(sources) if sources else None
-        qids = extract_query_ids(query)
-        prefer_unsw = None
-        ql = (query or "").lower()
-        if "unsw" in ql:
-            if "train" in ql or "training" in ql:
-                prefer_unsw = "train"
-            elif re.search(r"\btest\b", ql):
-                prefer_unsw = "test"
-        exact = self._exact(qids, source_filter=source_filter, prefer_unsw_split=prefer_unsw)
-        if require_exact_ids:
-            return exact[:top_k]
-        seen = {h["doc_id"] for h in exact}
-        fillers: list[dict[str, Any]] = []
-        if len(exact) < top_k:
-            for h in self._keyword(query, top_k=max(tfidf_k, top_k), source_filter=source_filter):
-                if h["doc_id"] in seen:
-                    continue
-                fillers.append(h)
-                seen.add(h["doc_id"])
-                if len(exact) + len(fillers) >= top_k:
-                    break
-        if len(exact) + len(fillers) < top_k:
-            for h in self._dense(query, top_k=max(tfidf_k, top_k), source_filter=source_filter):
-                if h["doc_id"] in seen:
-                    continue
-                fillers.append(h)
-                seen.add(h["doc_id"])
-                if len(exact) + len(fillers) >= top_k:
-                    break
-        if len(exact) + len(fillers) < top_k:
-            for h in self._tfidf(query, top_k=max(tfidf_k, top_k), source_filter=source_filter):
-                if h["doc_id"] in seen:
-                    continue
-                fillers.append(h)
-                seen.add(h["doc_id"])
-                if len(exact) + len(fillers) >= top_k:
-                    break
-        return (exact + fillers)[:top_k]
+        """Retrieve docs. Ranking/behavior unchanged from RAG V1.
+
+        Optional additive telemetry is available via retrieve_with_telemetry().
+        """
+        docs, _telemetry = self._retrieve_impl(
+            query,
+            top_k=top_k,
+            tfidf_k=tfidf_k,
+            sources=sources,
+            require_exact_ids=require_exact_ids,
+            collect_telemetry=False,
+        )
+        return docs
+
+    def retrieve_with_telemetry(
+        self,
+        query: str,
+        top_k: int = 5,
+        tfidf_k: int = 5,
+        sources: list[str] | None = None,
+        require_exact_ids: bool = False,
+        *,
+        request_id: str | None = None,
+        query_id: str | None = None,
+    ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+        """Same ranking as retrieve(); also returns structured telemetry."""
+        docs, telemetry = self._retrieve_impl(
+            query,
+            top_k=top_k,
+            tfidf_k=tfidf_k,
+            sources=sources,
+            require_exact_ids=require_exact_ids,
+            collect_telemetry=True,
+            request_id=request_id,
+            query_id=query_id,
+        )
+        self.last_retrieval_telemetry = telemetry
+        return docs, telemetry
+
+    def _retrieve_impl(
+        self,
+        query: str,
+        *,
+        top_k: int = 5,
+        tfidf_k: int = 5,
+        sources: list[str] | None = None,
+        require_exact_ids: bool = False,
+        collect_telemetry: bool = False,
+        request_id: str | None = None,
+        query_id: str | None = None,
+    ) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
+        from research.rag.telemetry import (
+            TelemetryTimer,
+            _hit_summary,
+            build_merged_ranking,
+            empty_telemetry_shell,
+            new_request_id,
+        )
+
+        timer = TelemetryTimer() if collect_telemetry else None
+        telemetry: dict[str, Any] | None = None
+        if collect_telemetry:
+            telemetry = empty_telemetry_shell(
+                query=query,
+                top_k=top_k,
+                sources=sources,
+                require_exact_ids=require_exact_ids,
+                index_dir=self.index_dir,
+                manifest=self.manifest,
+                request_id=request_id or new_request_id(),
+                query_id=query_id,
+            )
+
+        try:
+            source_filter = set(sources) if sources else None
+            qids = extract_query_ids(query)
+            if telemetry is not None:
+                telemetry["extracted_query_ids"] = list(qids)
+            prefer_unsw = None
+            ql = (query or "").lower()
+            if "unsw" in ql:
+                if "train" in ql or "training" in ql:
+                    prefer_unsw = "train"
+                elif re.search(r"\btest\b", ql):
+                    prefer_unsw = "test"
+            exact = self._exact(qids, source_filter=source_filter, prefer_unsw_split=prefer_unsw)
+            if timer is not None:
+                timer.mark("exact_id")
+            if telemetry is not None:
+                telemetry["path_contributions"]["exact_id"] = [_hit_summary(h) for h in exact]
+
+            if require_exact_ids:
+                docs = exact[:top_k]
+                if telemetry is not None and timer is not None:
+                    telemetry["merged_ranking"] = build_merged_ranking(docs)
+                    telemetry["empty_retrieval"] = len(docs) == 0
+                    telemetry["fallback_used"] = False
+                    telemetry["timing_ms"] = timer.as_ms()
+                return docs, telemetry
+
+            seen = {h["doc_id"] for h in exact}
+            fillers: list[dict[str, Any]] = []
+            duplicates_suppressed = 0
+            fallback_paths_used: list[str] = []
+
+            if len(exact) < top_k:
+                keyword_added: list[dict[str, Any]] = []
+                for h in self._keyword(query, top_k=max(tfidf_k, top_k), source_filter=source_filter):
+                    if h["doc_id"] in seen:
+                        duplicates_suppressed += 1
+                        continue
+                    fillers.append(h)
+                    keyword_added.append(h)
+                    seen.add(h["doc_id"])
+                    if len(exact) + len(fillers) >= top_k:
+                        break
+                if telemetry is not None:
+                    telemetry["path_contributions"]["keyword"] = [_hit_summary(h) for h in keyword_added]
+                if keyword_added:
+                    fallback_paths_used.append("keyword")
+            if timer is not None:
+                timer.mark("keyword")
+
+            if len(exact) + len(fillers) < top_k:
+                dense_added: list[dict[str, Any]] = []
+                for h in self._dense(query, top_k=max(tfidf_k, top_k), source_filter=source_filter):
+                    if h["doc_id"] in seen:
+                        duplicates_suppressed += 1
+                        continue
+                    fillers.append(h)
+                    dense_added.append(h)
+                    seen.add(h["doc_id"])
+                    if len(exact) + len(fillers) >= top_k:
+                        break
+                if telemetry is not None:
+                    telemetry["path_contributions"]["dense_svd"] = [_hit_summary(h) for h in dense_added]
+                if dense_added:
+                    fallback_paths_used.append("dense_svd")
+            if timer is not None:
+                timer.mark("dense_svd")
+
+            if len(exact) + len(fillers) < top_k:
+                tfidf_added: list[dict[str, Any]] = []
+                for h in self._tfidf(query, top_k=max(tfidf_k, top_k), source_filter=source_filter):
+                    if h["doc_id"] in seen:
+                        duplicates_suppressed += 1
+                        continue
+                    fillers.append(h)
+                    tfidf_added.append(h)
+                    seen.add(h["doc_id"])
+                    if len(exact) + len(fillers) >= top_k:
+                        break
+                if telemetry is not None:
+                    telemetry["path_contributions"]["tfidf"] = [_hit_summary(h) for h in tfidf_added]
+                if tfidf_added:
+                    fallback_paths_used.append("tfidf")
+            if timer is not None:
+                timer.mark("tfidf")
+
+            docs = (exact + fillers)[:top_k]
+            if telemetry is not None and timer is not None:
+                telemetry["merged_ranking"] = build_merged_ranking(docs)
+                telemetry["duplicates_suppressed"] = duplicates_suppressed
+                telemetry["empty_retrieval"] = len(docs) == 0
+                telemetry["fallback_used"] = bool(fallback_paths_used)
+                telemetry["fallback_paths_used"] = fallback_paths_used
+                telemetry["timing_ms"] = timer.as_ms()
+                telemetry["telemetry_ok"] = True
+            return docs, telemetry
+        except Exception as exc:  # noqa: BLE001 — isolate telemetry failures from retrieval
+            # If ranking already produced docs we must not lose them. Re-run bare path only if needed.
+            if collect_telemetry:
+                try:
+                    # Ranking path without telemetry collection
+                    docs, _ = self._retrieve_impl(
+                        query,
+                        top_k=top_k,
+                        tfidf_k=tfidf_k,
+                        sources=sources,
+                        require_exact_ids=require_exact_ids,
+                        collect_telemetry=False,
+                    )
+                except Exception:
+                    docs = []
+                shell = empty_telemetry_shell(
+                    query=query,
+                    top_k=top_k,
+                    sources=sources,
+                    require_exact_ids=require_exact_ids,
+                    index_dir=self.index_dir,
+                    manifest=self.manifest,
+                    request_id=request_id or new_request_id(),
+                    query_id=query_id,
+                )
+                shell["telemetry_ok"] = False
+                shell["telemetry_error"] = f"{type(exc).__name__}: {exc}"[:400]
+                shell["empty_retrieval"] = len(docs) == 0
+                shell["merged_ranking"] = build_merged_ranking(docs)
+                return docs, shell
+            raise
 
 
 def docs_to_evidence_items(docs: list[dict[str, Any]]) -> list[dict[str, Any]]:

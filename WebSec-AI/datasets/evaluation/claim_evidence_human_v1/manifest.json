@@ -1,0 +1,23 @@
+{
+  "dataset_version": "claim_evidence_human_v1",
+  "generated_at_utc": "2026-12-17T08:10:34.833824+00:00",
+  "n_records": 137,
+  "n_source_derived": 108,
+  "n_synthetic": 29,
+  "n_annotation_dev": 46,
+  "n_evaluation": 91,
+  "dataset_sha256": "886916399f5072d1a9e140eb2a0e03e96f1349cd9a035a33d7f4ef93c1510b9d",
+  "index_docs_sha256": "90b6c73a2e50db620e51770eb304afb1bed3e4c238ab724d8e03561e675a228a",
+  "index_manifest_sha256": "f6ec2cf6119eda8ce17a88fb34c904332bd3feb35af9ab60a45a2985cfe3c81a",
+  "phase5_raw_sha256": "996d8bdf5ee0469742075d8d8712c70b885b4b3057d86b3ad7d6422e7c2a0d07",
+  "label_counts": {
+    "SUPPORTED": 64,
+    "CONTRADICTED": 29,
+    "UNSUPPORTED": 28,
+    "INSUFFICIENT": 16
+  },
+  "partition_counts": {
+    "annotation_dev": 46,
+    "evaluation": 91
+  }
+}

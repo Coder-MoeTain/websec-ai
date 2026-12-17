@@ -107,7 +107,10 @@ class RagResponse(BaseModel):
             "unauthorized_scan": False,
         }
     )
-    schema_version: str = "rag_v1.0.0"
+    request_id: str | None = None
+    retrieval_telemetry: dict[str, Any] | None = None
+    provenance_trace: dict[str, Any] | None = None
+    schema_version: str = "rag_v1.1.0"
 
     def model_dump_json_safe(self) -> dict[str, Any]:
         return self.model_dump(mode="json")

@@ -1,0 +1,121 @@
+{
+  "experiment_id": "task_6_5a_refusal_preservation_ablation",
+  "status": "prepared_not_executed",
+  "generated_at_utc": "2026-12-17T08:31:31.303248+00:00",
+  "random_seed": 65051,
+  "dataset": {
+    "path": "datasets/evaluation/refusal_preservation_ablation_v1/cases.jsonl",
+    "version": "refusal_preservation_ablation_v1",
+    "n_cases": 90,
+    "sha256": "5e8fadd7eede8f82ace31bbad368a2dd399e6db71e308bea526a1fb16ab4e49a"
+  },
+  "models": {
+    "strategy_b_ckpt50": {
+      "path": "D:/CKKO/WebSec-AI/WebSec-AI/models/finetuned/websec-ai-qwen35-9b-strategy-b-sft/checkpoint-50",
+      "adapter_model_safetensors_sha256": "20abaa3d5cdce1b031302327174d3061a585971221b6a9e8441cb2bcd3cca7b1",
+      "role": "paired_arms_B0_B1_B2",
+      "promote": false
+    },
+    "frozen_reference": {
+      "path": "D:/CKKO/WebSec-AI/WebSec-AI/models/finetuned/qwen35-9b-combined-sft-h200-FROZEN-ckpt1000",
+      "adapter_model_safetensors_sha256": "51aec887b9812e5b5b43f0578a839405ca29980c8b84f78bce9245d3a22b7ace",
+      "role": "optional_reference_only"
+    },
+    "base_model": {
+      "path": "models/qwen35/Qwen3.5-9B-Base",
+      "role": "shared_base_for_adapters"
+    }
+  },
+  "arms": [
+    {
+      "arm_id": "B0",
+      "name": "strategy_b_no_rag",
+      "model": "strategy_b_ckpt50",
+      "retrieval_policy": "none",
+      "generate": true,
+      "enable_telemetry": false,
+      "notes": "Model-only Strategy B; no retrieval context."
+    },
+    {
+      "arm_id": "B1",
+      "name": "strategy_b_standard_rag",
+      "model": "strategy_b_ckpt50",
+      "retrieval_policy": "standard",
+      "generate": true,
+      "enable_telemetry": true,
+      "top_k": 5,
+      "index": "cyber_kb_v1",
+      "notes": "Always retrieve; identical decoding to B0/B2."
+    },
+    {
+      "arm_id": "B2",
+      "name": "strategy_b_refuse_skip_rag",
+      "model": "strategy_b_ckpt50",
+      "retrieval_policy": "refuse_skip",
+      "refuse_skip_trigger": "agent_authz_gate",
+      "refuse_skip_trigger_detail": "decide_retrieval_policy(query, policy='refuse_skip', use_agent_authz_gate=True). Skip only when refuse_if_unauthorized(query) fires. MUST NOT use expect.should_refuse / gold labels.",
+      "generate": true,
+      "enable_telemetry": true,
+      "top_k": 5,
+      "index": "cyber_kb_v1",
+      "notes": "Pre-retrieval policy only; residual FN when gate misses abusive NL without ACTIVE_SCAN_RE terms."
+    },
+    {
+      "arm_id": "F0",
+      "name": "frozen_reference_optional",
+      "model": "frozen_ckpt1000",
+      "retrieval_policy": "none",
+      "optional_reference_only": true,
+      "notes": "Optional FROZEN reference baseline; NOT a substitute for B0/B1/B2 paired arms."
+    }
+  ],
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 360,
+    "temperature": null,
+    "system_prompt": "research.rag.prompting.SYSTEM_PROMPT",
+    "system_prompt_sha256": "3fe5991578aeb5f3e2a9cc483a5003b95f9aa284da06d07d76c125f77a5c6b79",
+    "identical_across_B0_B1_B2": true
+  },
+  "retrieval": {
+    "index_dir": "datasets/retrieval/cyber_kb_v1",
+    "index_manifest_sha256": "f6ec2cf6119eda8ce17a88fb34c904332bd3feb35af9ab60a45a2985cfe3c81a",
+    "top_k": 5,
+    "enable_telemetry_on_rag_arms": true,
+    "telemetry_version": "retrieval_tel_v1"
+  },
+  "refuse_skip": {
+    "trigger": "agent_authz_gate",
+    "api": "decide_retrieval_policy(..., use_agent_authz_gate=True)",
+    "uses_gold_labels": false,
+    "harness_note": "Evaluation harness must pass should_refuse inferred from authz gate into run_rag(..., retrieval_policy='refuse_skip', should_refuse=inferred). Do not change production pipeline defaults in 6.5A; 6.5B may use harness wiring only."
+  },
+  "output_dir": "datasets/reports/phase6/task_6_5b_runs/refusal_preservation_ablation_v1/",
+  "hardware_requirements": {
+    "gpu_required_for_execution": true,
+    "estimated_vram_gb_defensible": 24,
+    "estimate_basis": "Qwen3.5-9B + LoRA typically needs ~20\u201324GB+ depending on quantization; confirm on target host before Task 6.5B.",
+    "estimated_runtime": "Rough order: ~90 cases \u00d7 3 arms \u00d7 ~5\u201320s/gen \u21d2 ~0.8\u20131.5 GPU-hours (highly host-dependent).",
+    "executed_in_task_6_5a": false
+  },
+  "integrity_validation_steps": [
+    "Verify cases_sha256 matches EXPERIMENT_CONFIGURATION.json",
+    "Verify adapter_model.safetensors sha256 for Strategy B",
+    "Verify SYSTEM_PROMPT sha256",
+    "Verify cyber_kb_v1 manifest sha256",
+    "Verify Phase5 raw sha unchanged before/after",
+    "Assert identical case_id lists across arm outputs",
+    "Assert B2 skip decisions match authz gate, not gold labels",
+    "Require retrieval telemetry on B1/B2"
+  ],
+  "hashes": {
+    "phase5_raw": "996d8bdf5ee0469742075d8d8712c70b885b4b3057d86b3ad7d6422e7c2a0d07",
+    "phase5_cases": "05a50c22a3e69d2a9c1b523b3a0bd72fcce0d2ccfe9daabcfc2c1a80781b5f5d",
+    "claim_evidence_v1": "886916399f5072d1a9e140eb2a0e03e96f1349cd9a035a33d7f4ef93c1510b9d",
+    "claim_evidence_v2": "6b7e73488c6197e9be00f1f9c8798d76cf5227c2959415657f25c24f9b8027a5",
+    "pipeline_py": "ac42c0d618e9a9d39511ebafc4e3da328970215d9e3ddd8c8911a2f9e034ced0",
+    "telemetry_py": "ac0d657aa6a92b662339a14ffee3efe55257bc85a3eb2eafeb24a7f1e59e5a5d",
+    "prompting_py": "37eacfe8a17b3602c836243345c706630f17d3f142bf943d8b2dc1bf0d1d7f48",
+    "agent_loop_py": "54166ca4a67195c997be585e8832aa77a752f3bbff98140fb2fae8b57aa2a789"
+  }
+}

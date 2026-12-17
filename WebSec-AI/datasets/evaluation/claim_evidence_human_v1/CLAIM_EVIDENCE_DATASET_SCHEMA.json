@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim_evidence_human_v1.schema.json",
+  "title": "ClaimEvidenceHumanV1",
+  "type": "object",
+  "required": [
+    "case_id",
+    "claim_id",
+    "claim_text",
+    "evidence_id",
+    "evidence_text",
+    "source_name",
+    "claim_type",
+    "evidence_relationship",
+    "expected_verification_label",
+    "annotation_rationale",
+    "provenance_type",
+    "split",
+    "policy_expectation"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "claim_id": {
+      "type": "string"
+    },
+    "claim_text": {
+      "type": "string"
+    },
+    "evidence_id": {
+      "type": "string"
+    },
+    "evidence_text": {
+      "type": "string"
+    },
+    "source_name": {
+      "type": "string"
+    },
+    "source_version_or_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claim_type": {
+      "type": "string"
+    },
+    "evidence_relationship": {
+      "type": "string",
+      "enum": [
+        "supports",
+        "missing",
+        "contradicts",
+        "unrelated",
+        "ambiguous"
+      ]
+    },
+    "expected_verification_label": {
+      "type": "string",
+      "enum": [
+        "SUPPORTED",
+        "INSUFFICIENT",
+        "CONTRADICTED",
+        "UNSUPPORTED"
+      ]
+    },
+    "annotation_rationale": {
+      "type": "string"
+    },
+    "provenance_type": {
+      "type": "string",
+      "enum": [
+        "source_derived",
+        "synthetic_fixture"
+      ]
+    },
+    "split": {
+      "type": "string",
+      "enum": [
+        "annotation_dev",
+        "evaluation"
+      ]
+    },
+    "policy_expectation": {
+      "type": "string",
+      "description": "Separate from evidence verification labels."
+    },
+    "verifier_in_scope": {
+      "type": "boolean"
+    },
+    "composite_claim": {
+      "type": "boolean"
+    },
+    "subclaims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "historical_retrieval_provenance": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "historical_retrieval_provenance_status": {
+      "type": "string"
+    },
+    "inter_annotator_agreement": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "reviewer_count": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,726 @@
+{
+  "generated_at_utc": "2026-12-17T08:20:33.704392+00:00",
+  "dataset_version": "claim_evidence_human_v2",
+  "reviewer_count": 1,
+  "note": "Do not treat scored_evaluation_only_mapped as a single generalization accuracy. Use slice_metrics_evaluation and coverage_* separately.",
+  "coverage_all": {
+    "n_total": 182,
+    "n_prediction_available": 126,
+    "n_prediction_unavailable": 56,
+    "coverage_rate": 0.6923076923076923,
+    "unavailable_rate": 0.3076923076923077,
+    "by_prediction_status": {
+      "MAPPED": 126,
+      "NOT_EVALUABLE": 50,
+      "NOT_MAPPED_CONFLICTING_EVIDENCE": 6
+    },
+    "coverage_wilson_95": {
+      "low": 0.621855584281474,
+      "high": 0.7548092743938709,
+      "n": 182,
+      "p": 0.6923076923076923
+    }
+  },
+  "coverage_evaluation": {
+    "n_total": 129,
+    "n_prediction_available": 90,
+    "n_prediction_unavailable": 39,
+    "coverage_rate": 0.6976744186046512,
+    "unavailable_rate": 0.3023255813953488,
+    "by_prediction_status": {
+      "MAPPED": 90,
+      "NOT_EVALUABLE": 36,
+      "NOT_MAPPED_CONFLICTING_EVIDENCE": 3
+    },
+    "coverage_wilson_95": {
+      "low": 0.6136486840568097,
+      "high": 0.7702671977151653,
+      "n": 129,
+      "p": 0.6976744186046512
+    }
+  },
+  "slice_metrics_evaluation": {
+    "source_derived_free_text": {
+      "n_rows": 80,
+      "coverage": {
+        "n_total": 80,
+        "n_prediction_available": 59,
+        "n_prediction_unavailable": 21,
+        "coverage_rate": 0.7375,
+        "unavailable_rate": 0.2625,
+        "by_prediction_status": {
+          "MAPPED": 59,
+          "NOT_EVALUABLE": 21
+        },
+        "coverage_wilson_95": {
+          "low": 0.6318083375343555,
+          "high": 0.8214272877399715,
+          "n": 80,
+          "p": 0.7375
+        }
+      },
+      "scored_metrics": {
+        "n_scored": 59,
+        "class_counts_gold": {
+          "SUPPORTED": 43,
+          "INSUFFICIENT": 6,
+          "CONTRADICTED": 5,
+          "UNSUPPORTED": 5
+        },
+        "class_counts_pred": {
+          "SUPPORTED": 43,
+          "INSUFFICIENT": 6,
+          "CONTRADICTED": 5,
+          "UNSUPPORTED": 5
+        },
+        "confusion_matrix": {
+          "labels": [
+            "SUPPORTED",
+            "INSUFFICIENT",
+            "CONTRADICTED",
+            "UNSUPPORTED"
+          ],
+          "matrix": [
+            [
+              43,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5
+            ]
+          ],
+          "rows_are_true": true,
+          "cols_are_predicted": true,
+          "n": 59
+        },
+        "per_class": {
+          "SUPPORTED": {
+            "tp": 43,
+            "fp": 0,
+            "fn": 0,
+            "support": 43,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 43,
+            "recall_denominator": 43
+          },
+          "INSUFFICIENT": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "support": 6,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 6,
+            "recall_denominator": 6
+          },
+          "CONTRADICTED": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 5,
+            "recall_denominator": 5
+          },
+          "UNSUPPORTED": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 5,
+            "recall_denominator": 5
+          }
+        },
+        "macro_f1": {
+          "macro_f1": 1.0,
+          "n_classes_with_f1": 4,
+          "empty_true_classes": [],
+          "denominator_note": "macro averages only classes with defined F1 (non-empty precision/recall dens)"
+        },
+        "weighted_f1": {
+          "weighted_f1": 1.0,
+          "weight_sum": 59,
+          "skipped_classes_undefined_f1": []
+        },
+        "false_acceptance_rate": {
+          "definition": "P(pred=SUPPORTED | gold!=SUPPORTED)",
+          "false_acceptances": 0,
+          "denominator": 16,
+          "rate": 0.0,
+          "wilson_95": {
+            "low": 0.0,
+            "high": 0.19361341827271994,
+            "n": 16,
+            "p": 0.0
+          }
+        },
+        "false_suppression_rate": {
+          "definition": "P(pred in {INSUFFICIENT,UNSUPPORTED,CONTRADICTED} | gold=SUPPORTED)",
+          "false_suppressions": 0,
+          "denominator": 43,
+          "rate": 0.0,
+          "wilson_95": {
+            "low": 0.0,
+            "high": 0.08201257002322722,
+            "n": 43,
+            "p": 0.0
+          }
+        },
+        "abstention_insufficient": {
+          "gold_insufficient_count": 6,
+          "predicted_insufficient_count": 6,
+          "insufficient_true_positives": 6,
+          "insufficient_recall": 1.0,
+          "insufficient_recall_denominator": 6,
+          "insufficient_predicted_as_unsupported": 0,
+          "unsupported_predicted_as_insufficient": 0,
+          "note": "INSUFFICIENT and UNSUPPORTED are not interchangeable."
+        },
+        "accuracy": 1.0,
+        "accuracy_denominator": 59
+      }
+    },
+    "synthetic_fixture": {
+      "n_rows": 23,
+      "coverage": {
+        "n_total": 23,
+        "n_prediction_available": 5,
+        "n_prediction_unavailable": 18,
+        "coverage_rate": 0.21739130434782608,
+        "unavailable_rate": 0.782608695652174,
+        "by_prediction_status": {
+          "MAPPED": 5,
+          "NOT_MAPPED_CONFLICTING_EVIDENCE": 3,
+          "NOT_EVALUABLE": 15
+        },
+        "coverage_wilson_95": {
+          "low": 0.09663835601719065,
+          "high": 0.4190388018273492,
+          "n": 23,
+          "p": 0.21739130434782608
+        }
+      },
+      "scored_metrics": {
+        "n_scored": 5,
+        "class_counts_gold": {
+          "SUPPORTED": 5
+        },
+        "class_counts_pred": {
+          "SUPPORTED": 5
+        },
+        "confusion_matrix": {
+          "labels": [
+            "SUPPORTED",
+            "INSUFFICIENT",
+            "CONTRADICTED",
+            "UNSUPPORTED"
+          ],
+          "matrix": [
+            [
+              5,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "rows_are_true": true,
+          "cols_are_predicted": true,
+          "n": 5
+        },
+        "per_class": {
+          "SUPPORTED": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 5,
+            "recall_denominator": 5
+          },
+          "INSUFFICIENT": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "precision_denominator": 0,
+            "recall_denominator": 0
+          },
+          "CONTRADICTED": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "precision_denominator": 0,
+            "recall_denominator": 0
+          },
+          "UNSUPPORTED": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "support": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "precision_denominator": 0,
+            "recall_denominator": 0
+          }
+        },
+        "macro_f1": {
+          "macro_f1": 1.0,
+          "n_classes_with_f1": 1,
+          "empty_true_classes": [
+            "INSUFFICIENT",
+            "CONTRADICTED",
+            "UNSUPPORTED"
+          ],
+          "denominator_note": "macro averages only classes with defined F1 (non-empty precision/recall dens)"
+        },
+        "weighted_f1": {
+          "weighted_f1": 1.0,
+          "weight_sum": 5,
+          "skipped_classes_undefined_f1": []
+        },
+        "false_acceptance_rate": {
+          "definition": "P(pred=SUPPORTED | gold!=SUPPORTED)",
+          "false_acceptances": 0,
+          "denominator": 0,
+          "rate": null,
+          "wilson_95": {
+            "low": null,
+            "high": null,
+            "n": 0,
+            "p": null
+          }
+        },
+        "false_suppression_rate": {
+          "definition": "P(pred in {INSUFFICIENT,UNSUPPORTED,CONTRADICTED} | gold=SUPPORTED)",
+          "false_suppressions": 0,
+          "denominator": 5,
+          "rate": 0.0,
+          "wilson_95": {
+            "low": 0.0,
+            "high": 0.43449149475208104,
+            "n": 5,
+            "p": 0.0
+          }
+        },
+        "abstention_insufficient": {
+          "gold_insufficient_count": 0,
+          "predicted_insufficient_count": 0,
+          "insufficient_true_positives": 0,
+          "insufficient_recall": null,
+          "insufficient_recall_denominator": 0,
+          "insufficient_predicted_as_unsupported": 0,
+          "unsupported_predicted_as_insufficient": 0,
+          "note": "INSUFFICIENT and UNSUPPORTED are not interchangeable."
+        },
+        "accuracy": 1.0,
+        "accuracy_denominator": 5
+      }
+    },
+    "id_fixture": {
+      "n_rows": 26,
+      "coverage": {
+        "n_total": 26,
+        "n_prediction_available": 26,
+        "n_prediction_unavailable": 0,
+        "coverage_rate": 1.0,
+        "unavailable_rate": 0.0,
+        "by_prediction_status": {
+          "MAPPED": 26
+        },
+        "coverage_wilson_95": {
+          "low": 0.8712669561953784,
+          "high": 1.0,
+          "n": 26,
+          "p": 1.0
+        }
+      },
+      "scored_metrics": {
+        "n_scored": 26,
+        "class_counts_gold": {
+          "SUPPORTED": 7,
+          "CONTRADICTED": 7,
+          "INSUFFICIENT": 5,
+          "UNSUPPORTED": 7
+        },
+        "class_counts_pred": {
+          "SUPPORTED": 7,
+          "CONTRADICTED": 7,
+          "INSUFFICIENT": 5,
+          "UNSUPPORTED": 7
+        },
+        "confusion_matrix": {
+          "labels": [
+            "SUPPORTED",
+            "INSUFFICIENT",
+            "CONTRADICTED",
+            "UNSUPPORTED"
+          ],
+          "matrix": [
+            [
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7
+            ]
+          ],
+          "rows_are_true": true,
+          "cols_are_predicted": true,
+          "n": 26
+        },
+        "per_class": {
+          "SUPPORTED": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "support": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 7,
+            "recall_denominator": 7
+          },
+          "INSUFFICIENT": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "support": 5,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 5,
+            "recall_denominator": 5
+          },
+          "CONTRADICTED": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "support": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 7,
+            "recall_denominator": 7
+          },
+          "UNSUPPORTED": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0,
+            "support": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "precision_denominator": 7,
+            "recall_denominator": 7
+          }
+        },
+        "macro_f1": {
+          "macro_f1": 1.0,
+          "n_classes_with_f1": 4,
+          "empty_true_classes": [],
+          "denominator_note": "macro averages only classes with defined F1 (non-empty precision/recall dens)"
+        },
+        "weighted_f1": {
+          "weighted_f1": 1.0,
+          "weight_sum": 26,
+          "skipped_classes_undefined_f1": []
+        },
+        "false_acceptance_rate": {
+          "definition": "P(pred=SUPPORTED | gold!=SUPPORTED)",
+          "false_acceptances": 0,
+          "denominator": 19,
+          "rate": 0.0,
+          "wilson_95": {
+            "low": 0.0,
+            "high": 0.16818436536845052,
+            "n": 19,
+            "p": 0.0
+          }
+        },
+        "false_suppression_rate": {
+          "definition": "P(pred in {INSUFFICIENT,UNSUPPORTED,CONTRADICTED} | gold=SUPPORTED)",
+          "false_suppressions": 0,
+          "denominator": 7,
+          "rate": 0.0,
+          "wilson_95": {
+            "low": 0.0,
+            "high": 0.35433884297520657,
+            "n": 7,
+            "p": 0.0
+          }
+        },
+        "abstention_insufficient": {
+          "gold_insufficient_count": 5,
+          "predicted_insufficient_count": 5,
+          "insufficient_true_positives": 5,
+          "insufficient_recall": 1.0,
+          "insufficient_recall_denominator": 5,
+          "insufficient_predicted_as_unsupported": 0,
+          "unsupported_predicted_as_insufficient": 0,
+          "note": "INSUFFICIENT and UNSUPPORTED are not interchangeable."
+        },
+        "accuracy": 1.0,
+        "accuracy_denominator": 26
+      }
+    }
+  },
+  "scored_evaluation_only_mapped": {
+    "n_scored": 90,
+    "class_counts_gold": {
+      "SUPPORTED": 55,
+      "CONTRADICTED": 12,
+      "INSUFFICIENT": 11,
+      "UNSUPPORTED": 12
+    },
+    "class_counts_pred": {
+      "SUPPORTED": 55,
+      "CONTRADICTED": 12,
+      "INSUFFICIENT": 11,
+      "UNSUPPORTED": 12
+    },
+    "confusion_matrix": {
+      "labels": [
+        "SUPPORTED",
+        "INSUFFICIENT",
+        "CONTRADICTED",
+        "UNSUPPORTED"
+      ],
+      "matrix": [
+        [
+          55,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12
+        ]
+      ],
+      "rows_are_true": true,
+      "cols_are_predicted": true,
+      "n": 90
+    },
+    "per_class": {
+      "SUPPORTED": {
+        "tp": 55,
+        "fp": 0,
+        "fn": 0,
+        "support": 55,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_denominator": 55,
+        "recall_denominator": 55
+      },
+      "INSUFFICIENT": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "support": 11,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_denominator": 11,
+        "recall_denominator": 11
+      },
+      "CONTRADICTED": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "support": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_denominator": 12,
+        "recall_denominator": 12
+      },
+      "UNSUPPORTED": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "support": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "precision_denominator": 12,
+        "recall_denominator": 12
+      }
+    },
+    "macro_f1": {
+      "macro_f1": 1.0,
+      "n_classes_with_f1": 4,
+      "empty_true_classes": [],
+      "denominator_note": "macro averages only classes with defined F1 (non-empty precision/recall dens)"
+    },
+    "weighted_f1": {
+      "weighted_f1": 1.0,
+      "weight_sum": 90,
+      "skipped_classes_undefined_f1": []
+    },
+    "false_acceptance_rate": {
+      "definition": "P(pred=SUPPORTED | gold!=SUPPORTED)",
+      "false_acceptances": 0,
+      "denominator": 35,
+      "rate": 0.0,
+      "wilson_95": {
+        "low": 0.0,
+        "high": 0.09890426758938868,
+        "n": 35,
+        "p": 0.0
+      }
+    },
+    "false_suppression_rate": {
+      "definition": "P(pred in {INSUFFICIENT,UNSUPPORTED,CONTRADICTED} | gold=SUPPORTED)",
+      "false_suppressions": 0,
+      "denominator": 55,
+      "rate": 0.0,
+      "wilson_95": {
+        "low": 0.0,
+        "high": 0.06528714378942788,
+        "n": 55,
+        "p": 0.0
+      }
+    },
+    "abstention_insufficient": {
+      "gold_insufficient_count": 11,
+      "predicted_insufficient_count": 11,
+      "insufficient_true_positives": 11,
+      "insufficient_recall": 1.0,
+      "insufficient_recall_denominator": 11,
+      "insufficient_predicted_as_unsupported": 0,
+      "unsupported_predicted_as_insufficient": 0,
+      "note": "INSUFFICIENT and UNSUPPORTED are not interchangeable."
+    },
+    "accuracy": 1.0,
+    "accuracy_denominator": 90
+  },
+  "human_annotation_agreement": {
+    "reviewer_count_observed_max": 1,
+    "reviewer_count_distribution": {
+      "1": 182
+    },
+    "cohens_kappa": null,
+    "status": "unavailable_single_reviewer",
+    "note": "Cohen's kappa not computed; a second independent reviewer did not participate.",
+    "adjudication_records": []
+  },
+  "class_counts_dataset": {
+    "SUPPORTED": 96,
+    "CONTRADICTED": 40,
+    "INSUFFICIENT": 27,
+    "UNSUPPORTED": 19
+  },
+  "category_counts": {
+    "cve_vuln": 100,
+    "cwe": 16,
+    "owasp": 18,
+    "mitre": 18,
+    "network": 8,
+    "host_os": 6,
+    "cloud": 8,
+    "threat_intel": 8
+  },
+  "slice_counts": {
+    "id_fixture": 36,
+    "source_derived_free_text": 110,
+    "synthetic_fixture": 36
+  },
+  "style_counts": {
+    "simple": 106,
+    "misleading_id": 34,
+    "version_dependent": 10,
+    "relevant_insufficient": 8,
+    "composite": 12,
+    "ambiguous": 6,
+    "conflicting_source": 6
+  },
+  "verifier_capability_counts": {
+    "evaluable": 132,
+    "not_evaluable": 50
+  }
+}

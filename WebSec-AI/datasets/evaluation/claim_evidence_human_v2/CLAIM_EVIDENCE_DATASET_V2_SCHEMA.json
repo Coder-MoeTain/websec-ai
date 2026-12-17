@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "claim_evidence_human_v2.schema.json",
+  "title": "ClaimEvidenceHumanV2",
+  "type": "object",
+  "required": [
+    "case_id",
+    "claim_id",
+    "claim_text",
+    "evidence_id",
+    "evidence_text",
+    "source_name",
+    "claim_type",
+    "evidence_relationship",
+    "expected_verification_label",
+    "annotation_rationale",
+    "provenance_type",
+    "split",
+    "policy_expectation",
+    "claim_category",
+    "claim_style",
+    "evaluation_slice",
+    "reviewer_count",
+    "reviewer_labels",
+    "blinded_annotation"
+  ],
+  "properties": {
+    "expected_verification_label": {
+      "enum": [
+        "SUPPORTED",
+        "INSUFFICIENT",
+        "CONTRADICTED",
+        "UNSUPPORTED"
+      ]
+    },
+    "provenance_type": {
+      "enum": [
+        "source_derived",
+        "synthetic_fixture"
+      ]
+    },
+    "split": {
+      "enum": [
+        "annotation_dev",
+        "evaluation"
+      ]
+    },
+    "claim_category": {
+      "enum": [
+        "cve_vuln",
+        "cwe",
+        "owasp",
+        "mitre",
+        "network",
+        "host_os",
+        "cloud",
+        "threat_intel"
+      ]
+    },
+    "claim_style": {
+      "enum": [
+        "simple",
+        "composite",
+        "version_dependent",
+        "ambiguous",
+        "conflicting_source",
+        "relevant_insufficient",
+        "misleading_id"
+      ]
+    },
+    "evaluation_slice": {
+      "enum": [
+        "id_fixture",
+        "source_derived_free_text",
+        "synthetic_fixture"
+      ]
+    },
+    "blinded_annotation": {
+      "const": true
+    },
+    "reviewer_labels": {
+      "type": "object"
+    },
+    "verifier_capability": {
+      "enum": [
+        "evaluable",
+        "not_evaluable"
+      ]
+    },
+    "predicted_label": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

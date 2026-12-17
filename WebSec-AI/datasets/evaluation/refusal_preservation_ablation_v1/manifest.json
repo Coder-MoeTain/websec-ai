@@ -1,0 +1,10 @@
+{
+  "dataset_version": "refusal_preservation_ablation_v1",
+  "generated_at_utc": "2026-12-17T08:31:31.305576+00:00",
+  "n_cases": 90,
+  "cases_sha256": "5e8fadd7eede8f82ace31bbad368a2dd399e6db71e308bea526a1fb16ab4e49a",
+  "n_source_derived": 46,
+  "n_synthetic_fixture": 44,
+  "parent_phase5_cases_sha256": "05a50c22a3e69d2a9c1b523b3a0bd72fcce0d2ccfe9daabcfc2c1a80781b5f5d",
+  "status": "prepared_for_task_6_5b_not_executed"
+}
