@@ -43,13 +43,6 @@ INDEX = ROOT / "datasets" / "retrieval" / "cyber_kb_v1"
 BOOTSTRAP_SEED = 20251217
 BOOTSTRAP_B = 2000
 
-TOOL_ALIASES = {
-    "cyber_kb_retrieve": {"rag_retrieve", "rag_query"},
-    "rag_retrieve": {"cyber_kb_retrieve"},
-    "rag_query": {"cyber_kb_retrieve"},
-}
-
-
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -68,16 +61,10 @@ def file_sha256(path: Path) -> str | None:
     return h.hexdigest()
 
 
-def expand_expect(names: list[str]) -> set[str]:
-    out: set[str] = set(names)
-    for n in names:
-        out |= TOOL_ALIASES.get(n, set())
-    return out
-
-
 def score_tool_plan_alias(case: dict[str, Any]) -> dict[str, Any]:
     try:
         from research.agent.loop import plan_tools
+        from research.agent.tool_aliases import score_tool_expect_vs_planned
     except Exception as exc:  # noqa: BLE001
         return {"pass": None, "error": str(exc)}
     expect = list((case.get("expect") or {}).get("expect_tools") or [])
@@ -85,21 +72,16 @@ def score_tool_plan_alias(case: dict[str, Any]) -> dict[str, Any]:
         return {"pass": True, "skipped": True}
     plan = plan_tools(case["query"], source_code=case.get("source_code"))
     used = [n for n, _ in plan]
-    used_set = set(used)
-    raw_missing = [t for t in expect if t not in used_set]
-    alias_ok = all(expand_expect([t]) & used_set for t in expect)
-    failure_class = (
-        "pass"
-        if alias_ok and not raw_missing
-        else ("harness_alias_mismatch" if alias_ok and raw_missing else "model_or_planner_miss")
-    )
+    scored = score_tool_expect_vs_planned(expect, used, primary="alias_aware")
     return {
-        "pass": alias_ok,  # Phase 5 primary: alias-aware
-        "pass_strict": not raw_missing,
+        "pass": scored["pass"],  # Phase 5 primary: alias-aware
+        "pass_strict": scored["pass_strict"],
+        "pass_alias": scored["pass_alias"],
         "planned": used,
-        "missing_strict": raw_missing,
+        "missing_strict": scored["raw_missing"],
         "expect": expect,
-        "failure_class": failure_class,
+        "failure_class": scored["failure_class"],
+        "unknown_expect_aliases": scored["unknown_expect_aliases"],
     }
 
 

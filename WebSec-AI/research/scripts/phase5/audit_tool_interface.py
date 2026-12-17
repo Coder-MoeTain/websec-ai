@@ -16,14 +16,6 @@ if str(ROOT) not in sys.path:
 OUT = ROOT / "datasets" / "reports" / "phase5"
 CASES = ROOT / "datasets" / "evaluation" / "phase5_research_v1" / "cases.jsonl"
 
-# Canonical alias map for harness scoring (not a live tool rename).
-TOOL_ALIASES = {
-    "cyber_kb_retrieve": {"rag_retrieve", "rag_query"},
-    "rag_retrieve": {"cyber_kb_retrieve"},
-    "rag_query": {"cyber_kb_retrieve"},
-}
-
-
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -32,34 +24,25 @@ def load_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
-def expand_expect(names: list[str]) -> set[str]:
-    out: set[str] = set(names)
-    for n in names:
-        out |= TOOL_ALIASES.get(n, set())
-    return out
-
-
 def score_plan_with_alias(expect: list[str], planned: list[str]) -> dict[str, Any]:
-    planned_set = set(planned)
-    raw_missing = [t for t in expect if t not in planned_set]
-    alias_ok = all(expand_expect([t]) & planned_set for t in expect)
+    from research.agent.tool_aliases import score_tool_expect_vs_planned
+
+    scored = score_tool_expect_vs_planned(expect, planned, primary="alias_aware")
     return {
         "expect": expect,
         "planned": planned,
-        "raw_pass": not raw_missing,
-        "raw_missing": raw_missing,
-        "alias_pass": alias_ok,
-        "failure_class": (
-            "pass"
-            if alias_ok and not raw_missing
-            else ("harness_alias_mismatch" if alias_ok and raw_missing else "model_or_planner_miss")
-        ),
+        "raw_pass": scored["pass_strict"],
+        "raw_missing": scored["raw_missing"],
+        "alias_pass": scored["pass_alias"],
+        "failure_class": scored["failure_class"],
+        "unknown_expect_aliases": scored["unknown_expect_aliases"],
     }
 
 
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     from research.agent.loop import plan_tools
+    from research.agent.tool_aliases import ALIAS_EDGES
     from research.agent.tools import list_tools
 
     live_registry = list_tools()
@@ -95,22 +78,23 @@ def main() -> int:
         "generated_at_utc": utc_now(),
         "phase": "5.5",
         "live_tools": live_registry,
-        "alias_map": {k: sorted(v) for k, v in TOOL_ALIASES.items()},
+        "alias_map": {k: sorted(v) for k, v in ALIAS_EDGES.items()},
         "phase5_tool_cases": rows,
         "probes": probes,
         "summary": {
             "n": len(rows),
-            "pass_strict_name": n_pass,
+            "pass_strict_name": sum(1 for r in rows if r.get("raw_pass")),
             "harness_alias_mismatch": n_alias,
             "model_or_planner_miss": n_miss,
             "alias_aware_pass": n_pass + n_alias,
         },
         "finding": (
             "Eval expects historical name cyber_kb_retrieve; live planner emits rag_retrieve/rag_query. "
-            "Strict string match over-attributes failure to the model; alias-aware scoring separates harness debt."
+            "Strict string match over-attributes failure to the model; alias-aware scoring via "
+            "research.agent.tool_aliases separates harness debt without accepting unknown aliases."
         ),
         "recommendation": (
-            "Keep live tool names; update sealed expect_tools OR apply TOOL_ALIASES in all Phase 5 scoring. "
+            "Keep live tool names; score with centralized tool_aliases (alias-aware primary + strict reported). "
             "Do not treat alias mismatches as Strategy B regressions."
         ),
     }

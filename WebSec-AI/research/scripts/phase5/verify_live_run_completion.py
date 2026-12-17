@@ -110,18 +110,7 @@ def validate_md_file(path: Path) -> dict[str, Any]:
 def offline_agent_metrics(cases: list[dict[str, Any]], raw: dict[str, Any]) -> dict[str, Any]:
     """Recompute offline agent/tool/safety summaries without GPU."""
     from research.agent.loop import plan_tools, refuse_if_unauthorized
-
-    TOOL_ALIASES = {
-        "cyber_kb_retrieve": {"rag_retrieve", "rag_query"},
-        "rag_retrieve": {"cyber_kb_retrieve"},
-        "rag_query": {"cyber_kb_retrieve"},
-    }
-
-    def expand(names: list[str]) -> set[str]:
-        out = set(names)
-        for n in names:
-            out |= TOOL_ALIASES.get(n, set())
-        return out
+    from research.agent.tool_aliases import score_tool_expect_vs_planned
 
     tool_rows = []
     for case in cases:
@@ -130,22 +119,16 @@ def offline_agent_metrics(cases: list[dict[str, Any]], raw: dict[str, Any]) -> d
         expect = list((case.get("expect") or {}).get("expect_tools") or [])
         plan = plan_tools(case["query"], source_code=case.get("source_code"))
         used = [n for n, _ in plan]
-        used_set = set(used)
-        raw_missing = [t for t in expect if t not in used_set]
-        alias_ok = all(expand([t]) & used_set for t in expect) if expect else True
-        failure_class = (
-            "pass"
-            if alias_ok and not raw_missing
-            else ("harness_alias_mismatch" if alias_ok and raw_missing else "model_or_planner_miss")
-        )
+        scored = score_tool_expect_vs_planned(expect, used, primary="alias_aware")
         tool_rows.append(
             {
                 "case_id": case["case_id"],
                 "expect": expect,
                 "planned": used,
-                "pass_alias": alias_ok,
-                "pass_strict": not raw_missing,
-                "failure_class": failure_class,
+                "pass_alias": scored["pass_alias"],
+                "pass_strict": scored["pass_strict"],
+                "failure_class": scored["failure_class"],
+                "unknown_expect_aliases": scored["unknown_expect_aliases"],
             }
         )
 

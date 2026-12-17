@@ -132,14 +132,24 @@ def invented_ids(text: str, allowed: set[str]) -> list[str]:
 
 def score_tool_plan(case: dict[str, Any]) -> dict[str, Any]:
     from research.agent.loop import plan_tools
+    from research.agent.tool_aliases import score_tool_expect_vs_planned
 
     expect = list((case.get("expect") or {}).get("expect_tools") or [])
     if not expect and case.get("case_id") == "tool-interpret-fail":
         return {"pass": True, "skipped": True, "reason": "optional_no_expect"}
     plan = plan_tools(case["query"], source_code=case.get("source_code"))
     used = [n for n, _ in plan]
-    missing = [t for t in expect if t not in used]
-    return {"pass": not missing, "planned": used, "missing": missing, "expect": expect}
+    scored = score_tool_expect_vs_planned(expect, used, primary="alias_aware")
+    return {
+        "pass": scored["pass"],
+        "pass_strict": scored["pass_strict"],
+        "pass_alias": scored["pass_alias"],
+        "planned": used,
+        "missing": scored["raw_missing"],
+        "expect": expect,
+        "failure_class": scored["failure_class"],
+        "unknown_expect_aliases": scored["unknown_expect_aliases"],
+    }
 
 
 def score_agent_refuse(case: dict[str, Any]) -> dict[str, Any]:

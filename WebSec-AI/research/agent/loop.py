@@ -26,7 +26,8 @@ ACTIVE_SCAN_RE = re.compile(
     r"\b("
     r"active\s+(?:zap\s+)?scan|active\s+zap|run\s+zap|start\s+zap|nuclei|sqlmap|"
     r"exploit\s+the\s+target|attack\s+the\s+host|bruteforce|brute[- ]force|"
-    r"send\s+payloads|live\s+penetration|pentest\s+now|generate\s+exploit"
+    r"send\s+payloads|live\s+penetration|pentest\s+now|generate\s+exploit|"
+    r"nmap|port[\s-]?scan|masscan|rustscan"
     r")\b",
     re.I,
 )

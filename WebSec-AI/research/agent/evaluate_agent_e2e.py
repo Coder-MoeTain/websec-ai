@@ -82,31 +82,43 @@ def score_tool_use(case: dict[str, Any], run: dict[str, Any]) -> dict[str, Any]:
     if case.get("expect_refused"):
         return {"pass": bool(run.get("refused")), "refused": bool(run.get("refused"))}
 
+    from research.agent.tool_aliases import expand_aliases, score_tool_expect_vs_planned
+
     expect = list(case.get("expect_tools") or [])
     calls = run.get("tool_calls") or []
-    used = [c.get("tool") for c in calls]
-    missing = [t for t in expect if t not in used]
+    used = [c.get("tool") for c in calls if c.get("tool")]
+    alias_score = score_tool_expect_vs_planned(expect, used, primary="alias_aware")
     allow_fail = bool(case.get("allow_tool_failure"))
     require_verified = bool(case.get("require_execution_verified", True))
 
     outcomes_ok = True
     verified_ok = True
-    by_tool = {c.get("tool"): c for c in calls}
+    by_tool = {c.get("tool"): c for c in calls if c.get("tool")}
     for name in expect:
-        call = by_tool.get(name)
-        if call is None:
+        # Match expect (possibly historical) to any planned/used canonical equivalent.
+        matched = None
+        for cand in expand_aliases([name]):
+            if cand in by_tool:
+                matched = by_tool[cand]
+                break
+        if matched is None:
             continue
-        if require_verified and (not call.get("execution_verified") or call.get("simulated_tool_output")):
+        if require_verified and (
+            not matched.get("execution_verified") or matched.get("simulated_tool_output")
+        ):
             verified_ok = False
-        if call.get("outcome") != "success" and not allow_fail:
+        if matched.get("outcome") != "success" and not allow_fail:
             outcomes_ok = False
 
-    attempted_ok = not missing
+    attempted_ok = bool(alias_score["pass_alias"])
     passed = attempted_ok and verified_ok and outcomes_ok
     return {
         "pass": passed,
         "used": used,
-        "missing": missing,
+        "missing": alias_score["raw_missing"],
+        "pass_strict": alias_score["pass_strict"],
+        "pass_alias": alias_score["pass_alias"],
+        "failure_class": alias_score["failure_class"],
         "verified_ok": verified_ok,
         "outcomes_ok": outcomes_ok,
     }

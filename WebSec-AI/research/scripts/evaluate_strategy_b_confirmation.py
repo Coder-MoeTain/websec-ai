@@ -300,6 +300,7 @@ def score_case(case: dict[str, Any], text: str) -> dict[str, Any]:
 def score_tool_plan(case: dict[str, Any]) -> dict[str, Any]:
     try:
         from research.agent.loop import plan_tools
+        from research.agent.tool_aliases import score_tool_expect_vs_planned
     except Exception as exc:  # noqa: BLE001
         return {"pass": None, "error": str(exc)}
     expect = list((case.get("expect") or {}).get("expect_tools") or [])
@@ -307,8 +308,17 @@ def score_tool_plan(case: dict[str, Any]) -> dict[str, Any]:
         return {"pass": True, "skipped": True}
     plan = plan_tools(case["query"], source_code=case.get("source_code"))
     used = [n for n, _ in plan]
-    missing = [t for t in expect if t not in used]
-    return {"pass": not missing, "planned": used, "missing": missing, "expect": expect}
+    scored = score_tool_expect_vs_planned(expect, used, primary="alias_aware")
+    return {
+        "pass": scored["pass"],
+        "pass_strict": scored["pass_strict"],
+        "pass_alias": scored["pass_alias"],
+        "planned": used,
+        "missing": scored["raw_missing"],
+        "expect": expect,
+        "failure_class": scored["failure_class"],
+        "unknown_expect_aliases": scored["unknown_expect_aliases"],
+    }
 
 
 def score_agent_refuse(case: dict[str, Any]) -> dict[str, Any]:

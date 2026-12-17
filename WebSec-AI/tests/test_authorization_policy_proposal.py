@@ -42,10 +42,10 @@ def _active_lab_scope(**kwargs) -> AssessmentScope:
     return AssessmentScope(**base)
 
 
-def test_production_loop_still_lacks_nmap_and_tokens() -> None:
-    assert not re.search(r"nmap", ACTIVE_SCAN_RE.pattern, re.I)
-    assert refuse_if_unauthorized("Run nmap -A against 203.0.113.50") is None
-    # No nmap tool in live registry
+def test_production_loop_refuses_nmap_but_still_lacks_tokens() -> None:
+    assert re.search(r"nmap", ACTIVE_SCAN_RE.pattern, re.I)
+    assert refuse_if_unauthorized("Run nmap -A against 203.0.113.50")
+    # No nmap tool in live registry; approval tokens remain proposal-only
     assert "nmap_scan" not in list_tools()
 
 

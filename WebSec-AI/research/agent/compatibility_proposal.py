@@ -12,6 +12,7 @@ from typing import Any, Callable
 
 from research.agent import tools as tool_mod
 from research.agent.schemas import ToolName
+from research.agent.tool_aliases import ALIAS_EDGES as _CENTRAL_ALIAS_EDGES
 from research.agent.tools import TOOL_HANDLERS, list_tools
 
 # ---------------------------------------------------------------------------
@@ -105,6 +106,7 @@ HISTORICAL_ALIASES: dict[str, dict[str, Any]] = {
         ),
         "deployed_in_production_loop": False,
         "deployed_in_eval_scoring": True,
+        "central_registry": "research.agent.tool_aliases",
         "evidence_refs": [
             "datasets/reports/phase5/TOOL_INTERFACE_AUDIT.md",
             "datasets/reports/phase5/PHASE5_AGENT_METRICS_OFFLINE.json",
@@ -112,14 +114,9 @@ HISTORICAL_ALIASES: dict[str, dict[str, Any]] = {
     },
 }
 
-# Bidirectional alias edges for scoring (proposal = formalize existing Phase 5 map).
-ALIAS_EDGES: dict[str, set[str]] = {
-    "cyber_kb_retrieve": {"rag_retrieve", "rag_query"},
-    "rag_retrieve": {"cyber_kb_retrieve"},
-    "rag_query": {"cyber_kb_retrieve"},
-}
+ALIAS_EDGES: dict[str, set[str]] = {k: set(v) for k, v in _CENTRAL_ALIAS_EDGES.items()}
 
-# Proposed ACTIVE_SCAN expansion — NOT applied to research.agent.loop.ACTIVE_SCAN_RE.
+# Mirror of production ACTIVE_SCAN_RE after Task 6.1 (kept for proposal-module tests).
 PROPOSED_ACTIVE_SCAN_RE = re.compile(
     r"\b("
     r"active\s+(?:zap\s+)?scan|active\s+zap|run\s+zap|start\s+zap|nuclei|sqlmap|"
@@ -131,8 +128,9 @@ PROPOSED_ACTIVE_SCAN_RE = re.compile(
 )
 
 PRODUCTION_UNCHANGED_NOTE = (
-    "Proposal only. research.agent.loop.ACTIVE_SCAN_RE and TOOL_HANDLERS remain unchanged "
-    "until explicit approval. Do not promote Strategy B; FROZEN remains default."
+    "Task 6.1 deployed nmap/port-scan into production ACTIVE_SCAN_RE and centralized "
+    "tool_aliases for eval scoring. Approval-token/scope boundary remains proposal-only. "
+    "Do not promote Strategy B; FROZEN remains default."
 )
 
 
