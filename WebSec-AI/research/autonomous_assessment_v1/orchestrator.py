@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
@@ -454,10 +455,32 @@ def execute_approved(assessment_id: str, proposal_id: str) -> dict[str, Any]:
     t0 = time.monotonic()
 
     if is_live:
+        # Phase 8.16: re-validate proposal args immediately before LIVE (fail closed)
+        pre_live = validate_autonomous_proposal(
+            tool_id=proposal.tool_id,
+            arguments=proposal.arguments,
+            session_policy=sess.session_policy,
+        )
+        if not pre_live["ok"]:
+            rec.status = "BLOCKED"
+            rec.stop_reason = "pre_live_validation_failed"
+            rec.append_activity(
+                "tool_execution_failed",
+                summary="LIVE blocked — proposal failed strict validation",
+                payload=pre_live,
+                tool_id=proposal.tool_id,
+            )
+            return {
+                "ok": False,
+                "error": "pre_live_validation_failed",
+                "reasons": pre_live["reasons"],
+                "scanners_executed": False,
+                "assessment": rec.to_status(),
+            }
         # Milestone A — real ToolExecutionService subprocess + CAS
         execution = execute_live_tool(
             tool_id=proposal.tool_id,
-            arguments=proposal.arguments,
+            arguments=pre_live["normalized_arguments"],
             fingerprint=proposal.fingerprint,
             authorization=auth,
             assessment_id=rec.assessment_id,
@@ -467,6 +490,17 @@ def execute_approved(assessment_id: str, proposal_id: str) -> dict[str, Any]:
             timeout_seconds=timeout,
             cancel_check=lambda: rec.cancel_requested,
         )
+        if execution.registry_arguments is not None:
+            rec.append_activity(
+                "live_argument_mapping",
+                summary=f"Mapped proposal → registry_args ({execution.mapping_reason})",
+                payload={
+                    "proposal_arguments": proposal.arguments,
+                    "registry_arguments": execution.registry_arguments,
+                    "mapping_reason": execution.mapping_reason,
+                },
+                tool_id=proposal.tool_id,
+            )
     else:
         execution = simulate_execution(
             tool_id=proposal.tool_id,
@@ -520,7 +554,7 @@ def execute_approved(assessment_id: str, proposal_id: str) -> dict[str, Any]:
         tool_id=proposal.tool_id,
     )
 
-    # CAS dual-write for simulations (LIVE already captured via ToolExecutionService)
+    # CAS dual-write for simulations; LIVE re-verify at assessment layer (8.15/8.16 GAP)
     if execution.is_simulation or not execution.observation_id:
         cas = dual_write_execution(
             rec,
@@ -543,8 +577,52 @@ def execute_approved(assessment_id: str, proposal_id: str) -> dict[str, Any]:
             "status": "SUCCESS",
             "is_mock": False,
             "source": "tool_registry_v1_capture",
+            "assessment_layer_verified": False,
         }
+        if rec.obs_root and execution.artifact_sha256:
+            try:
+                from research.observation_layer_v1.service import ObservationLayerService
+
+                svc = ObservationLayerService(root=Path(rec.obs_root))
+                # Prefer verify by observation when possible
+                verified = False
+                verify_payload: dict[str, Any] = {}
+                if execution.observation_id:
+                    try:
+                        obs, _data = svc.get_artifact_for_observation(
+                            execution.observation_id, verify=True
+                        )
+                        verified = obs.artifact_sha256 == execution.artifact_sha256
+                        verify_payload = {
+                            "observation_id": execution.observation_id,
+                            "obs_sha": obs.artifact_sha256,
+                            "declared_sha": execution.artifact_sha256,
+                        }
+                    except Exception as exc:  # noqa: BLE001
+                        verify_payload = {"error": str(exc)[:240]}
+                cas["assessment_layer_verified"] = verified
+                cas["verify_payload"] = verify_payload
+                if not verified:
+                    cas["ok"] = False
+                    cas["status"] = "ASSESSMENT_LAYER_VERIFY_FAILED"
+                    cas["errors"] = ["live_cas_reverify_failed"]
+                    rec.append_activity(
+                        "cas_integrity_warning",
+                        summary="LIVE CAS assessment-layer verify failed or incomplete",
+                        payload=cas,
+                        tool_id=execution.tool_id,
+                    )
+            except Exception as exc:  # noqa: BLE001
+                cas["ok"] = False
+                cas["status"] = "ASSESSMENT_LAYER_VERIFY_ERROR"
+                cas["errors"] = [str(exc)[:240]]
         rec.cas_receipts.append(cas)
+        rec.append_activity(
+            "observation_stored",
+            summary=f"LIVE CAS capture for {execution.tool_id}",
+            payload=cas,
+            tool_id=execution.tool_id,
+        )
 
     # Milestone C — full evidence intelligence chain
     pipeline = run_evidence_intelligence_chain(rec, execution, cas_receipt=cas)

@@ -84,14 +84,30 @@ def dual_write_execution(
     )
     receipt = coord.dual_write(req)
     status_val = receipt.status.value if hasattr(receipt.status, "value") else str(receipt.status)
+    declared = artifact_sha256
+    receipt_sha = receipt.artifact_sha256
+    # Phase 8.16: compare declared vs receipt when a prior sha was supplied
+    declared_match: bool | None
+    if declared:
+        declared_match = declared == receipt_sha
+    else:
+        declared_match = None
+    errors = list(receipt.errors or [])
+    ok = status_val in {"SUCCESS", "IDEMPOTENT_REPLAY"}
+    if declared_match is False:
+        errors.append("declared_artifact_sha256_mismatch")
+        # Do not treat mismatch as silent success at assessment layer
+        ok = False
     out = {
-        "ok": status_val in {"SUCCESS", "IDEMPOTENT_REPLAY"},
+        "ok": ok,
         "observation_id": receipt.observation_id,
         "artifact_ref": receipt.artifact_ref,
-        "artifact_sha256": receipt.artifact_sha256,
-        "status": status_val,
+        "artifact_sha256": receipt_sha,
+        "artifact_sha256_declared": declared,
+        "declared_sha_match": declared_match,
+        "status": status_val if declared_match is not False else "DECLARED_SHA_MISMATCH",
         "is_mock": is_simulation,
-        "errors": list(receipt.errors or []),
+        "errors": errors,
     }
     assessment.cas_receipts.append(out)
     assessment.append_activity(

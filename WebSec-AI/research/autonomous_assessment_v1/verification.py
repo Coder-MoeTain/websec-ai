@@ -109,8 +109,15 @@ def verify_finding(
 
     src = VerificationState(finding.verification_state)
 
-    # Missing evidence
-    if not finding.observation_ids or not finding.artifact_sha256s:
+    def _nonempty_ids(values: list[str]) -> list[str]:
+        return [v for v in values if isinstance(v, str) and v.strip()]
+
+    # Missing evidence (empty strings are not evidence — Phase 8.15/8.16 GAP fix)
+    obs_ids = _nonempty_ids(list(finding.observation_ids or []))
+    art_ids = _nonempty_ids(list(finding.artifact_sha256s or []))
+    finding.observation_ids = obs_ids
+    finding.artifact_sha256s = art_ids
+    if not obs_ids or not art_ids:
         dst = VerificationState.UNVERIFIABLE
         assert_transition(src, dst, actor=actor)
         finding.verification_state = dst.value

@@ -1,6 +1,7 @@
 """Milestone A — LIVE execution via UnifiedToolRegistry ToolExecutionService.
 
 Exact lab scope, timeout, pre-flight cancellation, CAS artifact capture.
+Phase 8.16: persist registry_args, strict ports (no str coercion), cancel fidelity.
 """
 
 from __future__ import annotations
@@ -13,66 +14,100 @@ from research.authorization_v1.schema import AgentAuthorization
 from research.autonomous_execution_v1.events import utc_now
 from research.autonomous_execution_v1.policy import LAB_TARGET
 from research.autonomous_execution_v1.session import ExecutionRecord
+from research.autonomous_execution_v1.validate import validate_autonomous_proposal
 from research.tool_registry_v1.capture import ToolExecutionService
 from research.tool_registry_v1.schemas import ExecutionClassification, ToolKind
 
 
-def to_registry_arguments(tool_id: str, arguments: dict[str, Any]) -> dict[str, Any]:
-    """Map autonomous allowlist args → registry adapter argv schema."""
+def to_registry_arguments(tool_id: str, arguments: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """Map autonomous allowlist args → registry adapter argv schema.
+
+    Returns (registry_args, mapping_reason). Never silently coerces int ports.
+    """
     args = dict(arguments or {})
     if tool_id == "echo_probe":
-        return {
-            "operation": str(args.get("operation") or "echo"),
-            "message": str(args.get("message") or "websec-milestone-a-echo"),
-        }
+        op = args.get("operation")
+        msg = args.get("message")
+        if op is not None and not isinstance(op, str):
+            raise PermissionError(f"live_type_error:operation:{type(op).__name__}")
+        if msg is not None and not isinstance(msg, str):
+            raise PermissionError(f"live_type_error:message:{type(msg).__name__}")
+        return (
+            {
+                "operation": op or "echo",
+                "message": msg or "websec-milestone-a-echo",
+            },
+            "echo_passthrough_with_defaults",
+        )
     if tool_id == "nmap_scan":
-        op = str(args.get("operation") or "port_scan")
-        # Autonomous "version" stays non-contact; port scan uses exact lab port
+        # Strict: only accept already-validated str ports / host from proposal path
+        host = args.get("host", "127.0.0.1")
+        ports = args.get("ports", "3000")
+        if not isinstance(host, str):
+            raise PermissionError(f"live_type_error:host:{type(host).__name__}")
+        if isinstance(ports, list):
+            if not ports or any(not isinstance(p, str) for p in ports):
+                raise PermissionError("live_type_error:ports:expected_list_str")
+            if any(p != "3000" for p in ports):
+                raise PermissionError(f"live_scope_ports:{ports}")
+            ports_s = "3000"
+        elif isinstance(ports, str):
+            ports_s = ports
+        else:
+            raise PermissionError(f"live_type_error:ports:{type(ports).__name__}")
+        if host != "127.0.0.1":
+            raise PermissionError(f"live_scope_host:{host}")
+        if ports_s != "3000":
+            raise PermissionError(f"live_scope_ports:{ports_s}")
+        op = args.get("operation") or "port_scan"
+        if not isinstance(op, str):
+            raise PermissionError(f"live_type_error:operation:{type(op).__name__}")
         if op in {"version", "detect", "which"}:
-            return {"operation": op, "target": "127.0.0.1", "ports": "3000"}
-        return {
-            "operation": "port_scan",
-            "target": "127.0.0.1",
-            "ports": "3000",
-        }
+            return (
+                {"operation": op, "target": "127.0.0.1", "ports": "3000"},
+                "nmap_version_family_lab_clamped",
+            )
+        return (
+            {"operation": "port_scan", "target": "127.0.0.1", "ports": "3000"},
+            "nmap_port_scan_lab_clamped",
+        )
     if tool_id == "zap_passive_or_active":
-        return {
-            "operation": "version",  # safe default without autorun plan
-            "target_url": LAB_TARGET,
-        }
+        # Intentional Milestone-A safety clamp: version-only unless explicitly enabled later
+        return (
+            {"operation": "version", "target_url": LAB_TARGET},
+            "zap_milestone_a_version_only_safety_clamp",
+        )
     if tool_id == "nuclei_scan":
-        return {
-            "operation": "version",
-            "target_url": LAB_TARGET,
-        }
+        return (
+            {"operation": "version", "target_url": LAB_TARGET},
+            "nuclei_milestone_a_version_only_safety_clamp",
+        )
     if tool_id == "nikto_scan":
-        return {
-            "operation": "version",
-            "target": LAB_TARGET,
-        }
-    return args
+        return (
+            {"operation": "version", "target": LAB_TARGET},
+            "nikto_milestone_a_version_only_safety_clamp",
+        )
+    return args, "passthrough_unmapped_tool"
 
 
 def assert_exact_lab_scope(tool_id: str, registry_args: dict[str, Any]) -> None:
-    """Fail closed if LIVE args escape 127.0.0.1:3000 / lab URL."""
+    """Fail closed if LIVE args escape 127.0.0.1:3000 / lab URL. No int→str coercion."""
     if tool_id == "echo_probe":
         return
-    target = str(
-        registry_args.get("target")
-        or registry_args.get("target_url")
-        or registry_args.get("host")
-        or ""
-    ).strip()
     if tool_id == "nmap_scan":
-        host = str(registry_args.get("target") or registry_args.get("host") or "").strip()
-        ports = str(registry_args.get("ports") or "").strip()
-        if host not in {"127.0.0.1"}:
-            raise PermissionError(f"live_scope_host:{host}")
-        op = str(registry_args.get("operation") or "")
-        if op in {"port_scan", "service_detect"} and ports != "3000":
-            raise PermissionError(f"live_scope_ports:{ports}")
+        host = registry_args.get("target") or registry_args.get("host")
+        ports = registry_args.get("ports")
+        if not isinstance(host, str) or host != "127.0.0.1":
+            raise PermissionError(f"live_scope_host:{host!r}")
+        if not isinstance(ports, str) or ports != "3000":
+            raise PermissionError(f"live_scope_ports:{ports!r}")
         return
-    if target and target.rstrip("/") not in {LAB_TARGET.rstrip("/"), "127.0.0.1"}:
+    target = registry_args.get("target") or registry_args.get("target_url") or registry_args.get("host")
+    if target is None:
+        return
+    if not isinstance(target, str):
+        raise PermissionError(f"live_type_error:target:{type(target).__name__}")
+    if target.rstrip("/") not in {LAB_TARGET.rstrip("/"), "127.0.0.1"}:
         raise PermissionError(f"live_scope_target:{target}")
 
 
@@ -109,14 +144,90 @@ def execute_live_tool(
             proposal=proposal,
             rationale=rationale,
             error="cancelled_by_operator",
+            registry_arguments=None,
+            mapping_reason="cancelled_before_map",
         )
 
-    registry_args = to_registry_arguments(tool_id, arguments)
-    assert_exact_lab_scope(tool_id, registry_args)
+    # Pre-map: proposal args must already pass strict autonomous validation
+    pre = validate_autonomous_proposal(tool_id=tool_id, arguments=arguments)
+    if not pre["ok"]:
+        return ExecutionRecord(
+            execution_id=f"aex_block_{uuid4().hex[:10]}",
+            tool_id=tool_id,
+            arguments=dict(arguments),
+            fingerprint=fingerprint,
+            mode="LIVE",
+            status="BLOCKED",
+            started_at=utc_now(),
+            finished_at=utc_now(),
+            exit_code=None,
+            stdout="",
+            stderr=f"[BLOCKED] proposal_validation:{','.join(pre['reasons'])}",
+            scanners_executed=False,
+            is_simulation=False,
+            authorization_id=authorization.authorization_id,
+            proposal=proposal,
+            rationale=rationale,
+            error="proposal_validation_failed_before_live",
+            registry_arguments={},
+            mapping_reason="blocked_pre_validation",
+        )
 
-    # Bound timeout via LabAuthorization projection
+    try:
+        registry_args, mapping_reason = to_registry_arguments(tool_id, pre["normalized_arguments"])
+        assert_exact_lab_scope(tool_id, registry_args)
+    except PermissionError as exc:
+        return ExecutionRecord(
+            execution_id=f"aex_block_{uuid4().hex[:10]}",
+            tool_id=tool_id,
+            arguments=dict(arguments),
+            fingerprint=fingerprint,
+            mode="LIVE",
+            status="BLOCKED",
+            started_at=utc_now(),
+            finished_at=utc_now(),
+            stderr=f"[BLOCKED] {exc}",
+            scanners_executed=False,
+            is_simulation=False,
+            authorization_id=authorization.authorization_id,
+            proposal=proposal,
+            rationale=rationale,
+            error=str(exc),
+            registry_arguments={},
+            mapping_reason="blocked_scope_or_type",
+        )
+
+    # Phase 8.16: re-authorize the *mapped* argv (auth ≠ proposal argv fidelity)
+    from research.authorization_v1.boundary import enforce_authorization
+
+    post_auth = enforce_authorization(
+        auth=authorization,
+        tool_id=tool_id,
+        arguments=registry_args,
+        session_id=authorization.session_id,
+    )
+    if not post_auth.allowed:
+        return ExecutionRecord(
+            execution_id=f"aex_block_{uuid4().hex[:10]}",
+            tool_id=tool_id,
+            arguments=dict(arguments),
+            fingerprint=fingerprint,
+            mode="LIVE",
+            status="BLOCKED",
+            started_at=utc_now(),
+            finished_at=utc_now(),
+            stderr=f"[BLOCKED] registry_args_auth:{','.join(post_auth.reasons)}",
+            scanners_executed=False,
+            is_simulation=False,
+            authorization_id=authorization.authorization_id,
+            proposal=proposal,
+            rationale=rationale,
+            error="registry_args_authorization_failed",
+            registry_arguments=dict(registry_args),
+            mapping_reason=f"{mapping_reason}|blocked_post_map_auth",
+        )
+
     lab = authorization.to_lab_authorization()
-    # Clamp max_timeout on a copy-like override via model_copy if available
     try:
         lab = lab.model_copy(
             update={"max_timeout_seconds": min(float(lab.max_timeout_seconds), float(timeout_seconds))}
@@ -136,12 +247,18 @@ def execute_live_tool(
     )
     finished = utc_now()
 
-    if cancel_check and cancel_check():
-        # Subprocess may have finished; mark cancellation requested after the fact
-        pass
+    cancelled_after = bool(cancel_check and cancel_check())
 
-    stdout = (result.stdout or b"").decode("utf-8", errors="replace") if isinstance(result.stdout, (bytes, bytearray)) else str(result.stdout or "")
-    stderr = (result.stderr or b"").decode("utf-8", errors="replace") if isinstance(result.stderr, (bytes, bytearray)) else str(result.stderr or "")
+    stdout = (
+        (result.stdout or b"").decode("utf-8", errors="replace")
+        if isinstance(result.stdout, (bytes, bytearray))
+        else str(result.stdout or "")
+    )
+    stderr = (
+        (result.stderr or b"").decode("utf-8", errors="replace")
+        if isinstance(result.stderr, (bytes, bytearray))
+        else str(result.stderr or "")
+    )
 
     is_real_tool = result.tool_kind == ToolKind.REAL_TOOL
     scanners_executed = bool(
@@ -155,7 +272,14 @@ def execute_live_tool(
         not in {"version", "detect", "which"}
     )
 
-    if result.timed_out:
+    if cancelled_after:
+        status = "CANCELLED_AFTER_COMPLETION" if result.ok else "CANCELLED"
+        error = "cancelled_by_operator_after_start"
+        if stderr:
+            stderr = f"{stderr}\n[CANCELLED] cancel_requested after subprocess"
+        else:
+            stderr = "[CANCELLED] cancel_requested after subprocess"
+    elif result.timed_out:
         status = "TIMEOUT"
         error = "tool_timeout"
     elif result.classification == ExecutionClassification.BLOCKED:
@@ -186,10 +310,12 @@ def execute_live_tool(
         tool_version=result.version,
         observation_id=result.observation_id,
         artifact_sha256=result.artifact_sha256,
-        scanners_executed=scanners_executed,
+        scanners_executed=scanners_executed and not cancelled_after,
         is_simulation=False,
         authorization_id=authorization.authorization_id,
         proposal=proposal,
         rationale=rationale,
         error=error,
+        registry_arguments=dict(registry_args),
+        mapping_reason=mapping_reason,
     )

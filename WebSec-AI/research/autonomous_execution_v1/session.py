@@ -63,6 +63,9 @@ class ExecutionRecord:
     proposal: dict[str, Any] | None = None
     rationale: str | None = None
     error: str | None = None
+    # Phase 8.16 / 8.15 GAP remediation — approved vs executed fidelity
+    registry_arguments: dict[str, Any] | None = None
+    mapping_reason: str | None = None
 
 
 @dataclass

@@ -308,8 +308,9 @@ def test_milestone_b_invalid_model_falls_back_to_typed_or_deterministic(tmp_path
 
 
 def test_to_registry_arguments_nmap_port_bound():
-    args = to_registry_arguments(
+    args, reason = to_registry_arguments(
         "nmap_scan", {"host": "127.0.0.1", "ports": "3000", "operation": "port_scan"}
     )
     assert args["target"] == "127.0.0.1"
     assert args["ports"] == "3000"
+    assert "nmap" in reason

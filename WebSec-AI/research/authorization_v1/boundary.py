@@ -214,6 +214,22 @@ def enforce_authorization(
         if auth.permitted_intensity not in {"offline_probe", "version_only", "passive", "low"}:
             decision.reasons.append("intensity_forbids_detect")
             return decision
+        # Phase 8.16: version/detect/which must still respect lab scope (no OOS host bypass)
+        if target:
+            try:
+                scope_target = target
+                if tool_id == "nmap_scan" and ":" not in target and "://" not in target:
+                    ports_arg = arguments.get("ports")
+                    if ports_arg is None:
+                        ports_arg = "3000"
+                    if not isinstance(ports_arg, str) or not ports_arg.isdigit():
+                        decision.reasons.append("nmap_ports_must_be_single_exact_port")
+                        return decision
+                    scope_target = f"{target}:{ports_arg}"
+                _assert_exact_scope(scope_target, auth)
+            except AuthorizationError as exc:
+                decision.reasons.append(str(exc))
+                return decision
         decision.allowed = True
         return decision
 
