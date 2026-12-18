@@ -490,6 +490,142 @@ def start_session_async(sess: LiveSession, seed_decision: dict[str, Any] | None 
     threading.Thread(target=_run, name=f"cc-live-{sess.session_id}", daemon=True).start()
 
 
+def run_unified_agentic_cycle(sess: LiveSession) -> dict[str, Any]:
+    """Run Phase 10 unified agentic runtime bound to this CC live session.
+
+    Requires session authorization with allow_real_scanner_execution and
+    open LIVE/GPU gates when real scanners / inference are desired.
+    Findings are never auto-CONFIRMED.
+    """
+    from pathlib import Path
+    from uuid import uuid4
+
+    from research.phase8_agent_v1.unified_runtime import run_unified_autonomous_runtime
+
+    if sess.authorization is None:
+        sess.status = "BLOCKED"
+        sess.emit("assessment.blocked", payload={"error": "authorization_required"})
+        return sess.to_status()
+
+    sess.status = "RUNNING"
+    sess.brain_state = "PLANNING"
+    sess.emit(
+        "agent.state_changed",
+        payload={"brain_state": "PLANNING", "mode": "unified_agentic"},
+    )
+    out_dir = (
+        Path(__file__).resolve().parents[2]
+        / "datasets"
+        / "reports"
+        / "phase8"
+        / "task_10_3_cc_agentic"
+        / f"sess_{sess.session_id}"
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    # Ensure ZAP AF plan writes report into this session for finding extraction
+    import os
+
+    raw_dir = out_dir / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    if not os.environ.get("WEBSEC_ZAP_AF_PLAN"):
+        lab = sess.target_url.rstrip("/")
+        zap_plan = out_dir / "zap_af_passive_agentic.yaml"
+        zap_plan.write_text(
+            f"""env:
+  contexts:
+    - name: vulnshop_cc_agentic
+      urls: [{lab}]
+      includePaths: ["{lab}.*"]
+      excludePaths: []
+  parameters:
+    failOnError: false
+    progressToStdout: true
+jobs:
+  - type: spider
+    parameters:
+      context: vulnshop_cc_agentic
+      url: {lab}
+      maxDuration: 1
+      maxChildren: 5
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: {str(raw_dir).replace(chr(92), '/')}
+      reportFile: zap_passive_report
+      reportTitle: CC Agentic ZAP Passive
+""",
+            encoding="utf-8",
+        )
+        os.environ["WEBSEC_ZAP_AF_PLAN"] = str(zap_plan.resolve())
+        os.environ["WEBSEC_ZAP_REPORT_DIR"] = str(raw_dir.resolve())
+    try:
+        pack = run_unified_autonomous_runtime(
+            objective=sess.objective
+            or "Command Center unified agentic lab assessment — never mark CONFIRMED",
+            operator_id="operator_command_center",
+            out_dir=out_dir,
+            target_url=sess.target_url,
+            dry_run=not bool(sess.authorization.allow_real_scanner_execution),
+            max_iterations=6,
+            # Adapter still respect WEBSEC_MILESTONE_B_INFER; CC infer gate stays separate
+            enable_model_inference=True,
+            allow_real_scanner_execution=bool(
+                sess.authorization.allow_real_scanner_execution
+            ),
+            plan=list(sess.authorization.approved_tool_ids or [])[:3]
+            or ["nmap_scan", "zap_passive_or_active", "nuclei_scan"],
+            approved_tool_ids=list(sess.authorization.approved_tool_ids or []),
+            agent_authorization=sess.authorization,
+        )
+        ooda = pack.get("ooda") or {}
+        auto = pack.get("autonomy_status") or {}
+        for tid in ooda.get("completed_tools") or []:
+            if tid not in sess.completed_tools:
+                sess.completed_tools.append(tid)
+        sess.emit(
+            "assessment.completed",
+            payload={
+                "status": "COMPLETED",
+                "mode": "unified_agentic",
+                "stop_reason": ooda.get("stop_reason"),
+                "completed_tools": ooda.get("completed_tools"),
+                "lab_agentic_session_demonstrated": auto.get(
+                    "lab_agentic_session_demonstrated"
+                ),
+                "out_dir": str(out_dir),
+                "run_id": uuid4().hex[:12],
+            },
+        )
+        sess.status = "COMPLETED"
+        sess.brain_state = "IDLE"
+    except Exception as exc:  # noqa: BLE001
+        sess.status = "FAILED"
+        sess.emit(
+            "assessment.completed",
+            payload={"status": "FAILED", "mode": "unified_agentic", "error": str(exc)[:400]},
+        )
+    return sess.to_status()
+
+
+def start_agentic_session_async(sess: LiveSession) -> None:
+    def _run() -> None:
+        try:
+            run_unified_agentic_cycle(sess)
+        except Exception as exc:  # noqa: BLE001
+            sess.status = "FAILED"
+            sess.emit(
+                "assessment.completed",
+                payload={"status": "FAILED", "mode": "unified_agentic", "error": str(exc)[:300]},
+            )
+
+    threading.Thread(
+        target=_run, name=f"cc-agentic-{sess.session_id}", daemon=True
+    ).start()
+
+
 def cancel_session(sess: LiveSession) -> dict[str, Any]:
     sess.cancel_requested = True
     if sess.status in {"RUNNING", "AUTHORIZED", "CREATED", "BLOCKED"}:

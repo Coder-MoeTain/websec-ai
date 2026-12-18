@@ -55,6 +55,8 @@ class BindAuthBody(BaseModel):
 class StartBody(BaseModel):
     seed_decision: dict[str, Any] | None = None
     run_async: bool = False
+    # When true: run Phase 10 unified agentic runtime (FROZEN planner + OODA)
+    agentic: bool = False
 
 
 class ValidateProposalBody(BaseModel):
@@ -183,6 +185,22 @@ def start_session(session_id: str, body: StartBody, _auth: RequireRead) -> dict[
     sess = _sess(session_id)
     if sess.status in {"RUNNING"}:
         raise HTTPException(status_code=409, detail={"error": "already_running"})
+    if body.agentic:
+        if body.run_async:
+            orch.start_agentic_session_async(sess)
+            return {
+                "ok": True,
+                "started_async": True,
+                "mode": "unified_agentic",
+                "session": sess.to_status(),
+            }
+        status = orch.run_unified_agentic_cycle(sess)
+        return {
+            "ok": True,
+            "started_async": False,
+            "mode": "unified_agentic",
+            "session": status,
+        }
     if body.run_async:
         orch.start_session_async(sess, seed_decision=body.seed_decision)
         return {"ok": True, "started_async": True, "session": sess.to_status()}

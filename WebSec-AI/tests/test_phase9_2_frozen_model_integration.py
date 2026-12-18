@@ -53,7 +53,7 @@ def test_mocked_model_output_parsing_and_valid_proposal():
     )
     assert decision["ok"] is True
     assert decision["executable"] is True
-    assert decision["attribution"] == "MODEL_PROPOSAL"
+    assert decision["attribution"] in {"MODEL_SELECTED", "MODEL_PROPOSAL"}
     assert decision["schema_valid"] is True
     assert decision["tool_id"] == "nmap_scan"
     prov = decision["provenance"]

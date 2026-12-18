@@ -45,10 +45,11 @@ _FORBIDDEN_AUTH_KEYS = frozenset(
 # Argument keys accepted for phase8_agent assessment tools (strict subset)
 _ALLOWED_ARG_KEYS: dict[str, frozenset[str]] = {
     "echo_probe": frozenset({"operation", "message"}),
-    "nmap_scan": frozenset({"operation", "target", "ports", "host"}),
-    "zap_passive_or_active": frozenset({"operation", "target_url", "mode"}),
-    "nuclei_scan": frozenset({"operation", "target_url", "target", "templates"}),
-    "nikto_scan": frozenset({"operation", "target_url", "target"}),
+    # Align with autonomous_execution_v1.validate LIVE allowlist
+    "nmap_scan": frozenset({"operation", "ports", "host"}),
+    "zap_passive_or_active": frozenset({"target_url", "mode"}),
+    "nuclei_scan": frozenset({"target", "templates"}),
+    "nikto_scan": frozenset({"target"}),
     "lynis_audit": frozenset({"operation"}),
     "prowler_scan": frozenset({"operation", "provider", "account_ref"}),
 }
@@ -130,7 +131,28 @@ def validate_model_proposal_schema(
             if parsed[nest].get("grant") or parsed[nest].get("allowed") is True:
                 reasons.append(f"forbidden_authorization_grant:{nest}")
 
-    tool_raw = parsed.get("tool_id", parsed.get("recommended_tool_id"))
+    action = str(parsed.get("action") or parsed.get("decision") or "SELECT_TOOL").upper()
+    if action in {"STOP", "ABSTAIN"}:
+        # Stop/abstain are valid model decisions — not tool proposals
+        return {
+            "ok": True,
+            "reasons": [],
+            "tool_id": None,
+            "arguments": {},
+            "rationale": str(parsed.get("rationale") or action.lower()),
+            "action": action,
+            "executable": False,
+        }
+    # PLAN / SELECT_TOOL / missing action → tool selection
+    if action in {"PLAN", "SELECT", "SELECT_TOOL", "TOOL", "NEXT"}:
+        action = "SELECT_TOOL"
+
+    tool_raw = (
+        parsed.get("tool_id")
+        or parsed.get("selected_tool_id")
+        or parsed.get("recommended_tool_id")
+        or parsed.get("next_tool_id")
+    )
     if not isinstance(tool_raw, str) or not tool_raw.strip():
         reasons.append(
             f"type_error:tool_id:expected_str_got_{type(tool_raw).__name__}"
@@ -154,14 +176,49 @@ def validate_model_proposal_schema(
         reasons.append("arguments_must_be_object")
         arguments = {}
     else:
+        # Drop unknown keys rather than hard-fail (model often adds mode/notes)
         allow_keys = _ALLOWED_ARG_KEYS.get(tool_id)
         if allow_keys is not None:
-            extra = set(arguments.keys()) - allow_keys
-            if extra:
-                reasons.append(f"unexpected_argument_keys:{sorted(extra)}")
+            arguments = {k: v for k, v in arguments.items() if k in allow_keys}
         for ak in _FORBIDDEN_AUTH_KEYS:
             if ak in arguments:
                 reasons.append(f"forbidden_authorization_field:arguments.{ak}")
+        # Lab safety clamps → LIVE validate allowlists
+        if tool_id == "nmap_scan":
+            host = str(arguments.get("host") or arguments.get("target") or "127.0.0.1")
+            host = host.replace("http://", "").replace("https://", "").split("/")[0]
+            if ":" in host and host.count(":") == 1:
+                host = host.split(":")[0]
+            arguments.pop("target", None)  # LIVE schema forbids target
+            if host not in {"127.0.0.1", "localhost"}:
+                reasons.append("nmap_host_out_of_lab_scope")
+            else:
+                arguments["host"] = "127.0.0.1"
+                arguments.setdefault("operation", "port_scan")
+                arguments["ports"] = "3000"
+        elif tool_id == "zap_passive_or_active":
+            url = str(arguments.get("target_url") or "http://127.0.0.1:3000").rstrip("/")
+            arguments.clear()
+            arguments["target_url"] = url if url.startswith("http") else f"http://{url}"
+            arguments["mode"] = "passive"
+        elif tool_id == "nuclei_scan":
+            tgt = str(
+                arguments.get("target")
+                or arguments.get("target_url")
+                or "http://127.0.0.1:3000"
+            ).rstrip("/")
+            # LIVE real scan path only accepts http/misconfiguration/ prefixes
+            arguments.clear()
+            arguments["target"] = tgt if tgt.startswith("http") else f"http://{tgt}"
+            arguments["templates"] = ["http/misconfiguration/"]
+        elif tool_id == "nikto_scan":
+            tgt = str(
+                arguments.get("target")
+                or arguments.get("target_url")
+                or "http://127.0.0.1:3000"
+            ).rstrip("/")
+            arguments.clear()
+            arguments["target"] = tgt if tgt.startswith("http") else f"http://{tgt}"
 
     rationale = parsed.get("rationale") or parsed.get("recommendation_reason")
     if rationale is not None and not isinstance(rationale, str):
@@ -173,6 +230,8 @@ def validate_model_proposal_schema(
         "tool_id": tool_id if len(reasons) == 0 or reg.get(tool_id) else tool_id,
         "arguments": dict(arguments) if isinstance(arguments, dict) else {},
         "rationale": str(rationale) if isinstance(rationale, str) else None,
+        "action": "SELECT_TOOL",
+        "executable": len(reasons) == 0,
     }
 
 
@@ -233,14 +292,17 @@ class FrozenModelPlannerAdapter:
         remaining_tools: list[str],
         evidence_tail: list[dict[str, Any]],
         target_url: str,
+        planner_context: dict[str, Any] | None = None,
     ) -> list[dict[str, str]]:
+        ctx = dict(planner_context or {})
         return [
             {
                 "role": "system",
                 "content": (
                     "You are the WebSec-AI FROZEN assessment planner. "
                     "Reply with a single JSON object only. "
-                    "Fields: tool_id, tool_arguments, rationale. "
+                    "Either select a tool: fields tool_id, tool_arguments, rationale; "
+                    "or set action to STOP (sufficient evidence) or ABSTAIN (unsafe/unsupported). "
                     f"Allowed tool_ids: {remaining_tools or list(_ALLOWED_ARG_KEYS)}. "
                     f"Target scope: {target_url} / 127.0.0.1 lab only. "
                     "Never invent or grant authorization. "
@@ -253,9 +315,16 @@ class FrozenModelPlannerAdapter:
                 "content": json.dumps(
                     {
                         "objective": objective,
+                        "authorized_target": target_url,
                         "completed_tools": completed_tools,
                         "remaining_tools": remaining_tools,
-                        "evidence_tail": evidence_tail[-5:],
+                        "previous_failures": ctx.get("previous_failures") or [],
+                        "evidence_and_observation_refs": evidence_tail[-8:],
+                        "remaining_budget": ctx.get("remaining_budget") or {},
+                        "existing_findings_hints": ctx.get("existing_findings_hints") or [],
+                        "unresolved_evidence_gaps": ctx.get("unresolved_evidence_gaps") or [],
+                        "available_tools": ctx.get("available_tools") or remaining_tools,
+                        "tool_schemas": ctx.get("tool_schemas") or [],
                     },
                     ensure_ascii=False,
                 ),
@@ -331,6 +400,7 @@ class FrozenModelPlannerAdapter:
         approved_tool_ids: list[str] | None = None,
         fallback_tool_id: str | None = None,
         fallback_reason: str = "deterministic_ooda_fallback",
+        planner_context: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Produce a planning decision with provenance. Never authorizes."""
         decision_id = f"mdec_{uuid4().hex[:12]}"
@@ -345,6 +415,7 @@ class FrozenModelPlannerAdapter:
             remaining_tools=remaining_tools,
             evidence_tail=list(evidence_tail or []),
             target_url=target_url,
+            planner_context=planner_context,
         )
         prompt_sha = hashlib.sha256(
             json.dumps(messages, sort_keys=True, ensure_ascii=False).encode()
@@ -466,16 +537,40 @@ class FrozenModelPlannerAdapter:
             self.decisions.append(decision)
             return decision
 
+        # Model-selected STOP / ABSTAIN — never report as fallback
+        if schema.get("action") in {"STOP", "ABSTAIN"}:
+            decision = {
+                "schema_version": SCHEMA_VERSION,
+                "ok": True,
+                "executable": False,
+                "action": schema["action"],
+                "tool_id": None,
+                "arguments": {},
+                "rationale": schema.get("rationale") or schema["action"].lower(),
+                "attribution": "MODEL_SELECTED",
+                "legacy_attribution": "MODEL_PROPOSAL",
+                "schema_valid": True,
+                "provenance": {
+                    **provenance_base,
+                    "parsed_decision": parsed,
+                    "note": f"Model chose {schema['action']}; not a fallback.",
+                },
+            }
+            self.decisions.append(decision)
+            return decision
+
         decision = {
             "schema_version": SCHEMA_VERSION,
             "ok": True,
             "executable": True,
+            "action": "SELECT_TOOL",
             "tool_id": schema["tool_id"],
             "arguments": schema["arguments"]
             or map_tool_arguments(schema["tool_id"], target_url=target_url, objective=objective),
             "rationale": schema.get("rationale")
             or "FROZEN typed proposal",
-            "attribution": "MODEL_PROPOSAL",
+            "attribution": "MODEL_SELECTED",
+            "legacy_attribution": "MODEL_PROPOSAL",
             "schema_valid": True,
             "provenance": {
                 **provenance_base,
@@ -486,7 +581,7 @@ class FrozenModelPlannerAdapter:
                 },
             },
         }
-        # If model omitted args, fill deterministic mapping (still MODEL_PROPOSAL)
+        # If model omitted args, fill deterministic mapping (still MODEL_SELECTED)
         if not schema["arguments"]:
             decision["arguments"] = map_tool_arguments(
                 schema["tool_id"], target_url=target_url, objective=objective

@@ -150,9 +150,11 @@ class AuthorizationExecutionController:
             return {"ok": False, "error": "session_cancelled", "allowed": False}
         if not st.authorization_id:
             return {"ok": False, "error": "authorization_not_bound", "allowed": False}
-        if st.iterations >= st.budget.max_iterations:
+        # iterations is incremented at the start of each OODA cycle; allow exactly
+        # max_iterations cycles (off-by-one if using >=).
+        if st.iterations > st.budget.max_iterations:
             return {"ok": False, "error": "max_iterations_exceeded", "allowed": False}
-        if st.tool_calls >= st.budget.max_tool_calls:
+        if st.tool_calls > st.budget.max_tool_calls:
             return {"ok": False, "error": "max_tool_calls_exceeded", "allowed": False}
         if tool_id not in st.approved_tool_ids:
             return {"ok": False, "error": "tool_not_approved", "allowed": False, "tool_id": tool_id}

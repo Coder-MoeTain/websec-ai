@@ -266,7 +266,12 @@ export async function authorizeLiveSession(
 
 export async function startLiveSession(
   sessionId: string,
-  body: { seed_decision?: Record<string, unknown>; run_async?: boolean } = {},
+  body: {
+    seed_decision?: Record<string, unknown>;
+    run_async?: boolean;
+    /** Phase 10 unified agentic runtime (FROZEN planner + OODA). */
+    agentic?: boolean;
+  } = {},
 ) {
   const r = await fetch(`${LIVE}/sessions/${encodeURIComponent(sessionId)}/start`, {
     method: "POST",

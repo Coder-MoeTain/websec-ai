@@ -141,14 +141,34 @@ class OODAReplanLoop:
         return self._stage("ACT", tool_id=tool_id, result_ok=bool(result.get("ok")), execution=result)
 
     def replan_after_failure(self, tool_id: str, error: str) -> dict[str, Any]:
-        # Skip failed tool and continue with next
-        if tool_id not in self.completed:
-            self.completed.append(tool_id)  # mark consumed to avoid retry loop
+        """Record failure. Soft auth/schema denials do not consume the tool slot."""
+        soft = {
+            "schema_validation_required_before_authorization",
+            "authorization_denied",
+            "denied",
+            "proposal_not_authorized_yet",
+            "not_authorized",
+        }
+        consume = {
+            "target_out_of_scope",
+            "live_env_gates_closed",
+            "real_scanner_execution_not_allowed",
+            "tool_disabled_for_live_pilot",
+            "duplicate_execution_prevented",
+            "evidence_persistence_failed",
+            "cancelled",
+        }
+        err = str(error or "")
+        should_consume = err in consume or err.startswith("live_") or "persistence_failed" in err
+        if should_consume and err not in soft and tool_id not in self.completed:
+            self.completed.append(tool_id)
+        self.failed.append({"tool_id": tool_id, "error": err})
         return self._stage(
             "REPLAN",
             after_failure=True,
             failed_tool=tool_id,
-            error=error,
+            error=err,
+            consumed=should_consume and err not in soft,
             next_remaining=[t for t in self.plan if t not in self.completed],
         )
 

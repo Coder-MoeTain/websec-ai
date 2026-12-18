@@ -29,14 +29,19 @@ def map_tool_arguments(tool_id: str, *, target_url: str, objective: str = "") ->
     mapping = {
         "echo_probe": {"operation": "echo", "message": f"probe:{objective[:80]}"},
         "nmap_scan": {
+            # LIVE validate_autonomous_proposal allows only host/ports/operation
             "operation": "port_scan",
-            "target": lab_host,
             "host": lab_host,
             "ports": "3000",
         },
-        "zap_passive_or_active": {"operation": "passive_scan", "target_url": base},
-        "nuclei_scan": {"operation": "template_scan", "target_url": base},
-        "nikto_scan": {"operation": "scan", "target_url": base},
+        # LIVE allowlists: zap={target_url,mode}, nuclei={target,templates}, nikto={target}
+        "zap_passive_or_active": {"target_url": base, "mode": "passive"},
+        # LIVE to_registry_arguments requires http/misconfiguration/ prefix for real scan
+        "nuclei_scan": {
+            "target": base,
+            "templates": ["http/misconfiguration/"],
+        },
+        "nikto_scan": {"target": base},
         "lynis_audit": {"operation": "audit_system"},
         "prowler_scan": {"operation": "cis_scan", "provider": "aws", "account_ref": "lab"},
     }
@@ -473,7 +478,30 @@ class ToolExecutionService:
             "recovery": None,
             "mode": "LIVE",
             "executable_argv": (execution.registry_arguments or {}),
+            "execution_kind": "REAL_TOOL",
         }
+        if tool_ran_ok:
+            from research.phase8_agent_v1.scanner_findings import extract_findings_hints
+            import os
+            from pathlib import Path
+
+            zap_dirs: list[Path] = []
+            env_raw = os.environ.get("WEBSEC_ZAP_REPORT_DIR")
+            if env_raw:
+                zap_dirs.append(Path(env_raw))
+            if self.assessment is not None:
+                od = getattr(self.assessment, "out_dir", None) or getattr(
+                    self.assessment, "output_dir", None
+                )
+                if od:
+                    zap_dirs.append(Path(od) / "raw")
+                    zap_dirs.append(Path(od))
+            row["findings_hint"] = extract_findings_hints(
+                tool_id,
+                execution.stdout or "",
+                execution=row,
+                zap_report_dirs=zap_dirs,
+            )
         if row["evidence_persistence_failed"]:
             row["recovery"] = {
                 "execution_id": execution.execution_id,
@@ -520,6 +548,15 @@ class ToolExecutionService:
         rows = []
         for tid in self.supported_assessment_tools():
             spec = self.registry.get(tid)
+            kind = getattr(spec, "tool_kind", None) if spec else None
+            kind_s = getattr(kind, "value", str(kind)) if kind is not None else "unknown"
+            # Capability classification; default execution remains OFFLINE/DRY_RUN
+            if str(kind_s).upper() in {"REAL", "REAL_TOOL", "SCANNER"}:
+                report_kind = "REAL_TOOL"
+            elif str(kind_s).upper() in {"MOCK", "MOCK_TOOL"}:
+                report_kind = "MOCK_TOOL"
+            else:
+                report_kind = "OFFLINE_TOOL"
             rows.append(
                 {
                     "tool_id": tid,
@@ -534,7 +571,11 @@ class ToolExecutionService:
                     "failure_recovery": "retry_via_ooda_replan",
                     "live_default": False,
                     "dry_run_default": True,
+                    "tool_kind_registry": kind_s,
+                    "execution_kind_default": "OFFLINE_TOOL",
+                    "execution_kind_capability": report_kind,
                     "adapter": getattr(spec, "adapter", None) if spec else None,
+                    "note": "Version checks / DRY_RUN / mocks are not real assessments.",
                 }
             )
         # fix domain

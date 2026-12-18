@@ -15,7 +15,20 @@ def normalize_execution_to_findings(execution: dict[str, Any]) -> list[dict[str,
     obs = execution.get("observation_id")
     sha = execution.get("artifact_sha256")
     ts = execution.get("finished_at") or utc_now()
-    for hint in execution.get("findings_hint") or []:
+    hints = list(execution.get("findings_hint") or [])
+    # LIVE path: parse stdout when hints were not populated at execute time
+    if not hints and not execution.get("is_simulation") and execution.get("stdout"):
+        try:
+            from research.phase8_agent_v1.scanner_findings import extract_findings_hints
+
+            hints = extract_findings_hints(
+                str(tool_id),
+                str(execution.get("stdout") or ""),
+                execution=execution,
+            )
+        except Exception:  # noqa: BLE001 — never fail normalize on parser issues
+            hints = []
+    for hint in hints:
         fid = f"ufind_{uuid4().hex[:12]}"
         rows.append(
             {

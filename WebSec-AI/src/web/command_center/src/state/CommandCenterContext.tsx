@@ -106,6 +106,7 @@ type Ctx = {
   stopReplay: () => void;
   beginLiveSession: (approvalRef: string) => Promise<Record<string, unknown>>;
   runLiveSeededCycle: () => Promise<Record<string, unknown>>;
+  runLiveAgenticCycle: () => Promise<Record<string, unknown>>;
   cancelLive: () => Promise<Record<string, unknown>>;
   prepare: () => Promise<Record<string, unknown>>;
   tryStartBlocked: () => Promise<Record<string, unknown>>;
@@ -453,6 +454,18 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
     return result;
   }, [liveSessionId, applyLiveEvent]);
 
+  const runLiveAgenticCycle = useCallback(async () => {
+    if (!liveSessionId) return { ok: false, error: "no_live_session" };
+    const result = await startLiveSession(liveSessionId, {
+      agentic: true,
+      run_async: false,
+    });
+    setLiveSessionStatus(result.session || null);
+    const ev = await fetchLiveEvents(liveSessionId, 0);
+    for (const e of ev.events || []) applyLiveEvent(e);
+    return result;
+  }, [liveSessionId, applyLiveEvent]);
+
   const cancelLive = useCallback(async () => {
     if (!liveSessionId) return { ok: false };
     const r = await cancelLiveSession(liveSessionId);
@@ -504,6 +517,7 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       stopReplay,
       beginLiveSession,
       runLiveSeededCycle,
+      runLiveAgenticCycle,
       cancelLive,
       prepare: prepareAssessment,
       tryStartBlocked: startAssessmentBlocked,
@@ -540,6 +554,7 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       stopReplay,
       beginLiveSession,
       runLiveSeededCycle,
+      runLiveAgenticCycle,
       cancelLive,
       refresh,
       elapsedMs,

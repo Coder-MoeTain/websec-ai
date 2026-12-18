@@ -13,6 +13,7 @@ export function AssessmentControls() {
     refresh,
     beginLiveSession,
     runLiveSeededCycle,
+    runLiveAgenticCycle,
     cancelLive,
     liveSessionId,
     liveSessionStatus,
@@ -147,6 +148,25 @@ export function AssessmentControls() {
                     }}
                   >
                     Run seeded cycle
+                  </button>
+                  <button
+                    type="button"
+                    className="btn"
+                    disabled={Boolean(runDisabledReason)}
+                    title={
+                      runDisabledReason ||
+                      "Full agentic: FROZEN planner → LIVE scanners → report (lab only)"
+                    }
+                    onClick={async () => {
+                      setBusy(true);
+                      try {
+                        setMsg(JSON.stringify(await runLiveAgenticCycle(), null, 2));
+                      } finally {
+                        setBusy(false);
+                      }
+                    }}
+                  >
+                    Run agentic assessment
                   </button>
                   <button
                     type="button"
