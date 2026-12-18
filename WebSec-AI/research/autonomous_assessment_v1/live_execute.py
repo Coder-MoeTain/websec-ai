@@ -72,12 +72,85 @@ def to_registry_arguments(tool_id: str, arguments: dict[str, Any]) -> tuple[dict
             "nmap_port_scan_lab_clamped",
         )
     if tool_id == "zap_passive_or_active":
-        # Intentional Milestone-A safety clamp: version-only unless explicitly enabled later
+        # Default: version-only. Phase 9.3 controlled pilot may lift to passive AF only.
+        from research.autonomous_assessment_v1.live_gate import (
+            live_scan_env_open,
+            milestone_a_live_enabled,
+        )
+
+        mode = str(args.get("mode") or "").strip().lower()
+        target_url = str(args.get("target_url") or "").rstrip("/")
+        if (
+            milestone_a_live_enabled()
+            and live_scan_env_open()
+            and mode == "passive"
+            and target_url == LAB_TARGET.rstrip("/")
+        ):
+            # Trusted plan path only — never accept arbitrary model/operator argv for -autorun
+            import os
+            from pathlib import Path
+
+            plan = Path(
+                os.environ.get("WEBSEC_ZAP_AF_PLAN")
+                or (
+                    Path(__file__).resolve().parents[2]
+                    / "datasets"
+                    / "reports"
+                    / "phase8"
+                    / "task_9_3_live_pilot"
+                    / "zap_af_passive_pilot.yaml"
+                )
+            )
+            if not plan.is_file():
+                raise PermissionError(f"zap_af_plan_missing:{plan}")
+            return (
+                {
+                    "operation": "passive_scan",
+                    "target_url": LAB_TARGET,
+                    "autorun_plan": str(plan.resolve()),
+                },
+                "zap_passive_af_phase93_pilot",
+            )
         return (
             {"operation": "version", "target_url": LAB_TARGET},
             "zap_milestone_a_version_only_safety_clamp",
         )
     if tool_id == "nuclei_scan":
+        from research.autonomous_assessment_v1.live_gate import (
+            live_scan_env_open,
+            milestone_a_live_enabled,
+        )
+
+        target = str(args.get("target") or args.get("target_url") or "").rstrip("/")
+        templates = args.get("templates") or []
+        safe_prefixes = ("http/misconfiguration/", "http/misconfiguration")
+        templates_ok = isinstance(templates, list) and templates and all(
+            isinstance(t, str) and t.replace("\\", "/").startswith(safe_prefixes)
+            for t in templates
+        )
+        banned = ("dos", "fuzz", "intrusive", "exploit", "rce", "lfi", "sqli", "takeover", "brute")
+        joined = " ".join(str(t).lower() for t in (templates or []))
+        if any(b in joined for b in banned):
+            raise PermissionError("nuclei_intrusive_templates_forbidden")
+        if (
+            milestone_a_live_enabled()
+            and live_scan_env_open()
+            and target == LAB_TARGET.rstrip("/")
+            and templates_ok
+        ):
+            from pathlib import Path
+
+            templates_dir = Path.home() / "nuclei-templates" / "http" / "misconfiguration"
+            if not templates_dir.is_dir():
+                raise PermissionError(f"nuclei_templates_missing:{templates_dir}")
+            return (
+                {
+                    "operation": "template_scan",
+                    "target_url": LAB_TARGET,
+                    "templates_dir": str(templates_dir),
+                },
+                "nuclei_safe_misconfig_phase93_pilot",
+            )
         return (
             {"operation": "version", "target_url": LAB_TARGET},
             "nuclei_milestone_a_version_only_safety_clamp",

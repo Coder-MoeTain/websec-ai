@@ -189,7 +189,22 @@ class RealScannerAdapter(ToolAdapter):
             )
 
         timeout = min(float(spec.timeout), float(authorization.max_timeout_seconds))
-        cap = run_captured(argv, timeout=timeout)
+        # ZAP.bat requires java on PATH; inject known lab JDK when present (no silent mock).
+        run_env = None
+        run_cwd = None
+        if spec.tool_id == "zap_passive_or_active":
+            import os
+            from pathlib import Path
+
+            java_home = Path(r"C:\Program Files\Microsoft\jdk-17.0.21.21-hotspot")
+            if java_home.is_dir() and (java_home / "bin" / "java.exe").is_file():
+                run_env = os.environ.copy()
+                run_env["JAVA_HOME"] = str(java_home)
+                run_env["PATH"] = str(java_home / "bin") + os.pathsep + run_env.get("PATH", "")
+            zap_dir = Path(info.path).resolve().parent
+            if zap_dir.is_dir():
+                run_cwd = str(zap_dir)
+        cap = run_captured(argv, timeout=timeout, cwd=run_cwd, env=run_env)
         raw_combo = b"-----STDOUT-----\n" + (cap.stdout or b"") + b"\n-----STDERR-----\n" + (cap.stderr or b"")
         classification = (
             ExecutionClassification.FAILED

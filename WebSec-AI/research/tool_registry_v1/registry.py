@@ -88,7 +88,13 @@ def build_default_specs() -> list[ToolSpec]:
             input_schema=_schema(
                 {
                     "target_url": {"type": "string"},
-                    "operation": {"type": "string", "enum": ["version", "detect", "passive_scan", "spider"]},
+                    "operation": {
+                        "type": "string",
+                        "enum": ["version", "detect", "passive_scan", "spider"],
+                    },
+                    # Trusted AF plan path injected by live_execute for passive pilot only
+                    "autorun_plan": {"type": "string"},
+                    "mode": {"type": "string"},
                 },
                 ["operation"],
             ),
@@ -101,7 +107,7 @@ def build_default_specs() -> list[ToolSpec]:
                 "approved_urls",
                 "allow_real_scanner_execution",
             ],
-            timeout=300.0,
+            timeout=480.0,
             adapter="adapter_zap",
             tool_kind=ToolKind.REAL_TOOL,
             executable_names=["zap", "zap.sh", "zap-cli"],
@@ -117,8 +123,14 @@ def build_default_specs() -> list[ToolSpec]:
             input_schema=_schema(
                 {
                     "target_url": {"type": "string"},
-                    "operation": {"type": "string", "enum": ["version", "detect", "template_scan"]},
+                    "target": {"type": "string"},
+                    "operation": {
+                        "type": "string",
+                        "enum": ["version", "detect", "template_scan"],
+                    },
                     "templates": {"type": "array", "items": {"type": "string"}},
+                    # Trusted on-disk template directory for safe misconfig pilot
+                    "templates_dir": {"type": "string"},
                 },
                 ["operation"],
             ),

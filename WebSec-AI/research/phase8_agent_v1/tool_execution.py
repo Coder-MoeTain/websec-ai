@@ -137,15 +137,12 @@ class ToolExecutionService:
                 return {"ok": False, "error": gate.get("error"), "gate": gate, "tool_id": tool_id}
 
         if not dry_run:
-            # Phase 8.23: LIVE path exists only via existing live_execute + env gates.
-            # This package refuses silent LIVE to keep offline safety.
-            return {
-                "ok": False,
-                "error": "live_execution_not_enabled_in_phase8_agent_pack",
-                "hint": "Use autonomous_assessment_v1.live_execute under WEBSEC_MILESTONE_A_LIVE + auth",
-                "tool_id": tool_id,
-                "gate": gate,
-            }
+            return self._execute_live(
+                tool_id,
+                args=args,
+                gate=gate,
+                proposal_id=proposal_id,
+            )
 
         sim = _simulate_tool_output(tool_id, args)
         execution_id = f"exec_{uuid4().hex[:16]}"
@@ -230,6 +227,289 @@ class ToolExecutionService:
             evidence_persistence_failed=bool(row.get("evidence_persistence_failed")),
             authorization_id=gate.get("authorization_id"),
             fully_completed=bool(row.get("ok")) and not row.get("evidence_persistence_failed"),
+        )
+        return row
+
+    def _execute_live(
+        self,
+        tool_id: str,
+        *,
+        args: dict[str, Any],
+        gate: dict[str, Any],
+        proposal_id: str | None,
+    ) -> dict[str, Any]:
+        """Authorized LIVE path via autonomous_assessment_v1.live_execute.
+
+        Requires Milestone A + LIVE_SCAN env gates, operator allow_real flag,
+        and a bound AgentAuthorization on the assessment (or agent_authorization).
+        """
+        from research.autonomous_assessment_v1.live_gate import (
+            evaluate_live_gates,
+            live_scan_env_open,
+            milestone_a_live_enabled,
+        )
+        from research.autonomous_assessment_v1.live_execute import (
+            execute_live_tool,
+            to_registry_arguments,
+        )
+        from research.autonomous_execution_v1.validate import validate_autonomous_proposal
+        from research.autonomous_execution_v1.policy import AUTONOMOUS_BLOCKED_TOOLS, LAB_TARGET
+
+        if tool_id in AUTONOMOUS_BLOCKED_TOOLS or tool_id in {
+            "lynis_audit",
+            "prowler_scan",
+        }:
+            return {
+                "ok": False,
+                "error": "tool_disabled_for_live_pilot",
+                "tool_id": tool_id,
+                "gate": gate,
+            }
+        if not self.auth.state.allow_real_scanner_execution:
+            return {
+                "ok": False,
+                "error": "real_scanner_execution_not_allowed",
+                "tool_id": tool_id,
+                "gate": gate,
+            }
+        if not milestone_a_live_enabled() or not live_scan_env_open():
+            return {
+                "ok": False,
+                "error": "live_env_gates_closed",
+                "tool_id": tool_id,
+                "hint": "Requires WEBSEC_MILESTONE_A_LIVE=1 and WEBSEC_CC_ALLOW_LIVE_SCAN=1",
+                "gate": gate,
+            }
+        if self.auth.state.target_url.rstrip("/") != LAB_TARGET.rstrip("/"):
+            return {
+                "ok": False,
+                "error": "target_out_of_scope",
+                "tool_id": tool_id,
+                "target_url": self.auth.state.target_url,
+            }
+
+        agent_auth = getattr(self, "agent_authorization", None)
+        if agent_auth is None and self.assessment is not None:
+            agent_auth = getattr(self.assessment, "authorization", None)
+        if agent_auth is None:
+            return {
+                "ok": False,
+                "error": "agent_authorization_required_for_live",
+                "tool_id": tool_id,
+            }
+
+        # Revalidate typed proposal immediately before subprocess
+        pre = validate_autonomous_proposal(tool_id=tool_id, arguments=args)
+        if not pre["ok"]:
+            self.auth.state.emit(
+                "tool.execution_failed",
+                tool_id=tool_id,
+                proposal_id=proposal_id,
+                error="pre_live_validation_failed",
+                reasons=pre.get("reasons"),
+            )
+            return {
+                "ok": False,
+                "error": "pre_live_validation_failed",
+                "reasons": pre.get("reasons"),
+                "tool_id": tool_id,
+                "gate": gate,
+            }
+
+        # Gate check uses mapped registry argv (includes required operation) —
+        # proposal schema may omit operation for zap/nuclei allowlist shape.
+        try:
+            registry_args_preview, mapping_preview = to_registry_arguments(
+                tool_id, pre["normalized_arguments"]
+            )
+        except PermissionError as exc:
+            self.auth.state.emit(
+                "tool.execution_failed",
+                tool_id=tool_id,
+                proposal_id=proposal_id,
+                error="live_argument_mapping_blocked",
+                reasons=[str(exc)],
+            )
+            return {
+                "ok": False,
+                "error": "live_argument_mapping_blocked",
+                "reasons": [str(exc)],
+                "tool_id": tool_id,
+                "gate": gate,
+            }
+
+        gates = evaluate_live_gates(
+            authorization=agent_auth,
+            tool_id=tool_id,
+            arguments=registry_args_preview,
+            session_id=agent_auth.session_id,
+            target_url=self.auth.state.target_url,
+        )
+        if not gates.get("subprocess_allowed"):
+            self.auth.state.emit(
+                "tool.execution_failed",
+                tool_id=tool_id,
+                proposal_id=proposal_id,
+                error="live_gates_blocked",
+                reasons=gates.get("reasons"),
+                mapping_reason=mapping_preview,
+            )
+            return {
+                "ok": False,
+                "error": "live_gates_blocked",
+                "reasons": gates.get("reasons"),
+                "mapping_reason": mapping_preview,
+                "registry_arguments": registry_args_preview,
+                "tool_id": tool_id,
+                "gate": gate,
+            }
+
+        assessment_id = getattr(self.assessment, "assessment_id", None) or self.auth.state.session_id
+        obs_root = getattr(self.assessment, "obs_root", None) if self.assessment else None
+        if not obs_root:
+            return {
+                "ok": False,
+                "error": "obs_root_required_for_live_cas",
+                "tool_id": tool_id,
+            }
+
+        self.auth.state.emit(
+            "tool.execution_started",
+            tool_id=tool_id,
+            proposal_id=proposal_id,
+            authorization_id=gate.get("authorization_id"),
+            arguments=pre["normalized_arguments"],
+            target_url=LAB_TARGET,
+            is_simulation=False,
+        )
+        self.auth.record_tool_call()
+        timeout = float(gate.get("timeout_s") or self.auth.state.budget.per_tool_timeout_s)
+        if tool_id == "zap_passive_or_active":
+            timeout = max(timeout, 420.0)
+        elif tool_id == "nuclei_scan":
+            timeout = max(timeout, 300.0)
+
+        execution = execute_live_tool(
+            tool_id=tool_id,
+            arguments=pre["normalized_arguments"],
+            fingerprint=str(pre.get("fingerprint") or ""),
+            authorization=agent_auth,
+            assessment_id=str(assessment_id),
+            proposal={"proposal_id": proposal_id} if proposal_id else None,
+            rationale="phase9_3_controlled_live_pilot",
+            obs_root=obs_root,
+            timeout_seconds=timeout,
+            cancel_check=lambda: self.auth.state.cancelled,
+        )
+
+        tool_ran_ok = execution.status in {"COMPLETED", "CANCELLED_AFTER_COMPLETION"}
+        cas_persisted = bool(execution.artifact_sha256) and bool(execution.observation_id)
+        # live_execute already dual-writes via registry capture when obs_root set
+        if tool_ran_ok and not cas_persisted:
+            row_status = "EVIDENCE_PERSISTENCE_FAILED"
+            ok = False
+            error = "evidence_persistence_failed"
+            self.auth.state.emit(
+                "tool.evidence_persistence_failed",
+                execution_id=execution.execution_id,
+                tool_id=tool_id,
+                proposal_id=proposal_id,
+            )
+        elif execution.status in {"BLOCKED", "FAILED", "TIMEOUT", "TOOL_NOT_INSTALLED", "CANCELLED"}:
+            row_status = execution.status
+            ok = False
+            error = execution.error
+            self.auth.state.emit(
+                "tool.execution_failed",
+                execution_id=execution.execution_id,
+                tool_id=tool_id,
+                proposal_id=proposal_id,
+                status=execution.status,
+                error=execution.error,
+            )
+        else:
+            row_status = execution.status
+            ok = tool_ran_ok and cas_persisted
+            error = execution.error
+            if cas_persisted:
+                self.auth.state.emit(
+                    "observation.captured",
+                    execution_id=execution.execution_id,
+                    observation_id=execution.observation_id,
+                    artifact_sha256=execution.artifact_sha256,
+                    tool_id=tool_id,
+                )
+
+        row = {
+            "schema_version": "websec_phase9_3_live_execution_v1.0.0",
+            "ok": ok,
+            "tool_ran_ok": tool_ran_ok,
+            "execution_id": execution.execution_id,
+            "observation_id": execution.observation_id,
+            "tool_id": tool_id,
+            "arguments": dict(execution.arguments),
+            "registry_arguments": dict(execution.registry_arguments or {}),
+            "mapping_reason": execution.mapping_reason,
+            "stdout": execution.stdout or "",
+            "stderr": execution.stderr or "",
+            "exit_code": execution.exit_code,
+            "artifact_sha256": execution.artifact_sha256,
+            "artifact_ref": getattr(execution, "artifact_ref", None),
+            "is_simulation": False,
+            "scanners_executed": bool(execution.scanners_executed),
+            "authorization_id": execution.authorization_id or gate.get("authorization_id"),
+            "authorization_enforced": True,
+            "proposal_id": proposal_id,
+            "timeout_s": timeout,
+            "started_at": execution.started_at,
+            "finished_at": execution.finished_at,
+            "status": row_status if not (tool_ran_ok and not cas_persisted) else "EVIDENCE_PERSISTENCE_FAILED",
+            "error": error,
+            "tool_version": execution.tool_version,
+            "findings_hint": [],
+            "cas_persisted": cas_persisted,
+            "evidence_persistence_failed": bool(tool_ran_ok and not cas_persisted),
+            "partial_execution": bool(tool_ran_ok and not cas_persisted),
+            "recovery": None,
+            "mode": "LIVE",
+            "executable_argv": (execution.registry_arguments or {}),
+        }
+        if row["evidence_persistence_failed"]:
+            row["recovery"] = {
+                "execution_id": execution.execution_id,
+                "tool_id": tool_id,
+                "stdout_preserved": True,
+                "stderr_preserved": True,
+                "action": "retry_cas_or_resume_from_partial",
+            }
+        if self.assessment is not None and cas_persisted:
+            self.assessment.cas_receipts.append(
+                {
+                    "ok": True,
+                    "observation_id": execution.observation_id,
+                    "artifact_sha256": execution.artifact_sha256,
+                    "execution_id": execution.execution_id,
+                    "tool_id": tool_id,
+                    "source": "live_execute_registry_capture",
+                }
+            )
+
+        self.executions.append(row)
+        self.auth.state.emit(
+            "tool.executed",
+            execution_id=execution.execution_id,
+            tool_id=tool_id,
+            proposal_id=proposal_id,
+            is_simulation=False,
+            artifact_sha256=row.get("artifact_sha256"),
+            observation_id=row.get("observation_id"),
+            cas_persisted=cas_persisted,
+            evidence_persistence_failed=bool(row.get("evidence_persistence_failed")),
+            authorization_id=row.get("authorization_id"),
+            exit_code=execution.exit_code,
+            status=row["status"],
+            fully_completed=ok,
+            scanners_executed=bool(execution.scanners_executed),
         )
         return row
 

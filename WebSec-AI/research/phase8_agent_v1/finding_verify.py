@@ -23,14 +23,19 @@ def verify_findings(normalized: dict[str, Any]) -> dict[str, Any]:
     by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
 
     for f in findings:
-        key = "|".join(
-            [
-                str(f.get("detection_type") or ""),
-                str(f.get("target") or ""),
-                str(f.get("endpoint") or ""),
-                str(f.get("title") or ""),
-            ]
-        )
+        # Prefer exact scanner alert identity when present (Phase 9.4);
+        # otherwise fall back to type/target/endpoint/title.
+        if f.get("scanner_alert_id"):
+            key = f"sid|{f.get('tool_id')}|{f.get('scanner_alert_id')}"
+        else:
+            key = "|".join(
+                [
+                    str(f.get("detection_type") or ""),
+                    str(f.get("target") or ""),
+                    str(f.get("endpoint") or ""),
+                    str(f.get("title") or ""),
+                ]
+            )
         by_key[key].append(f)
         if key in seen:
             f2 = dict(f)
