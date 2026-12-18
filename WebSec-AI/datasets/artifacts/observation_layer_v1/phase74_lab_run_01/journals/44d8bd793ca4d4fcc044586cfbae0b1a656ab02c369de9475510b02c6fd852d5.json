@@ -1,0 +1,13 @@
+{
+  "phase": "committed",
+  "idempotency_key": "44d8bd793ca4d4fcc044586cfbae0b1a656ab02c369de9475510b02c6fd852d5",
+  "assessment_id": "asmt_phase74_lab_run_01",
+  "execution_id": "exec_7f6c2ff05481486c86be512f866095ff",
+  "tool_id": "zap_passive_or_active",
+  "content_sha256": "2f2197ffc190cdf7fb834c49c7a3578202898e9ed62ab63e0427e50a770ce745",
+  "updated_at": "2026-12-17T18:11:47.506965+00:00",
+  "artifact_ref": "cas:sha256:2f2197ffc190cdf7fb834c49c7a3578202898e9ed62ab63e0427e50a770ce745",
+  "artifact_sha256": "2f2197ffc190cdf7fb834c49c7a3578202898e9ed62ab63e0427e50a770ce745",
+  "observation_id": "obs_0bac7761d46149a292f7c7f46c02d6e8",
+  "verified": true
+}

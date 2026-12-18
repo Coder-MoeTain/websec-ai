@@ -1,0 +1,26 @@
+{
+  "approval_ref": "PHASE74-USER-AUTHORIZED-127.0.0.1:3000",
+  "argv": [
+    "C:\\Program Files\\ZAP\\Zed Attack Proxy\\zap.bat",
+    "-cmd",
+    "-autorun",
+    "D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\reports\\phase7\\real_scanner_lab_run_01\\zap_af_passive.yaml",
+    "-config",
+    "network.connection.timeoutInSecs=10"
+  ],
+  "classification": "FAILED",
+  "completed_at": "2026-12-17T18:02:00.625765+00:00",
+  "duration_ms": 14963.237699994352,
+  "error": null,
+  "exit_code": 1,
+  "schema": "phase74_raw_v1",
+  "started_at": "2026-12-17T18:01:45.662767+00:00",
+  "stderr_b64": "T3BlbkpESyA2NC1CaXQgU2VydmVyIFZNIHdhcm5pbmc6IFRoZSBXaW5kb3dzIGpvYiBvYmplY3QgaGFzIGVuYWJsZWQgbXVsdGlwbGUgcHJvY2Vzc29yIGdyb3VwcyAoNCkgYnV0IHRoZSBVc2VBbGxXaW5kb3dzUHJvY2Vzc29yR3JvdXBzIGZsYWcgaXMgb2ZmLiBTb21lIHByb2Nlc3NvcnMgbWlnaHQgbm90IGJlIHVzZWQuCkZhaWxlZCB0byBzdGFydCB0aGUgbWFpbiBwcm94eTogamF2YS5uZXQuQmluZEV4Y2VwdGlvbiBBZGRyZXNzIGFscmVhZHkgaW4gdXNlOiBiaW5kDQpUZXJtaW5hdGluZyBaQVAsIHVuYWJsZSB0byBzdGFydCB0aGUgbWFpbiBwcm94eS4NCg==",
+  "stderr_utf8": "OpenJDK 64-Bit Server VM warning: The Windows job object has enabled multiple processor groups (4) but the UseAllWindowsProcessorGroups flag is off. Some processors might not be used.\nFailed to start the main proxy: java.net.BindException Address already in use: bind\r\nTerminating ZAP, unable to start the main proxy.\r\n",
+  "stdout_b64": "DQpDOlxQcm9ncmFtIEZpbGVzXFpBUFxaZWQgQXR0YWNrIFByb3h5PmlmIGV4aXN0ICJDOlxVc2Vyc1xBZG1pbmlzdHJhdG9yXFpBUFwuWkFQX0pWTS5wcm9wZXJ0aWVzIiAoc2V0IC9wIGp2bW9wdHM9IDA8IkM6XFVzZXJzXEFkbWluaXN0cmF0b3JcWkFQXC5aQVBfSlZNLnByb3BlcnRpZXMiICkgIGVsc2UgKHNldCBqdm1vcHRzPS1YbXg1MTJtICkgDQoNCkM6XFByb2dyYW0gRmlsZXNcWkFQXFplZCBBdHRhY2sgUHJveHk+amF2YSAtWG14NTEybSAtamFyIHphcC0yLjE3LjEuamFyIC1jbWQgLWF1dG9ydW4gRDpcQ0tLT1xXZWJTZWMtQUlcV2ViU2VjLUFJXGRhdGFzZXRzXHJlcG9ydHNccGhhc2U3XHJlYWxfc2Nhbm5lcl9sYWJfcnVuXzAxXHphcF9hZl9wYXNzaXZlLnlhbWwgLWNvbmZpZyBuZXR3b3JrLmNvbm5lY3Rpb24udGltZW91dEluU2Vjcz0xMCANCg==",
+  "stdout_utf8": "\r\nC:\\Program Files\\ZAP\\Zed Attack Proxy>if exist \"C:\\Users\\Administrator\\ZAP\\.ZAP_JVM.properties\" (set /p jvmopts= 0<\"C:\\Users\\Administrator\\ZAP\\.ZAP_JVM.properties\" )  else (set jvmopts=-Xmx512m ) \r\n\r\nC:\\Program Files\\ZAP\\Zed Attack Proxy>java -Xmx512m -jar zap-2.17.1.jar -cmd -autorun D:\\CKKO\\WebSec-AI\\WebSec-AI\\datasets\\reports\\phase7\\real_scanner_lab_run_01\\zap_af_passive.yaml -config network.connection.timeoutInSecs=10 \r\n",
+  "target": "http://127.0.0.1:3000",
+  "timed_out": false,
+  "tool_id": "zap_passive_or_active",
+  "version": "ZAP 2.17.1"
+}

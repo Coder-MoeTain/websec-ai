@@ -1,0 +1,42 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_7af64d44c8a24375a4de4680efd1d54f",
+  "assessment_id": "asmt_phase74_lab_run_01",
+  "execution_id": "exec_cb18b5669f4e4e7a8ec9201ac8d35b55",
+  "tool_id": "nuclei_scan",
+  "tool_version": "[\u001b[34mINF\u001b[0m] Nuclei Engine Version: v3.11.1",
+  "timestamp": "2026-12-17T18:03:23.064606+00:00",
+  "observation_type": "template_match",
+  "target_reference": "http://127.0.0.1:3000",
+  "normalized_data": {
+    "n_findings": 0,
+    "template_ids": [],
+    "severities": [],
+    "classification": "REAL_LAB_EXECUTION",
+    "approval_ref": "PHASE74-USER-AUTHORIZED-127.0.0.1:3000"
+  },
+  "raw_artifact_ref": "cas:sha256:85e57c8beb1fbeb82fc50ca547e4ae89f0e340f162015aca34c821eac8a48413",
+  "artifact_sha256": "85e57c8beb1fbeb82fc50ca547e4ae89f0e340f162015aca34c821eac8a48413",
+  "execution_status": "FAILED",
+  "provenance": {
+    "producer": "phase7_4_real_lab_run",
+    "sources": [
+      {
+        "scanner": "nuclei_scan"
+      }
+    ],
+    "request_hash": "67a88a766e6ffe80d148f9df018047f9f55ab1d47aa2cf6348245fe7be521cab",
+    "parent_observation_ids": [],
+    "idempotency_key": "f69ef32521f1e52b45520023c6f0d56a48d76cb15cfb85dc13cb3116e1acbda4"
+  },
+  "confidence": 0.5,
+  "errors": [],
+  "limitations": [
+    "Scanner finding ≠ verified vulnerability.",
+    "REAL_LAB_EXECUTION evidence only."
+  ],
+  "summary": "nuclei_scan:REAL_LAB_EXECUTION",
+  "is_mock": false,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}

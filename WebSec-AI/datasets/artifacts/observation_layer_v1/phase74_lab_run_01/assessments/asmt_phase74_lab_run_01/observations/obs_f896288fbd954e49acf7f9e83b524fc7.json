@@ -1,0 +1,60 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_f896288fbd954e49acf7f9e83b524fc7",
+  "assessment_id": "asmt_phase74_lab_run_01",
+  "execution_id": "exec_1f89ef9b4131445ca58d520e4545b99e",
+  "tool_id": "nikto_scan",
+  "tool_version": "Nikto 2.5.0",
+  "timestamp": "2026-12-17T18:03:34.890024+00:00",
+  "observation_type": "web_alert",
+  "target_reference": "http://127.0.0.1:3000",
+  "normalized_data": {
+    "n_plus_lines": 18,
+    "preview_lines": [
+      "+ Target IP:          127.0.0.1",
+      "+ Target Hostname:    127.0.0.1",
+      "+ Target Port:        3000",
+      "+ Start Time:         2026-12-17 18:03:23 (GMT0)",
+      "+ Server: No banner retrieved",
+      "+ /: Cookie connect.sid created without the httponly flag. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies",
+      "+ /: Retrieved x-powered-by header: Express.",
+      "+ /: The anti-clickjacking X-Frame-Options header is not present. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options",
+      "+ /: The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type. See: https://www.netsparker.com/web-vulnerability-scanner/vulnerabilities/missing-content-type-header/",
+      "+ No CGI Directories found (use '-C all' to force check all possible dirs)",
+      "+ OPTIONS: Allowed HTTP Methods: GET, HEAD .",
+      "+ /cart/: This might be interesting.",
+      "+ /login/: This might be interesting.",
+      "+ /register/: This might be interesting.",
+      "+ /debug/: Possible debug directory/program found.",
+      "+ 8073 requests: 0 error(s) and 9 item(s) reported on remote host",
+      "+ End Time:           2026-12-17 18:03:34 (GMT0) (11 seconds)",
+      "+ 1 host(s) tested"
+    ],
+    "classification": "REAL_LAB_EXECUTION",
+    "approval_ref": "PHASE74-USER-AUTHORIZED-127.0.0.1:3000"
+  },
+  "raw_artifact_ref": "cas:sha256:99e52487d5d06afc008474cc5623289f86b006168dea3ba3e554e42dac233f0b",
+  "artifact_sha256": "99e52487d5d06afc008474cc5623289f86b006168dea3ba3e554e42dac233f0b",
+  "execution_status": "COMPLETED",
+  "provenance": {
+    "producer": "phase7_4_real_lab_run",
+    "sources": [
+      {
+        "scanner": "nikto_scan"
+      }
+    ],
+    "request_hash": "57857d255adcf7a580d193a2ce4ca52623fa0a23c3c4b62cf844ba3ba7e7bcaa",
+    "parent_observation_ids": [],
+    "idempotency_key": "19d7b1d5610bd2b4027514980d61859bdec39bdf8df30a925c703444d8d390f3"
+  },
+  "confidence": 0.5,
+  "errors": [],
+  "limitations": [
+    "Scanner finding ≠ verified vulnerability.",
+    "REAL_LAB_EXECUTION evidence only."
+  ],
+  "summary": "nikto_scan:REAL_LAB_EXECUTION",
+  "is_mock": false,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}

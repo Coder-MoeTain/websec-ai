@@ -1,0 +1,17 @@
+{
+  "schema_version": "artifact_manifest_v1.0.0",
+  "artifact_ref": "cas:sha256:49e712b0e86d3b1a1e78037147a0b24471d1984c6f34fa664b711139f41924bf",
+  "sha256": "49e712b0e86d3b1a1e78037147a0b24471d1984c6f34fa664b711139f41924bf",
+  "byte_size": 27,
+  "media_type": "application/json",
+  "encoding": "utf-8",
+  "created_at": "2026-12-17T16:52:21.287093+00:00",
+  "assessment_id": "asmt_smoke",
+  "execution_id": "exec_d1473a637cfa470985ec69a76834d3d5",
+  "tool_id": "platform_status",
+  "provenance": {
+    "producer": "smoke",
+    "idempotency_key": "smoke_7_2"
+  },
+  "redaction_class": "none"
+}

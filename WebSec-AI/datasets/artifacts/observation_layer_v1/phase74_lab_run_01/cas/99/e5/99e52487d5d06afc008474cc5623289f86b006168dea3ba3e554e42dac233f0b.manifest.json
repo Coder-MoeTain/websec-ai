@@ -1,0 +1,17 @@
+{
+  "schema_version": "artifact_manifest_v1.0.0",
+  "artifact_ref": "cas:sha256:99e52487d5d06afc008474cc5623289f86b006168dea3ba3e554e42dac233f0b",
+  "sha256": "99e52487d5d06afc008474cc5623289f86b006168dea3ba3e554e42dac233f0b",
+  "byte_size": 1766211,
+  "media_type": "application/json",
+  "encoding": "utf-8",
+  "created_at": "2026-12-17T18:03:34.885817+00:00",
+  "assessment_id": "asmt_phase74_lab_run_01",
+  "execution_id": "exec_1f89ef9b4131445ca58d520e4545b99e",
+  "tool_id": "nikto_scan",
+  "provenance": {
+    "producer": "phase7_4_real_lab_run",
+    "idempotency_key": "19d7b1d5610bd2b4027514980d61859bdec39bdf8df30a925c703444d8d390f3"
+  },
+  "redaction_class": "none"
+}

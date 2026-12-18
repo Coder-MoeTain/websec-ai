@@ -1,0 +1,41 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_98cb651d025d4067aa492ef15956c6a5",
+  "assessment_id": "asmt_phase74_lab_run_01",
+  "execution_id": "exec_f7e2b326637b4850a3bb88e007fa3ce6",
+  "tool_id": "zap_passive_or_active",
+  "tool_version": "ZAP 2.17.1",
+  "timestamp": "2026-12-17T18:04:12.012779+00:00",
+  "observation_type": "error",
+  "target_reference": "http://127.0.0.1:3000",
+  "normalized_data": {
+    "error": "zap_report_missing",
+    "exit_code": 1,
+    "classification": "FAILED",
+    "approval_ref": "PHASE74-USER-AUTHORIZED-127.0.0.1:3000"
+  },
+  "raw_artifact_ref": "cas:sha256:144bcf8f2e33436fd16de7393b6eedd0948fe290e4b6edcc3e92a712e2c132fa",
+  "artifact_sha256": "144bcf8f2e33436fd16de7393b6eedd0948fe290e4b6edcc3e92a712e2c132fa",
+  "execution_status": "COMPLETED",
+  "provenance": {
+    "producer": "phase7_4_real_lab_run",
+    "sources": [
+      {
+        "scanner": "zap_passive_or_active"
+      }
+    ],
+    "request_hash": "509604c266f313d8be914b47e472b742ddd66a0520b0efe8ed8a553dd6892bd8",
+    "parent_observation_ids": [],
+    "idempotency_key": "d5b37665644a8456c94063a0185abde761cab804c7186288865676411e58031c"
+  },
+  "confidence": 0.5,
+  "errors": [],
+  "limitations": [
+    "Scanner finding ≠ verified vulnerability.",
+    "REAL_LAB_EXECUTION evidence only."
+  ],
+  "summary": "zap_passive_or_active:FAILED",
+  "is_mock": false,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}

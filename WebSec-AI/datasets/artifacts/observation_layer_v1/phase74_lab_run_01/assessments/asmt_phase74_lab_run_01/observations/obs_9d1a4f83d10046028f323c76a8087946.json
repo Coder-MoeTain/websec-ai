@@ -1,0 +1,43 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_9d1a4f83d10046028f323c76a8087946",
+  "assessment_id": "asmt_phase74_lab_run_01",
+  "execution_id": "exec_b4b2bea651254fef8bad322956413c12",
+  "tool_id": "nmap_scan",
+  "tool_version": "Nmap version 7.98 ( https://nmap.org )",
+  "timestamp": "2026-12-17T17:46:15.149174+00:00",
+  "observation_type": "network_port",
+  "target_reference": "http://127.0.0.1:3000",
+  "normalized_data": {
+    "port": 3000,
+    "host": "127.0.0.1",
+    "open_hint": true,
+    "service_hint": true,
+    "classification": "REAL_LAB_EXECUTION",
+    "approval_ref": "PHASE74-USER-AUTHORIZED-127.0.0.1:3000"
+  },
+  "raw_artifact_ref": "cas:sha256:ee0d6e1c33224fb62d0959e2bdecb27e2ade07547766cf1677561f59b23dd5f2",
+  "artifact_sha256": "ee0d6e1c33224fb62d0959e2bdecb27e2ade07547766cf1677561f59b23dd5f2",
+  "execution_status": "COMPLETED",
+  "provenance": {
+    "producer": "phase7_4_real_lab_run",
+    "sources": [
+      {
+        "scanner": "nmap_scan"
+      }
+    ],
+    "request_hash": "5acca1368b705038f4e6df80371bfa33eef962c7d8063645f439b712315d95e8",
+    "parent_observation_ids": [],
+    "idempotency_key": "7929ad41996daf858186c76cd057f3cc41ab5f39bed4f4b29b475eaead60664e"
+  },
+  "confidence": 0.5,
+  "errors": [],
+  "limitations": [
+    "Scanner finding ≠ verified vulnerability.",
+    "REAL_LAB_EXECUTION evidence only."
+  ],
+  "summary": "nmap_scan:REAL_LAB_EXECUTION",
+  "is_mock": false,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}

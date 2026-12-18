@@ -1,0 +1,31 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_9cc6e298084b4d7c9fcec86d0617f358",
+  "assessment_id": "asmt_smoke",
+  "execution_id": "exec_d1473a637cfa470985ec69a76834d3d5",
+  "tool_id": "platform_status",
+  "tool_version": "websec-agent-tools@research",
+  "timestamp": "2026-12-17T16:52:21.290224+00:00",
+  "observation_type": "platform_snapshot",
+  "target_reference": null,
+  "normalized_data": {
+    "smoke": true
+  },
+  "raw_artifact_ref": "cas:sha256:49e712b0e86d3b1a1e78037147a0b24471d1984c6f34fa664b711139f41924bf",
+  "artifact_sha256": "49e712b0e86d3b1a1e78037147a0b24471d1984c6f34fa664b711139f41924bf",
+  "execution_status": "COMPLETED",
+  "provenance": {
+    "producer": "smoke",
+    "sources": [],
+    "request_hash": null,
+    "parent_observation_ids": [],
+    "idempotency_key": "smoke_7_2"
+  },
+  "confidence": 0.5,
+  "errors": [],
+  "limitations": [],
+  "summary": null,
+  "is_mock": false,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}

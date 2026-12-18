@@ -1,0 +1,79 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_0bac7761d46149a292f7c7f46c02d6e8",
+  "assessment_id": "asmt_phase74_lab_run_01",
+  "execution_id": "exec_7f6c2ff05481486c86be512f866095ff",
+  "tool_id": "zap_passive_or_active",
+  "tool_version": "ZAP 2.17.1",
+  "timestamp": "2026-12-17T18:11:47.512638+00:00",
+  "observation_type": "web_alert",
+  "target_reference": "http://127.0.0.1:3000",
+  "normalized_data": {
+    "n_alerts": 11,
+    "risks": [
+      "Medium (Low)",
+      "Medium (High)",
+      "Medium (High)",
+      "Medium (Medium)",
+      "Medium (High)",
+      "Low (Medium)",
+      "Low (Medium)",
+      "Low (Medium)",
+      "Informational (Medium)",
+      "Informational (Medium)",
+      "Informational (Low)"
+    ],
+    "alert_names": [
+      "Absence of Anti-CSRF Tokens",
+      "CSP: Failure to Define Directive with No Fallback",
+      "Content Security Policy (CSP) Header Not Set",
+      "Missing Anti-clickjacking Header",
+      "Sub Resource Integrity Attribute Missing",
+      "Cookie No HttpOnly Flag",
+      "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+      "X-Content-Type-Options Header Missing",
+      "Information Disclosure - Sensitive Information in URL",
+      "Session Management Response Identified",
+      "User Controllable HTML Element Attribute (Potential XSS)"
+    ],
+    "urls": [
+      "http://127.0.0.1:3000/contact",
+      "http://127.0.0.1:3000/robots.txt",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:3000/reset-password?token=user-reset-token-fixed",
+      "http://127.0.0.1:3000",
+      "http://127.0.0.1:3000/products?category=books"
+    ],
+    "classification": "REAL_LAB_EXECUTION",
+    "approval_ref": "PHASE74-USER-AUTHORIZED-127.0.0.1:3000"
+  },
+  "raw_artifact_ref": "cas:sha256:2f2197ffc190cdf7fb834c49c7a3578202898e9ed62ab63e0427e50a770ce745",
+  "artifact_sha256": "2f2197ffc190cdf7fb834c49c7a3578202898e9ed62ab63e0427e50a770ce745",
+  "execution_status": "COMPLETED",
+  "provenance": {
+    "producer": "phase7_4_real_lab_run",
+    "sources": [
+      {
+        "scanner": "zap_passive_or_active"
+      }
+    ],
+    "request_hash": "509604c266f313d8be914b47e472b742ddd66a0520b0efe8ed8a553dd6892bd8",
+    "parent_observation_ids": [],
+    "idempotency_key": "44d8bd793ca4d4fcc044586cfbae0b1a656ab02c369de9475510b02c6fd852d5"
+  },
+  "confidence": 0.5,
+  "errors": [],
+  "limitations": [
+    "Scanner finding ≠ verified vulnerability.",
+    "REAL_LAB_EXECUTION evidence only."
+  ],
+  "summary": "zap_passive_or_active:REAL_LAB_EXECUTION",
+  "is_mock": false,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}
