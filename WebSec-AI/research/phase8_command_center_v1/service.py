@@ -91,7 +91,15 @@ def load_authorization() -> dict[str, Any]:
     }
 
 
-def tools_status() -> list[dict[str, Any]]:
+def tools_status(*, probe: bool = True) -> list[dict[str, Any]]:
+    """Security Tools status with standardized multi-field provenance (Phase 8.9A).
+
+    Non-invasive: optional install/version probe only. Never launches scanners.
+    Installation and scope are separate — OUT_OF_SCOPE tools are not labeled NOT_INSTALLED
+    solely because they are outside the web-lab target.
+    """
+    from research.tool_registry_v1.status import command_center_tools_status
+
     inv = inventory_from_preflight()
     manifest = load_manifest()
     arts = {a["tool_id"]: a for a in manifest.get("artifacts", [])}
@@ -101,41 +109,23 @@ def tools_status() -> list[dict[str, Any]]:
         s = c.get("scanner_source") or ""
         by_scanner[s] = by_scanner.get(s, 0) + 1
 
-    out = []
-    for t in TOOL_CATALOG:
-        key = t["ui_key"]
-        installed = bool(inv.get(key))
-        art = arts.get(t["tool_id"])
-        if t["tool_id"] in ("lynis_audit", "prowler_scan"):
-            # Not authorization-BLOCKED — excluded from this web-lab scope (host/cloud auditors).
-            status = "OUT_OF_SCOPE"
-            detail = "excluded_web_only_scope"
-        elif not installed:
-            status = "NOT_INSTALLED"
-            detail = "not_on_path_at_preflight"
-        elif art:
-            status = "COMPLETED"
-            detail = "pilot_execution_recorded"
-        else:
-            status = "IDLE"
-            detail = "installed_no_pilot_execution"
-        out.append(
-            {
-                **t,
-                "available": installed and status not in ("OUT_OF_SCOPE", "BLOCKED"),
-                "status": status,
-                "detail": detail,
-                "version": (art or {}).get("version"),
-                "last_execution_id": (art or {}).get("execution_id"),
-                "duration_ms": (art or {}).get("duration_ms"),
-                "exit_code": (art or {}).get("exit_code"),
-                "observation_id": (art or {}).get("observation_id"),
-                "artifact_sha256": (art or {}).get("artifact_sha256"),
-                "candidate_findings_count": by_scanner.get(t["tool_id"], 0),
-                "is_mock": (art or {}).get("is_mock"),
-            }
-        )
-    return out
+    rows = command_center_tools_status(
+        preflight_inventory=inv,
+        artifacts_by_tool=arts,
+        live_authorized=False,
+        probe=probe,
+    )
+    # Preserve ui_key for original six tools + candidate finding counts
+    ui_key_by_id = {t["tool_id"]: t["ui_key"] for t in TOOL_CATALOG}
+    for row in rows:
+        tid = row["tool_id"]
+        if tid in ui_key_by_id:
+            row["ui_key"] = ui_key_by_id[tid]
+        row["candidate_findings_count"] = by_scanner.get(tid, 0)
+        # Prefer sealed pilot artifact mock flag when present
+        if arts.get(tid) and arts[tid].get("is_mock") is not None:
+            row["is_mock"] = arts[tid].get("is_mock")
+    return rows
 
 
 def model_status() -> dict[str, Any]:
@@ -468,6 +458,75 @@ def phase8_reports_pack() -> dict[str, Any]:
             "CONFIRMED",
         ],
     }
+
+
+def _scanner_finding_items() -> list[dict[str, Any]]:
+    """Flatten scanner-reported findings for recommendation analysis (read-only)."""
+    bundle = findings_bundle()
+    buckets = bundle.get("buckets") or {}
+    items: list[dict[str, Any]] = []
+    for key in ("SCANNER_REPORTED", "SCANNER_ALERT", "CANDIDATE", "HUMAN_REVIEW_REQUIRED"):
+        bucket = buckets.get(key) or {}
+        for row in bucket.get("items") or []:
+            items.append(row)
+    # Deduplicate by finding id
+    seen: set[str] = set()
+    out: list[dict[str, Any]] = []
+    for row in items:
+        fid = str(
+            row.get("finding_id")
+            or row.get("normalized_finding_id")
+            or row.get("original_finding_id")
+            or ""
+        )
+        if not fid or fid in seen:
+            continue
+        seen.add(fid)
+        out.append(row)
+    return out
+
+
+def recommendations_pack(*, auto_analyze: bool = True) -> dict[str, Any]:
+    """Finding-driven tool recommendations (Phase 8.9B). Never executes tools."""
+    from research.finding_recommendation_v1.recommend import recommendations_pack as _pack
+    from research.phase8_command_center_v1.live_session import live_infer_gate_open
+
+    return _pack(
+        findings_items=_scanner_finding_items() if auto_analyze else None,
+        auto_analyze=auto_analyze,
+        allow_live_infer=live_infer_gate_open(),
+    )
+
+
+def analyze_finding_recommendation(
+    finding_id: str,
+    *,
+    injected_model_response: str | None = None,
+) -> dict[str, Any]:
+    """Analyze one finding by id. Does not execute scanners or change authorization."""
+    from research.finding_recommendation_v1.recommend import analyze_finding
+    from research.phase8_command_center_v1.live_session import live_infer_gate_open
+
+    target = None
+    for row in _scanner_finding_items():
+        fid = str(
+            row.get("finding_id")
+            or row.get("normalized_finding_id")
+            or row.get("original_finding_id")
+            or ""
+        )
+        if fid == finding_id:
+            target = row
+            break
+    if target is None:
+        return {"ok": False, "error": "finding_not_found", "finding_id": finding_id}
+    rec = analyze_finding(
+        target,
+        allow_live_infer=live_infer_gate_open(),
+        injected_model_response=injected_model_response,
+        persist=True,
+    )
+    return {"ok": True, "recommendation": rec, "executes_tools": False}
 
 
 def findings_bundle() -> dict[str, Any]:
@@ -1529,7 +1588,26 @@ def activity_log_pack() -> dict[str, Any]:
                 }
             )
 
-    all_events = historical_events + live_events
+    # Phase 8.9B recommendation activity (in-memory; never mutates sealed pilot)
+    from research.finding_recommendation_v1.store import STORE as REC_STORE
+
+    rec_events_raw = REC_STORE.activity_events()
+    rec_events: list[dict[str, Any]] = []
+    if rec_events_raw:
+        for i, pev in enumerate(rec_events_raw, start=1):
+            ev = dict(pev)
+            ev["seq"] = seq_base + i
+            ev["sort_key"] = ev.get("timestamp_utc") or f"~seq-{ev['seq']:05d}"
+            from research.phase8_command_center_v1.activity_telemetry_v2 import (
+                compute_integrity_hash,
+            )
+
+            ev.pop("integrity_hash", None)
+            ev["integrity_hash"] = compute_integrity_hash(ev)
+            rec_events.append(ev)
+        seq_base += len(rec_events)
+
+    all_events = historical_events + live_events + rec_events
     # Pack order: historical seq then live seq (already assigned)
     all_events.sort(key=lambda ev: int(ev.get("seq") or 0))
 
@@ -1544,6 +1622,17 @@ def activity_log_pack() -> dict[str, Any]:
         },
         *live_sessions_meta,
     ]
+    if rec_events:
+        sessions.append(
+            {
+                "session_id": "sess_finding_recommendation_89b",
+                "assessment_id": "asmt_finding_recommendation_89b",
+                "kind": "FINDING_RECOMMENDATION",
+                "target": "http://127.0.0.1:3000",
+                "n_events": len(rec_events),
+                "immutable": False,
+            }
+        )
 
     hist_cov = coverage_summary(historical_events)
     live_cov = coverage_summary(live_events)
@@ -1605,6 +1694,7 @@ def activity_log_pack() -> dict[str, Any]:
             "AGENT_INITIALIZED",
             "MODEL_INFERENCE_STARTED",
             "MODEL_INFERENCE_COMPLETED",
+            "FINDING_ANALYZED",
             "TOOL_PROPOSAL_GENERATED",
             "TOOL_PROPOSAL_VALIDATED",
             "TOOL_PROPOSAL_REJECTED",
@@ -1622,6 +1712,8 @@ def activity_log_pack() -> dict[str, Any]:
         "provenance_note": (
             "Historical events are projected append-only from sealed pilot JSON/JSONL (immutable). "
             "Live-session events are appended as Activity Log V2 projections with UTC timestamps. "
+            "Finding-recommendation events (Phase 8.9B) are in-memory only and never imply tool execution. "
             "Missing historical fields display as NOT RECORDED and are never fabricated."
         ),
+        "recommendation_activity_n": len(rec_events),
     }

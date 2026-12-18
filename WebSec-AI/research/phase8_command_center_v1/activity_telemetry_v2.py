@@ -200,6 +200,16 @@ def make_activity_event(
             "note": d.get("note", NOT_RECORDED),
         },
     }
+    # Preserve additive detail keys (e.g. recommendation attribution) without dropping them.
+    reserved = set(event["details"].keys()) | {
+        "raw_model_input",
+        "raw_model_output",
+        "raw_model_input_sha256",
+        "raw_model_output_sha256",
+    }
+    for key, value in d.items():
+        if key not in reserved:
+            event["details"][key] = value
     event["integrity_hash"] = compute_integrity_hash(event)
     return event
 

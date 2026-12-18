@@ -929,6 +929,81 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+.followup-note {
+  margin: 0 0 10px;
+}
+.rec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rec-row {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  background: rgba(2, 6, 15, 0.35);
+  overflow: hidden;
+}
+.rec-row-main {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1.6fr auto;
+  gap: 10px;
+  align-items: start;
+  text-align: left;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.rec-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.rec-col-reason .meta-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rec-col-status {
+  justify-content: center;
+  align-items: flex-end;
+}
+.rec-detail {
+  padding: 0 12px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.rec-dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin: 10px 0 0;
+}
+.rec-dl dt {
+  font: 500 10px var(--sans);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.rec-dl dd {
+  margin: 2px 0 0;
+  font: 500 12px var(--sans);
+  word-break: break-word;
+}
+.pill.bad {
+  background: rgba(220, 80, 80, 0.18);
+  color: #ffb4b4;
+}
+.pill.muted {
+  opacity: 0.75;
+}
 .empty-state {
   margin: 8px 0 0;
   color: var(--muted);
@@ -948,6 +1023,9 @@ body {
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .overview-grid { grid-template-columns: 1fr; }
   .followup-grid { grid-template-columns: 1fr; }
+  .rec-row-main { grid-template-columns: 1fr 1fr; }
+  .rec-col-status { align-items: flex-start; }
+  .rec-dl { grid-template-columns: 1fr; }
   .tool-row-main { grid-template-columns: 1fr auto auto; }
   .tool-row-last { grid-column: 1 / -1; justify-self: start; }
 }

@@ -246,6 +246,50 @@ export const MOCK_FIXTURE_FINDINGS = {
   phase8_pilot: MOCK_FIXTURE_PHASE8_REPORTS,
 };
 
+export const MOCK_FIXTURE_RECOMMENDATIONS = {
+  schema_version: "websec_finding_tool_recommendation_pack_v1",
+  executes_tools: false,
+  is_execution: false,
+  model_identity: "FROZEN Qwen3.5-9B Base + LoRA",
+  n_recommendations: 1,
+  recommendations: [
+    {
+      recommendation_id: "rec_mock_sql",
+      finding_id: "cand_mock",
+      finding_category: "sql_injection",
+      finding_title: "Possible SQL Injection",
+      recommended_tool_id: "sqlmap_scan",
+      recommendation_reason:
+        "Additional evidence may help assess the scanner-reported condition.",
+      expected_evidence: "Corroborating observations from sqlmap_scan; not a confirmation.",
+      confidence: "medium",
+      authorization_requirement: "REQUIRES_AUTHORIZATION",
+      recommendation_status: "AWAITING_REVIEW",
+      display_status: "Awaiting Review",
+      evidence_refs: ["obs_mock", "abc123deadbeef"],
+      ai_recommendation: {
+        tool_id: "sqlmap_scan",
+        status: "AWAITING_REVIEW",
+      },
+      human_selection: null,
+      approved_action: null,
+      actual_tool_execution: null,
+      registry_validated: true,
+      is_execution: false,
+      model_identity: "FROZEN Qwen3.5-9B Base + LoRA",
+      inference_mode: "GATED_OFFLINE_POLICY",
+    },
+  ],
+  lifecycle_note:
+    "AI recommendation, human selection, approved action, and actual tool execution are separate fields.",
+  distinctions: {
+    ai_recommendation: "Model or offline-policy proposal",
+    human_selection: "Operator choice (unset until selected)",
+    approved_action: "Authorization-bound approval (unset until authorized)",
+    actual_tool_execution: "Recorded scanner run (unset; this phase does not execute)",
+  },
+};
+
 export const MOCK_FIXTURE_ACTIVITY_LOG = {
   schema_version: "activity_log_v2",
   read_only: true,

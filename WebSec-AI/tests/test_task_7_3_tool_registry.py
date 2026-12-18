@@ -263,9 +263,14 @@ def test_research_path_untrusted_wrapper(obs_root, offline_auth):
 
 def test_lab_readiness_matrix_honest():
     from research.tool_registry_v1.lab_readiness import scanner_readiness_matrix
+    from research.tool_registry_v1.status import registry_phase89_ids
 
     rows = scanner_readiness_matrix()
-    assert len(rows) == 6
+    # Original six scanners + Phase 8.9A ten additions
+    assert len(rows) == 6 + len(registry_phase89_ids())
+    ids = {r["tool_id"] for r in rows}
+    assert "nmap_scan" in ids
+    assert "sqlmap_scan" in ids
     for row in rows:
         assert row["execution_tested_real_target"] is False
         assert row["tool_kind"] == "REAL_TOOL"

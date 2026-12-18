@@ -7,12 +7,14 @@ import {
   MOCK_FIXTURE_EVENTS,
   MOCK_FIXTURE_FINDINGS,
   MOCK_FIXTURE_PHASE8_REPORTS,
+  MOCK_FIXTURE_RECOMMENDATIONS,
   MOCK_FIXTURE_STATUS,
 } from "./fixtures";
 
 function mockFetchOk(url: string) {
   if (url.includes("/status")) return MOCK_FIXTURE_STATUS;
   if (url.includes("/activity-log")) return MOCK_FIXTURE_ACTIVITY_LOG;
+  if (url.includes("/recommendations")) return MOCK_FIXTURE_RECOMMENDATIONS;
   if (url.includes("/timeline")) return MOCK_FIXTURE_EVENTS;
   if (url.includes("/executions") && !url.includes("stdout") && !url.includes("stderr")) {
     return {
@@ -97,6 +99,22 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
     expect(screen.getByTestId("security-tools-panel")).toBeInTheDocument();
     expect(screen.getByTestId("agent-timeline")).toBeInTheDocument();
     expect(screen.getByTestId("followup-panel")).toBeInTheDocument();
+  });
+
+  it("shows follow-up recommendation status distinct from execution", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const panel = await screen.findByTestId("followup-panel");
+    expect(within(panel).getByText(/Follow-up Recommendations/i)).toBeInTheDocument();
+    expect(await screen.findByTestId("recommendation-list")).toBeInTheDocument();
+    expect(screen.getByText(/Possible SQL Injection/i)).toBeInTheDocument();
+    expect(screen.getByText(/^SQLMap$/i)).toBeInTheDocument();
+    expect(screen.getByTestId("rec-status")).toHaveTextContent(/Awaiting Review/i);
+    await user.click(screen.getByTestId("recommendation-row").querySelector("button")!);
+    const detail = await screen.findByTestId("recommendation-detail");
+    expect(within(detail).getByText(/Not executed/i)).toBeInTheDocument();
+    expect(within(detail).getByText(/Not selected/i)).toBeInTheDocument();
+    expect(within(detail).getByText(/Not approved/i)).toBeInTheDocument();
   });
 
   it("supports page scrolling without clipping live assessment controls", async () => {

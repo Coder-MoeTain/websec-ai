@@ -6,6 +6,7 @@ import {
   availabilityLabel,
   availabilityTone,
   classifyTool,
+  lastRunLabel,
   statusReason,
 } from "../lib/toolStatus";
 
@@ -130,14 +131,10 @@ export function ToolHub3D({ standalone = false }: { standalone?: boolean }) {
             const last = lastByTool.get(id);
             const lastLabel =
               last?.status ||
-              (t.duration_ms != null
-                ? `${Math.round(Number(t.duration_ms))} ms`
-                : last?.duration != null
-                  ? `${Math.round(last.duration)} ms`
-                  : last?.at
-                    ? String(last.at).replace("T", " ").slice(0, 19)
-                    : "—");
+              lastRunLabel(t) ||
+              (last?.at ? String(last.at).replace("T", " ").slice(0, 19) : "—");
             const open = showAllDetails || expanded === id;
+            const scope = String(t.scope_status || (st === "OUT_OF_SCOPE" ? "OUT_OF_SCOPE" : "IN_SCOPE"));
             return (
               <li key={id} className={`tool-row ${selectedTool === id ? "selected" : ""}`}>
                 <button
@@ -146,7 +143,7 @@ export function ToolHub3D({ standalone = false }: { standalone?: boolean }) {
                   onClick={() => setExpanded(open && expanded === id ? null : id)}
                   aria-expanded={open}
                 >
-                  <span className="tool-row-name">{String(t.name)}</span>
+                  <span className="tool-row-name">{String(t.name || t.display_name)}</span>
                   <span className={`pill ${klass === "REAL" ? "ok" : klass === "MOCK" ? "warn" : "bad"}`}>
                     {klass}
                   </span>
@@ -157,21 +154,42 @@ export function ToolHub3D({ standalone = false }: { standalone?: boolean }) {
                   <div className="tool-row-detail" data-testid={`tool-detail-${id}`}>
                     <dl className="kv-list compact-kv">
                       <div>
-                        <dt>Tool ID</dt>
+                        <dt>Tool ID / category</dt>
                         <dd>
-                          <code>{id}</code>
+                          <code>{id}</code> · {String(t.category || "—")}
                         </dd>
                       </div>
                       <div>
-                        <dt>Installation / runtime</dt>
+                        <dt>Installation</dt>
                         <dd>
-                          <span className={`pill ${tone}`}>{st}</span>
-                          {reason ? <span className="meta-line"> · {reason}</span> : null}
+                          <span className="pill">{String(t.installation_status || st)}</span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Runtime</dt>
+                        <dd>
+                          <span className="pill">{String(t.runtime_status || "—")}</span>
                         </dd>
                       </div>
                       <div>
                         <dt>Scope</dt>
-                        <dd>{st === "OUT_OF_SCOPE" ? "Outside web-lab scope" : "In web-lab scope check"}</dd>
+                        <dd>
+                          <span className={`pill ${scope === "OUT_OF_SCOPE" ? "warn" : "ok"}`}>{scope}</span>
+                          {scope === "OUT_OF_SCOPE" ? (
+                            <span className="meta-line"> · Outside web-lab scope</span>
+                          ) : null}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Authorization</dt>
+                        <dd>{String(t.authorization_status || "REQUIRES_AUTHORIZATION")}</dd>
+                      </div>
+                      <div>
+                        <dt>Legacy status</dt>
+                        <dd>
+                          <span className={`pill ${tone}`}>{st}</span>
+                          {reason ? <span className="meta-line"> · {reason}</span> : null}
+                        </dd>
                       </div>
                       <div>
                         <dt>Version</dt>
@@ -180,13 +198,24 @@ export function ToolHub3D({ standalone = false }: { standalone?: boolean }) {
                       <div>
                         <dt>Executable</dt>
                         <dd>
-                          <code>{String(t.executable || t.path || "NOT RECORDED")}</code>
+                          <code>
+                            {String(t.executable_path || t.executable || t.path || "NOT RECORDED")}
+                          </code>
                         </dd>
                       </div>
                       <div>
                         <dt>Last execution</dt>
-                        <dd>{lastLabel}</dd>
+                        <dd>
+                          {String(t.last_execution_status || lastLabel)}
+                          {t.duration_ms != null ? ` · ${Math.round(Number(t.duration_ms))} ms` : ""}
+                        </dd>
                       </div>
+                      {t.unavailable_reason ? (
+                        <div>
+                          <dt>Unavailable reason</dt>
+                          <dd>{String(t.unavailable_reason)}</dd>
+                        </div>
+                      ) : null}
                     </dl>
                   </div>
                 ) : null}

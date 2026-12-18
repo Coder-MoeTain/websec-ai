@@ -6,7 +6,7 @@ import asyncio
 import json
 from typing import Any, AsyncIterator
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Body, HTTPException, Query
 from fastapi.responses import Response, StreamingResponse
 
 from research.phase8_command_center_v1 import service as svc
@@ -109,6 +109,37 @@ def timeline(_auth: RequireRead) -> dict[str, Any]:
 @router.get("/findings")
 def findings(_auth: RequireRead) -> dict[str, Any]:
     return svc.findings_bundle()
+
+
+@router.get("/recommendations")
+def recommendations(
+    _auth: RequireRead,
+    auto_analyze: bool = Query(True),
+) -> dict[str, Any]:
+    """Finding-driven tool recommendations. Never executes scanners."""
+    return svc.recommendations_pack(auto_analyze=auto_analyze)
+
+
+@router.post("/recommendations/analyze")
+def recommendations_analyze(
+    _auth: RequireRead,
+    body: dict[str, Any] = Body(default_factory=dict),
+) -> dict[str, Any]:
+    """Analyze one finding and record an AI recommendation (no tool execution)."""
+    finding_id = str(body.get("finding_id") or "").strip()
+    if not finding_id:
+        raise HTTPException(status_code=400, detail={"error": "finding_id_required"})
+    # injected_model_response is test-only; still validated against registry
+    injected = body.get("injected_model_response")
+    if injected is not None:
+        injected = str(injected)
+    result = svc.analyze_finding_recommendation(
+        finding_id,
+        injected_model_response=injected,
+    )
+    if not result.get("ok"):
+        raise HTTPException(status_code=404, detail=result)
+    return result
 
 
 @router.get("/reports/phase8")

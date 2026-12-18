@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
+from research.finding_recommendation_v1.store import STORE as REC_STORE
 from research.phase8_command_center_v1 import service as svc
 from src.web.app import create_app
 
 
 def test_activity_log_pack_chronology_and_attribution():
+    REC_STORE.clear()  # recommendation activity must not reorder sealed pilot chronology
     pack = svc.activity_log_pack()
     assert pack["read_only"] is True
     assert pack["triggers_scan"] is False

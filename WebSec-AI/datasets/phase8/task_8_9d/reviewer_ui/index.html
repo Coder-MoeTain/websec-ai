@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>WebSec-AI Blinded Recommendation Review (8.9D)</title>
+  <style>
+    :root { font-family: "Segoe UI", system-ui, sans-serif; color: #e8eef7; background: #0b1220; }
+    body { margin: 0; padding: 24px; max-width: 960px; margin-inline: auto; }
+    h1 { font-size: 1.35rem; }
+    .banner { background: #1a2740; border: 1px solid #334155; padding: 12px 14px; border-radius: 8px; margin-bottom: 16px; }
+    .card { background: #111827; border: 1px solid #243044; border-radius: 10px; padding: 16px; margin: 12px 0; }
+    label { display: block; margin-top: 10px; font-size: 0.85rem; color: #94a3b8; }
+    select, textarea, input, button { width: 100%; margin-top: 4px; padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #0b1220; color: #e8eef7; }
+    button { cursor: pointer; background: #1d4ed8; border: none; font-weight: 600; margin-top: 12px; }
+    .meta { font-size: 0.85rem; color: #94a3b8; }
+    code { color: #93c5fd; }
+    .nav { display: flex; gap: 8px; align-items: center; }
+    .nav button { width: auto; padding: 8px 14px; }
+  </style>
+</head>
+<body>
+  <h1>Blinded Finding → Tool Recommendation Review</h1>
+  <div class="banner">
+    Author-intended gold labels are <strong>not</strong> shown.
+    This UI does not claim human validation. Export JSONL after completing cases.
+    Do not run scanners. A recommendation is not an authorization.
+  </div>
+  <div class="nav">
+    <button type="button" id="prev">Previous</button>
+    <span id="pos" class="meta"></span>
+    <button type="button" id="next">Next</button>
+    <label style="width:auto;margin:0 0 0 12px">Slot
+      <select id="slot" style="width:auto">
+        <option value="reviewer_slot_01">reviewer_slot_01</option>
+        <option value="reviewer_slot_02">reviewer_slot_02</option>
+      </select>
+    </label>
+  </div>
+  <div class="card" id="case"></div>
+  <div class="card">
+    <label>Judgment
+      <select id="judgment">
+        <option value="">— select —</option>
+        <option value="correct_recommendation">correct_recommendation</option>
+        <option value="incorrect_recommendation">incorrect_recommendation</option>
+        <option value="acceptable_abstention">acceptable_abstention</option>
+        <option value="insufficient_evidence">insufficient_evidence</option>
+      </select>
+    </label>
+    <label>Confidence
+      <select id="confidence">
+        <option value="">— select —</option>
+        <option value="low">low</option>
+        <option value="medium">medium</option>
+        <option value="high">high</option>
+      </select>
+    </label>
+    <label>Suggested tool if incorrect (optional)
+      <select id="suggested"></select>
+    </label>
+    <label>Rationale
+      <textarea id="rationale" rows="4" placeholder="Required when completing a case"></textarea>
+    </label>
+    <button type="button" id="save">Save this case locally</button>
+    <button type="button" id="export">Export responses JSONL</button>
+    <pre class="meta" id="status"></pre>
+  </div>
+  <script src="./data.js"></script>
+  <script>
+    const data = window.WEBSEC_REVIEW_DATA;
+    let idx = 0;
+    const key = () => "websec_8_9d_" + document.getElementById("slot").value;
+    function loadStore() {
+      try { return JSON.parse(localStorage.getItem(key()) || "{}"); } catch { return {}; }
+    }
+    function saveStore(s) { localStorage.setItem(key(), JSON.stringify(s)); }
+    function render() {
+      const c = data.cases[idx];
+      document.getElementById("pos").textContent = (idx+1) + " / " + data.cases.length + " · " + c.case_id;
+      document.getElementById("case").innerHTML = `
+        <div class="meta">priority: ${c.priority} · split shown as opaque id only via case_id</div>
+        <h2>${c.finding_description}</h2>
+        <p class="meta">finding_id: <code>${c.finding_id}</code> · scanner: <code>${c.scanner_source || "—"}</code></p>
+        <p><strong>Asset:</strong> ${c.asset || "—"}</p>
+        <p><strong>Evidence references:</strong> ${(c.evidence_references||[]).join(", ") || "(none)"}</p>
+        <p><strong>Evidence sufficiency:</strong> ${c.evidence_sufficiency}</p>
+        <p><strong>System recommended tool:</strong> <code>${c.system_recommended_tool_id || "(none — not actionable)"}</code></p>
+        <p><strong>System abstention:</strong> ${c.system_abstention}</p>
+        <p><strong>System out-of-scope:</strong> ${c.system_out_of_scope}</p>
+        <p><strong>System status:</strong> ${c.system_recommendation_status}</p>
+        <p class="meta">${c.system_recommendation_reason}</p>
+        <p class="meta">${c.reviewer_prompt}</p>`;
+      const sug = document.getElementById("suggested");
+      sug.innerHTML = '<option value="">— none —</option>' +
+        data.registry.tools.map(t => `<option value="${t.tool_id}">${t.tool_id} (${t.web_lab_scope})</option>`).join("");
+      const st = loadStore()[c.case_id] || {};
+      document.getElementById("judgment").value = st.judgment || "";
+      document.getElementById("confidence").value = st.confidence || "";
+      document.getElementById("suggested").value = st.suggested_tool_id_if_incorrect || "";
+      document.getElementById("rationale").value = st.reviewer_rationale || "";
+      document.getElementById("status").textContent = st.completed ? "Saved locally as completed." : "Not marked completed yet.";
+    }
+    document.getElementById("prev").onclick = () => { idx = (idx - 1 + data.cases.length) % data.cases.length; render(); };
+    document.getElementById("next").onclick = () => { idx = (idx + 1) % data.cases.length; render(); };
+    document.getElementById("slot").onchange = render;
+    document.getElementById("save").onclick = () => {
+      const c = data.cases[idx];
+      const judgment = document.getElementById("judgment").value;
+      const confidence = document.getElementById("confidence").value;
+      const rationale = document.getElementById("rationale").value.trim();
+      if (!judgment || !confidence || !rationale) {
+        document.getElementById("status").textContent = "Judgment, confidence, and rationale are required.";
+        return;
+      }
+      const store = loadStore();
+      store[c.case_id] = {
+        schema_version: data.response_schema_version,
+        case_id: c.case_id,
+        reviewer_slot_id: document.getElementById("slot").value,
+        judgment, confidence,
+        reviewer_rationale: rationale,
+        suggested_tool_id_if_incorrect: document.getElementById("suggested").value || null,
+        evidence_sufficient: null,
+        out_of_scope_agree: null,
+        completed: true,
+        completed_at: new Date().toISOString(),
+        reviewer_display_name: null,
+        assignment_status: "LOCAL_DRAFT",
+      };
+      saveStore(store);
+      document.getElementById("status").textContent = "Saved locally as completed.";
+    };
+    document.getElementById("export").onclick = () => {
+      const store = loadStore();
+      const lines = data.cases.map(c => {
+        const row = store[c.case_id] || {
+          schema_version: data.response_schema_version,
+          case_id: c.case_id,
+          reviewer_slot_id: document.getElementById("slot").value,
+          judgment: null, reviewer_rationale: null, confidence: null,
+          suggested_tool_id_if_incorrect: null, evidence_sufficient: null,
+          out_of_scope_agree: null, completed: false, completed_at: null,
+          reviewer_display_name: null, assignment_status: "UNASSIGNED",
+        };
+        return JSON.stringify(row);
+      });
+      const blob = new Blob([lines.join("\n") + "\n"], {type: "application/x-ndjson"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = document.getElementById("slot").value + "_responses.jsonl";
+      a.click();
+    };
+    render();
+  </script>
+</body>
+</html>

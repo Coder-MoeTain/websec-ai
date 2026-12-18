@@ -20,7 +20,9 @@ import {
   fetchFindings,
   fetchLiveEvents,
   fetchPhase8Reports,
+  fetchRecommendations,
   fetchStatus,
+  type RecommendationsPack,
   type Phase8ReportsPack,
   fetchStderr,
   fetchStdout,
@@ -84,6 +86,7 @@ type Ctx = {
     disclaimer: string;
     phase8_pilot: Phase8ReportsPack | null;
   };
+  recommendations: RecommendationsPack | null;
   evidence: { nodes: EvidenceNode[]; edges: EvidenceEdge[]; note: string } | null;
   traffic: { kind: "request" | "response" | "evidence" | "blocked"; tool: string | null } | null;
   reducedMotion: boolean;
@@ -165,6 +168,7 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
     disclaimer: "",
     phase8_pilot: null,
   });
+  const [recommendations, setRecommendations] = useState<RecommendationsPack | null>(null);
   const [evidence, setEvidence] = useState<{
     nodes: EvidenceNode[];
     edges: EvidenceEdge[];
@@ -255,13 +259,14 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
         rt[String(t.tool_id)] = String(t.status) as ToolUiStatus;
       }
       setToolRuntime(rt);
-      const [tl, ex, fd, eg, as, p8] = await Promise.all([
+      const [tl, ex, fd, eg, as, p8, rec] = await Promise.all([
         fetchTimeline(),
         fetchExecutions(),
         fetchFindings(),
         fetchEvidenceGraph(),
         fetchAssessment(),
         fetchPhase8Reports().catch(() => null),
+        fetchRecommendations(true).catch(() => null),
       ]);
       setEvents(tl.events);
       setExecutions(ex.executions);
@@ -275,6 +280,7 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
         disclaimer: fd.disclaimer || pilot?.disclaimer || "",
         phase8_pilot: pilot,
       });
+      setRecommendations(rec);
       setEvidence(eg);
       setAssessment(as);
     } catch (e) {
@@ -478,6 +484,7 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       loadTerminal,
       findings,
       findingsMeta,
+      recommendations,
       evidence,
       traffic,
       reducedMotion: !!reducedMotion,
@@ -514,6 +521,7 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       loadTerminal,
       findingsMeta,
       findings,
+      recommendations,
       evidence,
       traffic,
       reducedMotion,

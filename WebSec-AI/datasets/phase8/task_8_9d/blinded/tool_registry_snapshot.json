@@ -1,0 +1,152 @@
+{
+  "registry": "tool_registry_v1",
+  "n_tools": 18,
+  "web_lab_target": "http://127.0.0.1:3000",
+  "tools": [
+    {
+      "tool_id": "echo_probe",
+      "tool_name": "Echo Probe",
+      "domain": "research",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": false,
+      "description": "Harmless local subprocess probe for capture tests (not a security scanner)."
+    },
+    {
+      "tool_id": "nmap_scan",
+      "tool_name": "Nmap",
+      "domain": "network",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": true,
+      "description": "Nmap network discovery / port scan. Real binary when installed; never silent mock."
+    },
+    {
+      "tool_id": "zap_passive_or_active",
+      "tool_name": "OWASP ZAP",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": true,
+      "description": "OWASP ZAP. Real install required; LIVE blocked without auth."
+    },
+    {
+      "tool_id": "nuclei_scan",
+      "tool_name": "Nuclei",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": true,
+      "description": "Nuclei template scanner. Real binary required."
+    },
+    {
+      "tool_id": "nikto_scan",
+      "tool_name": "Nikto",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": true,
+      "description": "Nikto web server assessment. Real install required."
+    },
+    {
+      "tool_id": "lynis_audit",
+      "tool_name": "Lynis",
+      "domain": "host_os",
+      "web_lab_scope": "OUT_OF_SCOPE",
+      "active_scan": true,
+      "description": "Lynis host audit. Real install required."
+    },
+    {
+      "tool_id": "prowler_scan",
+      "tool_name": "Prowler",
+      "domain": "cloud",
+      "web_lab_scope": "OUT_OF_SCOPE",
+      "active_scan": true,
+      "description": "Prowler cloud posture. Real install + lab cloud account required."
+    },
+    {
+      "tool_id": "sqlmap_scan",
+      "tool_name": "SQLMap",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": true,
+      "description": "SQLMap detection-only profile for authorized lab URLs. Dumping, file access, OS-shell, and destructive options are forbidden by policy."
+    },
+    {
+      "tool_id": "ffuf_scan",
+      "tool_name": "FFUF",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": true,
+      "description": "FFUF web fuzzer. Active; requires explicit authorization and bounded wordlists."
+    },
+    {
+      "tool_id": "testssl_scan",
+      "tool_name": "testssl.sh",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": false,
+      "description": "TLS/SSL configuration probe via testssl.sh (version/detect only until authorized)."
+    },
+    {
+      "tool_id": "whatweb_scan",
+      "tool_name": "WhatWeb",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": false,
+      "description": "WhatWeb technology fingerprinting for authorized lab URLs."
+    },
+    {
+      "tool_id": "httpx_probe",
+      "tool_name": "httpx",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": false,
+      "description": "ProjectDiscovery httpx HTTP probe (version/detect; no mass scanning)."
+    },
+    {
+      "tool_id": "katana_crawl",
+      "tool_name": "Katana",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": true,
+      "description": "Katana crawler. Bounded crawl only under session authorization."
+    },
+    {
+      "tool_id": "wafw00f_detect",
+      "tool_name": "Wafw00f",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": false,
+      "description": "WAF fingerprinting via wafw00f for authorized lab URLs."
+    },
+    {
+      "tool_id": "dalfox_scan",
+      "tool_name": "Dalfox",
+      "domain": "web_application",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": true,
+      "description": "Dalfox XSS scanner. Active; requires per-session authorization and approved profiles."
+    },
+    {
+      "tool_id": "gitleaks_scan",
+      "tool_name": "Gitleaks",
+      "domain": "passive",
+      "web_lab_scope": "OUT_OF_SCOPE",
+      "active_scan": false,
+      "description": "Gitleaks secret detection. Out of scope for default web-lab URL (requires repository path)."
+    },
+    {
+      "tool_id": "semgrep_scan",
+      "tool_name": "Semgrep",
+      "domain": "passive",
+      "web_lab_scope": "OUT_OF_SCOPE",
+      "active_scan": false,
+      "description": "Semgrep SAST. Out of scope for default web-lab URL (requires source tree)."
+    },
+    {
+      "tool_id": "mock_scanner_fixture",
+      "tool_name": "Mock Scanner Fixture",
+      "domain": "research",
+      "web_lab_scope": "IN_SCOPE",
+      "active_scan": false,
+      "description": "Explicit MOCK_TOOL fixture. Must not be confused with REAL_TOOL scanners."
+    }
+  ],
+  "note": "Reviewers may only recommend tool_ids from this snapshot."
+}

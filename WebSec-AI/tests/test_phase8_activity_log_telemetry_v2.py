@@ -217,6 +217,9 @@ def test_project_live_event_preserves_raw_parsed_and_parent():
 
 
 def test_activity_log_api_v2_read_only_no_triggers():
+    from research.finding_recommendation_v1.store import STORE as REC_STORE
+
+    REC_STORE.clear()
     client = TestClient(create_app())
     r = client.get("/api/research/command-center/activity-log")
     assert r.status_code == 200
@@ -239,6 +242,9 @@ def test_activity_log_api_v2_read_only_no_triggers():
 
 
 def test_pack_v2_schema_and_coverage_counts():
+    from research.finding_recommendation_v1.store import STORE as REC_STORE
+
+    REC_STORE.clear()
     pack = svc.activity_log_pack()
     assert pack["schema_version"] == SCHEMA_VERSION
     cov = pack["telemetry_coverage"]["historical"]

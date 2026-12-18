@@ -75,6 +75,46 @@ export async function fetchFindings(): Promise<{
   return getJson("/findings");
 }
 
+export type ToolRecommendation = {
+  recommendation_id: string;
+  finding_id: string;
+  finding_category: string;
+  finding_title: string;
+  recommended_tool_id: string | null;
+  recommendation_reason: string;
+  expected_evidence: string;
+  confidence: string;
+  authorization_requirement: string;
+  recommendation_status: string;
+  display_status?: string;
+  evidence_refs?: string[];
+  ai_recommendation?: Record<string, unknown>;
+  human_selection?: Record<string, unknown> | null;
+  approved_action?: Record<string, unknown> | null;
+  actual_tool_execution?: Record<string, unknown> | null;
+  lifecycle?: Record<string, unknown>;
+  model_identity?: string;
+  recommendation_source?: string;
+  inference_mode?: string;
+  registry_validated?: boolean;
+  is_execution?: boolean;
+};
+
+export type RecommendationsPack = {
+  schema_version: string;
+  executes_tools: boolean;
+  is_execution: boolean;
+  model_identity: string;
+  n_recommendations: number;
+  recommendations: ToolRecommendation[];
+  lifecycle_note: string;
+  distinctions?: Record<string, string>;
+};
+
+export async function fetchRecommendations(autoAnalyze = true): Promise<RecommendationsPack> {
+  return getJson(`/recommendations?auto_analyze=${autoAnalyze ? "true" : "false"}`);
+}
+
 export type Phase8ReportsPack = {
   disclaimer: string;
   ai_contribution: Record<string, unknown>;
