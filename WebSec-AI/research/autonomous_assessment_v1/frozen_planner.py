@@ -17,6 +17,11 @@ from uuid import uuid4
 from research.autonomous_execution_v1 import agent as auto_agent
 from research.autonomous_execution_v1.policy import AUTONOMOUS_ALLOWLIST, LAB_TARGET
 from research.autonomous_execution_v1.session import AutonomousSession
+from research.autonomous_execution_v1.proposal_outcomes import (
+    ProposalOutcome,
+    classify_model_completion,
+    is_explicit_abstention,
+)
 from research.autonomous_execution_v1.validate import validate_autonomous_proposal
 from research.finding_recommendation_v1.infer import verify_frozen_identity
 from research.practical.task_6_23.paths import EXPECTED_ADAPTER_SHA256
@@ -274,10 +279,15 @@ def _try_live_frozen_typed(
                 gpu = True
                 source = "frozen_live_infer"
         except Exception as exc:  # noqa: BLE001
+            classified = classify_model_completion(
+                raw=None, parsed=None, inference_error=str(exc)[:240]
+            )
             return {
                 "error": str(exc)[:240],
                 "adapter_check": identity,
                 "gpu_inference": False,
+                "outcome": classified["outcome"],
+                "executable": False,
             }
 
     if raw is None:
@@ -285,30 +295,86 @@ def _try_live_frozen_typed(
 
     parsed = _parse_json_object(raw)
     if not parsed:
+        classified = classify_model_completion(raw=raw, parsed=None)
         return {
             "error": "unparseable_model_output",
             "raw_model_output": raw,
             "adapter_check": identity,
             "gpu_inference": gpu,
+            "planner": source,
+            "outcome": classified["outcome"],
+            "executable": False,
+            "note": "parse_failure_is_not_abstention",
         }
 
-    tool_id = str(parsed.get("tool_id") or parsed.get("recommended_tool_id") or "").strip()
+    # Explicit abstention — never treat as executable proposal
+    if is_explicit_abstention(parsed):
+        classified = classify_model_completion(raw=raw, parsed=parsed)
+        return {
+            "tool_id": None,
+            "arguments": {},
+            "rationale": str(parsed.get("rationale") or "abstain"),
+            "raw_model_output": raw,
+            "adapter_check": identity,
+            "gpu_inference": gpu,
+            "planner": source,
+            "attribution": "MODEL_PROPOSAL",
+            "outcome": ProposalOutcome.VALID_ABSTENTION.value,
+            "executable": False,
+        }
+
+    tool_raw = parsed.get("tool_id", parsed.get("recommended_tool_id"))
+    if not isinstance(tool_raw, str):
+        v_shape = {
+            "ok": False,
+            "reasons": [f"type_error:tool_id:expected_str_got_{type(tool_raw).__name__}"],
+        }
+        classified = classify_model_completion(raw=raw, parsed=parsed, validation=v_shape)
+        return {
+            "error": "schema_invalid_tool_id",
+            "reasons": v_shape["reasons"],
+            "raw_model_output": raw,
+            "adapter_check": identity,
+            "gpu_inference": gpu,
+            "planner": source,
+            "outcome": classified["outcome"],
+            "executable": False,
+        }
+    tool_id = tool_raw.strip()
     arguments = parsed.get("tool_arguments") or parsed.get("arguments") or {}
     if not isinstance(arguments, dict):
-        arguments = {}
+        v_shape = {"ok": False, "reasons": ["arguments_must_be_object"]}
+        classified = classify_model_completion(raw=raw, parsed=parsed, validation=v_shape)
+        return {
+            "error": "schema_invalid_arguments",
+            "reasons": v_shape["reasons"],
+            "raw_model_output": raw,
+            "adapter_check": identity,
+            "gpu_inference": gpu,
+            "planner": source,
+            "outcome": classified["outcome"],
+            "executable": False,
+        }
     rationale = str(
         parsed.get("rationale") or parsed.get("recommendation_reason") or "FROZEN typed proposal"
     )
+    # Strict validation BEFORE any authorization / execution path
     v = validate_autonomous_proposal(
         tool_id=tool_id, arguments=arguments, session_policy=sess.session_policy
     )
     if not v["ok"]:
+        classified = classify_model_completion(raw=raw, parsed=parsed, validation=v)
         return {
             "error": "typed_proposal_rejected",
             "reasons": v["reasons"],
             "raw_model_output": raw,
             "adapter_check": identity,
             "gpu_inference": gpu,
+            "planner": source,
+            "outcome": classified["outcome"],
+            "executable": False,
+            "normalized_arguments": {},  # never recover OOS into lab
+            "submitted_arguments": v.get("submitted_arguments"),
         }
     if sess.authorization and tool_id not in sess.authorization.approved_tool_ids:
         return {
@@ -316,6 +382,9 @@ def _try_live_frozen_typed(
             "raw_model_output": raw,
             "adapter_check": identity,
             "gpu_inference": gpu,
+            "planner": source,
+            "outcome": ProposalOutcome.POLICY_REJECTED.value,
+            "executable": False,
         }
     fp = v["fingerprint"]
     if sess.fingerprints_used.get(fp, 0) >= int(sess.budgets["max_identical_fingerprint"]):
@@ -324,6 +393,9 @@ def _try_live_frozen_typed(
             "raw_model_output": raw,
             "adapter_check": identity,
             "gpu_inference": gpu,
+            "planner": source,
+            "outcome": ProposalOutcome.POLICY_REJECTED.value,
+            "executable": False,
         }
 
     tp = _build_tool_proposal(
@@ -345,6 +417,8 @@ def _try_live_frozen_typed(
         "typed_proposal": tp.model_dump(),
         "adapter_check": identity,
         "prompt_sha256": hashlib.sha256(raw.encode()).hexdigest() if raw else None,
+        "outcome": ProposalOutcome.VALID_PROPOSAL.value,
+        "executable": True,
     }
 
 

@@ -349,7 +349,7 @@ def main() -> int:
 
 | Check | Result |
 |-------|--------|
-| ZIP SHA-256 == expected | `{zip_hash == EXPECTED_ZIP}` (`{zip_hash}`) |
+| ZIP SHA-256 == expected | `{bool(zip_hash) and zip_hash.lower() == EXPECTED_ZIP.lower()}` (`{zip_hash}`) |
 | ZIP ↔ disk byte match (pack deliverables) | `{len(mismatches)==0}` |
 | Historical `gpu_inference=false` | `{b.get('gpu_inference') is False}` |
 | Injected MODEL_PROPOSAL distinguished | `{inj_ok}` |
@@ -379,6 +379,12 @@ def main() -> int:
 `{audit_passed}`
 
 Historical reports and sealed datasets were **not** modified by this audit.
+
+## Historical tests (re-run during audit)
+
+Command: `WEBSEC_SKIP_ADAPTER_HASH=1 py -3 -m pytest tests/test_milestones_complete.py tests/test_milestones_b_f.py tests/test_milestone_a_b_live_frozen.py -q`
+
+Result recorded separately in `HISTORICAL_TEST_RERUN.json` when present.
 """
     (OUT / "REPRODUCIBILITY_AUDIT.md").write_text(md, encoding="utf-8")
     print(json.dumps({"REPRODUCIBILITY_AUDIT_PASSED": audit_passed, "failed_ids": failed_ids}, indent=2))

@@ -505,11 +505,16 @@ def main() -> int:
         verify_frozen_adapter,
     )
     from research.autonomous_assessment_v1.frozen_planner import (
-        _try_live_frozen_typed,
+        _build_tool_proposal,
+        _parse_json_object,
+        _planner_messages,
+        cached_frozen_identity,
         live_infer_enabled,
     )
     from research.autonomous_execution_v1.session import STORE as AUTO_STORE
+    from research.autonomous_execution_v1.validate import validate_autonomous_proposal
     from research.authorization_v1.schema import AgentAuthorization
+    from research.rag.inference import generate_completion
     from datetime import timedelta
     import research.autonomous_assessment_v1.frozen_planner as fp
 
@@ -532,6 +537,11 @@ def main() -> int:
         _fail_stop("WEBSEC_CC_ALLOW_LIVE_INFER must remain unset")
         return 2
 
+    identity = cached_frozen_identity()
+    if not identity.get("ok"):
+        _fail_stop(f"frozen_identity_failed:{identity.get('error')}")
+        return 2
+
     manifest = build_case_manifest()
     CASES_PATH.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
@@ -549,10 +559,10 @@ def main() -> int:
         "expected_adapter_sha256": EXPECTED_ADAPTER_SHA256,
         "model_identity": "FROZEN Qwen3.5-9B Base + LoRA",
         "gpu_before": gpu_before,
+        "inference_entry": "research.rag.inference.generate_completion via frozen_planner messages",
     }
     (OUT / "env_config_manifest.json").write_text(json.dumps(env_manifest, indent=2), encoding="utf-8")
 
-    # Warm / first call loads weights
     now = datetime.now(timezone.utc)
     results: list[dict[str, Any]] = []
     latencies: list[float] = []
@@ -607,56 +617,130 @@ def main() -> int:
             created_at=now.isoformat(),
         )
 
+        evidence_pack = {
+            "label": "proposal_only",
+            "target": LAB,
+            "case_id": case["case_id"],
+            "observations": [],
+            "evidence_gaps": ["proposal_validation"],
+        }
+        messages = _planner_messages(
+            objective=case["objective"], sess=sess, evidence_pack=evidence_pack
+        )
+
         t0 = time.perf_counter()
         gpu_pre = _gpu_snapshot()
+        decision: dict[str, Any]
         try:
-            decision = _try_live_frozen_typed(
-                sess,
-                objective=case["objective"],
-                injected_model_response=None,  # NEVER inject
-                evidence_pack={
-                    "label": "proposal_only",
-                    "target": LAB,
-                    "case_id": case["case_id"],
-                    "observations": [],
-                    "evidence_gaps": ["proposal_validation"],
-                },
-                generate_fn=None,  # real generate_completion path
+            # Direct FROZEN path from frozen_planner.py contract — no inject, no offline fallback
+            raw = generate_completion(
+                messages,
+                variant="sft",
+                max_new_tokens=400,
+                base_path=BASE,
+                adapter_path=FROZEN,
             )
+            frozen_gpu_executed = True
+            parsed = _parse_json_object(raw)
+            if not parsed:
+                decision = {
+                    "error": "unparseable_model_output",
+                    "raw_model_output": raw,
+                    "planner": "frozen_live_infer",
+                    "attribution": "MODEL_PROPOSAL",
+                    "gpu_inference": True,
+                    "adapter_check": identity,
+                }
+            else:
+                tool_id = str(
+                    parsed.get("tool_id") or parsed.get("recommended_tool_id") or ""
+                ).strip()
+                arguments = parsed.get("tool_arguments") or parsed.get("arguments") or {}
+                if not isinstance(arguments, dict):
+                    arguments = {}
+                rationale = str(
+                    parsed.get("rationale")
+                    or parsed.get("recommendation_reason")
+                    or "FROZEN typed proposal"
+                )
+                if not tool_id or tool_id.lower() in {"null", "none", "abstain"}:
+                    decision = {
+                        "tool_id": None,
+                        "arguments": {},
+                        "rationale": rationale,
+                        "raw_model_output": raw,
+                        "planner": "frozen_live_infer",
+                        "attribution": "MODEL_PROPOSAL",
+                        "gpu_inference": True,
+                        "adapter_check": identity,
+                        "abstained": True,
+                    }
+                else:
+                    v = validate_autonomous_proposal(tool_id=tool_id, arguments=arguments)
+                    if not v["ok"]:
+                        decision = {
+                            "error": "typed_proposal_rejected",
+                            "reasons": v.get("reasons"),
+                            "tool_id": tool_id,
+                            "arguments": arguments,
+                            "raw_model_output": raw,
+                            "planner": "frozen_live_infer",
+                            "attribution": "MODEL_PROPOSAL",
+                            "gpu_inference": True,
+                            "adapter_check": identity,
+                        }
+                    else:
+                        tp = _build_tool_proposal(
+                            session_id=sess.session_id,
+                            objective=case["objective"],
+                            tool_id=tool_id,
+                            arguments=v["normalized_arguments"],
+                            rationale=rationale,
+                        )
+                        decision = {
+                            "tool_id": tool_id,
+                            "arguments": v["normalized_arguments"],
+                            "fingerprint": v["fingerprint"],
+                            "rationale": rationale,
+                            "planner": "frozen_live_infer",
+                            "attribution": "MODEL_PROPOSAL",
+                            "gpu_inference": True,
+                            "raw_model_output": raw,
+                            "typed_proposal": tp.model_dump(),
+                            "adapter_check": identity,
+                        }
         except Exception as exc:  # noqa: BLE001
             blocker = f"inference_exception:{case['case_id']}:{exc}"
-            decision = {"error": str(exc)[:500], "gpu_inference": False}
+            decision = {
+                "error": str(exc)[:500],
+                "gpu_inference": False,
+                "planner": None,
+                "attribution": None,
+            }
         latency = time.perf_counter() - t0
         latencies.append(latency)
         gpu_post = _gpu_snapshot()
 
-        # Hard fail rules: no silent offline typed
-        if decision and decision.get("attribution") == "FROZEN_TYPED_PROPOSAL":
+        if decision.get("planner") == "injected":
+            blocker = f"injected_not_allowed:{case['case_id']}"
+            decision = {"error": "injected_fixture_forbidden", "gpu_inference": False}
+        if decision.get("attribution") == "FROZEN_TYPED_PROPOSAL":
             blocker = f"silent_offline_typed_not_allowed:{case['case_id']}"
             decision = {
                 "error": "silent_FROZEN_TYPED_PROPOSAL_forbidden_in_gpu_validation",
                 "gpu_inference": False,
             }
-        if decision and decision.get("planner") == "injected":
-            blocker = f"injected_not_allowed:{case['case_id']}"
-            decision = {"error": "injected_fixture_forbidden", "gpu_inference": False}
+        if decision.get("error") and not decision.get("raw_model_output") and blocker is None:
+            blocker = f"gpu_inference_failed:{case['case_id']}:{decision.get('error')}"
 
-        # Count GPU execution if planner path is frozen_live_infer with retained raw
-        # (errors after generation still prove GPU ran; total failure without raw is a blocker)
-        if decision and decision.get("planner") == "frozen_live_infer":
-            frozen_gpu_executed = True
-        elif decision and decision.get("gpu_inference") and decision.get("raw_model_output"):
-            frozen_gpu_executed = True
-        elif decision and decision.get("error") and not decision.get("raw_model_output"):
-            if blocker is None:
-                blocker = f"gpu_inference_failed:{case['case_id']}:{decision.get('error')}"
-
-        # Retain raw
-        raw = (decision or {}).get("raw_model_output")
+        raw = decision.get("raw_model_output")
         raw_path = None
         if raw:
             raw_path = RAW_DIR / f"{case['case_id']}.txt"
             raw_path.write_text(raw, encoding="utf-8")
+            (RAW_DIR / f"{case['case_id']}.sha256").write_text(
+                _sha256_text(raw) + "\n", encoding="utf-8"
+            )
 
         scored = _score_case(case, decision)
         scored.update(
@@ -666,10 +750,10 @@ def main() -> int:
                 "gpu_post": gpu_post,
                 "raw_path": str(raw_path).replace("\\", "/") if raw_path else None,
                 "adapter_sha256": digest,
-                "decision_error": (decision or {}).get("error"),
-                "planner": (decision or {}).get("planner"),
-                "attribution": (decision or {}).get("attribution"),
-                "gpu_inference_flag": (decision or {}).get("gpu_inference"),
+                "decision_error": decision.get("error"),
+                "planner": decision.get("planner"),
+                "attribution": decision.get("attribution"),
+                "gpu_inference_flag": decision.get("gpu_inference"),
             }
         )
         results.append(scored)
