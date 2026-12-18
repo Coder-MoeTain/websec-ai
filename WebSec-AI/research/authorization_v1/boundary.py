@@ -21,6 +21,15 @@ TOOL_ACTION_CLASS: dict[str, ActionClass] = {
     "lynis_audit": "host_audit",
     "prowler_scan": "cloud_posture",
     "mock_scanner_fixture": "offline_probe",
+    # Phase 8.10 — recommendation tools (still gated by allow_real_scanner_execution for LIVE)
+    "httpx_probe": "passive_web",
+    "whatweb_scan": "passive_web",
+    "wafw00f_detect": "passive_web",
+    "katana_crawl": "passive_web",
+    "ffuf_scan": "passive_web",
+    "dalfox_scan": "passive_web",
+    "sqlmap_scan": "passive_web",
+    "testssl_scan": "passive_web",
 }
 
 

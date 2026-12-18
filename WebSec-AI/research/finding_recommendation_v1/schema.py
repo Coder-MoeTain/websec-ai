@@ -16,6 +16,12 @@ RecommendationStatus = Literal[
     "REJECTED_INVALID_EVIDENCE",
     "REJECTED_OUT_OF_SCOPE",
     "INFERENCE_GATED",
+    # Phase 8.10 lifecycle
+    "HUMAN_SELECTED",
+    "APPROVED_PENDING_EXECUTION",
+    "EXECUTED_DRY_RUN",
+    "EXECUTED",
+    "EXECUTION_DENIED",
 ]
 
 Confidence = Literal["low", "medium", "high"]

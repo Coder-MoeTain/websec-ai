@@ -1,6 +1,7 @@
 import { AIModelBrain } from "./AIModelBrain";
 import { AgentTimeline } from "./AgentTimeline";
 import { AssessmentControls } from "./AssessmentControls";
+import { AutonomousAgentPanel } from "./AutonomousAgentPanel";
 import { EvidenceGraph } from "./EvidenceGraph";
 import { FindingPanel } from "./FindingPanel";
 import { FollowUpPanel } from "./FollowUpPanel";
@@ -51,6 +52,7 @@ export function CommandCenter() {
           </div>
         </div>
       ) : null}
+      {view === "autonomous" ? <AutonomousAgentPanel /> : null}
       {view === "findings" ? (
         <div className="page-wrap findings-page">
           <FindingPanel />

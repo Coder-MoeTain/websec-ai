@@ -1,0 +1,54 @@
+{
+  "package_id": "phase8_task_8_9h_independent_human_review_v1",
+  "package_version": "1.0.0",
+  "created_at": "2026-12-18T09:25:01.249329+00:00",
+  "source_dataset_id": "phase8_task_8_9g_fresh_heldout_eval_v1",
+  "source_dataset_version": "1.0.0",
+  "source_manifest_sha256": "95e825f14fe266803c557d8a8c6f1ba631c0b9e5a06ec4dfadd17ed0da1b8e91",
+  "system_recommendation_method": "C_phase8_9f_registry_aligned_offline",
+  "n_cases": 47,
+  "n_dev": 12,
+  "n_held_out": 35,
+  "n_reviewer_slots": 2,
+  "reviewer_slot_ids": [
+    "reviewer_slot_01",
+    "reviewer_slot_02"
+  ],
+  "human_validation_claimed": false,
+  "reviews_completed": false,
+  "fabricated_judgments": false,
+  "gold_labels_in_blinded_package": false,
+  "scanners_executed": false,
+  "gpu_inference_run": false,
+  "training": false,
+  "adapter_modified": false,
+  "strategy_b_promoted": false,
+  "sealed_datasets_modified": false,
+  "phase8_9d_package_modified": false,
+  "phase8_9e_raw_outputs_modified": false,
+  "baseline_8_9e_per_case_sha256": "cdc0e0c69be04b4ad89a4cd39cad92d587f740785e26e1150f4b07d996519bd7",
+  "phase8_9d_audit": {
+    "package": "phase8_task_8_9d_independent_human_review_v1",
+    "data_dir": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9d",
+    "slot_completion": {
+      "reviewer_slot_01": {
+        "n_completed": 0,
+        "n_total": 29
+      },
+      "reviewer_slot_02": {
+        "n_completed": 0,
+        "n_total": 29
+      }
+    },
+    "n_paired_completed": 0,
+    "reviews_completed": false,
+    "human_validation_claimed": false,
+    "note": "8.9D package left immutable by 8.9H. Empty UNASSIGNED templates do not count as completed reviews.",
+    "n_paired_sample": 0
+  },
+  "status": "AWAITING_INDEPENDENT_HUMAN_REVIEWERS",
+  "note": "Blinded independent human-review package ready for real reviewers. No judgments fabricated. Do not claim human validation until both reviewer slots complete overlapping cases and adjudication (if needed).",
+  "blinded_cases_sha256": "b4e57ea3b85895349f0c09b7454bbde6331b97ead938351f88147aa2665a7367",
+  "blinded_cases_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9h/blinded/cases_blinded.jsonl",
+  "registry_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9h/blinded/tool_registry_snapshot.json"
+}

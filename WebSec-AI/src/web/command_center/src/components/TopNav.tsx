@@ -3,6 +3,7 @@ import { useCommandCenter } from "../state/CommandCenterContext";
 const VIEWS = [
   ["command", "Overview"],
   ["scan", "Live Assessment"],
+  ["autonomous", "Autonomous"],
   ["findings", "Findings"],
   ["activity", "Activity Log"],
   ["tools", "Security Tools"],

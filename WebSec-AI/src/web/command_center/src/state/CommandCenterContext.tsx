@@ -45,7 +45,16 @@ import type {
   ToolUiStatus,
 } from "../types";
 
-type View = "command" | "scan" | "findings" | "evidence" | "tools" | "reports" | "activity" | "settings";
+type View =
+  | "command"
+  | "scan"
+  | "autonomous"
+  | "findings"
+  | "evidence"
+  | "tools"
+  | "reports"
+  | "activity"
+  | "settings";
 
 function viewFromPathname(pathname: string): View | null {
   if (pathname.includes("/activity-log")) return "activity";

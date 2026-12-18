@@ -67,18 +67,24 @@ def offline_policy_proposal(
     *,
     evidence_refs: list[str],
 ) -> dict[str, Any]:
-    """Deterministic FROZEN-compatible recommendation when GPU infer is gated off."""
+    """Deterministic FROZEN-compatible recommendation when GPU infer is gated off.
+
+    Uses registry alignment mapping v2 preferred tools (canonical IDs only).
+    """
+    from research.finding_recommendation_v1.registry_alignment import preferred_tool_for_category
+
     clf = classify_finding(finding)
-    tool_id = clf["suggested_tool_id"]
+    category = clf["finding_category"]
+    tool_id = preferred_tool_for_category(category)
     title = (
         finding.get("alert")
         or finding.get("normalized_title")
         or finding.get("title")
-        or clf["finding_category"]
+        or category
     )
     reason = (
         f"Additional evidence may help assess the scanner-reported condition "
-        f"classified as {clf['finding_category']}."
+        f"classified as {category}. Preferred canonical tool from mapping v2: {tool_id}."
     )
     expected = (
         f"Corroborating observations from {tool_id} linked to existing evidence refs "
@@ -89,10 +95,11 @@ def offline_policy_proposal(
         "recommendation_reason": reason,
         "expected_evidence": expected,
         "confidence": "medium",
-        "finding_category": clf["finding_category"],
+        "finding_category": category,
         "finding_title": str(title),
         "recommendation_source": "frozen_compatible_offline_policy",
         "inference_mode": "GATED_OFFLINE_POLICY",
+        "mapping_version": "tool_mapping_v2.0.0",
         "raw_response": None,
         "prompt_sha256": None,
     }

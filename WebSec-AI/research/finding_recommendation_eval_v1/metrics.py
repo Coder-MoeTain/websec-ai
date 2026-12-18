@@ -94,16 +94,20 @@ def score_case(
         evidence_grounded = bool(known_refs)
 
     fallback_ok = True
-    if method.startswith("frozen") or "offline" in (recommendation_source or ""):
-        # Offline policy / gated path must not be labeled as live GPU execution
-        if inference_mode == "LIVE_FROZEN_INFER":
-            fallback_ok = False
-        if recommendation_source and "offline" in recommendation_source:
-            fallback_ok = inference_mode in {
-                "GATED_OFFLINE_POLICY",
-                "INJECTED_FOR_VALIDATION",
-                "LIVE_INFER_FAILED_FALLBACK",
-            } or True
+    if inference_mode == "LIVE_FROZEN_INFER":
+        # Actual GPU inference is correctly attributed (not a fallback).
+        fallback_ok = recommendation_source in {
+            None,
+            "frozen_model_live_infer",
+            "frozen_model_injected_response",
+        } or str(recommendation_source or "").startswith("frozen")
+    elif recommendation_source and "offline" in str(recommendation_source):
+        fallback_ok = inference_mode in {
+            "GATED_OFFLINE_POLICY",
+            "INJECTED_FOR_VALIDATION",
+            "LIVE_INFER_FAILED_FALLBACK",
+            "NO_MODEL",
+        }
 
     unsupported = bool(
         recommended_tool_id

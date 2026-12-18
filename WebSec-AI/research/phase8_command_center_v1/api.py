@@ -142,6 +142,42 @@ def recommendations_analyze(
     return result
 
 
+@router.post("/recommendations/select")
+def recommendations_select(
+    _auth: RequireRead,
+    body: dict[str, Any] = Body(default_factory=dict),
+) -> dict[str, Any]:
+    """Phase 8.10 — human selects a tool. Does not approve or execute."""
+    result = svc.recommendation_select_tool(body)
+    if not result.get("ok"):
+        raise HTTPException(status_code=400, detail=result)
+    return result
+
+
+@router.post("/recommendations/approve")
+def recommendations_approve(
+    _auth: RequireRead,
+    body: dict[str, Any] = Body(default_factory=dict),
+) -> dict[str, Any]:
+    """Phase 8.10 — bind selection to operator-issued authorization. No scanner launch."""
+    result = svc.recommendation_approve_action(body)
+    if not result.get("ok"):
+        raise HTTPException(status_code=400, detail=result)
+    return result
+
+
+@router.post("/recommendations/execute")
+def recommendations_execute(
+    _auth: RequireRead,
+    body: dict[str, Any] = Body(default_factory=dict),
+) -> dict[str, Any]:
+    """Phase 8.10 — execute approved action. Default mode DRY_RUN (no scanners)."""
+    result = svc.recommendation_execute_approved(body)
+    if not result.get("ok"):
+        raise HTTPException(status_code=400, detail=result)
+    return result
+
+
 @router.get("/reports/phase8")
 def reports_phase8(_auth: RequireRead) -> dict[str, Any]:
     """Additive Phase 8 pilot Reports summary (read-only sealed metrics)."""

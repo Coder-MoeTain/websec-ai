@@ -355,6 +355,242 @@ export function connectLiveEventStream(
   return () => es.close();
 }
 
+/* ---------- Phase 8.11 autonomous agent ---------- */
+
+export type AutonomousSessionStatus = {
+  session_id: string;
+  status: string;
+  mode: string;
+  brain_state: string;
+  invocations_used: number;
+  stop_reason?: string | null;
+  is_simulation?: boolean;
+  scanners_executed_any?: boolean;
+  budget_remaining?: Record<string, unknown>;
+};
+
+async function postJson<T>(path: string, body: unknown): Promise<T> {
+  const r = await fetch(`${BASE}${path}`, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    const detail = await r.text();
+    throw new Error(`HTTP ${r.status}: ${detail.slice(0, 300)}`);
+  }
+  return r.json() as Promise<T>;
+}
+
+export async function createAutonomousSession(body: {
+  objective: string;
+  operator_id: string;
+  mode?: string;
+  target_url?: string;
+  session_policy?: Record<string, unknown>;
+}): Promise<{ ok: boolean; status: AutonomousSessionStatus }> {
+  return postJson("/autonomous/sessions", body);
+}
+
+export async function bindAutonomousAuthorization(
+  sessionId: string,
+  authorization: Record<string, unknown>,
+): Promise<{ ok: boolean; status: AutonomousSessionStatus }> {
+  return postJson(`/autonomous/sessions/${encodeURIComponent(sessionId)}/authorization`, {
+    authorization,
+  });
+}
+
+export async function startAutonomousSession(
+  sessionId: string,
+): Promise<{ ok: boolean; status: AutonomousSessionStatus; assessment_report?: unknown }> {
+  return postJson(`/autonomous/sessions/${encodeURIComponent(sessionId)}/start`, {});
+}
+
+export async function fetchAutonomousHistory(sessionId: string): Promise<Record<string, unknown>> {
+  return getJson(`/autonomous/sessions/${encodeURIComponent(sessionId)}/history`);
+}
+
+export async function fetchAutonomousObservations(
+  sessionId: string,
+): Promise<Record<string, unknown>> {
+  return getJson(`/autonomous/sessions/${encodeURIComponent(sessionId)}/observations`);
+}
+
+export async function cancelAutonomousSession(sessionId: string): Promise<Record<string, unknown>> {
+  return postJson(`/autonomous/sessions/${encodeURIComponent(sessionId)}/cancel`, {});
+}
+
+/* ---------- Phase 8.12 end-to-end assessments ---------- */
+
+export type AssessmentStatus = {
+  assessment_id: string;
+  session_id: string;
+  status: string;
+  mode: string;
+  ooda_stage?: string;
+  target_url?: string;
+  stop_reason?: string | null;
+  is_simulation?: boolean;
+  scanners_executed?: boolean;
+  pending_proposal?: Record<string, unknown> | null;
+  n_findings?: number;
+  n_review_queue?: number;
+  authorization_bound?: boolean;
+};
+
+export async function createAssessment(body: {
+  objective: string;
+  operator_id: string;
+  mode?: string;
+  target_url?: string;
+  auto_approve_dry_run?: boolean;
+  max_iterations?: number;
+  session_policy?: Record<string, unknown>;
+}): Promise<{ ok: boolean; assessment: AssessmentStatus }> {
+  return postJson("/autonomous/assessments", body);
+}
+
+export async function bindAssessmentAuthorization(
+  assessmentId: string,
+  authorization: Record<string, unknown>,
+): Promise<{ ok: boolean; assessment: AssessmentStatus }> {
+  return postJson(`/autonomous/assessments/${encodeURIComponent(assessmentId)}/authorization`, {
+    authorization,
+  });
+}
+
+export async function runAssessmentDry(
+  assessmentId: string,
+): Promise<{
+  ok: boolean;
+  assessment: AssessmentStatus;
+  final_report?: unknown;
+  scanners_executed?: boolean;
+}> {
+  return postJson(`/autonomous/assessments/${encodeURIComponent(assessmentId)}/run-dry`, {});
+}
+
+export async function cancelAssessment(
+  assessmentId: string,
+): Promise<{ ok: boolean; assessment: AssessmentStatus }> {
+  return postJson(`/autonomous/assessments/${encodeURIComponent(assessmentId)}/cancel`, {});
+}
+
+export async function fetchAssessmentActivity(
+  assessmentId: string,
+): Promise<Record<string, unknown>> {
+  return getJson(`/autonomous/assessments/${encodeURIComponent(assessmentId)}/activity`);
+}
+
+export async function fetchAssessmentFindings(
+  assessmentId: string,
+): Promise<Record<string, unknown>> {
+  return getJson(`/autonomous/assessments/${encodeURIComponent(assessmentId)}/findings`);
+}
+
+export async function fetchAssessmentReport(
+  assessmentId: string,
+): Promise<{ ok: boolean; report: Record<string, unknown> }> {
+  return getJson(`/autonomous/assessments/${encodeURIComponent(assessmentId)}/report`);
+}
+
+export async function reviewAssessmentFinding(
+  assessmentId: string,
+  findingId: string,
+  body: { decision: string; reviewer_id: string; note?: string },
+): Promise<Record<string, unknown>> {
+  return postJson(
+    `/autonomous/assessments/${encodeURIComponent(assessmentId)}/findings/${encodeURIComponent(findingId)}/review`,
+    body,
+  );
+}
+
+export async function dualReviewAssessmentFinding(
+  assessmentId: string,
+  findingId: string,
+  body: { decision: string; reviewer_id: string; note?: string },
+): Promise<Record<string, unknown>> {
+  return postJson(
+    `/autonomous/assessments/${encodeURIComponent(assessmentId)}/findings/${encodeURIComponent(findingId)}/dual-review`,
+    body,
+  );
+}
+
+export async function runAssessmentE2E(body: {
+  objective: string;
+  operator_id: string;
+  authorization: Record<string, unknown>;
+  mode?: string;
+  auto_approve?: boolean;
+  ground_truth?: Record<string, unknown>[];
+}): Promise<Record<string, unknown>> {
+  return postJson("/autonomous/assessments/e2e", body);
+}
+
+export async function approveAssessmentProposal(
+  assessmentId: string,
+  proposalId: string,
+  authorization?: Record<string, unknown>,
+): Promise<Record<string, unknown>> {
+  return postJson(
+    `/autonomous/assessments/${encodeURIComponent(assessmentId)}/proposals/${encodeURIComponent(proposalId)}/approve`,
+    { authorization: authorization ?? null },
+  );
+}
+
+export async function denyAssessmentProposal(
+  assessmentId: string,
+  proposalId: string,
+  reason = "operator_denied",
+): Promise<Record<string, unknown>> {
+  return postJson(
+    `/autonomous/assessments/${encodeURIComponent(assessmentId)}/proposals/${encodeURIComponent(proposalId)}/deny`,
+    { reason },
+  );
+}
+
+export function connectAssessmentEventStream(
+  assessmentId: string,
+  handlers: {
+    onMeta?: (data: unknown) => void;
+    onAgent?: (data: unknown) => void;
+    onEnd?: () => void;
+    onError?: (err: Error) => void;
+  },
+  sinceSeq = 0,
+): () => void {
+  const es = new EventSource(
+    `${BASE}/autonomous/assessments/${encodeURIComponent(assessmentId)}/events/stream?delay_ms=200&since_seq=${sinceSeq}`,
+  );
+  const seen = new Set<string>();
+  es.addEventListener("meta", (ev) => {
+    try {
+      handlers.onMeta?.(JSON.parse((ev as MessageEvent).data));
+    } catch (e) {
+      handlers.onError?.(e as Error);
+    }
+  });
+  es.addEventListener("agent", (ev) => {
+    try {
+      const data = JSON.parse((ev as MessageEvent).data) as { seq?: number; event_id?: string };
+      const key = `${data.seq}:${data.event_id}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      handlers.onAgent?.(data);
+    } catch (e) {
+      handlers.onError?.(e as Error);
+    }
+  });
+  es.addEventListener("end", () => {
+    handlers.onEnd?.();
+    es.close();
+  });
+  es.onerror = () => handlers.onError?.(new Error("assessment_sse_connection_error"));
+  return () => es.close();
+}
+
 /** Connect to recorded-pilot SSE. Deduplicates by event_id+seq. */
 export function connectEventStream(handlers: SseHandlers): () => void {
   const es = new EventSource(`${BASE}/events/stream?delay_ms=400`);

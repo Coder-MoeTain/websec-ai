@@ -1,10 +1,10 @@
 {
   "package_id": "phase8_task_8_9d_independent_human_review_v1",
   "package_version": "1.0.0",
-  "created_at": "2026-12-18T07:48:06.069674+00:00",
+  "created_at": "2026-12-18T09:25:29.568986+00:00",
   "source_dataset_id": "phase8_task_8_9c_finding_recommendation_eval_v1",
   "source_dataset_version": "1.0.0",
-  "source_manifest_sha256": "3f353da6be9aa5b9b0848149410cab7789fa3942d276efaa3486e24dd4cfcfdd",
+  "source_manifest_sha256": "8a752e2c0e0d7a4b05513960fa4737806d01d5aa8824ba1b22c3dfd2df0ed076",
   "n_cases": 29,
   "n_reviewer_slots": 2,
   "reviewer_slot_ids": [

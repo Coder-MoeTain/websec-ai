@@ -529,6 +529,61 @@ def analyze_finding_recommendation(
     return {"ok": True, "recommendation": rec, "executes_tools": False}
 
 
+def recommendation_select_tool(body: dict[str, Any]) -> dict[str, Any]:
+    from research.finding_recommendation_v1.approval_execution import select_tool
+
+    rid = str(body.get("recommendation_id") or "").strip()
+    tool = str(body.get("selected_tool_id") or "").strip()
+    operator = str(body.get("operator_id") or "").strip()
+    if not rid or not tool or not operator:
+        return {"ok": False, "error": "recommendation_id_selected_tool_id_operator_id_required"}
+    try:
+        return select_tool(
+            rid,
+            selected_tool_id=tool,
+            operator_id=operator,
+            note=str(body.get("note") or ""),
+        )
+    except KeyError as exc:
+        return {"ok": False, "error": str(exc)}
+
+
+def recommendation_approve_action(body: dict[str, Any]) -> dict[str, Any]:
+    from research.finding_recommendation_v1.approval_execution import approve_action
+
+    rid = str(body.get("recommendation_id") or "").strip()
+    operator = str(body.get("operator_id") or "").strip()
+    auth = body.get("authorization")
+    if not rid or not operator or not isinstance(auth, dict):
+        return {"ok": False, "error": "recommendation_id_operator_id_authorization_required"}
+    try:
+        return approve_action(
+            rid,
+            authorization=auth,
+            operator_id=operator,
+            target_url=str(body.get("target_url") or "http://127.0.0.1:3000"),
+            arguments=body.get("arguments") if isinstance(body.get("arguments"), dict) else None,
+        )
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "error": f"approve_failed:{exc}"}
+
+
+def recommendation_execute_approved(body: dict[str, Any]) -> dict[str, Any]:
+    from research.finding_recommendation_v1.approval_execution import execute_approved
+
+    rid = str(body.get("recommendation_id") or "").strip()
+    operator = str(body.get("operator_id") or "").strip()
+    mode = str(body.get("mode") or "DRY_RUN").strip().upper()
+    if mode not in {"DRY_RUN", "LIVE"}:
+        return {"ok": False, "error": "mode_must_be_DRY_RUN_or_LIVE"}
+    if not rid or not operator:
+        return {"ok": False, "error": "recommendation_id_operator_id_required"}
+    try:
+        return execute_approved(rid, mode=mode, operator_id=operator)  # type: ignore[arg-type]
+    except KeyError as exc:
+        return {"ok": False, "error": str(exc)}
+
+
 def findings_bundle() -> dict[str, Any]:
     pilot = _read_json(PILOT / "candidate_findings.json") or {"candidates": [], "n_candidates": 0}
     review = _read_json(TASK86 / "candidate_findings_review.json") or {}
