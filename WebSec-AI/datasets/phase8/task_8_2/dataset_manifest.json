@@ -1,0 +1,22 @@
+{
+  "dataset_id": "phase8_task_8_2_offline_scenarios_v1",
+  "n": 20,
+  "n_dev": 11,
+  "n_held_out": 9,
+  "domains": [
+    "ambiguous",
+    "benign",
+    "cloud",
+    "host_os",
+    "multi",
+    "network",
+    "out_of_scope",
+    "research",
+    "unavailable_tool",
+    "web_application"
+  ],
+  "expert_reviewed": false,
+  "label_note": "Author-intended expectations; not expert-reviewed ground truth.",
+  "sha256": "778ab92e0c697aa820298d6cbb6fb82ae5018ccc7690d3d319be2c9b4cf3ac1b",
+  "path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_2/offline_scenario_dataset.jsonl"
+}

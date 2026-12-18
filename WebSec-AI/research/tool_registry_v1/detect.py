@@ -23,6 +23,18 @@ _KNOWN_WINDOWS = {
         r"C:\Program Files (x86)\Nmap\nmap.exe",
         r"C:\Program Files\Nmap\nmap.exe",
     ],
+    "nuclei": [
+        r"D:\CKKO\tools\nuclei\nuclei.exe",
+    ],
+    "zap": [
+        r"C:\Program Files\ZAP\Zed Attack Proxy\zap.bat",
+    ],
+    "zap.sh": [
+        r"C:\Program Files\ZAP\Zed Attack Proxy\zap.bat",
+    ],
+    "zap-cli": [
+        r"C:\Program Files\ZAP\Zed Attack Proxy\zap.bat",
+    ],
 }
 
 

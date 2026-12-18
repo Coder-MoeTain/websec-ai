@@ -76,6 +76,17 @@ def create_app() -> FastAPI:
 
         app.include_router(codebert_research_router)
 
+    # Additive Phase 8 Command Center SPA (built assets under static/command_center).
+    # Mount the full dist with html=True so /command-center/ serves index.html and
+    # /command-center/assets/* serves real JS/CSS (a catch-all HTML route would blank the page).
+    cc_dist = WEB_DIR / "static" / "command_center"
+    if (cc_dist / "index.html").exists():
+        app.mount(
+            "/command-center",
+            StaticFiles(directory=str(cc_dist), html=True),
+            name="command-center",
+        )
+
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request) -> HTMLResponse:
         return TEMPLATES.TemplateResponse(

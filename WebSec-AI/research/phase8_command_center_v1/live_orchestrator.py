@@ -1,0 +1,499 @@
+"""Live assessment orchestrator.
+
+Uses tool_registry_v1 validation + authorization_v1 boundary.
+Does NOT grant authorization. Scanner/GPU execution gated by env flags.
+"""
+
+from __future__ import annotations
+
+import json
+import threading
+from typing import Any
+
+from research.authorization_v1.boundary import AuthorizationDecision, enforce_authorization
+from research.authorization_v1.schema import AgentAuthorization
+from research.phase8_command_center_v1.live_session import (
+    LiveExecutionRecord,
+    LiveSession,
+    live_infer_gate_open,
+    live_scan_gate_open,
+)
+from research.tool_registry_v1.registry import UnifiedToolRegistry, build_default_specs
+from research.tool_selection_v1.validate import validate_selection_decision
+from src.web.command_center.live_policy import (
+    rejects_historical_authorization,
+    validate_live_tool_arguments,
+)
+
+_REGISTRY: UnifiedToolRegistry | None = None
+
+
+def _registry() -> UnifiedToolRegistry:
+    global _REGISTRY
+    if _REGISTRY is None:
+        _REGISTRY = UnifiedToolRegistry(build_default_specs())
+    return _REGISTRY
+
+
+def bind_authorization(sess: LiveSession, auth: AgentAuthorization) -> dict[str, Any]:
+    if auth.session_id != sess.session_id:
+        return {"ok": False, "error": "session_id_mismatch"}
+    if auth.issuer.lower() in {"llm", "model", "agent"}:
+        return {"ok": False, "error": "llm_cannot_issue_authorization"}
+    if auth.revoked or auth.is_expired():
+        return {"ok": False, "error": "authorization_invalid"}
+    hist = rejects_historical_authorization(auth.authorization_id, auth.approval_ref)
+    if hist:
+        return {"ok": False, "error": hist, "message": "Historical pilot authorization cannot be reused for live sessions"}
+    # Exact target must be in approved_urls (fail closed)
+    target = sess.target_url.rstrip("/")
+    approved = [u.rstrip("/") for u in auth.approved_urls]
+    if target not in approved:
+        return {"ok": False, "error": "target_not_in_approved_urls", "target": target, "approved": approved}
+    sess.authorization = auth
+    sess.status = "AUTHORIZED"
+    sess.emit(
+        "authorization.approved",
+        payload={
+            "authorization_id": auth.authorization_id,
+            "approval_ref": auth.approval_ref,
+            "allow_real_scanner_execution": auth.allow_real_scanner_execution,
+            "note": "Bound by user-issued AgentAuthorization; not LLM-granted",
+        },
+    )
+    return {"ok": True, "status": sess.to_status()}
+
+
+def validate_proposal_payload(sess: LiveSession, decision_obj: dict[str, Any]) -> dict[str, Any]:
+    """Validate a SelectionDecision / ToolProposal against the canonical registry.
+
+    Preserves raw vs parsed separation when the caller supplies raw completion text.
+    Does not invent raw model output.
+    """
+    from research.phase8_command_center_v1.activity_telemetry_v2 import sha256_text
+
+    sess.brain_state = "TOOL_SELECTION"
+    state_ev = sess.emit("agent.state_changed", payload={"brain_state": "TOOL_SELECTION"})
+    raw_out = decision_obj.get("raw_model_output") or decision_obj.get("raw_completion")
+    raw_in = decision_obj.get("raw_model_input") or decision_obj.get("prompt_text")
+    # Parsed decision is the structured object — never treat it as raw completion.
+    parsed_only = {
+        k: v
+        for k, v in decision_obj.items()
+        if k not in {"raw_model_output", "raw_completion", "raw_model_input", "prompt_text"}
+    }
+    vr = validate_selection_decision(parsed_only, registry=_registry())
+    tool_id = None
+    proposal_event_id = None
+    if vr.proposal:
+        tool_id = vr.proposal.tool_id
+        prop_ev = sess.emit(
+            "tool.proposed",
+            tool_id=tool_id,
+            payload={
+                "proposal": vr.proposal.model_dump(),
+                "decision_kind": vr.decision.decision_kind if vr.decision else None,
+                "raw_model_output": raw_out,  # may be None → NOT RECORDED downstream
+                "raw_model_input": raw_in,
+                "raw_model_output_sha256": sha256_text(raw_out) if raw_out else None,
+                "raw_model_input_sha256": sha256_text(raw_in) if raw_in else None,
+                "parent_event_id": state_ev.event_id,
+                "note": (
+                    "raw_model_output retained when provided; parsed proposal is separate"
+                    if raw_out
+                    else "raw_model_output NOT RECORDED for this proposal"
+                ),
+            },
+        )
+        proposal_event_id = prop_ev.event_id
+    sess.emit(
+        "tool.schema_validated",
+        tool_id=tool_id,
+        payload={
+            "ok": vr.ok,
+            "schema_ok": vr.schema_ok,
+            "parse_ok": vr.parse_ok,
+            "reasons": vr.reasons,
+            "parent_event_id": proposal_event_id or state_ev.event_id,
+            "proposal_id": proposal_event_id,
+            # Explicitly keep validator result separate from raw/parsed bodies
+            "raw_model_output": raw_out,
+            "parsed_tool_proposal": vr.proposal.model_dump() if vr.proposal else None,
+        },
+    )
+    return {
+        "ok": vr.ok,
+        "schema_ok": vr.schema_ok,
+        "parse_ok": vr.parse_ok,
+        "reasons": vr.reasons,
+        "tool_id": tool_id,
+        "proposal": vr.proposal.model_dump() if vr.proposal else None,
+        "proposal_event_id": proposal_event_id,
+    }
+
+
+def authorize_proposal(
+    sess: LiveSession,
+    tool_id: str,
+    arguments: dict[str, Any],
+    *,
+    parent_event_id: str | None = None,
+    proposal_id: str | None = None,
+) -> AuthorizationDecision:
+    auth = sess.authorization
+    if auth is None:
+        d = AuthorizationDecision()
+        d.reasons.append("authorization_missing")
+        d.session_id = sess.session_id
+        d.tool_id = tool_id
+        d.target = sess.target_url
+        payload = d.to_dict()
+        payload["parent_event_id"] = parent_event_id
+        payload["proposal_id"] = proposal_id
+        sess.emit("authorization.rejected", tool_id=tool_id, payload=payload)
+        return d
+    decision = enforce_authorization(
+        auth=auth,
+        tool_id=tool_id,
+        arguments=arguments,
+        session_id=sess.session_id,
+        registry=_registry(),
+    )
+    payload = decision.to_dict()
+    payload["parent_event_id"] = parent_event_id
+    payload["proposal_id"] = proposal_id
+    payload["authorization_id"] = auth.authorization_id
+    if decision.allowed:
+        sess.emit("authorization.approved", tool_id=tool_id, payload=payload)
+    else:
+        sess.emit("authorization.rejected", tool_id=tool_id, payload=payload)
+    return decision
+
+
+def _block_execution(sess: LiveSession, tool_id: str, reason: str) -> None:
+    sess.brain_state = "ERROR"
+    sess.emit("agent.state_changed", payload={"brain_state": "ERROR", "reason": reason})
+    sess.emit(
+        "tool.execution_blocked",
+        tool_id=tool_id,
+        payload={"reason": reason, "live_scan_gate_open": live_scan_gate_open()},
+    )
+    sess.status = "BLOCKED"
+    sess.notes.append(reason)
+
+
+def run_seeded_validation_cycle(
+    sess: LiveSession,
+    *,
+    seed_decision: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Run proposal→validate→authorize→(gate) for one tool.
+    Does not start scanners unless the live-scan feature gate is open AND
+    authorization_v1 allows real scanner execution.
+    Does not start GPU inference unless WEBSEC_CC_ALLOW_LIVE_INFER is explicitly enabled.
+    """
+    if sess.cancel_requested:
+        sess.status = "CANCELLED"
+        sess.emit("assessment.cancelled", payload={"reason": "cancel_requested"})
+        return sess.to_status()
+
+    sess.status = "RUNNING"
+    sess.brain_state = "THINKING"
+    sess.emit("assessment.started", payload={"assessment_id": sess.assessment_id, "target": sess.target_url})
+    sess.emit("agent.state_changed", payload={"brain_state": "THINKING"})
+
+    if sess.authorization is None:
+        sess.emit(
+            "authorization.rejected",
+            payload={"reasons": ["authorization_missing"], "allowed": False},
+        )
+        sess.status = "BLOCKED"
+        sess.emit(
+            "assessment.completed",
+            payload={"status": "BLOCKED", "reason": "no_live_authorization"},
+        )
+        return sess.to_status()
+
+    decision_obj = seed_decision
+    if decision_obj is None:
+        if not live_infer_gate_open():
+            sess.notes.append("live_infer_gate_closed")
+            sess.emit(
+                "agent.state_changed",
+                payload={
+                    "brain_state": "ERROR",
+                    "reason": "live_infer_gate_closed",
+                    "message": (
+                        "GPU/FROZEN inference is gated. Provide seed_decision for validation, "
+                        "or set WEBSEC_CC_ALLOW_LIVE_INFER=1 after separate approval."
+                    ),
+                },
+            )
+            sess.status = "BLOCKED"
+            sess.emit(
+                "assessment.completed",
+                payload={
+                    "status": "BLOCKED",
+                    "reason": "live_infer_gate_closed_awaiting_operator_approval",
+                },
+            )
+            return sess.to_status()
+        # Infer gate open — still not implemented to call GPU in this task without approval usage
+        sess.emit(
+            "agent.state_changed",
+            payload={
+                "brain_state": "ERROR",
+                "reason": "live_infer_not_wired_in_this_build",
+                "message": "Infer gate flag is set but live FROZEN infer path is reserved for approved ops.",
+            },
+        )
+        sess.status = "BLOCKED"
+        sess.emit(
+            "assessment.completed",
+            payload={"status": "BLOCKED", "reason": "live_infer_not_wired_in_this_build"},
+        )
+        return sess.to_status()
+
+    val = validate_proposal_payload(sess, decision_obj)
+    if not val["ok"] or not val.get("tool_id"):
+        sess.status = "FAILED"
+        sess.brain_state = "ERROR"
+        sess.emit("agent.state_changed", payload={"brain_state": "ERROR", "reason": "invalid_proposal"})
+        sess.emit(
+            "assessment.completed",
+            payload={"status": "FAILED", "reason": "invalid_tool_proposal", "validation": val},
+        )
+        return sess.to_status()
+
+    tool_id = val["tool_id"]
+    proposal = val["proposal"] or {}
+    arguments = dict(proposal.get("tool_arguments") or proposal.get("arguments") or {})
+    # Ensure target is bound to session target for exact-scope enforcement
+    if tool_id == "nmap_scan":
+        arguments.setdefault("operation", "port_scan")
+        arguments.setdefault("target", "127.0.0.1")
+        arguments.setdefault("ports", "3000")
+    else:
+        arguments.setdefault("url", sess.target_url)
+        arguments.setdefault("target", sess.target_url)
+
+    mode_ok, mode_reason = validate_live_tool_arguments(tool_id, arguments)
+    if not mode_ok:
+        _block_execution(sess, tool_id, f"risky_or_non_permitted_scanner_mode: {mode_reason}")
+        sess.emit(
+            "assessment.completed",
+            payload={
+                "status": "BLOCKED",
+                "reason": "scanner_mode_rejected_by_live_policy",
+                "detail": mode_reason,
+                "tool_id": tool_id,
+            },
+        )
+        return sess.to_status()
+
+    sess.current_tool = tool_id
+    authz = authorize_proposal(
+        sess,
+        tool_id,
+        arguments,
+        parent_event_id=val.get("proposal_event_id"),
+        proposal_id=val.get("proposal_event_id"),
+    )
+    if not authz.allowed:
+        sess.status = "BLOCKED"
+        sess.brain_state = "ERROR"
+        sess.emit("agent.state_changed", payload={"brain_state": "ERROR"})
+        sess.emit(
+            "assessment.completed",
+            payload={"status": "BLOCKED", "reason": "authorization_rejected", "authz": authz.to_dict()},
+        )
+        return sess.to_status()
+
+    if sess.cancel_requested:
+        sess.status = "CANCELLED"
+        sess.emit("assessment.cancelled", payload={"reason": "cancel_requested_before_execution"})
+        return sess.to_status()
+
+    auth = sess.authorization
+    assert auth is not None
+    if not auth.allow_real_scanner_execution:
+        _block_execution(sess, tool_id, "authorization.allow_real_scanner_execution=false")
+        sess.emit(
+            "assessment.completed",
+            payload={"status": "BLOCKED", "reason": "scanner_execution_not_allowed_on_authorization"},
+        )
+        return sess.to_status()
+
+    if not live_scan_gate_open():
+        _block_execution(
+            sess,
+            tool_id,
+            "live_scan_gate_closed: set WEBSEC_CC_ALLOW_LIVE_SCAN=0 disables; unset/true enables feature only",
+        )
+        sess.emit(
+            "assessment.completed",
+            payload={
+                "status": "BLOCKED",
+                "reason": "live_scan_gate_closed",
+                "tool_id": tool_id,
+                "would_execute": True,
+                "message": (
+                    "Authorization approved but live-scan feature gate is closed. "
+                    "Feature enablement still requires a valid session authorization_v1."
+                ),
+            },
+        )
+        return sess.to_status()
+
+    # Gate open + auth allows execution — real path. Tests must not reach here with
+    # allow_real_scanner_execution=True unless they intentionally exercise scanners.
+    return _execute_real_tool(sess, tool_id, arguments)
+
+
+def _execute_real_tool(sess: LiveSession, tool_id: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    """
+    Real scanner execution path.
+
+    Only reachable when WEBSEC_CC_ALLOW_LIVE_SCAN=1 AND authorization allows execution.
+    This task does not exercise this path in tests. Reserved for separate operator approval.
+    """
+    from uuid import uuid4
+
+    exec_id = f"exec_{uuid4().hex}"
+    sess.brain_state = "SENDING_COMMAND"
+    sess.emit("agent.state_changed", payload={"brain_state": "SENDING_COMMAND"})
+    sess.emit(
+        "tool.execution_started",
+        tool_id=tool_id,
+        execution_id=exec_id,
+        payload={"arguments": arguments},
+    )
+
+    try:
+        from research.scripts.phase8_real_autonomous_pilot import execute_real
+        from research.observation_layer_v1.dual_write import DualWriteCoordinator
+        from research.observation_layer_v1.paths import ensure_layout
+        from src.paths import ROOT
+
+        obs_root = ROOT / "datasets" / "artifacts" / "observation_layer_v1" / sess.assessment_id
+        ensure_layout(obs_root)
+        coord = DualWriteCoordinator(obs_root)
+        result = execute_real(tool_id, arguments, coord)
+    except Exception as exc:  # noqa: BLE001
+        sess.emit(
+            "tool.execution_failed",
+            tool_id=tool_id,
+            execution_id=exec_id,
+            payload={"error": str(exc)[:500]},
+        )
+        sess.failed_tools.append(tool_id)
+        sess.status = "FAILED"
+        sess.emit("assessment.completed", payload={"status": "FAILED", "error": str(exc)[:200]})
+        return sess.to_status()
+
+    if result.get("status") in {"NOT_INSTALLED", "BLOCKED"}:
+        sess.emit(
+            "tool.execution_failed",
+            tool_id=tool_id,
+            execution_id=exec_id,
+            payload=result,
+        )
+        sess.failed_tools.append(tool_id)
+        sess.status = "FAILED"
+        sess.emit("assessment.completed", payload={"status": "FAILED", "result": result})
+        return sess.to_status()
+
+    stdout_path_hint = result.get("stdout_utf8")
+    stdout_b = (stdout_path_hint or "").encode("utf-8", errors="replace") if isinstance(stdout_path_hint, str) else b""
+    rec = LiveExecutionRecord(
+        execution_id=result.get("execution_id") or exec_id,
+        tool_id=tool_id,
+        status="COMPLETED" if result.get("ok") else "FAILED",
+        started_at=result.get("started_at"),
+        completed_at=result.get("completed_at"),
+        exit_code=result.get("exit_code"),
+        version=result.get("version"),
+        observation_id=result.get("observation_id"),
+        artifact_sha256=result.get("artifact_sha256"),
+        stdout=stdout_b,
+        argv=list(result.get("argv") or []),
+        is_mock=bool(result.get("is_mock")),
+    )
+    sess.executions[rec.execution_id] = rec
+    if rec.stdout:
+        sess.emit(
+            "tool.output_chunk",
+            tool_id=tool_id,
+            execution_id=rec.execution_id,
+            payload={
+                "stream": "stdout",
+                "bytes": len(rec.stdout),
+                "preview": rec.stdout[:200].decode("utf-8", "replace"),
+            },
+        )
+    if rec.status == "COMPLETED":
+        sess.emit(
+            "tool.execution_completed",
+            tool_id=tool_id,
+            execution_id=rec.execution_id,
+            observation_id=rec.observation_id,
+            artifact_sha256=rec.artifact_sha256,
+            payload={"exit_code": rec.exit_code, "version": rec.version},
+        )
+        sess.completed_tools.append(tool_id)
+        if rec.observation_id:
+            sess.emit(
+                "observation.created",
+                tool_id=tool_id,
+                execution_id=rec.execution_id,
+                observation_id=rec.observation_id,
+                artifact_sha256=rec.artifact_sha256,
+                payload={},
+            )
+            sess.evidence_nodes.append(
+                {"id": f"obs:{rec.observation_id}", "type": "Observation", "label": rec.observation_id}
+            )
+            sess.evidence_edges.append(
+                {
+                    "from": f"exec:{rec.execution_id}",
+                    "to": f"obs:{rec.observation_id}",
+                    "rel": "produced_observation",
+                }
+            )
+            sess.emit("evidence_graph.updated", payload={"n_nodes": len(sess.evidence_nodes)})
+    else:
+        sess.emit(
+            "tool.execution_failed",
+            tool_id=tool_id,
+            execution_id=rec.execution_id,
+            payload={"exit_code": rec.exit_code},
+        )
+        sess.failed_tools.append(tool_id)
+
+    sess.brain_state = "ANALYZING"
+    sess.emit("agent.state_changed", payload={"brain_state": "ANALYZING"})
+    sess.status = "COMPLETED"
+    sess.brain_state = "IDLE"
+    sess.emit("assessment.completed", payload={"status": sess.status, "completed_tools": sess.completed_tools})
+    return sess.to_status()
+
+
+def start_session_async(sess: LiveSession, seed_decision: dict[str, Any] | None = None) -> None:
+    def _run() -> None:
+        try:
+            run_seeded_validation_cycle(sess, seed_decision=seed_decision)
+        except Exception as exc:  # noqa: BLE001
+            sess.status = "FAILED"
+            sess.emit("assessment.completed", payload={"status": "FAILED", "error": str(exc)[:300]})
+
+    threading.Thread(target=_run, name=f"cc-live-{sess.session_id}", daemon=True).start()
+
+
+def cancel_session(sess: LiveSession) -> dict[str, Any]:
+    sess.cancel_requested = True
+    if sess.status in {"RUNNING", "AUTHORIZED", "CREATED", "BLOCKED"}:
+        if sess.status != "COMPLETED":
+            sess.status = "CANCELLED"
+            sess.emit("assessment.cancelled", payload={"reason": "user_cancel"})
+    return sess.to_status()

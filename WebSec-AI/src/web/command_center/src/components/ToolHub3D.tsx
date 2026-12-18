@@ -1,0 +1,203 @@
+import { Suspense, useState } from "react";
+import { Canvas } from "@react-three/fiber";
+import { Html, OrbitControls } from "@react-three/drei";
+import { useCommandCenter } from "../state/CommandCenterContext";
+import {
+  availabilityLabel,
+  availabilityTone,
+  classifyTool,
+  statusReason,
+} from "../lib/toolStatus";
+
+const POS: Record<string, [number, number, number]> = {
+  nmap_scan: [-1.6, 0.6, 0],
+  zap_passive_or_active: [0, 0.9, 0],
+  nuclei_scan: [1.6, 0.6, 0],
+  nikto_scan: [-1.6, -0.7, 0],
+  lynis_audit: [0, -0.9, 0],
+  prowler_scan: [1.6, -0.7, 0],
+};
+
+function ToolNode({
+  toolId,
+  name,
+  status,
+  selected,
+}: {
+  toolId: string;
+  name: string;
+  status: string;
+  selected: boolean;
+}) {
+  const pos = POS[toolId] || [0, 0, 0];
+  const color =
+    status === "COMPLETED"
+      ? "#22c55e"
+      : status === "OUT_OF_SCOPE"
+        ? "#f59e0b"
+        : status === "NOT_INSTALLED" || status === "BLOCKED" || status === "FAILED"
+          ? "#ff3b5c"
+          : selected
+            ? "#00d4ff"
+            : "#3b82f6";
+  return (
+    <group position={pos}>
+      <mesh>
+        <boxGeometry args={[0.55, 0.55, 0.55]} />
+        <meshStandardMaterial
+          color={color}
+          emissive={color}
+          emissiveIntensity={selected ? 0.8 : 0.25}
+          metalness={0.4}
+          roughness={0.3}
+        />
+      </mesh>
+      <Html distanceFactor={8} center>
+        <div style={{ color: "#e8f1ff", font: "600 10px IBM Plex Mono, monospace", textAlign: "center", width: 90 }}>
+          {name}
+        </div>
+      </Html>
+    </group>
+  );
+}
+
+export function ToolHub3D({ standalone = false }: { standalone?: boolean }) {
+  const { tools, toolRuntime, selectedTool, prefer2d, setPrefer2d, executions } = useCommandCenter();
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const [showAllDetails, setShowAllDetails] = useState(false);
+
+  const lastByTool = new Map<string, { at?: string; duration?: number; status?: string; exit?: number }>();
+  for (const ex of executions) {
+    lastByTool.set(ex.tool_id, {
+      at: ex.completed_at || ex.started_at,
+      duration: ex.duration_ms,
+      status: ex.status,
+      exit: ex.exit_code,
+    });
+  }
+
+  return (
+    <section className="panel zone-panel" data-testid="security-tools-panel">
+      <div className="panel-h">
+        <span>Security Tools</span>
+        <div className="panel-h-actions">
+          <button type="button" className="btn ghost compact" onClick={() => setPrefer2d(!prefer2d)}>
+            {prefer2d ? "3D" : "Hide 3D"}
+          </button>
+          <button
+            type="button"
+            className="btn ghost compact"
+            onClick={() => setShowAllDetails((v) => !v)}
+            aria-expanded={showAllDetails}
+          >
+            {showAllDetails ? "Hide details" : "View all tools"}
+          </button>
+        </div>
+      </div>
+      <div className="panel-b zone-body">
+        {!prefer2d ? (
+          <div className="scene-wrap scene-compact">
+            <Canvas camera={{ position: [0, 0, 5.5], fov: 42 }} dpr={[1, 1.5]}>
+              <ambientLight intensity={0.4} />
+              <pointLight position={[2, 3, 4]} intensity={1} color="#00d4ff" />
+              <Suspense fallback={null}>
+                {tools.map((t) => {
+                  const id = String(t.tool_id);
+                  return (
+                    <ToolNode
+                      key={id}
+                      toolId={id}
+                      name={String(t.name)}
+                      status={toolRuntime[id] || String(t.status)}
+                      selected={selectedTool === id}
+                    />
+                  );
+                })}
+              </Suspense>
+              <OrbitControls enablePan={false} minDistance={4} maxDistance={8} />
+            </Canvas>
+          </div>
+        ) : null}
+
+        <ul className="tool-rows" aria-label="Security tools">
+          {tools.map((t) => {
+            const id = String(t.tool_id);
+            const st = String(toolRuntime[id] || t.status || "IDLE");
+            const klass = classifyTool(t, st);
+            const avail = availabilityLabel(st, t);
+            const tone = availabilityTone(avail, st);
+            const reason = statusReason(t, st);
+            const last = lastByTool.get(id);
+            const lastLabel =
+              last?.status ||
+              (t.duration_ms != null
+                ? `${Math.round(Number(t.duration_ms))} ms`
+                : last?.duration != null
+                  ? `${Math.round(last.duration)} ms`
+                  : last?.at
+                    ? String(last.at).replace("T", " ").slice(0, 19)
+                    : "—");
+            const open = showAllDetails || expanded === id;
+            return (
+              <li key={id} className={`tool-row ${selectedTool === id ? "selected" : ""}`}>
+                <button
+                  type="button"
+                  className="tool-row-main"
+                  onClick={() => setExpanded(open && expanded === id ? null : id)}
+                  aria-expanded={open}
+                >
+                  <span className="tool-row-name">{String(t.name)}</span>
+                  <span className={`pill ${klass === "REAL" ? "ok" : klass === "MOCK" ? "warn" : "bad"}`}>
+                    {klass}
+                  </span>
+                  <span className={`pill ${tone}`}>{avail}</span>
+                  <span className="tool-row-last meta-line">{lastLabel}</span>
+                </button>
+                {open ? (
+                  <div className="tool-row-detail" data-testid={`tool-detail-${id}`}>
+                    <dl className="kv-list compact-kv">
+                      <div>
+                        <dt>Tool ID</dt>
+                        <dd>
+                          <code>{id}</code>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Installation / runtime</dt>
+                        <dd>
+                          <span className={`pill ${tone}`}>{st}</span>
+                          {reason ? <span className="meta-line"> · {reason}</span> : null}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Scope</dt>
+                        <dd>{st === "OUT_OF_SCOPE" ? "Outside web-lab scope" : "In web-lab scope check"}</dd>
+                      </div>
+                      <div>
+                        <dt>Version</dt>
+                        <dd>{String(t.version || "NOT RECORDED")}</dd>
+                      </div>
+                      <div>
+                        <dt>Executable</dt>
+                        <dd>
+                          <code>{String(t.executable || t.path || "NOT RECORDED")}</code>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Last execution</dt>
+                        <dd>{lastLabel}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+        {!tools.length ? (
+          <p className="empty-state">{standalone ? "No tools loaded." : "Loading tools…"}</p>
+        ) : null}
+      </div>
+    </section>
+  );
+}

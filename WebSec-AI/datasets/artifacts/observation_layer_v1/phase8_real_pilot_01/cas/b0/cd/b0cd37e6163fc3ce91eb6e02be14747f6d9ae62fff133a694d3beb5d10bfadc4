@@ -1,0 +1,32 @@
+{
+  "schema": "phase8_raw_v1",
+  "tool_id": "nmap_scan",
+  "version": "Nmap version 7.98 ( https://nmap.org )",
+  "target": "http://127.0.0.1:3000",
+  "approval_ref": "PHASE8-USER-AUTHORIZED-127.0.0.1:3000",
+  "argv": [
+    "C:\\Program Files (x86)\\Nmap\\nmap.exe",
+    "-Pn",
+    "-sT",
+    "-sV",
+    "-p",
+    "3000",
+    "--max-retries",
+    "2",
+    "--host-timeout",
+    "60s",
+    "-oX",
+    "-",
+    "127.0.0.1"
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "started_at": "2026-12-18T03:30:47.354038+00:00",
+  "completed_at": "2026-12-18T03:30:58.689598+00:00",
+  "duration_ms": 11335.759800000233,
+  "error": null,
+  "stdout_sha256": "0606a3fc8144f7d5d8c685a89c1cc84bc11f04e82fc28c1c2d24ccf97aff3968",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_utf8": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<!DOCTYPE nmaprun>\r\n<?xml-stylesheet href=\"file:///C:/Program Files (x86)/Nmap/nmap.xsl\" type=\"text/xsl\"?>\r\n<!-- Nmap 7.98 scan initiated Fri Dec 18 10:00:47 2026 as: &quot;C:\\\\Program Files (x86)\\\\Nmap\\\\nmap.exe&quot; -Pn -sT -sV -p 3000 -&#45;max-retries 2 -&#45;host-timeout 60s -oX - 127.0.0.1 -->\r\n<nmaprun scanner=\"nmap\" args=\"&quot;C:\\\\Program Files (x86)\\\\Nmap\\\\nmap.exe&quot; -Pn -sT -sV -p 3000 -&#45;max-retries 2 -&#45;host-timeout 60s -oX - 127.0.0.1\" start=\"1797564647\" startstr=\"Fri Dec 18 10:00:47 2026\" version=\"7.98\" xmloutputversion=\"1.05\">\r\n<scaninfo type=\"connect\" protocol=\"tcp\" numservices=\"1\" services=\"3000\"/>\r\n<verbose level=\"0\"/>\r\n<debugging level=\"0\"/>\r\n<host starttime=\"1797564647\" endtime=\"1797564658\"><status state=\"up\" reason=\"user-set\" reason_ttl=\"0\"/>\r\n<address addr=\"127.0.0.1\" addrtype=\"ipv4\"/>\r\n<hostnames>\r\n<hostname name=\"localhost\" type=\"PTR\"/>\r\n</hostnames>\r\n<ports><port protocol=\"tcp\" portid=\"3000\"><state state=\"open\" reason=\"syn-ack\" reason_ttl=\"0\"/><service name=\"http\" product=\"Node.js\" extrainfo=\"Express middleware\" method=\"probed\" conf=\"10\"><cpe>cpe:/a:nodejs:node.js</cpe></service></port>\r\n</ports>\r\n<times srtt=\"0\" rttvar=\"5000\" to=\"100000\"/>\r\n</host>\r\n<runstats><finished time=\"1797564658\" timestr=\"Fri Dec 18 10:00:58 2026\" summary=\"Nmap done at Fri Dec 18 10:00:58 2026; 1 IP address (1 host up) scanned in 11.31 seconds\" elapsed=\"11.31\" exit=\"success\"/><hosts up=\"1\" down=\"0\" total=\"1\"/>\r\n</runstats>\r\n</nmaprun>\r\n",
+  "stderr_utf8": ""
+}

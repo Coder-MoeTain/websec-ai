@@ -120,3 +120,30 @@ sources:
     dataset_archive_url: https://dax-cdn.cdn.appdomain.cloud/dax-project-codenet/1.0.0/Project_CodeNet.tar.gz
     # The archive is about 7.8 GB and has no vulnerability labels. It is not downloaded.
     download_full_dataset: false
+
+# Command Center live scanner defaults (local research lab only).
+# Feature-enabled does NOT authorize execution — authorization_v1 session record is still required.
+# Immediate disable: set WEBSEC_CC_ALLOW_LIVE_SCAN=0 (or false/off/no) in the environment.
+command_center_live:
+  allow_live_scan: true
+  allow_live_infer: false
+  default_target:
+    host: "127.0.0.1"
+    port: 3000
+    protocol: "http"
+    url: "http://127.0.0.1:3000/"
+  max_tool_invocations_per_session: 3
+  permitted_modes:
+    nmap: "limited_port_3000_discovery"
+    zap: "passive_assessment_only"
+    nuclei: "selected_non_intrusive_safe_templates_only"
+  denied:
+    - external_targets
+    - other_ports
+    - arbitrary_shell_execution
+    - exploitation
+    - brute_force
+    - denial_of_service
+    - destructive_requests
+    - intrusive_templates
+  reuse_historical_authorization: false

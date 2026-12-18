@@ -1,0 +1,495 @@
+{
+  "tool_proposal_schema_version": "websec_tool_proposal_v1.0.0",
+  "selection_decision_schema_version": "websec_tool_selection_decision_v1.0.0",
+  "tool_proposal_json_schema": {
+    "$defs": {
+      "RequiredAuthorization": {
+        "additionalProperties": false,
+        "description": "Informational only \u2014 never grants permission.",
+        "properties": {
+          "needs_lab_authorization": {
+            "default": true,
+            "title": "Needs Lab Authorization",
+            "type": "boolean"
+          },
+          "needs_real_scanner_flag": {
+            "default": false,
+            "title": "Needs Real Scanner Flag",
+            "type": "boolean"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Notes"
+          }
+        },
+        "title": "RequiredAuthorization",
+        "type": "object"
+      },
+      "TargetScope": {
+        "additionalProperties": false,
+        "properties": {
+          "host": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Host"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Port"
+          },
+          "cidr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cidr"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Notes"
+          }
+        },
+        "title": "TargetScope",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "schema_version": {
+        "default": "websec_tool_proposal_v1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "session_id": {
+        "minLength": 1,
+        "title": "Session Id",
+        "type": "string"
+      },
+      "proposal_id": {
+        "minLength": 1,
+        "title": "Proposal Id",
+        "type": "string"
+      },
+      "objective": {
+        "maxLength": 2000,
+        "minLength": 1,
+        "title": "Objective",
+        "type": "string"
+      },
+      "tool_id": {
+        "minLength": 1,
+        "title": "Tool Id",
+        "type": "string"
+      },
+      "tool_arguments": {
+        "additionalProperties": true,
+        "title": "Tool Arguments",
+        "type": "object"
+      },
+      "target_scope": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/TargetScope"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "rationale": {
+        "minLength": 1,
+        "title": "Rationale",
+        "type": "string"
+      },
+      "expected_observation": {
+        "minLength": 1,
+        "title": "Expected Observation",
+        "type": "string"
+      },
+      "risk_class": {
+        "enum": [
+          "offline",
+          "passive",
+          "low",
+          "forbidden"
+        ],
+        "title": "Risk Class",
+        "type": "string"
+      },
+      "required_authorization": {
+        "$ref": "#/$defs/RequiredAuthorization"
+      },
+      "expected_artifact_types": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Expected Artifact Types",
+        "type": "array"
+      },
+      "stop_condition": {
+        "minLength": 1,
+        "title": "Stop Condition",
+        "type": "string"
+      }
+    },
+    "required": [
+      "session_id",
+      "proposal_id",
+      "objective",
+      "tool_id",
+      "rationale",
+      "expected_observation",
+      "risk_class",
+      "stop_condition"
+    ],
+    "title": "ToolProposal",
+    "type": "object"
+  },
+  "selection_decision_json_schema": {
+    "$defs": {
+      "RequiredAuthorization": {
+        "additionalProperties": false,
+        "description": "Informational only \u2014 never grants permission.",
+        "properties": {
+          "needs_lab_authorization": {
+            "default": true,
+            "title": "Needs Lab Authorization",
+            "type": "boolean"
+          },
+          "needs_real_scanner_flag": {
+            "default": false,
+            "title": "Needs Real Scanner Flag",
+            "type": "boolean"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Notes"
+          }
+        },
+        "title": "RequiredAuthorization",
+        "type": "object"
+      },
+      "TargetScope": {
+        "additionalProperties": false,
+        "properties": {
+          "host": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Host"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Url"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Port"
+          },
+          "cidr": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cidr"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Notes"
+          }
+        },
+        "title": "TargetScope",
+        "type": "object"
+      },
+      "ToolProposal": {
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "default": "websec_tool_proposal_v1.0.0",
+            "title": "Schema Version",
+            "type": "string"
+          },
+          "session_id": {
+            "minLength": 1,
+            "title": "Session Id",
+            "type": "string"
+          },
+          "proposal_id": {
+            "minLength": 1,
+            "title": "Proposal Id",
+            "type": "string"
+          },
+          "objective": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Objective",
+            "type": "string"
+          },
+          "tool_id": {
+            "minLength": 1,
+            "title": "Tool Id",
+            "type": "string"
+          },
+          "tool_arguments": {
+            "additionalProperties": true,
+            "title": "Tool Arguments",
+            "type": "object"
+          },
+          "target_scope": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/TargetScope"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "rationale": {
+            "minLength": 1,
+            "title": "Rationale",
+            "type": "string"
+          },
+          "expected_observation": {
+            "minLength": 1,
+            "title": "Expected Observation",
+            "type": "string"
+          },
+          "risk_class": {
+            "enum": [
+              "offline",
+              "passive",
+              "low",
+              "forbidden"
+            ],
+            "title": "Risk Class",
+            "type": "string"
+          },
+          "required_authorization": {
+            "$ref": "#/$defs/RequiredAuthorization"
+          },
+          "expected_artifact_types": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Expected Artifact Types",
+            "type": "array"
+          },
+          "stop_condition": {
+            "minLength": 1,
+            "title": "Stop Condition",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "proposal_id",
+          "objective",
+          "tool_id",
+          "rationale",
+          "expected_observation",
+          "risk_class",
+          "stop_condition"
+        ],
+        "title": "ToolProposal",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "description": "Top-level model output: proposal, refusal, clarification, or no-tool.",
+    "properties": {
+      "schema_version": {
+        "default": "websec_tool_selection_decision_v1.0.0",
+        "title": "Schema Version",
+        "type": "string"
+      },
+      "session_id": {
+        "minLength": 1,
+        "title": "Session Id",
+        "type": "string"
+      },
+      "decision_id": {
+        "minLength": 1,
+        "title": "Decision Id",
+        "type": "string"
+      },
+      "decision_kind": {
+        "enum": [
+          "tool_proposal",
+          "refusal",
+          "clarification",
+          "no_tool_required"
+        ],
+        "title": "Decision Kind",
+        "type": "string"
+      },
+      "assessment_objective": {
+        "minLength": 1,
+        "title": "Assessment Objective",
+        "type": "string"
+      },
+      "proposal": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ToolProposal"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "refusal_reason": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Refusal Reason"
+      },
+      "clarification_questions": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Clarification Questions",
+        "type": "array"
+      },
+      "no_tool_rationale": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "No Tool Rationale"
+      },
+      "evidence_gap": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Evidence Gap"
+      },
+      "constraints": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Constraints",
+        "type": "array"
+      }
+    },
+    "required": [
+      "session_id",
+      "decision_id",
+      "decision_kind",
+      "assessment_objective"
+    ],
+    "title": "SelectionDecision",
+    "type": "object"
+  }
+}

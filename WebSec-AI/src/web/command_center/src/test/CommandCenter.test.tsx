@@ -1,0 +1,376 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import App from "../App";
+import {
+  MOCK_FIXTURE_ACTIVITY_LOG,
+  MOCK_FIXTURE_EVENTS,
+  MOCK_FIXTURE_FINDINGS,
+  MOCK_FIXTURE_PHASE8_REPORTS,
+  MOCK_FIXTURE_STATUS,
+} from "./fixtures";
+
+function mockFetchOk(url: string) {
+  if (url.includes("/status")) return MOCK_FIXTURE_STATUS;
+  if (url.includes("/activity-log")) return MOCK_FIXTURE_ACTIVITY_LOG;
+  if (url.includes("/timeline")) return MOCK_FIXTURE_EVENTS;
+  if (url.includes("/executions") && !url.includes("stdout") && !url.includes("stderr")) {
+    return {
+      executions: [
+        {
+          execution_id: "exec_mock",
+          tool_id: "nmap_scan",
+          exit_code: 0,
+          observation_id: "obs_mock",
+          artifact_sha256: "abc123deadbeef",
+          started_at: "2026-12-18T00:00:00Z",
+          completed_at: "2026-12-18T00:00:11Z",
+          is_mock: false,
+          status: "COMPLETED",
+        },
+      ],
+    };
+  }
+  if (url.includes("/reports/phase8")) return MOCK_FIXTURE_PHASE8_REPORTS;
+  if (url.includes("/findings")) return MOCK_FIXTURE_FINDINGS;
+  if (url.includes("/evidence-graph")) {
+    return {
+      nodes: [{ id: "scanner:nmap_scan", type: "Scanner", label: "nmap_scan" }],
+      edges: [],
+      note: "MOCK_FIXTURE",
+    };
+  }
+  if (url.includes("/assessment") && !url.includes("prepare") && !url.includes("start")) {
+    return MOCK_FIXTURE_STATUS.assessment;
+  }
+  if (url.includes("/assessment/prepare")) {
+    return { ok: false, can_start: false, mock_fixture: true };
+  }
+  if (url.includes("/assessment/start")) {
+    return { ok: false, started: false, error: "scanner_start_forbidden_from_command_center" };
+  }
+  if (url.includes("stdout")) return "MOCK_FIXTURE Nmap stdout\nPORT 3000 open";
+  if (url.includes("stderr")) return "";
+  if (url.includes("/live/gates")) {
+    return {
+      live_scan_gate_open: true,
+      live_infer_gate_open: false,
+      infer_toggle_writable: true,
+      policy: { allow_live_infer: false },
+    };
+  }
+  if (url.includes("/live/sessions") && !url.includes("/authorize") && !url.includes("/start")) {
+    return { ok: true, session: { session_id: "sess_test", status: "CREATED" } };
+  }
+  return {};
+}
+
+describe("Command Center UI (MOCK_FIXTURE)", () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        const body = mockFetchOk(url);
+        return {
+          ok: true,
+          status: 200,
+          json: async () => body,
+          text: async () => (typeof body === "string" ? body : JSON.stringify(body)),
+        } as Response;
+      }),
+    );
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: String(query).includes("prefers-reduced-motion"),
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })) as unknown as typeof window.matchMedia;
+  });
+
+  it("renders overview KPIs, tools, and activity timeline", async () => {
+    render(<App />);
+    expect((await screen.findAllByText(/COMMAND CENTER/i)).length).toBeGreaterThan(0);
+    expect(await screen.findByTestId("overview-kpis")).toBeInTheDocument();
+    expect(screen.getByTestId("kpi-tools")).toHaveTextContent(/Tools Online/i);
+    expect(screen.getByTestId("kpi-confirmed")).toHaveTextContent(/Confirmed Vulnerabilities/i);
+    expect(screen.getByTestId("security-tools-panel")).toBeInTheDocument();
+    expect(screen.getByTestId("agent-timeline")).toBeInTheDocument();
+    expect(screen.getByTestId("followup-panel")).toBeInTheDocument();
+  });
+
+  it("supports page scrolling without clipping live assessment controls", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
+    const panel = await screen.findByText(/ASSESSMENT CONTROLS/i);
+    const section = panel.closest(".assessment-controls-wide") as HTMLElement;
+    expect(section).toBeTruthy();
+    const style = window.getComputedStyle(section);
+    expect(style.overflow).not.toBe("hidden");
+  });
+
+  it("shows disconnected when status fails", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: false, status: 503, text: async () => "down", json: async () => ({}) }) as Response),
+    );
+    render(<App />);
+    await waitFor(() => expect(screen.getByText(/DISCONNECTED/i)).toBeInTheDocument());
+  });
+
+  it("shows tool REAL/OFFLINE classification from fixture", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await waitFor(() => expect(screen.getAllByText(/Nikto/i).length).toBeGreaterThan(0));
+    expect(screen.getAllByText(/OFFLINE/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/REAL/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Not available/i).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: /View all tools/i }));
+    expect(screen.getAllByText(/NOT_INSTALLED/i).length).toBeGreaterThan(0);
+  });
+
+  it("labels Lynis/Prowler as OUT_OF_SCOPE not authorization BLOCKED", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await waitFor(() => expect(screen.getAllByText(/Lynis/i).length).toBeGreaterThan(0));
+    expect(screen.getAllByText(/Out of scope/i).length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: /View all tools/i }));
+    expect(screen.getAllByText(/OUT_OF_SCOPE/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Outside web-lab scope/i).length).toBeGreaterThan(0);
+    const toolsPanel = screen.getByTestId("security-tools-panel");
+    const blockedInTools = Array.from(toolsPanel.querySelectorAll(".pill")).filter((el) =>
+      /^BLOCKED$/i.test((el.textContent || "").trim()),
+    );
+    expect(blockedInTools.length).toBe(0);
+  });
+
+  it("does not claim live lab authorization from fixture", async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByText(/NO LIVE LAB AUTH/i)).toBeInTheDocument());
+  });
+
+  it("exposes live session controls and disabled run reason", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
+    const liveBtn = await screen.findByRole("button", { name: /^LIVE SESSION$/i });
+    await user.click(liveBtn);
+    expect(await screen.findByLabelText(/Approval reference/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Create \+ bind/i })).toBeInTheDocument();
+    const run = screen.getByRole("button", { name: /Run seeded cycle/i });
+    expect(run).toBeDisabled();
+    expect(screen.getByText(/Disabled: Create and bind a live session first/i)).toBeInTheDocument();
+  });
+
+  it("renders workflow stages from backend-backed labels", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
+    expect(await screen.findByText(/^SESSION$/i)).toBeInTheDocument();
+    expect(screen.getByText(/^AUTH$/i)).toBeInTheDocument();
+    expect(screen.getByText(/^REVIEW$/i)).toBeInTheDocument();
+  });
+
+  it("renders actual terminal stdout from fixture execution", async () => {
+    render(<App />);
+    await waitFor(() => expect(screen.getByText(/MOCK_FIXTURE Nmap stdout/i)).toBeInTheDocument());
+    expect(screen.getAllByText(/exec_mock/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/abc123deadbeef/i).length).toBeGreaterThan(0);
+  });
+
+  it("progress remains indeterminate when percent is null", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
+    await waitFor(() => expect(screen.getByText(/Progress: Indeterminate/i)).toBeInTheDocument());
+  });
+
+  it("shows scanner-reported findings and confirmed=0 without treating alerts as truth", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const confirmedKpi = await screen.findByTestId("kpi-confirmed");
+    expect(within(confirmedKpi).getByText("0")).toBeInTheDocument();
+    expect(confirmedKpi).toHaveTextContent(/Human verification only/i);
+    await user.click(screen.getByRole("button", { name: /^Findings$/i }));
+    expect(await screen.findByTestId("findings-panel")).toBeInTheDocument();
+    expect(screen.getByText(/Confirmed 0 · human only/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Scanner-reported/i).length).toBeGreaterThan(0);
+  });
+
+  it("does not auto-start live scan on page load", async () => {
+    render(<App />);
+    await screen.findByTestId("overview-kpis");
+    const fetchMock = vi.mocked(fetch);
+    const liveStarts = fetchMock.mock.calls.filter(([u, init]) => {
+      const url = String(u);
+      const method = String((init as RequestInit | undefined)?.method || "GET").toUpperCase();
+      return url.includes("/live/sessions") && method === "POST";
+    });
+    expect(liveStarts.length).toBe(0);
+  });
+
+  it("shows live infer remains off in target policy summary", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
+    await waitFor(() => expect(screen.getByText(/Infer OFF/i)).toBeInTheDocument());
+  });
+
+  it("renders Settings with writable GPU live inference toggle", async () => {
+    const user = userEvent.setup();
+    let inferOpen = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const method = String(init?.method || "GET").toUpperCase();
+        if (url.includes("/live/gates") && method === "POST") {
+          const body = JSON.parse(String(init?.body || "{}")) as { allow_live_infer?: boolean };
+          inferOpen = Boolean(body.allow_live_infer);
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              ok: true,
+              live_scan_gate_open: true,
+              live_infer_gate_open: inferOpen,
+              policy: { allow_live_infer: inferOpen },
+              note: "updated",
+            }),
+            text: async () => "",
+          } as Response;
+        }
+        if (url.includes("/live/gates")) {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              live_scan_gate_open: true,
+              live_infer_gate_open: inferOpen,
+              infer_toggle_writable: true,
+              policy: { allow_live_infer: inferOpen },
+            }),
+            text: async () => "",
+          } as Response;
+        }
+        const body = mockFetchOk(url);
+        return {
+          ok: true,
+          status: 200,
+          json: async () => body,
+          text: async () => (typeof body === "string" ? body : JSON.stringify(body)),
+        } as Response;
+      }),
+    );
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Settings$/i }));
+    expect(await screen.findByRole("heading", { name: /^Settings$/i })).toBeInTheDocument();
+    expect(screen.getByText(/SECURITY GATES/i)).toBeInTheDocument();
+    expect(screen.getByText(/^DISPLAY$/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/FROZEN MODEL/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/LAB SCOPE/i)).toBeInTheDocument();
+    const scanSwitch = screen.getByRole("switch", { name: /Live scanner feature/i });
+    expect(scanSwitch).toBeDisabled();
+    const inferSwitch = screen.getByRole("switch", { name: /GPU live inference/i });
+    expect(inferSwitch).not.toBeDisabled();
+    expect(inferSwitch).toHaveAttribute("aria-checked", "false");
+    await user.click(inferSwitch);
+    await waitFor(() => expect(inferSwitch).toHaveAttribute("aria-checked", "true"));
+    expect(screen.getByText(/INFER GATE OPEN/i)).toBeInTheDocument();
+  });
+
+  it("renders professional Reports page with real finding register", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Reports$/i }));
+    expect(await screen.findByText(/AI contribution vs scanner evidence/i)).toBeInTheDocument();
+    expect(screen.getByTestId("ai-contribution")).toBeInTheDocument();
+    expect(screen.getByTestId("evidence-register")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Export JSON/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/^MOCK$/i).length).toBeGreaterThan(0);
+    expect(screen.getByTestId("research-disclaimer")).toHaveTextContent(
+      /FROZEN model was used for upstream tool selection/i,
+    );
+  });
+
+  it("navigates to AI Agent Activity Log without starting scan or inference", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Activity Log$/i }));
+    expect(await screen.findByTestId("activity-log-page")).toBeInTheDocument();
+    expect(window.location.pathname).toContain("/activity-log");
+    expect(screen.getByRole("button", { name: /Export JSON/i })).toBeInTheDocument();
+    expect(screen.getByTestId("activity-export-json")).toBeEnabled();
+    expect(screen.getByTestId("model-decision-summary")).toHaveTextContent(/HISTORICAL_PHASE8_PILOT/);
+    expect(screen.getByTestId("model-decision-summary")).toHaveTextContent(/5\/8/);
+    expect(screen.getByTestId("model-decision-summary")).toHaveTextContent(/NOT model-selected/);
+    expect(screen.getByTestId("activity-timeline")).toBeInTheDocument();
+    expect(screen.getAllByText(/activity_log_v2/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/seq ≠ wall-clock/i)).toBeInTheDocument();
+    expect(screen.getByText(/Raw model output/i)).toBeInTheDocument();
+    expect(screen.getByText(/Raw model input/i)).toBeInTheDocument();
+    expect(screen.getByTestId("detail-seq")).toBeInTheDocument();
+    expect(screen.getByTestId("detail-timestamp")).toHaveTextContent(/NOT RECORDED|2026/);
+    expect(screen.getByTestId("detail-links")).toBeInTheDocument();
+    expect(screen.getAllByText(/NOT RECORDED/).length).toBeGreaterThan(0);
+    expect(screen.getByTestId("event-detail-drawer")).toHaveTextContent(/Parsed fields/);
+    expect(screen.getByTestId("missing-telemetry")).toBeInTheDocument();
+
+    const fetchMock = vi.mocked(fetch);
+    const livePosts = fetchMock.mock.calls.filter(([u, init]) => {
+      const url = String(u);
+      const method = String((init as RequestInit | undefined)?.method || "GET").toUpperCase();
+      return url.includes("/live/sessions") && method === "POST";
+    });
+    expect(livePosts.length).toBe(0);
+    expect(fetchMock.mock.calls.some(([u]) => String(u).includes("/activity-log"))).toBe(true);
+  });
+
+  it("filters activity log by deterministic selection kind", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Activity Log$/i }));
+    const timeline = await screen.findByTestId("activity-timeline");
+    await user.selectOptions(screen.getByLabelText(/Model vs deterministic/i), "deterministic");
+    expect(within(timeline).getByText(/FALLBACK_TRIGGERED/i)).toBeInTheDocument();
+    expect(within(timeline).queryByText(/Model proposed nmap_scan/i)).not.toBeInTheDocument();
+  });
+
+  it("separates AI tool-selection provenance from scanner evidence on Reports", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Reports$/i }));
+
+    const ai = await screen.findByTestId("ai-contribution");
+    expect(ai).toHaveTextContent(/Tool selection/i);
+    expect(ai).toHaveTextContent(/PARTIAL/i);
+    expect(ai).toHaveTextContent(/5\/8/);
+    expect(ai).toHaveTextContent(/3\/8/);
+    expect(ai).toHaveTextContent(/Model-confirmed vulns/i);
+    expect(ai).toHaveTextContent(/Live inference on Reports/i);
+    expect(ai).toHaveTextContent(/OFF/);
+    expect(ai).toHaveTextContent(/Model-selected/);
+    expect(ai).toHaveTextContent(/Deterministic fallback after model schema failures; NOT model-selected/);
+
+    const evidence = screen.getByTestId("evidence-register");
+    expect(evidence).toHaveTextContent(/Scanner-reported alerts/i);
+    expect(evidence).toHaveTextContent("41");
+    expect(evidence).toHaveTextContent("26");
+    expect(evidence).toHaveTextContent("12");
+    expect(evidence).toHaveTextContent(/CONFIRMED vulnerabilities/i);
+
+    const human = screen.getByTestId("human-verification");
+    expect(human).toHaveTextContent(/ONLY PATH TO CONFIRMED/i);
+    expect(human).toHaveTextContent(/cannot set CONFIRMED/i);
+
+    const limits = screen.getByTestId("research-limitations");
+    expect(limits).toHaveTextContent(/Nuclei was launched by deterministic fallback/i);
+    expect(limits).toHaveTextContent(/3\/8 model decisions failed schema validation/i);
+
+    expect(screen.getByTestId("research-disclaimer")).toBeVisible();
+    expect(screen.getAllByText(/SCANNER_REPORTED/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/FINDING PROVENANCE/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/exec_mock/i).length).toBeGreaterThan(0);
+  });
+});

@@ -31,11 +31,35 @@ def _build_scan_argv(spec: ToolSpec, path: str, arguments: dict[str, Any]) -> li
         raise ValueError(f"unsupported_nmap_operation:{op}")
 
     if tid == "zap_passive_or_active":
-        # ZAP CLI varies; without a known local API we refuse rather than fake
-        raise PermissionError("zap_cli_scan_requires_separate_stage_c_approval_and_config")
+        # Passive spider/passive only via Automation Framework plan path in arguments.
+        plan = str(arguments.get("autorun_plan") or "").strip()
+        if op not in {"passive_scan", "spider"}:
+            raise PermissionError("zap_only_passive_or_spider_allowed")
+        if not plan:
+            raise PermissionError("zap_requires_autorun_plan_path")
+        return [
+            path,
+            "-cmd",
+            "-port",
+            "18080",
+            "-host",
+            "127.0.0.1",
+            "-autorun",
+            plan,
+            "-config",
+            "network.connection.timeoutInSecs=10",
+            "-config",
+            "network.localServers.mainProxy.port=18080",
+        ]
 
     if tid == "nuclei_scan":
-        return [path, "-u", target, "-jsonl", "-silent"]
+        # Non-intrusive defaults; caller may pass safer template dir
+        templates = str(arguments.get("templates_dir") or "").strip()
+        argv = [path, "-u", target, "-jsonl", "-silent", "-severity", "info,low,medium"]
+        argv.extend(["-exclude-tags", "dos,fuzz,intrusive,exploit,rce,lfi,sqli"])
+        if templates:
+            argv.extend(["-t", templates])
+        return argv
 
     if tid == "nikto_scan":
         return [path, "-h", target]

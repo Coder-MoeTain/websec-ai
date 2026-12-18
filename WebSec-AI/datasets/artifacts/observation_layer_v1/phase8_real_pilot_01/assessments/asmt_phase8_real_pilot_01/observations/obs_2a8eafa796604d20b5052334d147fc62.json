@@ -1,0 +1,118 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_2a8eafa796604d20b5052334d147fc62",
+  "assessment_id": "asmt_phase8_real_pilot_01",
+  "execution_id": "exec_03c7f553092c42e1b46db536b43310ee",
+  "tool_id": "zap_passive_or_active",
+  "tool_version": "ZAP-AF-passive",
+  "timestamp": "2026-12-18T03:37:31.428211+00:00",
+  "observation_type": "web_alert",
+  "target_reference": "http://127.0.0.1:3000",
+  "normalized_data": {
+    "n_alerts": 13,
+    "alerts_preview": [
+      {
+        "alert": "Absence of Anti-CSRF Tokens",
+        "risk": "Medium (Low)",
+        "url": null,
+        "pluginId": "10202"
+      },
+      {
+        "alert": "CSP: Failure to Define Directive with No Fallback",
+        "risk": "Medium (High)",
+        "url": null,
+        "pluginId": "10055"
+      },
+      {
+        "alert": "Content Security Policy (CSP) Header Not Set",
+        "risk": "Medium (High)",
+        "url": null,
+        "pluginId": "10038"
+      },
+      {
+        "alert": "Missing Anti-clickjacking Header",
+        "risk": "Medium (Medium)",
+        "url": null,
+        "pluginId": "10020"
+      },
+      {
+        "alert": "Sub Resource Integrity Attribute Missing",
+        "risk": "Medium (High)",
+        "url": null,
+        "pluginId": "90003"
+      },
+      {
+        "alert": "Cookie No HttpOnly Flag",
+        "risk": "Low (Medium)",
+        "url": null,
+        "pluginId": "10010"
+      },
+      {
+        "alert": "Cookie without SameSite Attribute",
+        "risk": "Low (Medium)",
+        "url": null,
+        "pluginId": "10054"
+      },
+      {
+        "alert": "Server Leaks Information via \"X-Powered-By\" HTTP Response Header Field(s)",
+        "risk": "Low (Medium)",
+        "url": null,
+        "pluginId": "10037"
+      },
+      {
+        "alert": "X-Content-Type-Options Header Missing",
+        "risk": "Low (Medium)",
+        "url": null,
+        "pluginId": "10021"
+      },
+      {
+        "alert": "Authentication Request Identified",
+        "risk": "Informational (High)",
+        "url": null,
+        "pluginId": "10111"
+      },
+      {
+        "alert": "Information Disclosure - Sensitive Information in URL",
+        "risk": "Informational (Medium)",
+        "url": null,
+        "pluginId": "10024"
+      },
+      {
+        "alert": "Session Management Response Identified",
+        "risk": "Informational (Medium)",
+        "url": null,
+        "pluginId": "10112"
+      },
+      {
+        "alert": "User Controllable HTML Element Attribute (Potential XSS)",
+        "risk": "Informational (Low)",
+        "url": null,
+        "pluginId": "10031"
+      }
+    ],
+    "approval_ref": "PHASE8-USER-AUTHORIZED-127.0.0.1:3000"
+  },
+  "raw_artifact_ref": "cas:sha256:b79068e7cf24c1244dfa7c585ffd801721b0a24ad6282444ae62cdbc186f4cb2",
+  "artifact_sha256": "b79068e7cf24c1244dfa7c585ffd801721b0a24ad6282444ae62cdbc186f4cb2",
+  "execution_status": "COMPLETED",
+  "provenance": {
+    "producer": "phase8_real_autonomous_pilot",
+    "sources": [
+      {
+        "scanner": "zap_passive_or_active"
+      }
+    ],
+    "request_hash": "300a8b837e6d238766c1a9e5f13a8c304a24d1c1bd5adde3bfac60adee98bafd",
+    "parent_observation_ids": [],
+    "idempotency_key": "d0283630bee029a509dbb8e266e201aa38d3ad065e6c1305f6971ac831162309"
+  },
+  "confidence": 0.5,
+  "errors": [],
+  "limitations": [
+    "Scanner alert ≠ confirmed vulnerability."
+  ],
+  "summary": "zap_passive_or_active:COMPLETED",
+  "is_mock": false,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}

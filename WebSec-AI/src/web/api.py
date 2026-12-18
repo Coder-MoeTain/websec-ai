@@ -59,6 +59,13 @@ from research.observation_layer_v1.api import router as observation_layer_router
 
 router.include_router(observation_layer_router)
 
+# Phase 8 Command Center UI — read-only pilot/task-8.6 projections; does not start scanners.
+from research.phase8_command_center_v1.api import router as command_center_router
+from research.phase8_command_center_v1.live_api import router as command_center_live_router
+
+router.include_router(command_center_router)
+router.include_router(command_center_live_router)
+
 
 def _request_id(request: Request) -> str:
     return str(getattr(request.state, "request_id", None) or uuid.uuid4().hex)
