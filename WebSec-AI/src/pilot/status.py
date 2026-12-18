@@ -16,7 +16,7 @@ from src.pilot.zap import zap_status
 
 def pilot_status(report_dir: Path | None = None) -> dict[str, Any]:
     latest = Path(report_dir) if report_dir else REPORTS_DIR / "pilot" / "latest"
-    output_dir = ROOT / (load_config().get("training") or {}).get("output_dir", "models/finetuned/codebert-vuln")
+    output_dir = ROOT / (load_config().get("training") or {}).get("output_dir", "models/finetuned/_retired_codebert_vuln")
     checkpoint = output_dir / "best.pt"
     tools = {
         "semgrep": semgrep_status(),
@@ -47,7 +47,7 @@ def pilot_status(report_dir: Path | None = None) -> dict[str, Any]:
 
 def _model_status(checkpoint: Path) -> dict[str, Any]:
     present = checkpoint.is_file()
-    result: dict[str, Any] = {"tool": "codebert", "checkpoint_present": present}
+    result: dict[str, Any] = {"tool": "binary_classifier_retired", "checkpoint_present": present}
     if not present:
         return {**result, "status": "unavailable", "message": "Fine-tuned checkpoint weights are missing."}
     try:

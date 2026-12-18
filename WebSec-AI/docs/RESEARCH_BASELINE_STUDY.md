@@ -34,7 +34,7 @@ overlaps the in-domain test and is not an independent replication.
 
 The checkpoint at the default path had digest prefix `4c46df6fac8b`, whereas
 the saved `0.45` threshold refers to `88be9ab1defa`. The study did not use
-CodeBERT or alter either artifact.
+retired binary classifier or alter either artifact.
 
 ## Phase 3 — Implement and execute the baseline comparison
 
@@ -69,7 +69,7 @@ over source/language was **+0.348** (95% group-bootstrap interval
 **[+0.296, +0.402]**). On the 408 nonsynthetic test records, the paired
 difference was **+0.341** (**[+0.290, +0.398]**). The raw-code model may still
 learn benchmark-specific names, comments, or templates. These results establish
-neither real-world detection accuracy nor superiority to CodeBERT, Semgrep, or
+neither real-world detection accuracy nor superiority to retired binary classifier, Semgrep, or
 CodeQL.
 
 ## Phase 4 — Reproduce and verify
@@ -86,12 +86,12 @@ SHA-256 `75f5ea7290bba05bb7c848f85c0d867c4c55f3772a30d7d25ef1cbf07eae2c95`.
 The selected regression suite passed **45 tests in 39.77 s**. It is not the full
 release suite; the host also emitted known Windows native ML exception
 diagnostics during the existing tests. The new baseline runner does not load
-PyTorch or CodeBERT weights.
+PyTorch or retired binary classifier weights.
 
 ## Next phases — Requirements for credible generalization claims
 
 The [research follow-up](RESEARCH_FOLLOWUP.md) reports the completed offline
-ablation, archived CodeBERT comparison, and Linux replication. It separately
+ablation, archived retired binary classifier comparison, and Linux replication. It separately
 records the blocked independent-cohort gate.
 
 1. **Independent confirmatory data:** reserve previously unseen, licensed
@@ -101,7 +101,7 @@ records the blocked independent-cohort gate.
    model on the current in-domain test or call the previously used Juliet set
    newly held out.
 2. **Artifact and shortcut ablations:** recover a verified checkpoint/threshold
-   pair before comparing CodeBERT on the same eligible cohort. Fit every
+   pair before comparing retired binary classifier on the same eligible cohort. Fit every
    baseline on identical training data, include code with benchmark markers
    removed under a reviewed transform, and test dataset-source and language
    shifts separately. Record tool coverage and abstention rather than silently

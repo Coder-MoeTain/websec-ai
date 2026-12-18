@@ -9,7 +9,7 @@
 
 | Tree | Purpose | Immutable / caution |
 |---|---|---|
-| `data/` (+ `data/v1/`) | CodeBERT vulnerability classification | `data/v1/` frozen; do not overwrite for comparative claims |
+| `data/` (+ `data/v1/`) | retired binary classifier vulnerability classification | `data/v1/` frozen; do not overwrite for comparative claims |
 | `datasets/` | Qwen SFT, RAG KB, expansions, eval | Additive only for Phase 2 |
 | `research/scripts/` | Existing builders/adapters | Hardcoded `E:\Projects\WebSec-AI` in some legacy builders |
 | `research/rag/`, `research/agent/` | RAG + passive tool agent | Do not silently change behavior |
@@ -66,7 +66,7 @@ Phase 2 pipelines **must exclude** these IDs/paths from train/dev:
 | Claim-evidence v2 test | `datasets/expansions/sft_claim_evidence_v2/splits/test.jsonl` |
 | Capability baseline (sealed) | `datasets/evaluation/capability_baseline_v1/cases.jsonl` |
 | RAG/agent eval cases | `datasets/retrieval/eval_v1/dev_cases.jsonl`, `agent_e2e_cases.jsonl` |
-| CodeBERT holdouts | `data/splits/test.jsonl`, `cross_project_test.jsonl`, `external_juliet_sanitized.jsonl`, `lolo/**` |
+| retired binary classifier holdouts | `data/splits/test.jsonl`, `cross_project_test.jsonl`, `external_juliet_sanitized.jsonl`, `lolo/**` |
 
 ## 5. RAG index (read-only reference)
 

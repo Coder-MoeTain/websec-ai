@@ -8,6 +8,7 @@ import {
   fetchAssessmentFindings,
   fetchAssessmentReport,
   reviewAssessmentFinding,
+  deleteAssessmentFinding,
   connectAssessmentEventStream,
   type AssessmentStatus,
 } from "../api/client";
@@ -158,6 +159,24 @@ export function AutonomousAgentPanel() {
     [status, operatorId, refresh],
   );
 
+  const onDeleteFinding = useCallback(
+    async (findingId: string) => {
+      if (!status?.assessment_id) return;
+      if (!window.confirm(`Delete finding ${findingId}?`)) return;
+      setBusy(true);
+      setError(null);
+      try {
+        await deleteAssessmentFinding(status.assessment_id, findingId);
+        await refresh(status.assessment_id);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setBusy(false);
+      }
+    },
+    [status, refresh],
+  );
+
   const pending = status?.pending_proposal as
     | { proposal_id?: string; tool_id?: string; attribution?: string; rationale?: string; arguments?: unknown }
     | null
@@ -257,6 +276,24 @@ export function AutonomousAgentPanel() {
         <section className="panel">
           <h3 className="panel-h">Findings / human review queue (Milestone D)</h3>
           <div className="panel-b">
+            {((findings.findings as Array<Record<string, unknown>>) || []).map((f) => (
+              <div key={String(f.finding_id)} className="meta" style={{ marginBottom: "0.75rem" }}>
+                <div>
+                  Finding <code>{String(f.finding_id)}</code> — {String(f.title || "")} ·{" "}
+                  {String(f.verification_state || "")}
+                </div>
+                <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.35rem", flexWrap: "wrap" }}>
+                  <button
+                    type="button"
+                    className="btn danger compact"
+                    disabled={busy}
+                    onClick={() => void onDeleteFinding(String(f.finding_id))}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))}
             {((findings.review_queue as Array<Record<string, unknown>>) || [])
               .filter((r) => r.status === "PENDING")
               .map((r) => (
@@ -280,6 +317,14 @@ export function AutonomousAgentPanel() {
                       onClick={() => void onHumanReview(String(r.finding_id), "reject")}
                     >
                       Human reject
+                    </button>
+                    <button
+                      type="button"
+                      className="btn danger compact"
+                      disabled={busy}
+                      onClick={() => void onDeleteFinding(String(r.finding_id))}
+                    >
+                      Delete
                     </button>
                   </div>
                 </div>

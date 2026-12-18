@@ -189,43 +189,25 @@ def model_summary(_principal: Read, request: Request, response: Response):
                      and r.get("epoch") == summary.get("best_epoch")), {})
     evaluation = _read("evaluation_results.json")
     protocol = _object(_object(evaluation.get("protocols")).get("in_domain"))
-    archived = _object(protocol.get("codebert_finetuned"))
+    archived = _object(protocol.get("finetuned") or protocol.get("codebert_finetuned"))
     version = _label(_object(evaluation.get("classification_threshold")).get("model_version"))
-    registry = _read("codebert_v22/model_registry.json")
-    binding = _object(registry.get("binding"))
-    try:
-        raw = (REPORTS_DIR / "codebert_v22/calibration.json").read_bytes() if binding else b""
-    except FileNotFoundError:
-        raw = b""
-    calibration = _object(json.loads(raw)) if raw else {}
-    bound = bool(calibration and calibration.get("binding") == binding and
-                 registry.get("calibration_file_sha256") == hashlib.sha256(raw).hexdigest())
-    calibrated = _object(_object(calibration.get("raw")).get("operating_points")).get("f1") if bound else None
-    digest = _label(binding.get("checkpoint_sha256"))
-    registered = bool(digest and re.fullmatch(r"[a-f0-9]{64}", digest))
-    research_page = (
-        _principal.via != "open" and _principal.role in {"researcher", "admin"}
-        and any(getattr(route, "path", "") == "/research/codebert-v22" for route in request.app.routes)
-    )
     return {
-        "latest_version": _label(binding.get("model_version")) or _label(summary.get("job_id")) or version,
-        "status": "Research only" if binding else "Evaluation recorded" if evaluation else "Not evaluated",
-        "registry": {"checkpoint_sha256": digest, "model_version": _label(binding.get("model_version")),
-                     "policy": _label(binding.get("policy")), "production_eligible": False,
-                     "research_page": research_page} if registered else None,
+        "latest_version": _label(summary.get("job_id")) or version,
+        "status": "Evaluation recorded" if evaluation else "Not evaluated",
+        "registry": None,
+        "binary_classifier": "codebert_removed",
         "results": {
             "validation": {"title": "Training validation", "version": _label(summary.get("job_id")),
                            "at": summary.get("finished_at") or summary.get("timestamp"),
                            "metrics": _metrics(selected.get("validation")),
                            "note": "The selected epoch of the recorded training job."},
-            "calibration": {"title": "Development calibration", "version": _label(binding.get("model_version")),
-                            "at": binding.get("calibration_timestamp") if bound else None, "metrics": _metrics(calibrated),
-                            "note": "Threshold fitted on development data; not a test result."},
+            "calibration": {"title": "Development calibration", "version": None,
+                            "at": None, "metrics": {},
+                            "note": "retired binary classifier calibration retired."},
             "held_out": {"title": "Archived in-domain test", "version": version, "at": evaluation.get("evaluated_at"),
                          "metrics": _metrics(archived.get("overall") or archived.get("metrics") or archived),
-                         "note": "Historical checkpoint; not a V2.2 result."},
-            "independent": {"title": "Independent repository test", "version": _label(binding.get("model_version")),
-                            "metrics": {}, "note": "Awaiting a fresh, reviewed repository holdout."
-                            if registry.get("independent_evaluation") == "BLOCKED" else "No independent result recorded."},
+                         "note": "Historical binary-classifier archive (retired binary classifier removed)."},
+            "independent": {"title": "Independent repository test", "version": None,
+                            "metrics": {}, "note": "retired binary classifier independent holdout retired."},
         },
     }

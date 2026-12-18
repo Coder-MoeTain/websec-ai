@@ -93,6 +93,8 @@ class AssessmentFinding:
     evidence_notes: list[str] = field(default_factory=list)
     confirmed: bool = False
     human_review_id: str | None = None
+    # Phase 8.17: system claim before human review (never overwritten by review)
+    system_prediction: str = "POSITIVE"  # POSITIVE | NEGATIVE
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -110,6 +112,7 @@ class AssessmentFinding:
             "evidence_notes": list(self.evidence_notes),
             "confirmed": self.confirmed,
             "human_review_id": self.human_review_id,
+            "system_prediction": self.system_prediction,
         }
 
 

@@ -1,7 +1,0 @@
-{
-  "experiment_id": "codebert-v2-20261211-screen-decay",
-  "status": "completed",
-  "epoch": 1,
-  "validation_macro_f1": 0.4951267056530214,
-  "checkpoint_sha256": "96e2efaa0b71f619a41dfe302cdc7e432c547aba24aca0c5e98096f64d39dab9"
-}

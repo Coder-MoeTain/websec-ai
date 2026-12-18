@@ -144,7 +144,7 @@ def _token_comparison(records: list[dict[str, Any]], train: list[dict[str, Any]]
 
     config = _runtime_config(load_config())
     max_length = int((config.get("training") or {}).get("max_sequence_length") or 256)
-    base_dir = ROOT / ((config.get("training") or {}).get("base_model_dir") or "models/base/codebert-base")
+    base_dir = ROOT / ((config.get("training") or {}).get("base_model_dir") or "models/base/_retired_codebert_base")
     if not (base_dir / "config.json").is_file():
         return {"status": "unavailable", "reason": f"Base tokenizer missing under {base_dir}"}
 
@@ -232,9 +232,9 @@ def _window_consistency_probe(records: list[dict[str, Any]], max_samples: int = 
     else:
         prior = "Existing evaluation includes overlapping-window metrics."
 
-    checkpoint = Path(juliet.get("checkpoint") or (ROOT / "models/finetuned/codebert-vuln/best.pt"))
+    checkpoint = Path(juliet.get("checkpoint") or (ROOT / "models/finetuned/_retired_codebert_vuln/best.pt"))
     if not checkpoint.is_file():
-        checkpoint = ROOT / "models/finetuned/codebert-vuln/best.pt"
+        checkpoint = ROOT / "models/finetuned/_retired_codebert_vuln/best.pt"
     if not checkpoint.is_file():
         return {
             "status": "unavailable",
@@ -261,7 +261,7 @@ def _window_consistency_probe(records: list[dict[str, Any]], max_samples: int = 
         return {"status": "unavailable", "reason": str(exc), "existing_eval_note": prior}
 
     config = _runtime_config(load_config())
-    base_dir = ROOT / ((config.get("training") or {}).get("base_model_dir") or "models/base/codebert-base")
+    base_dir = ROOT / ((config.get("training") or {}).get("base_model_dir") or "models/base/_retired_codebert_base")
     threshold = float(
         juliet.get("classification_threshold")
         or ((evaluation.get("classification_threshold") or {}).get("threshold") if isinstance(evaluation.get("classification_threshold"), dict) else 0.5)

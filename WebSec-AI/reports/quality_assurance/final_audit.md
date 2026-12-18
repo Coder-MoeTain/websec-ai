@@ -4,7 +4,7 @@
 
 | Field | Value |
 |-------|-------|
-| Path | `models/finetuned/codebert-vuln/best.pt` |
+| Path | `models/finetuned/_retired_codebert_vuln/best.pt` |
 | Present | yes |
 | SHA-256 | `dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481` |
 | Verification | **ok** (`reports/quality_assurance/checkpoint_verification.json`) |
@@ -54,7 +54,7 @@ Overlapping-window localization was skipped in this run (`--skip-windows`) for r
 
 ## Research-readiness assessment
 
-**Suitable for rigorous internal experimentation and transparent IEEE-style reporting of binary CodeBERT fine-tuning on this dataset**, with these caveats:
+**Suitable for rigorous internal experimentation and transparent IEEE-style reporting of binary retired binary classifier fine-tuning on this dataset**, with these caveats:
 
 1. High FPR at the recall-oriented threshold must be discussed; do not claim balanced detection.
 2. Language-slice scores ≠ LOLO generalization.

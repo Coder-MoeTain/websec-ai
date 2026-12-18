@@ -35,7 +35,7 @@ def build_checkpoint_manifest(
     config = load_config()
     training = config.get("training") or {}
     model = config.get("model") or {}
-    default_ckpt = ROOT / (training.get("output_dir") or "models/finetuned/codebert-vuln") / "best.pt"
+    default_ckpt = ROOT / (training.get("output_dir") or "models/finetuned/_retired_codebert_vuln") / "best.pt"
     checkpoint = Path(checkpoint) if checkpoint else default_ckpt
     if not checkpoint.is_absolute():
         checkpoint = ROOT / checkpoint
@@ -53,7 +53,7 @@ def build_checkpoint_manifest(
         binding = resolve_detection_threshold(checkpoint_sha256=digest, config=config, checkpoint=checkpoint)
     split_manifest = DATA_DIR / "splits" / "split_manifest.json"
     dataset_manifest_sha = sha256_file(split_manifest) if split_manifest.is_file() else None
-    base_dir = ROOT / (training.get("base_model_dir") or model.get("local_dir") or "models/base/codebert-base")
+    base_dir = ROOT / (training.get("base_model_dir") or model.get("local_dir") or "models/base/_retired_codebert_base")
 
     dest = Path(destination) if destination else (REPORTS_DIR / "exports" / "checkpoint_package")
     if not dest.is_absolute():
@@ -102,7 +102,7 @@ def build_checkpoint_manifest(
         "weights_included_in_package": weights_included,
         "weights_copy_path": _rel(copied_to) if copied_to and copied_to.is_file() else None,
         "sha256": digest or (verification.get("identity") or {}).get("sha256"),
-        "model_version": f"codebert-binary-{digest}" if digest and verification.get("ok") else None,
+        "model_version": f"retired-binary-{digest}" if digest and verification.get("ok") else None,
         "training_job_id": verification.get("job_id"),
         "checkpoint_epoch": verification.get("epoch"),
         "size_bytes": (verification.get("identity") or {}).get("size_bytes") or (
@@ -176,7 +176,7 @@ def export_safetensors(checkpoint: Path | None = None, destination: Path | None 
 
     config = load_config()
     training = config.get("training") or {}
-    default_ckpt = ROOT / (training.get("output_dir") or "models/finetuned/codebert-vuln") / "best.pt"
+    default_ckpt = ROOT / (training.get("output_dir") or "models/finetuned/_retired_codebert_vuln") / "best.pt"
     checkpoint = Path(checkpoint) if checkpoint else default_ckpt
     if not checkpoint.is_absolute():
         checkpoint = ROOT / checkpoint

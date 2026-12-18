@@ -139,7 +139,7 @@ def prepare_lolo_experiment(held_out: str, *, min_records: int = 20) -> dict[str
     config = json.loads(json.dumps(base))
     config.setdefault("training", {})
     config["training"]["split_dir"] = str((Path("data") / "splits" / "lolo" / held_out).as_posix())
-    config["training"]["output_dir"] = f"models/finetuned/codebert-vuln-lolo-{held_out}"
+    config["training"]["output_dir"] = f"models/finetuned/_retired_codebert_vuln-lolo-{held_out}"
     config["experiment"] = {
         "name": f"lolo_{held_out}",
         "protocol": "leave_one_language_out",
@@ -240,7 +240,7 @@ def train_lolo_experiment(
     config_path = ROOT / prepared["config_path"]
     config = load_config(config_path)
     summary = train(config, max_steps=max_steps, device_preference=device_preference)
-    output_dir = ROOT / (config.get("training") or {}).get("output_dir", f"models/finetuned/codebert-vuln-lolo-{held_out}")
+    output_dir = ROOT / (config.get("training") or {}).get("output_dir", f"models/finetuned/_retired_codebert_vuln-lolo-{held_out}")
     checkpoint = output_dir / "best.pt"
     checkpoint_hash = sha256_file(checkpoint) if checkpoint.is_file() else None
     result = {
@@ -288,7 +288,7 @@ def evaluate_lolo_checkpoint(
     assert_checkpoint_usable(verification)
     config = _runtime_config(_load_config())
     training = config.get("training") or {}
-    base_dir = ROOT / (training.get("base_model_dir") or "models/base/codebert-base")
+    base_dir = ROOT / (training.get("base_model_dir") or "models/base/_retired_codebert_base")
     eval_rows = _load(DATA_DIR / "splits" / "lolo" / held_out_language / "eval_held_out.jsonl")
     if not eval_rows:
         eval_rows = [r for r in _load(DATA_DIR / "splits" / "test.jsonl") if r.get("language") == held_out_language]

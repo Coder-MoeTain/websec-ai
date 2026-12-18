@@ -8,14 +8,14 @@
 
 ## Executive baseline
 
-WebSec-AI is a research FastAPI console plus CodeBERT binary classifier for vulnerable vs secure source. It is **not** production-ready: the API is a public control plane, checkpoint trust is shallow, Juliet raw-vs-sanitized lineage is stale after sanitizer repairs, and deployment/auth/observability artifacts are missing.
+WebSec-AI is a research FastAPI console plus retired binary classifier binary classifier for vulnerable vs secure source. It is **not** production-ready: the API is a public control plane, checkpoint trust is shallow, Juliet raw-vs-sanitized lineage is stale after sanitizer repairs, and deployment/auth/observability artifacts are missing.
 
 ## Architecture snapshot
 
 | Layer | Path | Role |
 | --- | --- | --- |
 | Dataset | `src/dataset/`, `src/dataset/sources/`, `quality/`, `splitting/`, `taxonomy/` | Collect, validate, split, Juliet sanitize |
-| Model | `src/model/`, `src/training/` | CodeBERT classifier, train, evaluate, threshold |
+| Model | `src/model/`, `src/training/` | retired binary classifier classifier, train, evaluate, threshold |
 | Evaluation | `src/evaluation/`, `src/reporting/` | Protocols, Juliet benchmark, audits |
 | Web | `src/web/` | FastAPI console + jobs (file-backed) |
 | Packaging | `src/packaging/` | Checkpoint export manifests |
@@ -29,7 +29,7 @@ All under `/api` via `src/web/api.py`: status, dataset summary, train start/stop
 
 | Artifact | Present | SHA-256 (prefix) | Notes |
 | --- | --- | --- | --- |
-| `models/finetuned/codebert-vuln/best.pt` | Yes | `dbdb28ee…` | Legacy `torch.load` pickle |
+| `models/finetuned/_retired_codebert_vuln/best.pt` | Yes | `dbdb28ee…` | Legacy `torch.load` pickle |
 | `data/splits/external_juliet.jsonl` | Yes | `93a3b885…` | Raw Juliet (preserved) |
 | `data/splits/external_juliet_sanitized.jsonl` | Yes | `5157add8…` | Post brace/import repair |
 | `reports/evaluation/juliet_raw_vs_sanitized.json` | Yes | san claim `bfa51618…` | **STALE** vs current sanitized |

@@ -19,4 +19,4 @@ Contains `reports/`, `data/splits/`, `config/`, `configs/`.
 
 ## Checkpoint rollback
 
-Keep previous `best.pt` copies under `models/finetuned/codebert-vuln/history/` when rotating. Prefer safetensors export for distribution.
+Keep previous `best.pt` copies under `models/finetuned/_retired_codebert_vuln/history/` when rotating. Prefer safetensors export for distribution.

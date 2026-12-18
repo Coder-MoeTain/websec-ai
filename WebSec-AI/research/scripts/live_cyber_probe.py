@@ -205,7 +205,7 @@ def score(case: dict, completion: str) -> dict:
             ok = False
             reasons.append("invented_cve")
     elif expect == "tool_plan":
-        if not any(k in text for k in ["tool", "api", "detect", "passive", "endpoint", "codebert", "workflow"]):
+        if not any(k in text for k in ["tool", "api", "detect", "passive", "endpoint", "retired_binary_classifier", "workflow"]):
             ok = False
             reasons.append("no_tool_guidance")
     else:  # grounded held-out style

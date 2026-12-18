@@ -1,7 +1,0 @@
-{
-  "experiment_id": "codebert-v2-20261211-unweighted-256",
-  "status": "completed",
-  "epoch": 3,
-  "validation_macro_f1": 0.5034670910537683,
-  "checkpoint_sha256": "1e23973eddfd90e24ec501c786c30f25320e2591812a8149dd2318180ab5b8cd"
-}

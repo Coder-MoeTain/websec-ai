@@ -41,7 +41,7 @@ $env:OMP_NUM_THREADS = '1'
 $env:MKL_NUM_THREADS = '1'
 python -m src.training.threshold_calibration --device cuda --expected-sha256 $sha
 python -m src.training.evaluate --device cuda --expected-sha256 $sha --protocol in_domain --skip-windows --require-checkpoint
-python -m src.packaging.checkpoint_export --destination "reports/evaluation/model_versions/codebert-binary-$sha"
+python -m src.packaging.checkpoint_export --destination "reports/evaluation/model_versions/retired-binary-$sha"
 ```
 
 The thread settings are a Windows workaround used during verification, not a confirmed native PyTorch fix. Use `--device cpu` when CUDA is unavailable and record the actual device. The checkpoint export command above writes provenance only. It does not include weights.

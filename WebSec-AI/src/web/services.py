@@ -97,7 +97,9 @@ def evaluation_freshness(config: dict[str, Any] | None = None) -> dict[str, Any]
         report_sha = results.get("checkpoint_sha256") or report_ckpt.get("sha256")
         report_manifest = results.get("dataset_manifest_sha256")
         in_domain = (results.get("protocols") or {}).get("in_domain") or {}
-        finetuned_status = (in_domain.get("codebert_finetuned") or {}).get("status")
+        finetuned_status = (
+            (in_domain.get("finetuned") or in_domain.get("codebert_finetuned") or {}).get("status")
+        )
 
     present = best.is_file()
     current_sha = None
@@ -190,35 +192,16 @@ def latest_evaluation() -> dict[str, Any]:
 
 
 def detect_checkpoint_choice(config: dict[str, Any] | None = None) -> dict[str, Any]:
-    config = config or load_config()
-    base_dir = ROOT / config["training"]["base_model_dir"]
-    output_dir = ROOT / config["training"]["output_dir"]
-    best = output_dir / "best.pt"
-    head = output_dir / "classification_head" / "head.pt"
-    if best.is_file():
-        identity = checkpoint_identity(best)
-        return {
-            "mode": "finetuned",
-            "base_dir": str(base_dir),
-            "checkpoint": str(best),
-            "checkpoint_sha256": identity.get("sha256"),
-            "message": "Using fine-tuned checkpoint best.pt.",
-        }
-    if head.is_file():
-        return {
-            "mode": "frozen_head",
-            "base_dir": str(base_dir),
-            "checkpoint": str(head),
-            "message": "Using frozen-encoder classification head. Full fine-tune checkpoint is absent.",
-        }
+    """Binary retired binary classifier detect was removed (scope C). Always unavailable."""
+    _ = config  # retained for call-site compatibility
     return {
         "mode": "unavailable",
-        "base_dir": str(base_dir),
+        "base_dir": None,
         "checkpoint": None,
+        "error": "codebert_removed",
         "message": (
-            "No fine-tuned checkpoint found. Detect is disabled until training produces "
-            "models/finetuned/codebert-vuln/best.pt (or classification_head/head.pt). "
-            "The pretrained base alone is not treated as a security classifier."
+            "Binary retired binary classifier vulnerability detect has been removed. "
+            "Use Qwen SFT / Command Center assessment workflows instead."
         ),
     }
 

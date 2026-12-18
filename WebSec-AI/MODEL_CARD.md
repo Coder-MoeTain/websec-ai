@@ -8,16 +8,16 @@ The binary head described below is the v1 training path. It also has not been tr
 
 ## Base model
 
-The encoder is the pretrained checkpoint `microsoft/codebert-base` from Hugging Face. The download manifest records the revision, download date, configuration, file hashes, and the license reported by the model card. That checkpoint is a code and natural-language encoder. It is not a vulnerability detector.
+The encoder is the pretrained checkpoint `RETIRED_CODEBERT_BASE` from Hugging Face. The download manifest records the revision, download date, configuration, file hashes, and the license reported by the model card. That checkpoint is a code and natural-language encoder. It is not a vulnerability detector.
 
-The local copy lives in `models/base/codebert-base`. Training is not allowed to write into that directory.
+The local copy lives in `models/base/_retired_codebert_base`. Training is not allowed to write into that directory.
 
 ## Architecture
 
-- CodeBERT encoder.
+- retired binary classifier encoder.
 - Dropout, default 0.1.
 - Linear classification head with two logits.
-- Pooling uses `pooler_output` when the encoder defines a pooler. CodeBERT does. If `pooler_output` is absent, the classifier uses the last hidden state at the first token and records `cls_token` as the pooling method.
+- Pooling uses `pooler_output` when the encoder defines a pooler. retired binary classifier does. If `pooler_output` is absent, the classifier uses the last hidden state at the first token and records `cls_token` as the pooling method.
 
 The maximum sequence length is configurable. The initial setting is 256. Sequences longer than that are truncated, and the truncation report lists every training and validation record that was truncated or whose labeled line fell outside the kept tokens.
 
@@ -29,7 +29,7 @@ These settings are a starting point for experiments. They are not a claim about 
 
 The device is CUDA when available, otherwise Apple MPS, otherwise CPU.
 
-A fine-tuned checkpoint is written under `models/finetuned/codebert-vuln`. Until that command has been run, there is no fine-tuned model and no fine-tuned score.
+A fine-tuned checkpoint is written under `models/finetuned/_retired_codebert_vuln`. Until that command has been run, there is no fine-tuned model and no fine-tuned score.
 
 ## Training data
 
@@ -39,7 +39,7 @@ See `DATASET_CARD.md` for provenance and bias. Juliet and OWASP Benchmark are co
 
 ## Intended use
 
-The intended use is research on whether a CodeBERT encoder can be fine-tuned to separate the vulnerable and secure records in this dataset. The model may be used to study errors by language and CWE.
+The intended use is research on whether a retired binary classifier encoder can be fine-tuned to separate the vulnerable and secure records in this dataset. The model may be used to study errors by language and CWE.
 
 It is not a security approval tool. A secure prediction does not mean a program is safe. A vulnerable prediction is not, by itself, a vulnerability report.
 
@@ -59,4 +59,4 @@ Comparisons against Semgrep, CodeQL, and a hybrid system are not part of this ph
 
 ## License
 
-The training code is MIT. CodeBERT's license is recorded in the model manifest from the upstream model card. Dataset licenses are separate and are listed in `DATASET_CARD.md`.
+The training code is MIT. retired binary classifier's license is recorded in the model manifest from the upstream model card. Dataset licenses are separate and are listed in `DATASET_CARD.md`.

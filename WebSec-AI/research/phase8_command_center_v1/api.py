@@ -111,6 +111,18 @@ def findings(_auth: RequireRead) -> dict[str, Any]:
     return svc.findings_bundle()
 
 
+@router.delete("/findings/{finding_id}")
+def delete_finding(finding_id: str, _auth: RequireRead) -> dict[str, Any]:
+    """Soft-delete a previous finding from Command Center UI (overlay; pilot JSON untouched)."""
+    result = svc.delete_finding(
+        finding_id,
+        operator_id=getattr(_auth, "token_fingerprint", None) or "operator",
+    )
+    if not result.get("ok"):
+        raise HTTPException(status_code=400, detail=result)
+    return result
+
+
 @router.get("/recommendations")
 def recommendations(
     _auth: RequireRead,

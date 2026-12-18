@@ -154,7 +154,7 @@
       ${registry ? `<div class="dash-copy dash-registry"><strong>Research model registry</strong>
         <p>${esc(registry.model_version)} · ${esc(formatStatus(registry.policy))} · Research only</p>
         <code class="dash-source">${esc(registry.checkpoint_sha256)}</code>
-        ${registry.research_page === true ? '<p><a href="/research/codebert-v22">Open V2.2 advisory inference</a></p>' : ""}</div>` : ""}`, controls);
+        </div>` : ""}`, controls);
   }
 
   function init({ api, getView, navigate, openJob, canManage, role, theme, toggleTheme }) {

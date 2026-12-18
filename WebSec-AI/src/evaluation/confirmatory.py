@@ -135,7 +135,7 @@ def _context(directory: Path) -> tuple[dict, dict, list, list]:
         "in_domain": selection(test),
         "rules": {"fit_split": "train", "synthetic": "excluded", "nonparseable": "excluded_before_labels",
                   "seed": baseline_study.DEFAULT_SEED, "max_source_bytes": MAX_SOURCE_BYTES,
-                  "models": list(MODEL_NAMES), "codebert": "not_run"},
+                  "models": list(MODEL_NAMES), "retired_binary_classifier": "not_run"},
     }, splits, train, test
 
 

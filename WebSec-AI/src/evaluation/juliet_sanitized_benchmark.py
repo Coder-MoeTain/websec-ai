@@ -140,11 +140,11 @@ def run_juliet_sanitized_benchmark(
 ) -> dict[str, Any]:
     config = _runtime_config(load_config())
     training = config.get("training") or {}
-    base_dir = ROOT / (training.get("base_model_dir") or "models/base/codebert-base")
+    base_dir = ROOT / (training.get("base_model_dir") or "models/base/_retired_codebert_base")
     max_length = int(training.get("max_sequence_length") or 256)
     threshold = _resolve_threshold()
 
-    default_ckpt = ROOT / (training.get("output_dir") or "models/finetuned/codebert-vuln") / "best.pt"
+    default_ckpt = ROOT / (training.get("output_dir") or "models/finetuned/_retired_codebert_vuln") / "best.pt"
     ckpt_path = Path(checkpoint) if checkpoint else default_ckpt
     if not ckpt_path.is_absolute():
         ckpt_path = ROOT / ckpt_path

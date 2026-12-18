@@ -1,4 +1,4 @@
-"""Evaluate the baselines that can be computed without training CodeBERT.
+"""Evaluate the baselines that can be computed without training retired binary classifier.
 
 The in-domain test split is scored after the vectorizer is fit on train.
 Juliet is not folded into that score. Track files are exported when the v2
@@ -89,7 +89,7 @@ def run_all(splits_dir: Path | None = None) -> dict[str, Any]:
                 "majority_bootstrap": report["majority_bootstrap"],
                 "logreg_seeds": report["logreg_seed_summary"],
                 "majority_versus_logreg": report["majority_versus_logreg"],
-                "neural_seeds": {"status": "not_run", "reason": "The multi-task CodeBERT model was not trained."},
+                "neural_seeds": {"status": "not_run", "reason": "The multi-task retired binary classifier model was not trained."},
             },
             indent=2,
         ),
@@ -111,7 +111,7 @@ def _write(payload: dict[str, Any]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Score majority and TF-IDF baselines. This does not train CodeBERT.")
+    parser = argparse.ArgumentParser(description="Score majority and TF-IDF baselines. This does not train retired binary classifier.")
     parser.add_argument("--splits", default=None)
     args = parser.parse_args()
     report = run_all(Path(args.splits) if args.splits else None)

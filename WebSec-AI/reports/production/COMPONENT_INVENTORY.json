@@ -68,5 +68,5 @@
     "src/evaluation/run_all.py",
     "src/evaluation/juliet_sanitized_benchmark.py"
   ],
-  "selected_checkpoint": "models/finetuned/codebert-vuln/best.pt"
+  "selected_checkpoint": "models/finetuned/_retired_codebert_vuln/best.pt"
 }

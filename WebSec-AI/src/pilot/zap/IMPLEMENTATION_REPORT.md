@@ -56,7 +56,7 @@ for the subsequent December 10 checkpoint calibration and current status.
 - Active scan orchestration, crawling, cancellation, and exploit-reproduction
   tests were not implemented. The dashboard reads saved evidence.
 - The offline pilot retains its existing static/AI matching and manual
-  adjudication. Correlation between live ZAP findings and CodeBERT scores
+  adjudication. Correlation between live ZAP findings and retired binary classifier scores
   was not tested; the snapshot does not assign alerts to source files.
 - The lab inventory in the [setup guide](README.md) is source-derived.
   No vulnerabilities were demonstrated and no live endpoints were marked tested.

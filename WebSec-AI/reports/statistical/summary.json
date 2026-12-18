@@ -25,6 +25,6 @@
   },
   "neural_seeds": {
     "status": "not_run",
-    "reason": "The multi-task CodeBERT model was not trained."
+    "reason": "The multi-task retired binary classifier model was not trained."
   }
 }

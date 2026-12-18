@@ -1,4 +1,4 @@
-"""WebSec-AI v2 behavior. These tests do not train CodeBERT and do not invent dataset rows."""
+"""WebSec-AI v2 behavior. These tests do not train classifiers and do not invent dataset rows."""
 
 from __future__ import annotations
 

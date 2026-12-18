@@ -81,7 +81,7 @@ class TrainStartBody(BaseModel):
     max_steps: int | None = Field(default=None, ge=1)
     epochs: int | None = Field(default=None, strict=True, ge=1)
     device: str = "auto"
-    pipeline: str = Field(default="codebert", pattern="^(codebert|qwen_sft)$")
+    pipeline: str = Field(default="qwen_sft", pattern="^(qwen_sft)$")
     config: str | None = Field(
         default=None,
         max_length=260,
@@ -335,7 +335,15 @@ def api_evaluate_threshold(_principal: RequireRead) -> dict[str, Any]:
 
 @router.get("/detect/checkpoint")
 def api_detect_checkpoint(_principal: RequireDetect) -> dict[str, Any]:
-    return detect_checkpoint_choice()
+    choice = detect_checkpoint_choice()
+    raise HTTPException(
+        status_code=410,
+        detail={
+            "error": "codebert_removed",
+            "message": choice.get("message") or "Binary retired binary classifier detect has been removed.",
+            "mode": choice.get("mode"),
+        },
+    )
 
 
 @router.post("/detect")
@@ -345,116 +353,15 @@ def api_detect(body: DetectBody, request: Request, _principal: RequireDetect) ->
     if not source:
         raise HTTPException(status_code=400, detail={"error": "empty_source", "message": "source_code is required."})
     choice = detect_checkpoint_choice()
-    if choice["mode"] == "unavailable" or not choice.get("checkpoint"):
-        raise HTTPException(
-            status_code=409,
-            detail={"error": "no_checkpoint", "message": "No usable fine-tuned checkpoint is available."},
-        )
-
-    from src.training.checkpoint_verify import verify_checkpoint
-
-    verification = verify_checkpoint(choice["checkpoint"])
-    if not verification.get("ok"):
-        raise HTTPException(
-            status_code=409,
-            detail={"error": "checkpoint_invalid", "message": "Checkpoint failed verification.", "request_id": request_id},
-        )
-
-    try:
-        device_info = detect_device(body.device or "auto")
-        device_name = device_info["device"]
-    except Exception:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail={"error": "device", "message": "Unable to select a compute device.", "request_id": request_id})
-
-    config = load_config()
-    max_length = int(verification.get("max_sequence_length") or (config.get("training") or {}).get("max_sequence_length") or 256)
-    checkpoint_sha = verification.get("sha256") or (verification.get("identity") or {}).get("sha256")
-    if not checkpoint_sha:
-        raise HTTPException(
-            status_code=409,
-            detail={"error": "checkpoint_invalid", "message": "Checkpoint has no verified identity.", "request_id": request_id},
-        )
-    binding = resolve_detection_threshold(checkpoint_sha256=str(checkpoint_sha), config=config,
-                                          checkpoint=choice["checkpoint"])
-    if not binding.get("accepted"):
-        raise HTTPException(
-            status_code=409,
-            detail={
-                "error": "threshold_rejected",
-                "message": "The validation threshold does not match this checkpoint, dataset, and configuration.",
-                "reasons": binding.get("errors") or [],
-                "request_id": request_id,
-            },
-        )
-    threshold = float(binding["threshold"])
-    from src.model.inference import load_for_inference, predict_label
-
-    try:
-        model, tokenizer, pooling = load_for_inference(
-            choice["base_dir"],
-            device_name,
-            checkpoint=choice["checkpoint"],
-            expected_sha256=str(checkpoint_sha),
-        )
-        prediction = predict_label(
-            model,
-            tokenizer,
-            source,
-            device_name,
-            max_length=max_length,
-            threshold=threshold,
-        )
-    except Exception:  # noqa: BLE001
-        raise HTTPException(
-            status_code=500,
-            detail={"error": "inference_failed", "message": "Inference failed.", "request_id": request_id},
-        )
-
-    label = int(prediction["label"])
-    probs = prediction.get("probabilities") or [0.0, 0.0]
-    truncated = bool(prediction.get("truncated"))
-    limitations = [
-        "Binary vulnerable/secure classifier only.",
-        "Does not assign CWE IDs.",
-        "Does not execute code.",
-        f"Sequences longer than {max_length} tokens are truncated before classification.",
-        "AI-assisted assessment. Results require verification and are not a substitute for a complete security audit.",
-    ]
-    if truncated:
-        limitations.insert(0, "This input was truncated to the configured sequence length.")
-    return {
-        "ok": True,
-        "request_id": request_id,
-        "language": body.language,
-        "label": label,
-        "label_name": LABEL_NAMES.get(label, "unknown"),
-        "probabilities": {"secure": float(probs[0]), "vulnerable": float(probs[1]) if len(probs) > 1 else 0.0},
-        "classification_threshold": float(threshold),
-        "threshold_binding": {
-            "accepted": True,
-            "checkpoint_sha256": binding.get("checkpoint_sha256"),
-            "validation_sha256": binding.get("validation_sha256"),
-            "config_sha256": binding.get("config_sha256"),
-            "dataset_manifest_sha256": binding.get("dataset_manifest_sha256"),
-            "label_mapping": binding.get("label_mapping"),
-        },
-        "decision": prediction.get("decision") or "threshold",
-        "latency_ms": prediction.get("latency_ms"),
-        "truncated": truncated,
-        "region_truncated": prediction.get("region_truncated"),
-        "model_version": f"codebert-binary-{checkpoint_sha}",
-        "checkpoint_sha256": checkpoint_sha,
-        "supported_analysis_scope": "binary_source_classification",
-        "limitations": limitations,
-        "checkpoint": {
+    raise HTTPException(
+        status_code=410,
+        detail={
+            "error": "codebert_removed",
+            "message": choice.get("message") or "Binary retired binary classifier detect has been removed.",
+            "request_id": request_id,
             "mode": choice.get("mode"),
-            "message": choice.get("message"),
-            "sha256": verification.get("sha256") or (verification.get("identity") or {}).get("sha256"),
         },
-        "pooling": pooling,
-        "device": {"device": device_info.get("device"), "backend": device_info.get("backend")},
-        "note": "AI-assisted assessment. Results require verification and are not a substitute for a complete security audit.",
-    }
+    )
 
 
 @router.get("/pilot/status")

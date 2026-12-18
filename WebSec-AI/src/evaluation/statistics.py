@@ -83,7 +83,7 @@ def main() -> None:
             "majority_bootstrap": bootstrap_macro_f1(stored["labels"], stored["majority"]),
             "logreg_seeds": summarize_seeds(stored.get("logreg_seed_macro_f1") or []),
             "majority_versus_logreg": paired_comparison(stored["labels"], stored["majority"], stored["logreg"]),
-            "neural_seeds": {"status": "not_run", "reason": "The multi-task CodeBERT model was not trained."},
+            "neural_seeds": {"status": "not_run", "reason": "The multi-task retired binary classifier model was not trained."},
         }
     destination.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(destination)

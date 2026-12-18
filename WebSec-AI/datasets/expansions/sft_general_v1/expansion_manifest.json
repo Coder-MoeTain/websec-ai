@@ -57,7 +57,7 @@
     },
     {
       "name": "codebert_v22_predict",
-      "endpoint": "POST /api/research/codebert-v22/predict",
+      "endpoint": "POST /api//predict",
       "purpose": "Research CodeBERT v22 prediction on authorized sample text",
       "auth": "research console access",
       "args_schema": {

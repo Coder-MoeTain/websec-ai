@@ -40,7 +40,7 @@
       "id": "CKPT-003",
       "severity": "P2",
       "status": "OPEN",
-      "affected_file": "models/finetuned/codebert-vuln/best.pt",
+      "affected_file": "models/finetuned/_retired_codebert_vuln/best.pt",
       "title": "The selected checkpoint has no safetensors sibling",
       "evidence": "best.pt is loaded through the trusted pickle path after SHA-256 and lineage checks. This verification did not copy the 498,659,456-byte weight file into an export package, so no package claims those weights are included.",
       "remaining_work": "Export a safetensors sibling bound to the checkpoint digest when a weight-bearing package is required."
@@ -49,7 +49,7 @@
       "id": "HEAD-001",
       "severity": "P2",
       "status": "OPEN",
-      "affected_file": "models/finetuned/codebert-vuln/classification_head/reproducibility.json",
+      "affected_file": "models/finetuned/_retired_codebert_vuln/classification_head/reproducibility.json",
       "title": "Frozen-encoder head is bound to a different training configuration",
       "evidence": "Head training_config_sha256 is 45756474238a513bb3f1f1b7ca266ad9fcb6c27a7922b07a534d886c64b72420. The selected checkpoint and current runtime config use 9abeb5aa6183c82be3552c7fb738a7320dfa77dec2a298b91b251307ee664bbf. Evaluation records the head as not_run and continues with best.pt.",
       "remaining_work": "Keep the head out of current-config scoring unless it is retrained and rebound."

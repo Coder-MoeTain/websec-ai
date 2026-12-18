@@ -237,7 +237,7 @@
   },
   "codebert_multitask": {
     "status": "not_run",
-    "reason": "Multi-task CodeBERT training was not executed."
+    "reason": "Multi-task retired binary classifier training was not executed."
   },
   "hybrid": {
     "status": "not_run",

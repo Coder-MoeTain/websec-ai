@@ -39,8 +39,8 @@ def verify_checkpoint(
     """Return a structured verification report. status is ok | missing | invalid."""
     config = _runtime_config(config or _load_default_config())
     training = config.get("training") or {}
-    output_dir = _resolve_under_root(training.get("output_dir") or "models/finetuned/codebert-vuln")
-    base_dir = _resolve_under_root(training.get("base_model_dir") or "models/base/codebert-base")
+    output_dir = _resolve_under_root(training.get("output_dir") or "models/finetuned/_retired_codebert_vuln")
+    base_dir = _resolve_under_root(training.get("base_model_dir") or "models/base/_retired_codebert_base")
     path = Path(checkpoint) if checkpoint else (output_dir / "best.pt")
     if not path.is_absolute():
         path = ROOT / path

@@ -1,3 +1,5 @@
+# CodeBERT fine-tune recipe retired (scope C). Qwen SFT uses research/configs/experiments/.
+status: codebert_removed
 learning_rate: 2.0e-5
 epochs: 3
 batch_size: 8
@@ -11,8 +13,8 @@ seed: 42
 max_sequence_length: 256
 class_imbalance: inverse_frequency
 selection: validation_macro_f1
-output_dir: models/finetuned/codebert-vuln
-base_model_dir: models/base/codebert-base
+output_dir: models/finetuned/_retired_codebert_vuln
+base_model_dir: models/base/_retired_codebert_base
 drop_region_truncated: false
 preserve_vulnerable_region: true
 window_stride_lines: 20

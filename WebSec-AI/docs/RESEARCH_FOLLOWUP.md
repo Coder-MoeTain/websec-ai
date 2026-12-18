@@ -49,16 +49,16 @@ those features can encode real semantics as well as benchmark shortcuts.
 The experiment only establishes performance on the parseable cohort, and
 the exclusions are not evenly distributed across languages.
 
-**Archived CodeBERT comparison.** On the full 454-row test set, raw TF-IDF
-scored **0.861** and the December 10 CodeBERT predictions at `0.45` scored
-**0.587**. The paired CodeBERT-minus-TF-IDF difference was **−0.274** (95%
+**Archived retired binary classifier comparison.** On the full 454-row test set, raw TF-IDF
+scored **0.861** and the December 10 retired binary classifier predictions at `0.45` scored
+**0.587**. The paired retired binary classifier-minus-TF-IDF difference was **−0.274** (95%
 group-bootstrap interval **[−0.325, −0.229]**). The study verified the exact
 archived report and threshold SHA-256 values, checkpoint lineage, validation
 and test digests, row IDs, labels, and recomputed threshold decisions. It did
 not load checkpoint weights or rerun inference. Neither `best.pt` nor
 `last.pt` matched the pinned `88be9ab1defa…` digest in the inspected model
 directory, so fresh evaluation with those weights is still blocked. This
-comparison does not establish a general ranking of CodeBERT and linear models.
+comparison does not establish a general ranking of retired binary classifier and linear models.
 
 ## 3. Replication
 

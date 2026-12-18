@@ -1,4 +1,4 @@
-"""Fine-tune CodeBERT or train only its classification head.
+"""Fine-tune retired binary classifier or train only its classification head.
 
 Running this module is explicit. Setup and dataset preparation do not call it.
 The original pretrained checkpoint under models/base is never overwritten.
@@ -154,7 +154,7 @@ def _train_body(
         LOGGER.info("Dropped %s records whose labeled region was still outside the window", len(dropped))
     append_event(job, "dataset_prepared", train_samples=len(train_model_records), validation_samples=len(val_model_records))
 
-    progress.update({"phase": "loading_model", "status": "preparing", "message": "Loading CodeBERT"})
+    progress.update({"phase": "loading_model", "status": "preparing", "message": "Loading retired binary classifier"})
     write_progress(progress)
     device = torch.device(device_info["device"])
     device_runtime = configure_training_device(device_info["device"])
@@ -797,34 +797,14 @@ def _with_epoch_limit(config: dict[str, Any], epochs: int | None = None) -> dict
 
 
 def main() -> None:
-    import os
-
-    parser = argparse.ArgumentParser(description="Fine-tune CodeBERT for binary vulnerability classification.")
-    parser.add_argument("--config", default=None)
-    parser.add_argument("--epochs", type=int, help="Override the configured epoch limit for this run.")
-    parser.add_argument("--max-steps", type=int, default=None)
-    parser.add_argument("--device", default="auto")
-    parser.add_argument("--job-id", default=None)
-    parser.add_argument("--progress-every-steps", type=int, default=1)
-    parser.add_argument("--freeze-encoder", action="store_true", help="Train the classification head and leave CodeBERT frozen.")
-    args = parser.parse_args()
-    if args.epochs is not None and args.epochs < 1:
-        parser.error("--epochs must be a positive whole number")
-    if args.config:
-        config = load_config(Path(args.config))
-    else:
-        config = _runtime_config()
-    if args.freeze_encoder:
-        config.setdefault("training", {})["freeze_encoder"] = True
-    config = _with_epoch_limit(config, args.epochs)
-    summary = train(
-        config,
-        max_steps=args.max_steps,
-        device_preference=args.device,
-        job_id=args.job_id or os.environ.get("WEBSEC_TRAIN_JOB_ID"),
-        progress_every_steps=args.progress_every_steps,
+    parser = argparse.ArgumentParser(
+        description="retired binary classifier fine-tune removed — this entrypoint fails closed."
     )
-    print(json.dumps({"best_validation_macro_f1": summary["best_validation_macro_f1"], "device": summary["device"]["device"], "job_id": summary.get("job_id")}, indent=2))
+    parser.parse_args()
+    raise SystemExit(
+        "codebert_removed: binary retired binary classifier fine-tune is disabled. "
+        "Use research/scripts/train_qwen35_sft.py (qwen_sft pipeline)."
+    )
 
 
 if __name__ == "__main__":

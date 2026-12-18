@@ -21,19 +21,21 @@ cwe:
   CWE-327: Weak Cryptography
 
 model:
-  repository: microsoft/codebert-base
-  local_dir: models/base/codebert-base
-  finetuned_dir: models/finetuned/codebert-vuln
+  status: codebert_removed
+  repository: null
+  local_dir: models/base/_retired_codebert_base
+  finetuned_dir: models/finetuned/_retired_codebert_vuln
   dropout: 0.1
   num_labels: 2
-  pooling: auto
+  pooling: null
   max_sequence_length: 256
 
-# Default for new runs; keep the checkpoint-verification recipe below unchanged.
+# Default for new runs; binary CodeBERT train is retired — use Qwen SFT experiments.
 training_defaults:
   epochs: 10
 
 training:
+  status: codebert_removed
   learning_rate: 2.0e-5
   epochs: 3
   batch_size: 8
@@ -43,13 +45,13 @@ training:
   warmup_ratio: 0.06
   max_grad_norm: 1.0
   seed: 42
-  base_model_dir: models/base/codebert-base
-  output_dir: models/finetuned/codebert-vuln
-  # Full fine-tuning is never started by setup. Run the training module explicitly.
+  base_model_dir: models/base/_retired_codebert_base
+  output_dir: models/finetuned/_retired_codebert_vuln
   drop_region_truncated: false
   preserve_vulnerable_region: true
   window_stride_lines: 20
   freeze_encoder: false
+
 
 splits:
   train: 0.70

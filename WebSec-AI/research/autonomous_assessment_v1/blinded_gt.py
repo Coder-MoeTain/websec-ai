@@ -26,6 +26,10 @@ FORBIDDEN_BLIND_FIELDS = frozenset(
         "author_label",
         "verification_state",  # strip final human state from blind pack
         "evidence_notes",  # may leak human decisions
+        "system_prediction",  # Phase 8.19: hide AI prediction from reviewers
+        "prediction",
+        "eval_results",
+        "n_predicted_confirmed",
     }
 )
 
@@ -197,10 +201,13 @@ def build_ground_truth_dataset(
         rows.append(
             {
                 "finding_id": f.finding_id,
-                "finding_key": f.tool_id,
+                # Phase 8.17: stable unique key is finding_id (tool_id collides)
+                "finding_key": f.finding_id,
+                "tool_id": f.tool_id,
                 "label": f.verification_state,
                 "confirmed": f.confirmed,
                 "human_review_id": f.human_review_id,
+                "system_prediction": getattr(f, "system_prediction", "POSITIVE"),
                 "observation_ids": list(f.observation_ids),
                 "artifact_sha256s": list(f.artifact_sha256s),
                 "assessment_id": assessment.assessment_id,

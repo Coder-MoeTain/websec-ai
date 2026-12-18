@@ -9,7 +9,7 @@
     "criterion": "maximize_validation_f1",
     "name": "max_validation_f1"
   },
-  "checkpoint": "models\\finetuned\\codebert-vuln\\best.pt",
+  "checkpoint": "models\\finetuned\\retired_binary_classifier-vuln\\best.pt",
   "alignment": {
     "split_records": 259,
     "array_length": 259,

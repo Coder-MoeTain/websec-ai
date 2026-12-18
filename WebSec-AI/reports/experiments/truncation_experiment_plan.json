@@ -154,7 +154,7 @@
     "truncation_256": {
       "max_sequence_length": 256,
       "config_path": "config/experiments/truncation/truncation_256.yaml",
-      "output_dir": "models/finetuned/codebert-vuln-trunc256",
+      "output_dir": "models/finetuned/_retired_codebert_vuln-trunc256",
       "is_current_default": true,
       "status": "PENDING",
       "metrics": {
@@ -172,7 +172,7 @@
     "truncation_384": {
       "max_sequence_length": 384,
       "config_path": "config/experiments/truncation/truncation_384.yaml",
-      "output_dir": "models/finetuned/codebert-vuln-trunc384",
+      "output_dir": "models/finetuned/_retired_codebert_vuln-trunc384",
       "is_current_default": false,
       "status": "PENDING",
       "metrics": {
@@ -190,7 +190,7 @@
     "truncation_512": {
       "max_sequence_length": 512,
       "config_path": "config/experiments/truncation/truncation_512.yaml",
-      "output_dir": "models/finetuned/codebert-vuln-trunc512",
+      "output_dir": "models/finetuned/_retired_codebert_vuln-trunc512",
       "is_current_default": false,
       "status": "PENDING",
       "metrics": {

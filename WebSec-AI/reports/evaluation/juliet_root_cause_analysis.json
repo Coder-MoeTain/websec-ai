@@ -48,7 +48,7 @@
   "tokenization_comparison": {
     "status": "computed",
     "max_sequence_length": 256,
-    "tokenizer_dir": "E:/Projects/WebSec-AI/models/base/codebert-base",
+    "tokenizer_dir": "E:/Projects/WebSec-AI/models/base/_retired_codebert_base",
     "examples": [
       {
         "role": "juliet_secure",

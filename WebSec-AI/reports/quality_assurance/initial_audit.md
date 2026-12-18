@@ -9,8 +9,8 @@
 |------|--------|-------|
 | Dataset pipeline | Present | Collect → normalize → validate → dedupe → split under `src/dataset/` |
 | Official splits | Present | `data/splits/{train,validation,test}.jsonl` plus cross-project, Juliet, language slices |
-| CodeBERT train | Present | `src/training/train.py`; job `train-20261129T144822Z-eef4a7f4` completed |
-| Fine-tuned checkpoint | **Present on disk** | `models/finetuned/codebert-vuln/best.pt` (~498.7 MB, 2026-11-29) |
+| retired binary classifier train | Present | `src/training/train.py`; job `train-20261129T144822Z-eef4a7f4` completed |
+| Fine-tuned checkpoint | **Present on disk** | `models/finetuned/_retired_codebert_vuln/best.pt` (~498.7 MB, 2026-11-29) |
 | Research console | Present | FastAPI `src/web` — Train / Evaluate / Experiments / Detect |
 | Persistent train logs | Present | Log panel outside `updateTrainLive()` rebuild (prior fix) |
 | Process identity | Present | PID + create_time + exe + cmdline + job_id in `jobs.py` |
@@ -20,13 +20,13 @@
 
 ## 2. Checkpoint evidence (not assumed)
 
-- **Path:** `E:/Projects/WebSec-AI/models/finetuned/codebert-vuln/best.pt`
+- **Path:** `E:/Projects/WebSec-AI/models/finetuned/_retired_codebert_vuln/best.pt`
 - **Exists:** yes
 - **Size:** 498,659,456 bytes
 - **Training summary job_id:** `train-20261129T144822Z-eef4a7f4`
 - **Best validation macro F1:** 0.5986793
 - **Validation recall (progress):** ~0.3256
-- **Reproducibility:** `models/finetuned/codebert-vuln/reproducibility.json` present (seed 42, CodeBERT base, max_length 256)
+- **Reproducibility:** `models/finetuned/_retired_codebert_vuln/reproducibility.json` present (seed 42, retired binary classifier base, max_length 256)
 - **Archive JSON** under `reports/web/experiments/` does **not** embed the `.pt` weights (expected)
 
 ## 3. Confirmed defects
@@ -36,7 +36,7 @@
 3. **No validation threshold calibration workflow** wired into evaluate/dashboard (temperature scaling exists in `src/model/calibration.py` but is unused for operating-point selection).
 4. **Low vulnerability recall / high FN** on validation (~32.6% recall, ~145 FN) without documented threshold alternatives.
 5. **Truncation:** Training reported 2,119 truncated / 2,116 region-exceeds-window records (`reports/truncation_summary.json`) without a research-facing markdown audit under `reports/data_quality/`.
-6. **README drift:** Still states “CodeBERT has not been fine-tuned” in places despite a completed fine-tune.
+6. **README drift:** Still states “retired binary classifier has not been fine-tuned” in places despite a completed fine-tune.
 7. **Dashboard:** Language/CWE tables and freshness banners exist in partial form; need explicit statuses (EVALUATED / INSUFFICIENT_DATA / NOT_EVALUATED / FAILED) and threshold identity.
 
 ## 4. Missing artifacts

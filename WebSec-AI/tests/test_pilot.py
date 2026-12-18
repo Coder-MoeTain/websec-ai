@@ -88,7 +88,7 @@ def test_classifier_refuses_non_source_and_does_not_call_the_model():
             {"snippet_id": "ruby", "input_kind": "source_code", "language": "ruby", "source_code": "def ok; end"},
             {"snippet_id": "py", "input_kind": "source_code", "language": "python", "source_code": "def add(a, b):\n    return a + b\n"},
         ],
-        model_version="codebert-vuln-binary-v1",
+        model_version="retired_binary_classifier-vuln-binary-v1",
         checkpoint_sha256="abc123",
         classification_threshold=0.35,
         predictor=predictor,
@@ -111,7 +111,7 @@ def test_missing_threshold_does_not_score_or_default():
 
     result = classify_snippets(
         [{"snippet_id": "py", "input_kind": "source_code", "language": "python", "source_code": "x = 1\n"}],
-        model_version="codebert-vuln-binary-v1",
+        model_version="retired_binary_classifier-vuln-binary-v1",
         checkpoint_sha256="abc123",
         classification_threshold=None,
         predictor=predictor,
@@ -248,7 +248,7 @@ def test_run_case_records_shadow_artifacts_and_keeps_confirmation_separate(tmp_p
     )
     _write(
         case / "model.json",
-        {"model_version": "codebert-vuln-binary-v1", "checkpoint_sha256": "deadbeef", "classification_threshold": 0.35},
+        {"model_version": "retired_binary_classifier-vuln-binary-v1", "checkpoint_sha256": "deadbeef", "classification_threshold": 0.35},
     )
     _write(
         case / "snippets.json",

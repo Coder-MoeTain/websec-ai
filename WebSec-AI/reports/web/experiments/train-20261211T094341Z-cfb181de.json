@@ -31805,7 +31805,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T09:44:35.392685+00:00",
       "epoch": 1,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.4839074264053833
     },
     {
@@ -31867,7 +31867,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T09:45:00.802657+00:00",
       "epoch": 2,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.54744962660279
     },
     {
@@ -31929,7 +31929,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T09:45:25.980698+00:00",
       "epoch": 3,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.594756421415622
     },
     {
@@ -32045,7 +32045,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T09:46:15.120430+00:00",
       "epoch": 5,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.6059600661380714
     },
     {
@@ -32107,7 +32107,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T09:46:40.648928+00:00",
       "epoch": 6,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.6098147101039537
     },
     {
@@ -32310,8 +32310,8 @@
     "pooling": "pooler_output",
     "freeze_encoder": false,
     "mode": "full_finetune",
-    "best_checkpoint": "/app/models/finetuned/codebert-vuln/best.pt",
-    "last_checkpoint": "/app/models/finetuned/codebert-vuln/last.pt",
+    "best_checkpoint": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
+    "last_checkpoint": "/app/models/finetuned/_retired_codebert_vuln/last.pt",
     "epochs": 10,
     "best_epoch": 6,
     "best_validation_macro_f1": 0.6098147101039537,

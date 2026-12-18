@@ -21,7 +21,7 @@
     "device": "auto",
     "apple_mps_batch_size": 2,
     "apple_mps_max_length": 256,
-    "output_dir": "models/finetuned/codebert-multitask",
+    "output_dir": "models/finetuned/retired_binary_classifier-multitask",
     "execute": false,
     "notes": [
       "Test records are not read by the training loop.",
@@ -30,8 +30,8 @@
     ]
   },
   "model": {
-    "encoder": "microsoft/codebert-base",
-    "local_encoder": "models/base/codebert-base",
+    "encoder": "RETIRED_CODEBERT_BASE",
+    "local_encoder": "models/base/_retired_codebert_base",
     "dropout": 0.1,
     "max_length": 256,
     "compare_lengths": [

@@ -143,11 +143,11 @@ def test_checkpoint_reproducibility_manifest(tmp_path: Path, monkeypatch: pytest
         "load_config",
         lambda: {
             "training": {
-                "output_dir": "models/finetuned/codebert-vuln",
-                "base_model_dir": "models/base/codebert-base",
+                "output_dir": "models/finetuned/_retired_codebert_vuln",
+                "base_model_dir": "models/base/_retired_codebert_base",
                 "max_sequence_length": 256,
             },
-            "model": {"repository": "microsoft/codebert-base", "local_dir": "models/base/codebert-base"},
+            "model": {"repository": "RETIRED_CODEBERT_BASE", "local_dir": "models/base/_retired_codebert_base"},
         },
     )
 

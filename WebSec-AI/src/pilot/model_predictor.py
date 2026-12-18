@@ -91,7 +91,7 @@ def build_predictor(
 
     predict.checkpoint_sha256 = sha  # type: ignore[attr-defined]
     predict.classification_threshold = threshold  # type: ignore[attr-defined]
-    predict.model_version = f"codebert-binary-{sha}"  # type: ignore[attr-defined]
+    predict.model_version = f"retired-binary-{sha}"  # type: ignore[attr-defined]
     binding = resolve_detection_threshold(checkpoint_sha256=sha, config=config, checkpoint=path)
     if not binding.get("accepted") or binding.get("threshold") != threshold:
         raise ModelUnavailable("The checkpoint's threshold binding changed during model initialization.")

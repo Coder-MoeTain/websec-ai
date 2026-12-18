@@ -32,10 +32,10 @@ def build_zip(*, include_checkpoint: bool = False) -> dict:
     if out.exists():
         out.unlink()
 
-    checkpoint = root / "models" / "finetuned" / "codebert-vuln" / "best.pt"
+    checkpoint = root / "models" / "finetuned" / "retired_binary_classifier-vuln" / "best.pt"
     inclusion = {
         "weights_included": False,
-        "checkpoint_path": "models/finetuned/codebert-vuln/best.pt",
+        "checkpoint_path": "models/finetuned/_retired_codebert_vuln/best.pt",
         "checkpoint_present_on_disk": checkpoint.is_file(),
         "claim": "Checkpoint weights are NOT included in this ZIP.",
     }
@@ -71,10 +71,10 @@ def build_zip(*, include_checkpoint: bool = False) -> dict:
         if include_checkpoint:
             if not checkpoint.is_file():
                 raise FileNotFoundError(f"Cannot include checkpoint: missing {checkpoint}")
-            zf.write(checkpoint, "models/finetuned/codebert-vuln/best.pt", compress_type=zipfile.ZIP_STORED)
+            zf.write(checkpoint, "models/finetuned/_retired_codebert_vuln/best.pt", compress_type=zipfile.ZIP_STORED)
             inclusion = {
                 "weights_included": True,
-                "checkpoint_path": "models/finetuned/codebert-vuln/best.pt",
+                "checkpoint_path": "models/finetuned/_retired_codebert_vuln/best.pt",
                 "checkpoint_present_on_disk": True,
                 "claim": "Checkpoint weights ARE included in this ZIP.",
             }

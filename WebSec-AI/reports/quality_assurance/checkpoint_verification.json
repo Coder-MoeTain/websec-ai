@@ -1,16 +1,16 @@
 {
   "status": "ok",
   "ok": true,
-  "checkpoint": "models/finetuned/codebert-vuln/best.pt",
+  "checkpoint": "models/finetuned/_retired_codebert_vuln/best.pt",
   "errors": [],
   "warnings": [],
   "identity": {
     "present": true,
-    "path": "models/finetuned/codebert-vuln/best.pt",
+    "path": "models/finetuned/_retired_codebert_vuln/best.pt",
     "size_bytes": 498659840,
     "sha256": "b56e7d1ff5ae16aceb803fdbfafa7ac2319ff8ba5bc15394e67df3d6b2cabe68"
   },
-  "base_model_dir": "models/base/codebert-base",
+  "base_model_dir": "models/base/_retired_codebert_base",
   "base_model_present": true,
   "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
   "training_config_sha256": "044eff014aaafb8d261fcc4339ef500fcf89ec2d1b1eb7999224758c3fdccc52",

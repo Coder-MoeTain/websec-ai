@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { deleteFinding } from "../api/client";
 import { useCommandCenter } from "../state/CommandCenterContext";
 import type { Finding } from "../types";
 
@@ -30,10 +31,18 @@ function statusTone(label: string): string {
   return "";
 }
 
+function findingIdOf(f: Finding, fallback: string): string {
+  return String(
+    f.normalized_finding_id || f.finding_id || f.original_finding_id || fallback,
+  );
+}
+
 export function FindingPanel() {
-  const { findings, evidence, setView } = useCommandCenter();
+  const { findings, evidence, setView, refresh } = useCommandCenter();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["key"]>("ALL");
   const [active, setActive] = useState<Finding | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const items = useMemo(() => {
     if (filter === "ALL") {
@@ -48,6 +57,26 @@ export function FindingPanel() {
   }, [findings, filter]);
 
   const confirmed = findings.CONFIRMED?.n ?? 0;
+
+  async function onDelete(f: Finding, fallback: string) {
+    const id = findingIdOf(f, fallback);
+    if (!id || id.startsWith("row-")) {
+      setError("Cannot delete: finding has no stable id.");
+      return;
+    }
+    if (!window.confirm(`Delete finding ${id} from Command Center view?`)) return;
+    setBusyId(id);
+    setError(null);
+    try {
+      await deleteFinding(id);
+      if (active === f) setActive(null);
+      await refresh();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusyId(null);
+    }
+  }
 
   return (
     <section className="panel findings-panel" data-testid="findings-panel">
@@ -70,32 +99,49 @@ export function FindingPanel() {
           ))}
         </div>
 
+        {error ? <p className="empty-state" style={{ color: "var(--danger, #ff3b5c)" }}>{error}</p> : null}
+
         <ul className="finding-list">
           {items.slice(0, 50).map(({ f, bucket }, i) => {
-            const id = f.normalized_finding_id || f.finding_id || f.original_finding_id || `row-${i}`;
+            const id = findingIdOf(f, `row-${i}`);
             const title = f.normalized_title || f.alert || f.title || f.template_id || id;
             const verify = statusLabel(bucket, f);
             const sev = f.severity || f.original_severity || f.risk || "—";
             const isOpen = active === f;
             return (
               <li key={id + String(i)}>
-                <button
-                  type="button"
-                  className={`finding-row ${isOpen ? "active" : ""}`}
-                  onClick={() => setActive(isOpen ? null : f)}
-                >
-                  <div className="finding-row-top">
-                    <strong className="finding-title">{title}</strong>
-                    <span className={`pill compact-pill ${statusTone(verify)}`}>{verify}</span>
-                  </div>
-                  <div className="meta-line">
-                    <span className="pill compact-pill">{sev}</span>
-                    {" · "}
-                    {f.endpoint || f.asset || "—"}
-                    {" · "}
-                    {f.scanner || f.scanner_source || "—"}
-                  </div>
-                </button>
+                <div className={`finding-row-wrap ${isOpen ? "active" : ""}`}>
+                  <button
+                    type="button"
+                    className={`finding-row ${isOpen ? "active" : ""}`}
+                    onClick={() => setActive(isOpen ? null : f)}
+                  >
+                    <div className="finding-row-top">
+                      <strong className="finding-title">{title}</strong>
+                      <span className={`pill compact-pill ${statusTone(verify)}`}>{verify}</span>
+                    </div>
+                    <div className="meta-line">
+                      <span className="pill compact-pill">{sev}</span>
+                      {" · "}
+                      {f.endpoint || f.asset || "—"}
+                      {" · "}
+                      {f.scanner || f.scanner_source || "—"}
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    className="btn danger compact finding-delete"
+                    data-testid={`delete-finding-${id}`}
+                    disabled={busyId === id || id.startsWith("row-")}
+                    title="Delete this finding from Command Center view"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void onDelete(f, `row-${i}`);
+                    }}
+                  >
+                    {busyId === id ? "…" : "Delete"}
+                  </button>
+                </div>
                 {isOpen ? (
                   <div className="finding-detail" data-testid="finding-detail">
                     <dl className="kv-list compact-kv">
@@ -130,6 +176,19 @@ export function FindingPanel() {
                               Open graph ({evidence.nodes.length} nodes)
                             </button>
                           ) : null}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Actions</dt>
+                        <dd>
+                          <button
+                            type="button"
+                            className="btn danger compact"
+                            disabled={busyId === id}
+                            onClick={() => void onDelete(f, `row-${i}`)}
+                          >
+                            Delete finding
+                          </button>
                         </dd>
                       </div>
                       <div>

@@ -79,15 +79,14 @@ def health_ready() -> dict[str, Any]:
 
 @router.get("/health/model")
 def health_model() -> dict[str, Any]:
-    base = ROOT / "models" / "base" / "codebert-base" / "config.json"
-    checkpoint = ROOT / "models" / "finetuned" / "codebert-vuln" / "best.pt"
-    base_present = base.is_file()
-    checkpoint_present = checkpoint.is_file()
-    status = "ok" if base_present and checkpoint_present else "degraded"
+    qwen_base = ROOT / "models" / "qwen35" / "Qwen3.5-9B-Base" / "config.json"
+    base_present = qwen_base.is_file()
     return {
-        "status": status,
+        "status": "ok" if base_present else "degraded",
         "base_model_present": base_present,
-        "checkpoint_present": checkpoint_present,
+        "checkpoint_present": False,
+        "binary_classifier": "codebert_removed",
+        "qwen_base_present": base_present,
         "gpu_required": False,
     }
 

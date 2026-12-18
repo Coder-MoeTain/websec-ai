@@ -36,7 +36,7 @@ $dockerArgs = @(
 $studyArgs = @()
 if ($Study -eq 'shortcut_study') {
     $evaluation = Join-Path $root 'reports/web/evaluations/eval-20261210T043434Z-41a6d93f/report.json'
-    $threshold = Join-Path $root 'reports/evaluation/model_versions/codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197/selected_threshold.json'
+    $threshold = Join-Path $root 'reports/evaluation/model_versions/retired-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197/selected_threshold.json'
     $dockerArgs += @(
         '--mount', "type=bind,source=$evaluation,target=/evidence/report.json,readonly",
         '--mount', "type=bind,source=$threshold,target=/evidence/threshold.json,readonly"

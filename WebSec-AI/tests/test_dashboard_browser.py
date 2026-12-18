@@ -30,7 +30,7 @@ def workspace(tmp_path, monkeypatch):
     monkeypatch.setenv("WEBSEC_PASSIVE_DB", str(database))
     monkeypatch.setenv("WEBSEC_ENV", "development")
     monkeypatch.setenv("WEBSEC_COOKIE_SECURE", "0")
-    monkeypatch.setenv("WEBSEC_CODEBERT_V22_RESEARCH", "1")
+    monkeypatch.setenv("WEBSEC_CODEBERT_REMOVED", "1")
     for key in ("TRAIN_STATE", "TRAIN_LOG", "EVAL_STATE", "EVAL_LOG"):
         monkeypatch.setattr(jobs, key, tmp_path / getattr(jobs, key).name)
     with socket.socket() as sock:
@@ -293,35 +293,16 @@ def test_mobile_invalid_response_and_v22_browser_validation(browser, workspace):
     page.get_by_role("button", name="Refresh dashboard data").click()
     expect(page.get_by_text("No findings have been published in this report window.")).to_be_visible()
     screenshot(page, "issues-mobile")
-    assert page.request.get(f"{url}/research/codebert-v22").status == 403
+    assert page.request.get(f"{url}/").status == 403
 
     admin = sign_in(browser, url, ADMIN_TOKEN)
-    admin.get_by_role("link", name="Open V2.2 advisory inference").click()
-    expect(admin.get_by_role("heading", name="CodeBERT V2.2 research")).to_be_visible()
-    admin.get_by_label("Language").select_option("javascript")
-    admin.get_by_label("Source file label").fill("example.js")
-    admin.get_by_label("Source code").fill("   ")
-    with admin.expect_response("**/api/research/codebert-v22/predict") as response:
-        admin.get_by_role("button", name="Run advisory inference").click()
-    assert response.value.status == 422
-    assert response.value.request.post_data_json["source_file"] == "example.js"
-    expect(admin.locator("#research-result")).to_contain_text("empty_source")
-
-    admin.get_by_role("link", name="WebSec-AI console").click()
-    admin.locator(".dash-research > summary").click()
-    with admin.expect_response("**/api/evaluate/threshold") as legacy:
-        nav(admin, "detect")
-    assert legacy.value.ok
-    binding = legacy.value.json()["binding"]
-    checkpoint = admin.request.get(f"{url}/api/detect/checkpoint").json()
-    if binding["accepted"] is False and checkpoint["mode"] != "unavailable":
-        expect(admin.locator("#detect-checkpoint")).to_contain_text("validation threshold does not match")
-        expect(admin.locator("#btn-detect")).to_be_disabled()
-        posts = []
-        admin.on("request", lambda request: posts.append(request) if request.url.endswith("/api/detect") else None)
-        admin.locator("#detect-code").fill("print(1)")
-        admin.locator("#detect-code").press("Control+Enter")
-        assert not posts
+    # retired binary classifier V2.2 research page removed (scope C)
+    model = admin.request.get(f"{url}/api/dashboard/model").json()
+    assert model.get("binary_classifier") == "codebert_removed"
+    assert model.get("registry") is None
+    checkpoint = admin.request.get(f"{url}/api/detect/checkpoint")
+    assert checkpoint.status == 410
+    assert checkpoint.json()["detail"]["error"] == "codebert_removed"
 
     nav(admin, "train")
     training_posts = []

@@ -1,8 +1,9 @@
 """Say whether the checked-in data can support a first baseline training run.
 
 The report does not start training. A true baseline flag means the in-domain
-split, the untouched CodeBERT checkpoint, and the validation metric are in
-place. It does not mean a cross-language or cross-project claim is supported.
+split and validation metric are in place. Binary retired binary classifier checkpoints are
+retired; Qwen SFT uses separate research readiness. This does not mean a
+cross-language or cross-project claim is supported.
 """
 
 from __future__ import annotations
@@ -32,8 +33,7 @@ def decide_readiness(checks: dict[str, Any]) -> dict[str, Any]:
         blockers.append("A leakage group appears in both train and test.")
     if not checks.get("juliet_separated"):
         blockers.append("Juliet records are mixed into the in-domain splits.")
-    if not checks.get("pretrained_present"):
-        blockers.append("The pretrained CodeBERT checkpoint is not on disk.")
+    # Binary CodeBERT base is retired — do not block dataset readiness on it.
     if not checks.get("pretrained_separate_from_output"):
         blockers.append("The training output directory is the pretrained checkpoint directory.")
     return {
@@ -41,6 +41,7 @@ def decide_readiness(checks: dict[str, Any]) -> dict[str, Any]:
         "ready_for_generalization_claims": False,
         "blockers": blockers,
         "generalization_limits": checks.get("generalization_limits") or [],
+        "binary_classifier": "codebert_removed",
     }
 
 

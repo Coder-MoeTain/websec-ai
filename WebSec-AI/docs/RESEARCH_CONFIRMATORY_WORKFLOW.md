@@ -26,7 +26,7 @@ dependencies. It pins 1,782 training rows and 391 in-domain test rows. Training
 uses the frozen train split only; the two scored cohorts use the same
 source-size and grammar screen. Historical synthetic rows are excluded.
 The four arms are train-majority, source/language-only, raw-code TF-IDF, and
-syntax-only TF-IDF. CodeBERT is `NOT_RUN`: the archived predictions do not
+syntax-only TF-IDF. retired binary classifier is `NOT_RUN`: the archived predictions do not
 cover the independent cohort, and a different checkpoint cannot substitute
 for the registered one. No checkpoint, calibration, or live pipeline was changed.
 

@@ -74,7 +74,7 @@ Threshold: {comparison.get('threshold')} (validation-selected)
     (prod / "MODEL_RELEASE_REPORT.md").write_text(
         f"""# Model release report
 
-- Checkpoint: models/finetuned/codebert-vuln/best.pt
+- Checkpoint: models/finetuned/_retired_codebert_vuln/best.pt
 - SHA-256: {verification.get('sha256')}
 - Verify status: {verification.get('status')}
 - Trust: legacy torch pickle; safetensors export available via packaging CLI

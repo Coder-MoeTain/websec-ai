@@ -104,7 +104,7 @@ with the archived tokenizer/config, calibration, and seed-42 checkpoint mounted.
   mismatch. The current head scored successfully on the isolated smoke
   inputs, so its `not_run` assertion failed. Its evaluation files were
   written to a temp directory; model-selection behavior was not changed.
-- CodeBERT V2.2 remains research-only. The independent evaluation protocol,
+- retired binary classifier V2.2 remains research-only. The independent evaluation protocol,
   development threshold, and checkpoint are unchanged. Exact hashes were
   checked against the existing evidence manifests for the registry,
   calibration, inference route/module, independent validation files, and

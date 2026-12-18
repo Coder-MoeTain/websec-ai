@@ -143,70 +143,26 @@ def test_detect_empty_source(client: TestClient):
 def test_detect_without_checkpoint(client: TestClient, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(
         "src.web.api.detect_checkpoint_choice",
-        lambda: {"mode": "unavailable", "checkpoint": None, "message": "missing"},
+        lambda: {"mode": "unavailable", "checkpoint": None, "message": "missing", "error": "codebert_removed"},
     )
     response = client.post(
         "/api/detect",
         json={"source_code": "x = 1\n", "language": "python"},
         headers=auth_header(),
     )
-    assert response.status_code == 409
+    assert response.status_code == 410
+    assert response.json()["detail"]["error"] == "codebert_removed"
 
 
-def test_detect_success_shape(client: TestClient, monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setattr(
-        "src.web.api.detect_checkpoint_choice",
-        lambda: {
-            "mode": "finetuned",
-            "base_dir": "models/base/codebert-base",
-            "checkpoint": "models/finetuned/codebert-vuln/best.pt",
-            "message": "Using fine-tuned checkpoint best.pt.",
-        },
-    )
-    monkeypatch.setattr("src.web.api.detect_device", lambda _pref: {"device": "cpu", "backend": "cpu"})
-    monkeypatch.setattr(
-        "src.training.checkpoint_verify.verify_checkpoint",
-        lambda *_a, **_k: {"ok": True, "sha256": "abc", "identity": {"sha256": "abc"}},
-    )
-    def load_pinned(*_args, **kwargs):
-        assert kwargs["expected_sha256"] == "abc"
-        return object(), object(), "cls"
-
-    monkeypatch.setattr("src.model.inference.load_for_inference", load_pinned)
-    monkeypatch.setattr(
-        "src.web.api.resolve_detection_threshold",
-        lambda **_kwargs: {
-            "accepted": True,
-            "threshold": 0.35,
-            "checkpoint_sha256": "abc",
-            "validation_sha256": "val",
-            "config_sha256": "cfg",
-            "dataset_manifest_sha256": "man",
-            "label_mapping": {"0": "secure", "1": "vulnerable"},
-        },
-    )
-    monkeypatch.setattr(
-        "src.model.inference.predict_label",
-        lambda *_args, **_kwargs: {
-            "label": 1,
-            "probabilities": [0.2, 0.8],
-            "latency_ms": 12.5,
-            "truncated": False,
-            "decision": "threshold",
-            "classification_threshold": 0.35,
-        },
-    )
+def test_detect_removed(client: TestClient):
     response = client.post(
         "/api/detect",
         json={"source_code": "query = 'select * from users where id=' + user\n", "language": "python"},
         headers=auth_header(),
     )
-    assert response.status_code == 200
-    payload = response.json()
-    assert payload["ok"] is True
-    assert payload["label"] == 1
-    assert payload["label_name"] == "vulnerable"
-    assert "probabilities" in payload
-    assert payload["classification_threshold"] == 0.35
-    assert payload["model_version"] == "codebert-binary-abc"
-    assert "limitations" in payload
+    assert response.status_code == 410
+    detail = response.json()["detail"]
+    assert detail["error"] == "codebert_removed"
+    ckpt = client.get("/api/detect/checkpoint", headers=auth_header())
+    assert ckpt.status_code == 410
+    assert ckpt.json()["detail"]["error"] == "codebert_removed"

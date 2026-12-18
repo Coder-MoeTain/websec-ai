@@ -43,7 +43,7 @@ def _finding_from_tools(tool_calls: list[ToolCall]) -> list[AssessmentFinding]:
             label = pred.get("label") if isinstance(pred, dict) else None
             findings.append(
                 AssessmentFinding(
-                    title="CodeBERT detection",
+                    title="Binary detect (retired)",
                     detail=f"Detection result label={label!r} threshold={resp.get('threshold')}",
                     severity="high" if label in {1, "1", "vulnerable"} else "info",
                     tool_names=["code_detect"],

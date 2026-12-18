@@ -146,7 +146,7 @@ def test_checkpoint_reloads_the_saved_state(tmp_path):
     _save(
         model,
         path,
-        {"model": {"repository": "microsoft/codebert-base", "dropout": 0.1}, "training": {}},
+        {"model": {"repository": "RETIRED_CODEBERT_BASE", "dropout": 0.1}, "training": {}},
         {"device": "cpu"},
         1,
         0.5,
@@ -161,7 +161,7 @@ def test_checkpoint_reloads_the_saved_state(tmp_path):
     assert torch.equal(restored.layer.weight, model.layer.weight)
     assert payload["tokenizer_path"]
     assert payload["model_config"]["num_labels"] == 2
-    assert payload["base_repository"] == "microsoft/codebert-base"
+    assert payload["base_repository"] == "RETIRED_CODEBERT_BASE"
 
 
 def test_training_refuses_to_read_the_test_split():

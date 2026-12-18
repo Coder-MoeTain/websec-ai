@@ -881,6 +881,19 @@ body {
   flex-direction: column;
   gap: 6px;
 }
+.finding-row-wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: stretch;
+}
+.finding-row-wrap.active .finding-row {
+  border-color: rgba(217, 70, 239, 0.45);
+}
+.finding-delete {
+  align-self: center;
+  min-width: 64px;
+}
 .finding-row {
   width: 100%;
   text-align: left;

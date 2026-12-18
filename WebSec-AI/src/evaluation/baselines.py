@@ -60,7 +60,7 @@ def linear_baselines(
         "static_tools": static_tool_status(),
         "codebert_frozen_head": {"status": "not_run", "reason": "No frozen classification head checkpoint is trained by this command."},
         "codebert_binary_finetuned": {"status": "not_run", "reason": "No fine-tuned binary checkpoint was found, and this command does not train one."},
-        "codebert_multitask": {"status": "not_run", "reason": "Multi-task CodeBERT training was not executed."},
+        "codebert_multitask": {"status": "not_run", "reason": "Multi-task retired binary classifier training was not executed."},
         "hybrid": {"status": "not_run", "reason": "A hybrid score needs both a trained model and an executed scanner."},
     }
 

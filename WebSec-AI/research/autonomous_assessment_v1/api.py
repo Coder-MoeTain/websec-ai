@@ -187,6 +187,31 @@ def findings(assessment_id: str, _auth: RequireRead) -> dict[str, Any]:
     }
 
 
+@router.delete("/{assessment_id}/findings/{finding_id}")
+def delete_finding(assessment_id: str, finding_id: str, _auth: RequireRead) -> dict[str, Any]:
+    """Remove a previous finding from the in-memory assessment (UI delete)."""
+    rec = _rec(assessment_id)
+    before = len(rec.findings)
+    kept = [f for f in rec.findings if f.finding_id != finding_id]
+    if len(kept) == before:
+        raise HTTPException(status_code=404, detail={"error": "finding_not_found", "finding_id": finding_id})
+    rec.findings = kept
+    # Drop pending review queue entries for this finding
+    rec.review_queue = [r for r in rec.review_queue if r.get("finding_id") != finding_id]
+    rec.append_activity(
+        "finding_deleted",
+        summary=f"Finding {finding_id} deleted by operator",
+        payload={"finding_id": finding_id},
+    )
+    return {
+        "ok": True,
+        "assessment_id": assessment_id,
+        "finding_id": finding_id,
+        "n_findings": len(rec.findings),
+        "assessment": rec.to_status(),
+    }
+
+
 @router.get("/{assessment_id}/report")
 def report(assessment_id: str, _auth: RequireRead) -> dict[str, Any]:
     rec = _rec(assessment_id)

@@ -1,4 +1,4 @@
-"""Offline syntax ablation and retrospective comparison against pinned CodeBERT predictions."""
+"""Offline syntax ablation and retrospective comparison against pinned retired binary classifier predictions."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def archive_predictions(evaluation_path: Path, threshold_path: Path, rows: list[
         "validation_sha256": audit["splits"]["validation"]["sha256"],
         "config_sha256": selected["config_sha256"],
         "label_mapping": {"0": "secure", "1": "vulnerable"},
-        "model_version": f"codebert-binary-{CHECKPOINT}",
+        "model_version": f"retired-binary-{CHECKPOINT}",
         "input_policy": "source_only",
         "criterion": "maximize_validation_f1",
     }
@@ -58,7 +58,7 @@ def archive_predictions(evaluation_path: Path, threshold_path: Path, rows: list[
             or evaluation["test_split_sha256"] != audit["splits"]["test"]["sha256"]
             or selected["split"] != "validation" or bound["accepted"] is not True
             or any(item.get(key) != value for item in (bound, selected) for key, value in fields.items())):
-        raise ValueError("Archived CodeBERT evaluation does not bind to these splits and validation threshold.")
+        raise ValueError("Archived retired binary classifier evaluation does not bind to these splits and validation threshold.")
     model = evaluation["protocols"]["in_domain"]["codebert_finetuned"]
     arrays = model["prediction_arrays"]
     probabilities = arrays["p_vulnerable"]
@@ -68,10 +68,10 @@ def archive_predictions(evaluation_path: Path, threshold_path: Path, rows: list[
             or arrays["sample_ids"] != [row["sample_id"] for row in rows]
             or arrays["y_true"] != [row["label"] for row in rows]
             or any(type(p) not in (float, int) or not 0 <= p <= 1 for p in probabilities)):
-        raise ValueError("Archived CodeBERT prediction rows or probabilities do not align with the frozen test.")
+        raise ValueError("Archived retired binary classifier prediction rows or probabilities do not align with the frozen test.")
     labels = [int(p >= OPERATING_POINT) for p in probabilities]
     if labels != arrays["y_pred"]:
-        raise ValueError("Archived CodeBERT labels disagree with the bound validation threshold.")
+        raise ValueError("Archived retired binary classifier labels disagree with the bound validation threshold.")
     return labels
 
 
@@ -177,7 +177,7 @@ def run_study(split_dir: Path, evaluation: Path, threshold: Path) -> dict[str, A
     }
     return {
         "study": "websec-in-domain-shortcuts-v1",
-        "scope": "exploratory; no independent cohort or fresh CodeBERT inference",
+        "scope": "exploratory; no independent cohort or fresh retired binary classifier inference",
         "dataset": audit,
         "archived_codebert": {
             "evaluation_id": RUN, "checkpoint_sha256": CHECKPOINT, "threshold": OPERATING_POINT,
@@ -207,7 +207,7 @@ def main() -> None:
     parser.add_argument("--split-dir", type=Path, default=SPLITS_DIR)
     parser.add_argument("--evaluation", type=Path, default=REPORTS_DIR / "web/evaluations" / RUN / "report.json")
     parser.add_argument("--threshold", type=Path, default=REPORTS_DIR / "evaluation/model_versions"
-                        / f"codebert-binary-{CHECKPOINT}" / "selected_threshold.json")
+                        / f"retired-binary-{CHECKPOINT}" / "selected_threshold.json")
     parser.add_argument("--output", type=Path, default=REPORTS_DIR / "research/shortcut_study.json")
     args = parser.parse_args()
     try:

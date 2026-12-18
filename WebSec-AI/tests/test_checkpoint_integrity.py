@@ -233,4 +233,4 @@ def test_inference_refuses_missing_checkpoint():
     from src.model.inference import load_for_inference
 
     with pytest.raises(CheckpointRejected):
-        load_for_inference("models/base/codebert-base", "cpu", checkpoint=None)
+        load_for_inference("models/base/_retired_codebert_base", "cpu", checkpoint=None)

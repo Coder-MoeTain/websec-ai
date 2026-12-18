@@ -419,7 +419,7 @@ def _file_meta(path: Path, score: Any, epoch: Any) -> dict[str, Any]:
 
 
 DEFAULT_QWEN_SFT_CONFIG = "research/configs/experiments/qwen35_9b_combined_sft_h200.yaml"
-ALLOWED_PIPELINES = {"codebert", "qwen_sft"}
+ALLOWED_PIPELINES = {"qwen_sft"}
 
 
 def _qwen_sft_command(
@@ -473,7 +473,7 @@ def start_train(
     max_steps: int | None = None,
     epochs: int | None = None,
     device: str = "auto",
-    pipeline: str = "codebert",
+    pipeline: str = "qwen_sft",
     config: str | None = None,
     readiness_blockers: list[str] | None = None,
     owner_role: str | None = None,
@@ -481,7 +481,13 @@ def start_train(
 ) -> dict[str, Any]:
     if not confirm:
         return {"ok": False, "error": "confirm_required", "message": "Set confirm=true to start training."}
-    pipeline_name = (pipeline or "codebert").strip().lower()
+    pipeline_name = (pipeline or "qwen_sft").strip().lower()
+    if pipeline_name in {"codebert", "retired_binary_classifier"}:
+        return {
+            "ok": False,
+            "error": "codebert_removed",
+            "message": "CodeBERT training pipeline has been removed. Use qwen_sft.",
+        }
     if pipeline_name not in ALLOWED_PIPELINES:
         return {
             "ok": False,
@@ -491,14 +497,6 @@ def start_train(
     if epochs is not None and (type(epochs) is not int or epochs < 1):
         return {"ok": False, "error": "invalid_epochs", "message": "Epochs must be a positive whole number."}
     blockers = list(readiness_blockers or [])
-    # CodeBERT full fine-tune respects dataset readiness blockers; Qwen SFT uses research gates.
-    if pipeline_name == "codebert" and max_steps is None and blockers:
-        return {
-            "ok": False,
-            "error": "readiness_blocked",
-            "message": "Full fine-tuning is blocked until readiness checks pass.",
-            "blockers": blockers,
-        }
     if device.lower() not in {"auto", "cpu"}:
         try:
             select_training_device(device)
@@ -539,34 +537,14 @@ def start_train(
         job_id = train_progress.new_job_id()
         train_progress.clear_run_artifacts()
         nproc = 1
-        if pipeline_name == "qwen_sft":
-            mode = "smoke" if max_steps is not None else "qwen_sft_lora"
-            command, nproc = _qwen_sft_command(
-                config=sft_config,
-                job_id=job_id,
-                max_steps=max_steps,
-                device=device,
-                epochs=epochs,
-            )
-        else:
-            mode = "smoke" if max_steps is not None else ("frozen_encoder" if freeze_encoder else "full_finetune")
-            command = [
-                sys.executable,
-                "-m",
-                "src.training.train",
-                "--device",
-                device or "auto",
-                "--job-id",
-                job_id,
-                "--progress-every-steps",
-                "1",
-            ]
-            if freeze_encoder:
-                command.append("--freeze-encoder")
-            if max_steps is not None:
-                command.extend(["--max-steps", str(int(max_steps))])
-            if epochs is not None:
-                command.extend(["--epochs", str(epochs)])
+        mode = "smoke" if max_steps is not None else "qwen_sft_lora"
+        command, nproc = _qwen_sft_command(
+            config=sft_config,
+            job_id=job_id,
+            max_steps=max_steps,
+            device=device,
+            epochs=epochs,
+        )
         train_progress.write_progress(
             train_progress.empty_progress(
                 job_id,
@@ -574,11 +552,11 @@ def start_train(
                 phase="preparing",
                 mode=mode,
                 device=device,
-                freeze_encoder=freeze_encoder if pipeline_name == "codebert" else False,
+                freeze_encoder=False,
                 total_epochs=epochs,
                 pipeline=pipeline_name,
                 nproc=nproc,
-                config=sft_config if pipeline_name == "qwen_sft" else None,
+                config=sft_config,
                 message="Spawning training process",
             )
         )
@@ -635,14 +613,14 @@ def start_train(
             "create_time": identity.get("create_time"),
             "exe": identity.get("exe"),
             "cmdline": identity.get("cmdline"),
-            "freeze_encoder": freeze_encoder if pipeline_name == "codebert" else False,
+            "freeze_encoder": False,
             "max_steps": max_steps,
             "epochs": epochs,
             "device": device,
             "mode": mode,
             "pipeline": pipeline_name,
             "nproc": nproc,
-            "config": sft_config if pipeline_name == "qwen_sft" else None,
+            "config": sft_config,
         }
         _write_state(TRAIN_STATE, state)
         _append_log(

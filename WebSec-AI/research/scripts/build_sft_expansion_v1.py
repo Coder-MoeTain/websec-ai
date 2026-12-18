@@ -56,8 +56,8 @@ PLATFORM_TOOLS = [
     },
     {
         "name": "codebert_v22_predict",
-        "endpoint": "POST /api/research/codebert-v22/predict",
-        "purpose": "Research CodeBERT v22 prediction on authorized sample text",
+        "endpoint": "POST /api//predict",
+        "purpose": "Research retired binary classifier v22 prediction on authorized sample text",
         "auth": "research console access",
         "args_schema": {"note": "inputs per API contract"},
     },

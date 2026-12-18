@@ -26,7 +26,7 @@ Test rows are not used to fit the TF-IDF vectorizer, to choose a checkpoint, or 
 
 ## Models and baselines
 
-The encoder is `microsoft/codebert-base`. The v2 model adds binary, multi-label CWE, localization, and confidence heads. Training code exists. The reported evaluation is the majority baseline and two TF-IDF linear models, because those could be fit without a multi-hour encoder run. Semgrep and CodeQL were not executed. A missing binary is not a missed detection.
+The encoder is `RETIRED_CODEBERT_BASE`. The v2 model adds binary, multi-label CWE, localization, and confidence heads. Training code exists. The reported evaluation is the majority baseline and two TF-IDF linear models, because those could be fit without a multi-hour encoder run. Semgrep and CodeQL were not executed. A missing binary is not a missed detection.
 
 ## What this revision does not claim
 

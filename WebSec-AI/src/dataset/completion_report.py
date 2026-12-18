@@ -375,7 +375,7 @@ def _verdict_markdown(payload: dict[str, Any]) -> str:
         "",
         f"**{verdict}**",
         "",
-        "This verdict is for dataset quality supporting the existing binary CodeBERT fine-tuning path.",
+        "This verdict is for dataset quality supporting the existing binary retired binary classifier fine-tuning path.",
         "It is not a claim of research-grade completeness or multilingual generalization.",
         "",
         f"- Validated records: {payload['validated_records']}",

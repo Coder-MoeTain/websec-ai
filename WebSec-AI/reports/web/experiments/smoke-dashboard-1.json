@@ -186,7 +186,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-11-27T10:02:16.791306+00:00",
       "epoch": 1,
-      "path": "E:\\Projects\\WebSec-AI\\models\\finetuned\\codebert-vuln\\classification_head\\head.pt",
+      "path": "E:\\Projects\\WebSec-AI\\models\\finetuned\\retired_binary_classifier-vuln\\classification_head\\head.pt",
       "macro_f1": 0.32674772036474165
     },
     {
@@ -209,8 +209,8 @@
     "pooling": "pooler_output",
     "freeze_encoder": true,
     "mode": "smoke",
-    "best_checkpoint": "E:\\Projects\\WebSec-AI\\models\\finetuned\\codebert-vuln\\classification_head\\head.pt",
-    "last_checkpoint": "E:\\Projects\\WebSec-AI\\models\\finetuned\\codebert-vuln\\classification_head\\last.pt",
+    "best_checkpoint": "E:\\Projects\\WebSec-AI\\models\\finetuned\\retired_binary_classifier-vuln\\classification_head\\head.pt",
+    "last_checkpoint": "E:\\Projects\\WebSec-AI\\models\\finetuned\\retired_binary_classifier-vuln\\classification_head\\last.pt",
     "best_epoch": 1,
     "best_validation_macro_f1": 0.32674772036474165,
     "history": [

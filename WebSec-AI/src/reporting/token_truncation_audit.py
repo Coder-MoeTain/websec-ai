@@ -199,7 +199,7 @@ def _markdown(report: dict[str, Any]) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Audit CodeBERT truncation statistics.")
+    parser = argparse.ArgumentParser(description="Audit retired binary classifier truncation statistics.")
     parser.parse_args()
     report = audit_truncation()
     print(json.dumps({"status": report["status"], "row_count": report["row_count"]}, indent=2))

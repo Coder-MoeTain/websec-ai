@@ -19,7 +19,7 @@ The logistic-regression macro F1 interval is a percentile bootstrap of 1,000 res
 
 ## Ablations
 
-`configs` and `src/evaluation/ablation.py` record eight research questions, A through H. Their neural status is `not_run`. The class-weight comparison that did run is marked `tfidf_logistic_regression_only` and does not answer the CodeBERT question.
+`configs` and `src/evaluation/ablation.py` record eight research questions, A through H. Their neural status is `not_run`. The class-weight comparison that did run is marked `tfidf_logistic_regression_only` and does not answer the retired binary classifier question.
 
 ## Tracks that are not scored yet
 

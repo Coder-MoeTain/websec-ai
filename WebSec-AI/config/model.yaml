@@ -1,12 +1,9 @@
-repository: microsoft/codebert-base
-architecture: codebert-encoder-plus-linear-head
-pooling: auto
-pooling_note: >
-  microsoft/codebert-base is a RoBERTa model. AutoModel returns pooler_output
-  when the checkpoint defines a pooler. If a future checkpoint has no pooler,
-  the classifier uses the final-layer hidden state at the first token, which
-  for this tokenizer is the CLS position. The active choice is recorded in
-  each training run.
+# Binary CodeBERT classifier retired (scope C). Kept as a non-operational stub
+# so loaders that still merge this file do not resurrect RETIRED_CODEBERT_BASE.
+status: codebert_removed
+repository: null
+architecture: retired
+pooling: null
 dropout: 0.1
 num_labels: 2
 problem_type: single_label_classification
@@ -14,4 +11,3 @@ label_map:
   0: secure
   1: vulnerable
 max_sequence_length: 256
-max_position_embeddings_expected: 512

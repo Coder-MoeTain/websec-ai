@@ -6,7 +6,7 @@
     "kind": "finetuned_checkpoint",
     "checkpoint": {
       "present": true,
-      "path": "models/finetuned/codebert-vuln/best.pt",
+      "path": "models/finetuned/_retired_codebert_vuln/best.pt",
       "size_bytes": 498659840,
       "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197"
     },
@@ -16,7 +16,7 @@
       "errors": [],
       "warnings": []
     },
-    "base_model_dir": "models/base/codebert-base",
+    "base_model_dir": "models/base/_retired_codebert_base",
     "model_config": {
       "dropout": 0.1,
       "num_labels": 2,
@@ -25,7 +25,7 @@
       "hidden_size": 768
     },
     "training_job_id": null,
-    "tokenizer_identifier": "E:/Projects/WebSec-AI/models/base/codebert-base",
+    "tokenizer_identifier": "E:/Projects/WebSec-AI/models/base/_retired_codebert_base",
     "label_mapping": {
       "0": "secure",
       "1": "vulnerable"
@@ -49,7 +49,7 @@
     "config_sha256": "9abeb5aa6183c82be3552c7fb738a7320dfa77dec2a298b91b251307ee664bbf",
     "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
     "checkpoint_sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
-    "model_version": "codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+    "model_version": "retired-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
     "input_policy": "source_only",
     "label_mapping": {
       "0": "secure",
@@ -825,11 +825,11 @@
         "pooling": "pooler_output",
         "classification_threshold": 0.45,
         "mean_latency_ms": 5.971424449348827,
-        "checkpoint": "E:\\Projects\\WebSec-AI\\models\\finetuned\\codebert-vuln\\best.pt",
+        "checkpoint": "E:\\Projects\\WebSec-AI\\models\\finetuned\\retired_binary_classifier-vuln\\best.pt",
         "checkpoint_sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
         "checkpoint_identity": {
           "present": true,
-          "path": "E:/Projects/WebSec-AI/models/finetuned/codebert-vuln/best.pt",
+          "path": "E:/Projects/WebSec-AI/models/finetuned/_retired_codebert_vuln/best.pt",
           "size_bytes": 498659840,
           "modified_at": "2026-12-10T03:05:18.294693+00:00",
           "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",

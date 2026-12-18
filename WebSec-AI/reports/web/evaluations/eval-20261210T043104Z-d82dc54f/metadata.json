@@ -7,7 +7,7 @@
     "kind": "finetuned_checkpoint",
     "checkpoint": {
       "present": true,
-      "path": "models/finetuned/codebert-vuln/best.pt",
+      "path": "models/finetuned/_retired_codebert_vuln/best.pt",
       "size_bytes": 498659840,
       "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197"
     },
@@ -17,7 +17,7 @@
       "errors": [],
       "warnings": []
     },
-    "base_model_dir": "models/base/codebert-base",
+    "base_model_dir": "models/base/_retired_codebert_base",
     "model_config": {
       "dropout": 0.1,
       "num_labels": 2,
@@ -33,7 +33,7 @@
       "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150"
     },
     "training_job_id": null,
-    "tokenizer_identifier": "E:/Projects/WebSec-AI/models/base/codebert-base",
+    "tokenizer_identifier": "E:/Projects/WebSec-AI/models/base/_retired_codebert_base",
     "label_mapping": {
       "0": "secure",
       "1": "vulnerable"

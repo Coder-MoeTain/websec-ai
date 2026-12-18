@@ -5,7 +5,7 @@
   "dependency_manifest_hash": "11802f9028b4c2e5ee07741f485199ef60e26ebb8edcb6ec785cb11ab30823f2",
   "dataset_manifest_hash": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
   "checkpoint_sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
-  "tokenizer_identity": "models/base/codebert-base",
+  "tokenizer_identity": "models/base/_retired_codebert_base",
   "evaluation_id": "juliet_production_full_context_skip_windows",
   "test_summary": {
     "passed": 155,

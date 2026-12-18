@@ -17,7 +17,7 @@ from src.training.evaluate import _runtime_config
 from src.training.lineage import read_bound_split, resolve_detection_threshold, training_config_sha256
 from src.training.metrics import binary_metrics, probability_curves
 
-VERSION = f"codebert-binary-{SHA256}"
+VERSION = f"retired-binary-{SHA256}"
 ARCHIVE = REPORTS_DIR / "evaluation" / "model_versions" / VERSION
 EVALUATION_ID = "eval-20261210T043434Z-41a6d93f"
 THRESHOLD = 0.45
@@ -71,7 +71,7 @@ def test_pinned_artifact_and_archived_evaluation_lineage(diagnostic_dir):
     base_manifest_digest = sha256_file(base_manifest_path)
     assert base_manifest_digest == repro["base_model_files"]["model_manifest.json"]
     base_manifest = read_json(base_manifest_path)
-    assert base_manifest["repository"] == package["base_model"]["repository"] == "microsoft/codebert-base"
+    assert base_manifest["repository"] == package["base_model"]["repository"] == "RETIRED_CODEBERT_BASE"
     assert base_manifest["revision"] == "3b0952feddeffad0063f274080e3c23d75e7eb39"
     manifest_files = {entry["path"]: entry for entry in base_manifest["files"]}
     inputs = package["tokenizer"]["verified_input_sha256"]

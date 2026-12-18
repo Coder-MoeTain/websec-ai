@@ -125,18 +125,12 @@ def test_old_reports_and_missing_provenance(workspace):
 
 def test_model_protocols_are_separate_and_calibration_binding_is_checked(workspace):
     client, _, reports = workspace
-    (reports / "codebert_v22").mkdir()
 
     def write(path, data):
         raw = json.dumps(data).encode()
         (reports / path).write_bytes(raw)
         return hashlib.sha256(raw).hexdigest()
 
-    binding = {"model_version": "codebert-v2.2", "checkpoint_sha256": "a" * 64}
-    calibration = {"binding": binding, "raw": {"operating_points": {"f1": {"precision": 0.72}}}}
-    digest = write("codebert_v22/calibration.json", calibration)
-    write("codebert_v22/model_registry.json", {"binding": binding, "calibration_file_sha256": digest,
-                                            "independent_evaluation": "BLOCKED"})
     write("training_summary.json", {"job_id": "train-test", "best_epoch": 2, "history": [
         {"kind": "epoch", "epoch": 2, "validation": {"precision": 0.8, "false_positive": 1, "true_negative": 9}}]})
     write("evaluation_results.json", {"classification_threshold": {"model_version": "old"},
@@ -145,14 +139,14 @@ def test_model_protocols_are_separate_and_calibration_binding_is_checked(workspa
     def get():
         return client.get("/api/dashboard/model", headers=auth_header(VIEWER_TOKEN)).json()
 
-    results = get()["results"]
+    payload = get()
+    results = payload["results"]
+    assert payload["binary_classifier"] == "codebert_removed"
+    assert payload["registry"] is None
     assert results["validation"]["metrics"] == {"precision": 0.8, "false_positive_rate": 0.1}
     assert results["held_out"]["version"] == "old"
-    assert results["calibration"]["metrics"] == {"precision": 0.72}
+    assert results["calibration"]["metrics"] == {}
     assert not results["independent"]["metrics"]
-    calibration["raw"]["operating_points"]["f1"]["precision"] = 0.95
-    write("codebert_v22/calibration.json", calibration)
-    assert not get()["results"]["calibration"]["metrics"]
 
 
 def test_finding_index_resolves_exact_published_record_and_bad_report_is_counted(workspace):
@@ -186,9 +180,9 @@ def test_finding_index_resolves_exact_published_record_and_bad_report_is_counted
 @pytest.mark.skipif(os.environ.get("WEBSEC_DASHBOARD_REAL_MODEL") != "1", reason="Requires pinned V2.2 artifacts and Linux Torch")
 def test_dashboard_links_to_real_v22_inference(monkeypatch):
     monkeypatch.setenv("WEBSEC_API_TOKENS", TOKEN_MAP_JSON)
-    monkeypatch.setenv("WEBSEC_CODEBERT_V22_RESEARCH", "1")
+    monkeypatch.setenv("WEBSEC_CODEBERT_REMOVED", "1")
     client = TestClient(create_app())
-    route = "/api/research/codebert-v22/predict"
+    route = "/api//predict"
     body = {"source_code": "def add(a, b):\n    return a + b\n", "language": "python",
             "source_file": "sample.py", "device": "cpu"}
     assert client.post(route, json=body).status_code == 401

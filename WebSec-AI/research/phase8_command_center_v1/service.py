@@ -13,6 +13,9 @@ from src.paths import ROOT
 
 PILOT = ROOT / "datasets" / "reports" / "phase8" / "real_autonomous_pilot"
 TASK86 = ROOT / "datasets" / "reports" / "phase8" / "task_8_6"
+# Mutable CC runtime overlay — does not rewrite sealed/pilot packs
+CC_RUNTIME = ROOT / "datasets" / "reports" / "phase8" / "command_center_runtime"
+DELETED_FINDINGS_PATH = CC_RUNTIME / "deleted_findings.json"
 ADAPTER_SHA = "51aec887b9812e5b5b43f0578a839405ca29980c8b84f78bce9245d3a22b7ace"
 
 TOOL_CATALOG = [
@@ -29,6 +32,76 @@ def _read_json(path: Path) -> Any:
     if not path.exists():
         return None
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def _finding_ids_of(row: dict[str, Any]) -> set[str]:
+    ids: set[str] = set()
+    for key in (
+        "normalized_finding_id",
+        "original_finding_id",
+        "finding_id",
+        "id",
+        "candidate_id",
+    ):
+        val = row.get(key)
+        if val is not None and str(val).strip():
+            ids.add(str(val).strip())
+    return ids
+
+
+def load_deleted_finding_ids() -> set[str]:
+    raw = _read_json(DELETED_FINDINGS_PATH) or {}
+    ids = raw.get("deleted_ids") if isinstance(raw, dict) else []
+    return {str(x).strip() for x in (ids or []) if str(x).strip()}
+
+
+def delete_finding(finding_id: str, *, operator_id: str = "command_center") -> dict[str, Any]:
+    """Soft-delete a finding from Command Center views (does not rewrite pilot packs)."""
+    fid = str(finding_id or "").strip()
+    if not fid:
+        return {"ok": False, "error": "finding_id_required"}
+    deleted = load_deleted_finding_ids()
+    if fid in deleted:
+        return {
+            "ok": True,
+            "finding_id": fid,
+            "already_deleted": True,
+            "n_deleted": len(deleted),
+        }
+    deleted.add(fid)
+    _write_json(
+        DELETED_FINDINGS_PATH,
+        {
+            "schema_version": "websec_cc_deleted_findings_v1.0.0",
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "updated_by": operator_id,
+            "deleted_ids": sorted(deleted),
+            "note": "UI soft-delete overlay; sealed pilot/task_8_6 JSON left unchanged",
+        },
+    )
+    return {
+        "ok": True,
+        "finding_id": fid,
+        "already_deleted": False,
+        "n_deleted": len(deleted),
+    }
+
+
+def _filter_deleted(items: list[dict[str, Any]], deleted: set[str]) -> list[dict[str, Any]]:
+    if not deleted:
+        return items
+    out: list[dict[str, Any]] = []
+    for row in items:
+        ids = _finding_ids_of(row)
+        if ids & deleted:
+            continue
+        out.append(row)
+    return out
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -653,6 +726,9 @@ def findings_bundle() -> dict[str, Any]:
     by_state["CONFIRMED"] = [
         r for r in by_state["CONFIRMED"] if r.get("human_reviewed") and r.get("confirmed")
     ]
+    deleted = load_deleted_finding_ids()
+    if deleted:
+        by_state = {k: _filter_deleted(v, deleted) for k, v in by_state.items()}
     pack = phase8_reports_pack()
     return {
         "buckets": {k: {"n": len(v), "items": v[:200]} for k, v in by_state.items()},
@@ -665,6 +741,10 @@ def findings_bundle() -> dict[str, Any]:
         "confirmed_rule": pack["confirmed_rule"],
         "disclaimer": pack["disclaimer"],
         "phase8_pilot": pack,
+        "deleted_overlay": {
+            "n_deleted": len(deleted),
+            "path": str(DELETED_FINDINGS_PATH.as_posix()),
+        },
         "observation_execution_index": {
             oid: {
                 "execution_id": art.get("execution_id"),

@@ -1,6 +1,6 @@
 {
   "created_at": "2026-11-30T04:46:12.449869+00:00",
-  "checkpoint_path": "models/finetuned/codebert-vuln/best.pt",
+  "checkpoint_path": "models/finetuned/_retired_codebert_vuln/best.pt",
   "checkpoint_present_on_disk": true,
   "weights_included_in_package": false,
   "weights_copy_path": null,
@@ -12,13 +12,13 @@
     "errors": []
   },
   "base_model": {
-    "repository": "microsoft/codebert-base",
-    "local_dir": "models/base/codebert-base",
+    "repository": "RETIRED_CODEBERT_BASE",
+    "local_dir": "models/base/_retired_codebert_base",
     "present": true
   },
   "tokenizer": {
-    "identifier": "microsoft/codebert-base",
-    "local_dir": "models/base/codebert-base"
+    "identifier": "RETIRED_CODEBERT_BASE",
+    "local_dir": "models/base/_retired_codebert_base"
   },
   "dataset_manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
   "training_config_snapshot": "training_config_snapshot.json",

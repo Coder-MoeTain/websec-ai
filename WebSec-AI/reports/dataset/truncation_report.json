@@ -30,5 +30,5 @@
     }
   ],
   "encoder_max_position_embeddings": 514,
-  "note": "Each file and its labeled line span were tokenized once. A labeled span longer than the window cannot fit in any single window. CodeBERT max_position_embeddings is the longest single encoder window this checkpoint can take."
+  "note": "Each file and its labeled line span were tokenized once. A labeled span longer than the window cannot fit in any single window. retired binary classifier max_position_embeddings is the longest single encoder window this checkpoint can take."
 }

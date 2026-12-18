@@ -153,7 +153,7 @@ def evaluate(
     }
     majority = majority_label([int(record["label"]) for record in train_records]) if train_records else None
     training_cfg = config.get("training", {})
-    output_dir = ROOT / (training_cfg.get("output_dir") or "models/finetuned/codebert-vuln")
+    output_dir = ROOT / (training_cfg.get("output_dir") or "models/finetuned/_retired_codebert_vuln")
     tuned_path = Path(checkpoint) if checkpoint else (output_dir / "best.pt")
 
     from src.training.checkpoint_verify import verify_checkpoint
@@ -197,7 +197,7 @@ def evaluate(
             "model_config": verification.get("model_config"),
             "base_input_sha256": verification.get("base_input_sha256"),
             "training_job_id": verification.get("job_id"),
-            "tokenizer_identifier": str((ROOT / (training_cfg.get("base_model_dir") or "models/base/codebert-base")).as_posix()),
+            "tokenizer_identifier": str((ROOT / (training_cfg.get("base_model_dir") or "models/base/_retired_codebert_base")).as_posix()),
             "label_mapping": dict(LABEL_NAMES),
         },
         "protocol_roles": dict(PROTOCOL_ROLES),
@@ -418,8 +418,8 @@ def _protocol_block(
     )
     predictions["majority_class_baseline"] = majority_pred
     training_cfg = config.get("training", {})
-    output_dir = ROOT / (training_cfg.get("output_dir") or "models/finetuned/codebert-vuln")
-    base_dir = ROOT / (training_cfg.get("base_model_dir") or "models/base/codebert-base")
+    output_dir = ROOT / (training_cfg.get("output_dir") or "models/finetuned/_retired_codebert_vuln")
+    base_dir = ROOT / (training_cfg.get("base_model_dir") or "models/base/_retired_codebert_base")
     head_path = output_dir / "classification_head" / "head.pt"
     tuned_path = Path(checkpoint_path) if checkpoint_path else None
     if include_untrained_head:
@@ -524,8 +524,8 @@ def _language_block(
     block["majority_class_baseline"] = block["metrics"]
     config = config or {}
     training_cfg = config.get("training", {})
-    output_dir = ROOT / (training_cfg.get("output_dir") or "models/finetuned/codebert-vuln")
-    base_dir = ROOT / (training_cfg.get("base_model_dir") or "models/base/codebert-base")
+    output_dir = ROOT / (training_cfg.get("output_dir") or "models/finetuned/_retired_codebert_vuln")
+    base_dir = ROOT / (training_cfg.get("base_model_dir") or "models/base/_retired_codebert_base")
     tuned_path = Path(checkpoint_path) if checkpoint_path else None
     if tuned_path is not None and tuned_path.is_file() and (base_dir / "config.json").is_file():
         scored, predicted = _try_score(

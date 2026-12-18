@@ -212,8 +212,8 @@ def test_checkpoint_packaging_missing_and_manifest(tmp_path: Path, monkeypatch: 
         mod,
         "load_config",
         lambda: {
-            "training": {"output_dir": "models/finetuned/codebert-vuln", "base_model_dir": "models/base/codebert-base", "max_sequence_length": 256},
-            "model": {"repository": "microsoft/codebert-base", "local_dir": "models/base/codebert-base"},
+            "training": {"output_dir": "models/finetuned/_retired_codebert_vuln", "base_model_dir": "models/base/_retired_codebert_base", "max_sequence_length": 256},
+            "model": {"repository": "RETIRED_CODEBERT_BASE", "local_dir": "models/base/_retired_codebert_base"},
         },
     )
 

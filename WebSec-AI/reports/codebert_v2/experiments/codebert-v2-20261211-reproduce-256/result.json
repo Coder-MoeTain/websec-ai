@@ -1,7 +1,0 @@
-{
-  "experiment_id": "codebert-v2-20261211-reproduce-256",
-  "status": "completed",
-  "epoch": 7,
-  "validation_macro_f1": 0.6201096061561178,
-  "checkpoint_sha256": "46727e899bd76a60419373f39529dd8bf7cacfe3daf2e788591667e92f32ac3b"
-}

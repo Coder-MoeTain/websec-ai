@@ -1,4 +1,0 @@
-# Keep derived source-code inputs, large weights, and raw run logs local.
-/experiments/*/inputs/
-/experiments/*/checkpoints/
-/*.log

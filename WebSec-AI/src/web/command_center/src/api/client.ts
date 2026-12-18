@@ -67,12 +67,31 @@ export async function fetchFindings(): Promise<{
   confirmed_rule: string;
   disclaimer?: string;
   phase8_pilot?: Phase8ReportsPack;
+  deleted_overlay?: { n_deleted?: number; path?: string };
   observation_execution_index?: Record<
     string,
     { execution_id?: string; tool_id?: string; artifact_sha256?: string }
   >;
 }> {
   return getJson("/findings");
+}
+
+export async function deleteFinding(findingId: string): Promise<{
+  ok: boolean;
+  finding_id?: string;
+  already_deleted?: boolean;
+  n_deleted?: number;
+  error?: string;
+}> {
+  const r = await fetch(`${BASE}/findings/${encodeURIComponent(findingId)}`, {
+    method: "DELETE",
+    credentials: "same-origin",
+  });
+  if (!r.ok) {
+    const detail = await r.text();
+    throw new Error(`HTTP ${r.status}: ${detail.slice(0, 200)}`);
+  }
+  return r.json();
 }
 
 export type ToolRecommendation = {
@@ -505,6 +524,21 @@ export async function reviewAssessmentFinding(
     `/autonomous/assessments/${encodeURIComponent(assessmentId)}/findings/${encodeURIComponent(findingId)}/review`,
     body,
   );
+}
+
+export async function deleteAssessmentFinding(
+  assessmentId: string,
+  findingId: string,
+): Promise<Record<string, unknown>> {
+  const r = await fetch(
+    `${BASE}/autonomous/assessments/${encodeURIComponent(assessmentId)}/findings/${encodeURIComponent(findingId)}`,
+    { method: "DELETE", credentials: "same-origin" },
+  );
+  if (!r.ok) {
+    const detail = await r.text();
+    throw new Error(`HTTP ${r.status}: ${detail.slice(0, 200)}`);
+  }
+  return r.json();
 }
 
 export async function dualReviewAssessmentFinding(

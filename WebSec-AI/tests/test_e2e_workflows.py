@@ -166,7 +166,7 @@ def test_training_smoke_on_tiny_split(tmp_path: Path, monkeypatch: pytest.Monkey
             "drop_region_truncated": False,
         }
     )
-    original = Path("models") / "finetuned" / "codebert-vuln" / "best.pt"
+    original = Path("models") / "finetuned" / "retired_binary_classifier-vuln" / "best.pt"
     before = original.stat().st_mtime_ns
     summary = train(config=config, max_steps=1, device_preference="cpu", job_id="e2e-smoke")
     assert summary.get("optimizer_steps", 0) >= 1

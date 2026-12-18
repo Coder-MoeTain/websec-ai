@@ -1,6 +1,6 @@
 # WebSec-AI final completion report
 
-Date: 27 November 2026. Host: Windows, CPU PyTorch wheel. CodeBERT was not fine-tuned. No sample, label, or neural score was invented.
+Date: 27 November 2026. Host: Windows, CPU PyTorch wheel. retired binary classifier was not fine-tuned. No sample, label, or neural score was invented.
 
 The frozen v1 snapshot remains under `data/v1/`. The working dataset and `data/v2/` are the upgraded research tree.
 
@@ -89,7 +89,7 @@ Cross-project holdout: 55 records (Java 21, PHP 34), both scoreable. Python/Java
 
 ## 7. Model architecture
 
-Shared encoder: `microsoft/codebert-base` in `models/base/codebert-base` (not overwritten).
+Shared encoder: `RETIRED_CODEBERT_BASE` in `models/base/_retired_codebert_base` (not overwritten).
 
 Heads (`src/model/multitask.py`, `src/model/heads/`, `src/model/localization.py`, `src/model/calibration.py`):
 
@@ -104,8 +104,8 @@ LoRA optional. Full fine-tuning path and multitask trainer exist. Gradient accum
 
 | Run | Status |
 | --- | --- |
-| Multi-task CodeBERT fine-tuning | not started |
-| Binary CodeBERT fine-tuning | not started |
+| Multi-task retired binary classifier fine-tuning | not started |
+| Binary retired binary classifier fine-tuning | not started |
 | Frozen-head training | not started |
 | Multitask manifest | written by `train_multitask` without loading the encoder |
 
@@ -118,7 +118,7 @@ In-domain test (349 records). Vectorizer fit on train (1,487) only. Juliet not m
 | Majority (always vulnerable) | 0.539 | undefined (never predicts secure) |
 | TF-IDF + logistic regression (balanced, seeds 41–43) | 0.905 | 0.905 |
 | TF-IDF + linear SVM | ~0.945 | 0.945 |
-| CodeBERT frozen / fine-tuned / multitask | not run | not run |
+| retired binary classifier frozen / fine-tuned / multitask | not run | not run |
 | Semgrep / CodeQL / hybrid | not executed | not executed |
 
 Logistic-regression bootstrap 95% interval and McNemar versus majority are in `reports/evaluation/baselines.json` and `reports/statistical/summary.json`. Ablation registry A–H remains not_run for neural studies; the balanced vs unbalanced logistic comparison is labeled as a linear proxy only.
@@ -134,7 +134,7 @@ Logistic-regression bootstrap 95% interval and McNemar versus majority are in `r
 3. No neural fine-tuning has been executed, so PhD experimental readiness cannot be marked complete.
 4. Semgrep and CodeQL were not run.
 5. Dataset size remains 2,808, not 12,000.
-6. About 80% of labeled vulnerable spans still exceed 256 CodeBERT tokens; the checkpoint max position size is 514.
+6. About 80% of labeled vulnerable spans still exceed 256 retired binary classifier tokens; the checkpoint max position size is 514.
 
 ## 12. Readiness matrix
 

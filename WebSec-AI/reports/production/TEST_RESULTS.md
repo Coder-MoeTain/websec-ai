@@ -28,7 +28,7 @@ All tests in `tests/test_e2e_workflows.py` passed, including:
 - Dataset summary from the real reports.
 - JSON and CSV experiment export, with viewer denied.
 - Stop of a real `subprocess.Popen` sleep process.
-- `verify_checkpoint()` on `models/finetuned/codebert-vuln/best.pt` with status ok.
+- `verify_checkpoint()` on `models/finetuned/_retired_codebert_vuln/best.pt` with status ok.
 - `load_for_inference` and `predict_label` on that checkpoint at threshold 0.35.
 - One optimizer step of `train()` on a two-row temporary split, freeze-encoder, CPU. Production `best.pt` mtime was unchanged.
 - `evaluate()` on two temporary records with the real checkpoint, explicit threshold 0.35, and windows skipped. The frozen-encoder head was `not_run` because its training-config hash does not match. Production `reports/evaluation_results.json` bytes were unchanged. Leave-one-language-out planning was stubbed so research splits were not rewritten.

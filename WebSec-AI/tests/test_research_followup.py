@@ -122,7 +122,7 @@ def archive(tmp_path, monkeypatch):
         "threshold": 0.45, "checkpoint_sha256": checkpoint,
         "dataset_manifest_sha256": "manifest", "validation_sha256": "validation",
         "config_sha256": "config", "label_mapping": {"0": "secure", "1": "vulnerable"},
-        "model_version": f"codebert-binary-{checkpoint}",
+        "model_version": f"retired-binary-{checkpoint}",
         "input_policy": "source_only", "criterion": "maximize_validation_f1", "split": "validation",
     }
     threshold = tmp_path / "threshold.json"

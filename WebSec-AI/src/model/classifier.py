@@ -1,9 +1,8 @@
-"""CodeBERT encoder with a binary classification head.
+"""Binary encoder + linear head (legacy retired binary classifier stack; product path retired).
 
-This module does not download a model. The caller supplies an encoder that
-was loaded from ``microsoft/codebert-base`` or, in tests, a randomly
-initialized encoder with the same interface. A random head is not a trained
-vulnerability detector.
+Product detect/train entrypoints fail closed with ``codebert_removed``.
+This module remains for unit tests that inject a mock encoder. A random head
+is not a trained vulnerability detector.
 """
 
 from __future__ import annotations

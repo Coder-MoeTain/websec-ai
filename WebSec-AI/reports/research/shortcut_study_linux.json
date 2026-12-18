@@ -1,6 +1,6 @@
 {
   "study": "websec-in-domain-shortcuts-v1",
-  "scope": "exploratory; no independent cohort or fresh CodeBERT inference",
+  "scope": "exploratory; no independent cohort or fresh retired binary classifier inference",
   "dataset": {
     "manifest_sha256": "a08f916c4c730b031afb12496d4654f0d72fddeb07a3e8c4cad79d1a1f2f5b0b",
     "protocol_version": 2,

@@ -2,7 +2,7 @@
 
 ## Architecture reviewed
 
-- `src/web/templates/index.html`, `dashboard_shell.html` and `codebert-v22.html` render the console and the opt-in research form. `dashboard.js`, `console.js`, `codebert-v22.js`, `theme-init.js`, and their CSS bind controls and render responses. Sidebar pages use hash navigation, with a separate URL for V2.2.
+- `src/web/templates/index.html`, `dashboard_shell.html` and `retired_binary_classifier-v22.html` render the console and the opt-in research form. `dashboard.js`, `console.js`, `retired_binary_classifier-v22.js`, `theme-init.js`, and their CSS bind controls and render responses. Sidebar pages use hash navigation, with a separate URL for V2.2.
 - `src/web/app.py` mounts the static files, API routers, middleware, and optional research page. `dashboard.py` projects data read-only; `passive_api.py` owns import, status, cancellation, audit and export; `api.py` owns auth and existing research workflows.
 - Passive persistence is SQLite (`src/pilot/passive_jobs.py`): jobs, audit events and worker heartbeat, with versioned initialization and idempotency migration. The existing worker claims jobs, writes report state, and invalidates a claim on cancel. Research run summaries and registry evidence are files, not SQL rows. No schema change.
 - `src/web/auth.py`: the server remains the authority for viewer, analyst, researcher and admin. Same-origin browser sessions and bearer permissions are unchanged.
@@ -25,7 +25,7 @@ The following inventory distinguishes durable operations, read-only remote opera
 - **Evaluate:** device, Run evaluation (`POST /api/evaluate/run`), Refresh latest, Overview/Metrics/Confusion/Curves/Language/CWE/Calibration/Threshold/Stats/Protocols/Details tabs, CWE sort and data-dependent majority baseline disclosure. Existing status, logs, latest and threshold reads remain. Only authorized researchers/admin can run evaluation. The existing stop API is not exposed as a new control.
 - **Detect (legacy):** language, input, Load example, Classify and Ctrl/Cmd+Enter. Checks `GET /api/detect/checkpoint` and `GET /api/evaluate/threshold` before allowing `{source_code,language}` to be posted to `/api/detect`. Not the V2.2 inference route.
 - **Pilot:** Refresh saved evidence, saved ZAP JSON/HTML/Markdown links (when a snapshot exists), discovered URL and evidence disclosures. These read saved evidence only.
-- **V2.2 research:** back to console, language, source file label, device, source and Run advisory inference (`POST /api/research/codebert-v22/predict`). The backend requires a real researcher/admin session and opt-in route. No production model or protocol changes.
+- **V2.2 research:** back to console, language, source file label, device, source and Run advisory inference (`POST /api//predict`). The backend requires a real researcher/admin session and opt-in route. No production model or protocol changes.
 
 ## Broken or incomplete controls and repairs
 

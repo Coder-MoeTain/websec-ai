@@ -193,7 +193,7 @@ def test_checkpoint_identity_hash(tmp_path: Path):
 def test_stale_evaluation_detection(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     reports = tmp_path / "reports"
     reports.mkdir()
-    models = tmp_path / "models" / "finetuned" / "codebert-vuln"
+    models = tmp_path / "models" / "finetuned" / "retired_binary_classifier-vuln"
     models.mkdir(parents=True)
     ckpt = models / "best.pt"
     ckpt.write_bytes(b"new-checkpoint")
@@ -221,7 +221,7 @@ def test_stale_evaluation_detection(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(
         services,
         "load_config",
-        lambda: {"training": {"output_dir": "models/finetuned/codebert-vuln", "base_model_dir": "models/base"}},
+        lambda: {"training": {"output_dir": "models/finetuned/_retired_codebert_vuln", "base_model_dir": "models/base"}},
     )
     freshness = services.evaluation_freshness()
     assert freshness["stale"] is True

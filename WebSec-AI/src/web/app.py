@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
-import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -71,10 +70,6 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(api_router)
     app.include_router(passive_router)
-    if os.environ.get("WEBSEC_CODEBERT_V22_RESEARCH") == "1":
-        from src.web.codebert_v22_api import router as codebert_research_router
-
-        app.include_router(codebert_research_router)
 
     # Additive Phase 8 Command Center SPA (built assets under static/command_center).
     # Mount the full dist with html=True so /command-center/ serves index.html and
@@ -94,7 +89,7 @@ def create_app() -> FastAPI:
             "index.html",
             {
                 "brand": "WebSec-AI",
-                "tagline": "Research console for dataset readiness, CodeBERT fine-tuning, evaluation, and detection.",
+                "tagline": "Research console for dataset readiness, Qwen SFT training, evaluation, and authorized assessment.",
             },
         )
 

@@ -2,7 +2,7 @@
 
 Each study has a research question. A study that was not run stores no score.
 The linear class-weight comparison is labeled as a linear baseline, not as the
-CodeBERT ablation.
+retired binary classifier ablation.
 """
 
 from __future__ import annotations
@@ -17,9 +17,9 @@ from src.paths import REPORTS_DIR
 STUDIES = [
     {
         "id": "A",
-        "question": "Does a shared multi-task loss change binary macro F1 relative to a binary-only CodeBERT head on the same in-domain split?",
+        "question": "Does a shared multi-task loss change binary macro F1 relative to a binary-only retired binary classifier head on the same in-domain split?",
         "status": "not_run",
-        "reason": "Neither the binary nor the multi-task CodeBERT checkpoint was trained.",
+        "reason": "Neither the binary nor the multi-task retired binary classifier checkpoint was trained.",
     },
     {
         "id": "B",

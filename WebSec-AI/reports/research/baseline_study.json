@@ -228,7 +228,7 @@
     }
   },
   "not_evaluated": [
-    "CodeBERT",
+    "retired binary classifier",
     "Semgrep",
     "CodeQL",
     "external_generalization"

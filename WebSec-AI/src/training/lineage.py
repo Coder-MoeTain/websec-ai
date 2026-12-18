@@ -67,7 +67,7 @@ def tokenizer_file_sha256(base_dir: Path, name: str) -> str | None:
 
 def default_checkpoint_path(config: dict[str, Any] | None = None) -> Path:
     training = (config or {}).get("training") or {}
-    output = training.get("output_dir") or "models/finetuned/codebert-vuln"
+    output = training.get("output_dir") or "models/finetuned/_retired_codebert_vuln"
     path = Path(output)
     if not path.is_absolute():
         path = ROOT / path

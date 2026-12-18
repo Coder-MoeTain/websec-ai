@@ -2,7 +2,7 @@
 
 Thresholds were selected using the validation split only. The test split was not used.
 
-- Checkpoint: `models/finetuned/codebert-vuln/best.pt`
+- Checkpoint: `models/finetuned/_retired_codebert_vuln/best.pt`
 - SHA-256: `88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197`
 - Validation samples: 443
 

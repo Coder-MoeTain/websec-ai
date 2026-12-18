@@ -13,7 +13,7 @@ Pinned dependencies: `requirements.txt`. GPU (optional): CUDA 12.8 torch wheel.
 
 Expected fine-tuned file (may be absent from source ZIPs):
 
-`models/finetuned/codebert-vuln/best.pt`
+`models/finetuned/_retired_codebert_vuln/best.pt`
 
 Verify:
 
@@ -39,7 +39,7 @@ Recorded evaluation metadata to preserve:
 
 - Checkpoint SHA-256
 - Dataset / split manifest SHA-256
-- Base model identifier (`microsoft/codebert-base`)
+- Base model identifier (`RETIRED_CODEBERT_BASE`)
 - Operating threshold and selection criterion
 - Evaluation ID
 
@@ -59,7 +59,7 @@ Writes:
 ## Evaluate
 
 ```powershell
-python -m src.training.evaluate --device cuda --require-checkpoint --checkpoint models/finetuned/codebert-vuln/best.pt
+python -m src.training.evaluate --device cuda --require-checkpoint --checkpoint models/finetuned/_retired_codebert_vuln/best.pt
 ```
 
 Useful flags:

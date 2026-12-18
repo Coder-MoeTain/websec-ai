@@ -5,10 +5,10 @@
   "status": "passed",
   "scope": "Pinned model identity, artifact lineage, bounded CPU/CUDA parity, and fail-closed checks only",
   "checkpoint": {
-    "path": "models/finetuned/codebert-vuln/best.pt",
+    "path": "models/finetuned/_retired_codebert_vuln/best.pt",
     "sha256": "88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
     "size_bytes": 498659840,
-    "model_version": "codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
+    "model_version": "retired-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197",
     "format": "pytorch_pickle_legacy",
     "verification": "ok",
     "epoch": 2,
@@ -23,14 +23,14 @@
       "freeze_encoder": false,
       "max_sequence_length": 256
     },
-    "manifest_path": "reports/evaluation/model_versions/codebert-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197/CHECKPOINT_MANIFEST.json",
+    "manifest_path": "reports/evaluation/model_versions/retired-binary-88be9ab1defade4c3e5261333a8dc807a8e061c0476c16e1936ababa3e380197/CHECKPOINT_MANIFEST.json",
     "manifest_sha256": "8cd9691474f7c2fe1508eabcb3160f1911445ba9e4a3cd94cec0b46da8a9fdec",
     "weights_included_in_package": false
   },
   "base_model": {
-    "repository": "microsoft/codebert-base",
+    "repository": "RETIRED_CODEBERT_BASE",
     "revision": "3b0952feddeffad0063f274080e3c23d75e7eb39",
-    "manifest_path": "models/base/codebert-base/model_manifest.json",
+    "manifest_path": "models/base/_retired_codebert_base/model_manifest.json",
     "manifest_sha256": "5b98fd07c31c5495228a0633f8740e6021b60d44849a272d0d5c9b21bb365a33",
     "configuration": {
       "model_type": "roberta",

@@ -315,7 +315,7 @@
         <div class="hero-card accent">
           <p class="hero-label">Training readiness</p>
           <p class="hero-value">${ready ? "Ready for baseline training" : "Blocked"}</p>
-          <p class="hero-meta">${ready ? "Train/validation splits and pretrained CodeBERT look usable." : "Resolve blockers before a full fine-tune."}</p>
+          <p class="hero-meta">${ready ? "Train/validation splits look usable for Qwen SFT." : "Resolve blockers before a full fine-tune."}</p>
           <div style="margin-top:0.75rem"><span class="status-chip ${ready ? "ok" : "warn"}">${ready ? "Ready" : "Action needed"}</span></div>
         </div>
         <div class="hero-card">
@@ -326,7 +326,7 @@
         <div class="hero-card">
           <p class="hero-label">Checkpoints</p>
           <p class="hero-value">${cp.finetuned_best_present ? "Fine-tuned best.pt" : (cp.frozen_head_present ? "Frozen head" : "Base only")}</p>
-          <p class="hero-meta">Pretrained CodeBERT ${cp.pretrained_present ? "present" : "missing"}</p>
+          <p class="hero-meta">Qwen base ${cp.pretrained_present ? "present" : "missing"}</p>
         </div>
       </div>
       <div class="kpi-row">
@@ -352,7 +352,7 @@
         <div class="panel span-6">
           <div class="panel-head"><h2>Checkpoint inventory</h2></div>
           <div class="resource-grid">
-            <div class="resource-item"><span>Pretrained CodeBERT</span><strong>${cp.pretrained_present ? "present" : "missing"}</strong></div>
+            <div class="resource-item"><span>Qwen base model</span><strong>${cp.pretrained_present ? "present" : "missing"}</strong></div>
             <div class="resource-item"><span>Fine-tuned best.pt</span><strong>${cp.finetuned_best_present ? "present" : "absent"}</strong></div>
             <div class="resource-item"><span>Frozen head</span><strong>${cp.frozen_head_present ? "present" : "absent"}</strong></div>
             <div class="resource-item"><span>Output dir</span><strong class="mono tiny">${esc(cp.output_dir || "—")}</strong></div>
@@ -777,8 +777,7 @@
             <div class="action-bar">
               <label class="field">Pipeline
                 <select id="train-pipeline">
-                  <option value="qwen_sft" ${defaultPipeline === "qwen_sft" ? "selected" : ""}>Qwen3.5 SFT (GPU LoRA / QLoRA)</option>
-                  <option value="codebert" ${defaultPipeline === "codebert" ? "selected" : ""}>CodeBERT vuln classifier</option>
+                  <option value="qwen_sft" selected>Qwen3.5 SFT (GPU LoRA / QLoRA)</option>
                 </select>
               </label>
               <label class="field">SFT config
@@ -810,13 +809,13 @@
               <button class="btn btn-danger" id="btn-stop-train" type="button" ${readOnly ? "disabled" : ""}>Stop</button>
             </div>
             ${readOnly ? '<p class="muted tiny">Only administrators can start or stop training.</p>' : ""}
-            <p class="muted tiny" id="train-epochs-help">Epoch count applies to both Qwen SFT and CodeBERT. Leave blank only if you want the configured default.</p>
+            <p class="muted tiny" id="train-epochs-help">Epoch count for Qwen SFT. Leave blank only if you want the configured default.</p>
             <div id="train-gpu-stats" class="gpu-stats-panel" style="margin-top:0.9rem">
               ${renderGpuStatsPanel({ gpus, summary: null, sampled_at: null, basePresent: sft.base_model_present, cudaUnavailable })}
             </div>
             ${cudaUnavailable ? `<p class="muted tiny">This console cannot use CUDA. On Docker, switch to the GPU console after any current job finishes.</p>` : ""}
-            ${blockers.length ? `<div class="callout" style="margin-top:0.9rem"><p>CodeBERT full run blocked until: ${blockers.map((b) => esc(b)).join("; ")}</p></div>` : ""}
-            <details class="details"><summary>CodeBERT training config</summary><pre class="mono">${esc(JSON.stringify(cfg, null, 2))}</pre></details>
+            ${blockers.length ? `<div class="callout" style="margin-top:0.9rem"><p>Readiness blockers: ${blockers.map((b) => esc(b)).join("; ")}</p></div>` : ""}
+            <details class="details"><summary>Training config</summary><pre class="mono">${esc(JSON.stringify(cfg, null, 2))}</pre></details>
             <details class="details"><summary>Qwen SFT launcher</summary><pre class="mono">${esc(JSON.stringify(sft, null, 2))}</pre></details>
           </div>
           <div id="train-live"></div>
@@ -992,7 +991,7 @@
             <span class="status-chip ${statusBadge(status)}">${esc(status)}</span>
           </div>
           <div class="meta-grid">
-            <div class="meta-item"><span>Pipeline</span><strong>${esc(p.pipeline || job.pipeline || "codebert")}</strong></div>
+            <div class="meta-item"><span>Pipeline</span><strong>${esc(p.pipeline || job.pipeline || "qwen_sft")}</strong></div>
             <div class="meta-item"><span>Mode</span><strong>${esc(p.mode || job.mode || "—")}</strong></div>
             <div class="meta-item"><span>Device</span><strong>${esc(p.device || job.device || "—")}${p.nproc || job.nproc ? ` ×${esc(p.nproc || job.nproc)}` : ""}</strong></div>
             <div class="meta-item"><span>Epoch</span><strong>${esc(p.epoch ?? "—")} / ${esc(p.total_epochs ?? "—")}</strong></div>
@@ -1012,7 +1011,7 @@
           <div class="panel-head"><h2>Checkpoints</h2></div>
           ${checkpointBlock(checkpoints.best, "best.pt", "Best")}
           ${checkpointBlock(checkpoints.last, "last.pt", "Last")}
-          <p class="muted tiny">Pretrained CodeBERT is never overwritten.</p>
+          <p class="muted tiny">Qwen base weights are never overwritten by SFT adapters.</p>
         </div>
       </div>
       <div class="page-section">
@@ -1129,7 +1128,7 @@
     const device = $("#train-device")?.value || "auto";
     const pipeline = $("#train-pipeline")?.value || "qwen_sft";
     const config = $("#train-sft-config")?.value || null;
-    const freeze = pipeline === "codebert" && !!$("#train-freeze")?.checked;
+    const freeze = false;
     const epochField = $("#train-epochs");
     const epochs = epochField?.value ? Number(epochField.value) : null;
     if (epochField?.validity.badInput || (epochs !== null && (!Number.isSafeInteger(epochs) || epochs < 1))) {
@@ -1169,7 +1168,7 @@
 
   function pickModelMetrics(protocol, { allowMajority = false } = {}) {
     if (!protocol) return null;
-    for (const key of ["codebert_finetuned", "codebert_trained_head"]) {
+    for (const key of ["finetuned", "codebert_finetuned", "codebert_trained_head"]) {
       const block = protocol[key];
       if (block && block.status === "scored" && (block.samples != null || block.macro_f1 != null)) {
         return { ...block, _source: key };
@@ -1387,12 +1386,12 @@
             <p class="tiny mono">Eval ${esc(latest.evaluation_id || latest.results?.evaluation_id || "—")} · ckpt ${esc(latest.checkpoint_sha256 || latest.results?.checkpoint_sha256 || "—")}</p>
             <p class="tiny muted">Train job ${esc(identity.training_job_id || freshness?.latest_training_job_id || "—")} · threshold ${esc(thr.threshold ?? 0.5)} (${esc(thr.criterion || thr.source || "default")})</p>
           </div>
-          ${model ? `<span class="status-chip ${model._source === "codebert_finetuned" ? "ok" : "muted"}">${esc(model._source || "model")}</span>` : `<span class="status-chip warn">finetuned not scored</span>`}
+          ${model ? `<span class="status-chip ${String(model._source || "").includes("finetuned") ? "ok" : "muted"}">${esc(model._source || "model")}</span>` : `<span class="status-chip warn">finetuned not scored</span>`}
         </div>
         ${lowRecall ? `<div class="callout" style="border-color:var(--danger);background:var(--danger-soft)"><p><strong>Low vulnerability recall.</strong> The model misses many vulnerable samples (recall ${esc(fmt(recall))}). Do not judge this model by accuracy alone.</p></div>` : ""}
         ${oneClassWarning(model)}
         ${model ? protocolMetricsGrid(model)
-          : `<div class="callout"><p>${esc(inDomain.codebert_finetuned?.reason || "Fine-tuned metrics unavailable. Majority baseline is shown separately and is not a fine-tuned result.")}</p></div>`}
+          : `<div class="callout"><p>${esc(inDomain.finetuned?.reason || inDomain.codebert_finetuned?.reason || "Fine-tuned metrics unavailable. Majority baseline is shown separately and is not a fine-tuned result.")}</p></div>`}
         ${model ? `<div class="panel-head" style="margin-top:1rem"><h2>Confusion matrix</h2></div>${confusionMatrixHtml(model)}` : ""}
         ${majority && majority.status !== "not_run" ? `<details class="details" style="margin-top:1rem"><summary>Majority-class baseline (not the fine-tuned model)</summary><div class="metric-grid">${metricCard("Macro F1", fmt(majority.macro_f1))}${metricCard("Accuracy", fmt(majority.accuracy))}${metricCard("Recall", fmt(majority.recall))}</div></details>` : ""}`;
       return;
@@ -1573,7 +1572,7 @@
 
   function languageSliceTable(slices) {
     const rows = Object.entries(slices || {}).map(([lang, block]) => {
-      const ft = block.codebert_finetuned || {};
+      const ft = block.finetuned || block.codebert_finetuned || {};
       return {
         language: lang,
         status: block.dashboard_status || (ft.status === "scored" ? "EVALUATED" : block.status === "insufficient_data" ? "INSUFFICIENT_DATA" : "NOT_EVALUATED"),
@@ -2313,7 +2312,7 @@
         ${text("Rule", source.rule_id)}${text("CWE", source.cwe)}${text("File", source.path)}
         ${text("Line", source.start_line)}${text("Severity", source.severity)}
         ${text("Static confidence", source.confidence)}${text("Static evidence", source.evidence_ref)}` : ""}
-      ${(item.ai || []).map((score) => `<h3>CodeBERT prediction</h3>
+      ${(item.ai || []).map((score) => `<h3>Model prediction</h3>
         <p>${esc(score.snippet_id)} · ${esc(score.label_name)} · Vulnerable score ${esc(fmt(score.p_vulnerable))}</p>
         ${text("Threshold", score.classification_threshold)}${text("Model", score.model_version)}
         ${text("Checkpoint SHA-256", score.checkpoint_sha256)}`).join("")}

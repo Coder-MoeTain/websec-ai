@@ -172,7 +172,7 @@ administrators. Back up model artifacts separately.
 - Semgrep **1.189.0** completed a local run with the checked-in defensive rule.
   It returned zero observations for that ruleset, not a clean bill of health.
   CodeQL SARIF and lifecycle tests passed with fixtures.
-- Real CodeBERT CPU and CUDA batch tests matched single-snippet inference.
+- Real retired binary classifier CPU and CUDA batch tests matched single-snippet inference.
   Two fresh CUDA runs of the pinned December 10 checkpoint evaluated the
   454 bound held-out examples at threshold **0.45** and produced identical
   prediction artifacts (SHA-256 `78876d50de01201e04e908154042171630200e20e43a8cc6e22fc9607c727504`).

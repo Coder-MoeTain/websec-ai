@@ -1,10 +1,10 @@
 # WebSec-AI
 
-WebSec-AI is a research codebase for a domain-specific model that classifies web-application source code as vulnerable or secure. This first phase builds a versioned dataset, checks it, and prepares Microsoft CodeBERT for supervised fine-tuning. Downloading CodeBERT does not produce a trained security model.
+WebSec-AI is a research codebase for a domain-specific model that classifies web-application source code as vulnerable or secure. This first phase builds a versioned dataset, checks it, and prepares Microsoft retired binary classifier for supervised fine-tuning. Downloading retired binary classifier does not produce a trained security model.
 
 The initial task is binary classification. v2 adds a ten-CWE multi-label head, a schema migration, and linear baselines. No result in this repository claims that a fine-tuned model is better than a static-analysis tool.
 
-A fine-tuned checkpoint may exist under `models/finetuned/codebert-vuln/best.pt`. Always verify it (`python -c "from src.training.checkpoint_verify import verify_checkpoint; print(verify_checkpoint()['ok'])"`) before claiming evaluation results. Language-slice scores are not leave-one-language-out generalization. Cross-project metrics are a project-level holdout **subset of the in-domain test**, not an independent external dataset. The legacy count `real_world_records: 2230` means **partially verified CVE-related** rows held out of supervised training — not confirmed incident ground truth.
+A fine-tuned checkpoint may exist under `models/finetuned/_retired_codebert_vuln/best.pt`. Always verify it (`python -c "from src.training.checkpoint_verify import verify_checkpoint; print(verify_checkpoint()['ok'])"`) before claiming evaluation results. Language-slice scores are not leave-one-language-out generalization. Cross-project metrics are a project-level holdout **subset of the in-domain test**, not an independent external dataset. The legacy count `real_world_records: 2230` means **partially verified CVE-related** rows held out of supervised training — not confirmed incident ground truth.
 
 Export checkpoint provenance (weights optional):
 
@@ -25,7 +25,7 @@ backup, and restore.
 
 The **Assessments** console inventories source routes, processes saved traffic and
 passive ZAP evidence, and correlates it with local static analysis and verified
-CodeBERT predictions. Its separate worker persists jobs, results, and audit history.
+retired binary classifier predictions. Its separate worker persists jobs, results, and audit history.
 It never generates target traffic or runs active tests. See the [V12 setup, architecture,
 and recovery guide](docs/V12-PASSIVE.md).
 
@@ -64,7 +64,7 @@ python -m src.evaluation.statistics
 python -m src.evaluation.ablation
 ```
 
-`train_multitask` writes a manifest and does not train unless `--execute --max-steps` is passed. `run_all` fits majority, TF-IDF logistic regression, and TF-IDF linear SVM baselines. It does not train CodeBERT.
+`train_multitask` writes a manifest and does not train unless `--execute --max-steps` is passed. `run_all` fits majority, TF-IDF logistic regression, and TF-IDF linear SVM baselines. It does not train retired binary classifier.
 
 ## Hardware
 
@@ -75,13 +75,13 @@ On Windows with an NVIDIA GPU (including RTX 50-series / Blackwell), install the
 ## Layout
 
 - `src/dataset` collects, generates, validates, and splits records.
-- `src/model` downloads CodeBERT and defines the classifier, tokenizer, and inference wrapper.
+- `src/model` downloads retired binary classifier and defines the classifier, tokenizer, and inference wrapper.
 - `src/training` fine-tunes and evaluates. Nothing in setup starts a training run.
 - `src/web` is the FastAPI research console (Overview, Dataset, Train, Evaluate, Detect).
 - `config/default.yaml` holds dataset and source settings.
 - `config/model.yaml` and `config/train.yaml` hold model and training settings separately from the Python code.
-- `models/base/codebert-base` is reserved for the untouched pretrained checkpoint.
-- `models/finetuned/codebert-vuln` is reserved for fine-tuned checkpoints.
+- `models/base/_retired_codebert_base` is reserved for the untouched pretrained checkpoint.
+- `models/finetuned/_retired_codebert_vuln` is reserved for fine-tuned checkpoints.
 
 ## Environment
 
@@ -129,7 +129,7 @@ python -m src.dataset.deduplicate
 python -m src.dataset.split
 python -m src.training.train
 python -m src.training.threshold_calibration --device auto --min-recall 0.6
-python -m src.training.evaluate --require-checkpoint --checkpoint models/finetuned/codebert-vuln/best.pt
+python -m src.training.evaluate --require-checkpoint --checkpoint models/finetuned/_retired_codebert_vuln/best.pt
 python -m src.training.cross_language_lolo --plan-only
 python -m src.reporting.dataset_quality_report
 python -m src.reporting.token_truncation_audit
@@ -148,7 +148,7 @@ split and compares a train-majority baseline, a source/language-only control,
 and TF-IDF on raw code. It reports paired, group-bootstrap intervals and
 documents what still needs independent validation.
 The [research follow-up](docs/RESEARCH_FOLLOWUP.md) adds a syntax-only ablation,
-a comparison against verified archived CodeBERT predictions, cross-platform
+a comparison against verified archived retired binary classifier predictions, cross-platform
 replication, and a blinded manifest gate for an independent holdout.
 The [collection-shift study](docs/RESEARCH_COLLECTION_SHIFT.md) tests raw and
 syntax-only models with entire benchmark families withheld and quantifies the
@@ -189,7 +189,7 @@ Training reads only `data/splits/train.jsonl` and `data/splits/validation.jsonl`
 python -m src.training.train --max-steps 2 --device cpu
 ```
 
-That run is an integration check. It is not a research result. Evaluation writes a majority-class baseline for every protocol that has enough independent labels. It scores a frozen-encoder head only when `models/finetuned/codebert-vuln/classification_head/head.pt` exists, and a fine-tuned checkpoint only when `models/finetuned/codebert-vuln/best.pt` exists. Neither file is created by setup or by evaluation.
+That run is an integration check. It is not a research result. Evaluation writes a majority-class baseline for every protocol that has enough independent labels. It scores a frozen-encoder head only when `models/finetuned/_retired_codebert_vuln/classification_head/head.pt` exists, and a fine-tuned checkpoint only when `models/finetuned/_retired_codebert_vuln/best.pt` exists. Neither file is created by setup or by evaluation.
 
 ```bash
 python -m src.training.readiness
@@ -252,17 +252,17 @@ The seed is `42`. The test split must not be used for training, feature selectio
 
 ## Model
 
-The pretrained repository is `microsoft/codebert-base`. `download_model` saves the configuration, tokenizer, and weights under `models/base/codebert-base`, checks that four languages tokenize, runs a forward pass, and writes `model_manifest.json` with the revision, date, configuration, and license. If that download fails, the script stops. It does not fetch a substitute model.
+The pretrained repository is `RETIRED_CODEBERT_BASE`. `download_model` saves the configuration, tokenizer, and weights under `models/base/_retired_codebert_base`, checks that four languages tokenize, runs a forward pass, and writes `model_manifest.json` with the revision, date, configuration, and license. If that download fails, the script stops. It does not fetch a substitute model.
 
-The classifier is the CodeBERT encoder, a dropout layer, and a linear layer with two outputs. CodeBERT exposes `pooler_output`. If a checkpoint has no pooler, the first token of the last hidden state is used and the choice is stored on the module. Before training, the script measures how many tokens each training and validation record would use. When a file does not fit, the kept window is centered on the labeled lines. A labeled region that itself exceeds the window is recorded and is not padded with invented context. Overlapping line windows are configured by `window_stride_lines`. Evaluation compares a single truncated window with the max vulnerable probability across those windows and records whether a positive window covers the labeled lines.
+The classifier is the retired binary classifier encoder, a dropout layer, and a linear layer with two outputs. retired binary classifier exposes `pooler_output`. If a checkpoint has no pooler, the first token of the last hidden state is used and the choice is stored on the module. Before training, the script measures how many tokens each training and validation record would use. When a file does not fit, the kept window is centered on the labeled lines. A labeled region that itself exceeds the window is recorded and is not padded with invented context. Overlapping line windows are configured by `window_stride_lines`. Evaluation compares a single truncated window with the max vulnerable probability across those windows and records whether a positive window covers the labeled lines.
 
 The default maximum length is 256. That value will truncate many benchmark files. The measurement is written to `reports/truncation_report.jsonl` and `reports/truncation_summary.json` when training runs.
 
-Initial training settings in `config/train.yaml` are a learning rate of `2e-5`, 3 epochs, batch size 8, and weight decay `0.01`. They are experimental settings, not an optimized recipe. Class imbalance uses inverse-frequency loss weights. Gradient accumulation applies the final short window and divides by the number of microbatches actually accumulated. The learning-rate schedule counts those optimizer updates. Checkpoint selection uses validation macro F1. Early stopping watches that score. Each checkpoint stores the tokenizer path, model configuration, seed, and library versions in `reproducibility.json`. The files in `models/base/codebert-base` are hashed before and after training and must not change.
+Initial training settings in `config/train.yaml` are a learning rate of `2e-5`, 3 epochs, batch size 8, and weight decay `0.01`. They are experimental settings, not an optimized recipe. Class imbalance uses inverse-frequency loss weights. Gradient accumulation applies the final short window and divides by the number of microbatches actually accumulated. The learning-rate schedule counts those optimizer updates. Checkpoint selection uses validation macro F1. Early stopping watches that score. Each checkpoint stores the tokenizer path, model configuration, seed, and library versions in `reproducibility.json`. The files in `models/base/_retired_codebert_base` are hashed before and after training and must not change.
 
 ## Evaluation
 
-`evaluate` computes accuracy, precision, recall, F1, macro F1, weighted F1, the confusion matrix, false positive rate, false negative rate, per-language scores, per-CWE scores, expected calibration error, a bootstrap interval for macro F1, and mean latency for the models it actually runs. A language or CWE slice that is too small, missing a class, or made only of synthetic examples is reported as insufficient and is not given a headline score. When two predictors have both been scored on the same protocol, the report adds McNemar's test. The majority-class baseline predicts the training-split majority label. The original CodeBERT encoder with a trained classification head is scored only from `head.pt`. The fine-tuned encoder is scored only from `best.pt`. Future Semgrep, CodeQL, and hybrid comparisons are named in the report and are not implemented.
+`evaluate` computes accuracy, precision, recall, F1, macro F1, weighted F1, the confusion matrix, false positive rate, false negative rate, per-language scores, per-CWE scores, expected calibration error, a bootstrap interval for macro F1, and mean latency for the models it actually runs. A language or CWE slice that is too small, missing a class, or made only of synthetic examples is reported as insufficient and is not given a headline score. When two predictors have both been scored on the same protocol, the report adds McNemar's test. The majority-class baseline predicts the training-split majority label. The original retired binary classifier encoder with a trained classification head is scored only from `head.pt`. The fine-tuned encoder is scored only from `best.pt`. Future Semgrep, CodeQL, and hybrid comparisons are named in the report and are not implemented.
 
 ## Known limitations
 
@@ -283,7 +283,7 @@ The Python project in this repository is MIT licensed. See `LICENSE`. Dataset re
 - Juliet Java 1.3: public domain in the United States; CC0 1.0 where NIST claims foreign rights.
 - Individual SARD cases: use the rights statement on the SARD record. This collector does not replace that statement.
 - Semgrep rules: Semgrep Rules License v1.0. Internal research use is the basis for parsing them. The records are marked as not redistributable.
-- CodeBERT: the license reported by the Hugging Face model card is stored in `model_manifest.json`. The upstream project distributes the model under the MIT license.
+- retired binary classifier: the license reported by the Hugging Face model card is stored in `model_manifest.json`. The upstream project distributes the model under the MIT license.
 - Synthetic examples: MIT, as part of this repository, and they are not records of real vulnerabilities.
 
 ## Reproduction

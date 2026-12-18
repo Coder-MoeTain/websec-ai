@@ -7,7 +7,7 @@ Python 3.12, packages pinned in `requirements.txt`, CPU PyTorch wheel on Windows
 ## Data that must not be regenerated over
 
 - `data/v1/` is the extracted pre-upgrade snapshot. Do not write into it.
-- `models/base/codebert-base` is the pretrained checkpoint. Training refuses to write there.
+- `models/base/_retired_codebert_base` is the pretrained checkpoint. Training refuses to write there.
 - `data/v2/records.jsonl` is a migration. Running `python -m src.dataset.migrate` again reads the working validated file and rewrites only the v2 file.
 
 ## Commands that reproduce the v2 artifacts

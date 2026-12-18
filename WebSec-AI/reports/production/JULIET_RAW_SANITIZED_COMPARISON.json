@@ -1,9 +1,9 @@
 {
   "status": "completed",
   "evaluated_at": "2026-11-30T09:27:39.433112+00:00",
-  "checkpoint": "E:/Projects/WebSec-AI/models/finetuned/codebert-vuln/best.pt",
+  "checkpoint": "E:/Projects/WebSec-AI/models/finetuned/_retired_codebert_vuln/best.pt",
   "checkpoint_sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
-  "base_model_dir": "E:/Projects/WebSec-AI/models/base/codebert-base",
+  "base_model_dir": "E:/Projects/WebSec-AI/models/base/_retired_codebert_base",
   "threshold": 0.35,
   "threshold_source": "selected_threshold.json or historical evaluation (not Juliet-tuned)",
   "samples_aligned": 259,

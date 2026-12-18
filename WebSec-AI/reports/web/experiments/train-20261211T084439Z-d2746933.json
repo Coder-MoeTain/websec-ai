@@ -21248,7 +21248,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T08:45:39.303703+00:00",
       "epoch": 1,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.5560331388356866
     },
     {
@@ -21310,7 +21310,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T08:46:05.534729+00:00",
       "epoch": 2,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.6005455873624618
     },
     {
@@ -21372,7 +21372,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T08:46:30.710257+00:00",
       "epoch": 3,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.6037366457950077
     },
     {
@@ -21542,7 +21542,7 @@
       "event": "best_checkpoint_saved",
       "timestamp": "2026-12-11T08:47:44.068249+00:00",
       "epoch": 6,
-      "path": "/app/models/finetuned/codebert-vuln/best.pt",
+      "path": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
       "macro_f1": 0.6112913178110264
     },
     {
@@ -21576,8 +21576,8 @@
     "pooling": "pooler_output",
     "freeze_encoder": false,
     "mode": "full_finetune",
-    "best_checkpoint": "/app/models/finetuned/codebert-vuln/best.pt",
-    "last_checkpoint": "/app/models/finetuned/codebert-vuln/last.pt",
+    "best_checkpoint": "/app/models/finetuned/_retired_codebert_vuln/best.pt",
+    "last_checkpoint": "/app/models/finetuned/_retired_codebert_vuln/last.pt",
     "epochs": 6,
     "best_epoch": 6,
     "best_validation_macro_f1": 0.6112913178110264,

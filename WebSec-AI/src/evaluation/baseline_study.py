@@ -229,7 +229,7 @@ def run_study(directory: Path, *, resamples: int, seed: int) -> dict[str, Any]:
         },
         "primary_in_domain_test": cohort(list(range(len(rows)))),
         "sensitivity_nonsynthetic_test_only": cohort([i for i, row in enumerate(rows) if not row["synthetic"]]),
-        "not_evaluated": ["CodeBERT", "Semgrep", "CodeQL", "external_generalization"],
+        "not_evaluated": ["retired binary classifier", "Semgrep", "CodeQL", "external_generalization"],
     }
 
 

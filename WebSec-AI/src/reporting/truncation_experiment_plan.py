@@ -50,7 +50,7 @@ def build_truncation_experiment_plan(*, write_configs: bool = True) -> dict[str,
         config = json.loads(json.dumps(base))  # deep copy via JSON
         config.setdefault("training", {})["max_sequence_length"] = length
         config.setdefault("model", {})["max_sequence_length"] = length
-        config["training"]["output_dir"] = f"models/finetuned/codebert-vuln-trunc{length}"
+        config["training"]["output_dir"] = f"models/finetuned/_retired_codebert_vuln-trunc{length}"
         config["experiment"] = {
             "name": name,
             "kind": "token_truncation_ablation",

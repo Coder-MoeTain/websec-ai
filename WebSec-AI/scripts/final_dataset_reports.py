@@ -314,7 +314,7 @@ def _verdict_md(quality: dict, verdict: dict) -> str:
         "",
         f"**{verdict['label']}**",
         "",
-        "This verdict is for dataset quality supporting the existing binary CodeBERT fine-tuning path.",
+        "This verdict is for dataset quality supporting the existing binary retired binary classifier fine-tuning path.",
         "It is not a claim of research-grade completeness or multilingual generalization.",
         "",
         f"- Validated records: {quality['authoritative_counts']['normalized_validated_jsonl']}",

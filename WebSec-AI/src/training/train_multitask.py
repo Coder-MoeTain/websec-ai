@@ -54,7 +54,7 @@ def run_optimizer_steps(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Configure multi-task CodeBERT training.")
+    parser = argparse.ArgumentParser(description="Configure multi-task retired binary classifier training.")
     parser.add_argument("--training-config", default="configs/training_multitask.yaml")
     parser.add_argument("--model-config", default="configs/model_multitask.yaml")
     parser.add_argument("--execute", action="store_true")

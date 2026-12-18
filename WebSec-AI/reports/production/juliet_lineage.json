@@ -15,7 +15,7 @@
   "original_sha256": "93a3b885966b6bbca617818614d706929263399fe17b4075eb99c0bcb897d59f",
   "sanitized_sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
   "sanitization_report_sha": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
-  "checkpoint": "E:/Projects/WebSec-AI/models/finetuned/codebert-vuln/best.pt",
+  "checkpoint": "E:/Projects/WebSec-AI/models/finetuned/_retired_codebert_vuln/best.pt",
   "checkpoint_sha256": "dbdb28ee31e2c2619ca74f4c72b65cfc5d8a774690aad1e5d58d365e6aa19481",
   "threshold": 0.35,
   "status": "completed",

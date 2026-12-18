@@ -1,4 +1,4 @@
-"""Task heads for the shared CodeBERT encoder."""
+"""Task heads for the shared encoder (legacy binary classifier stack; retired)."""
 
 from __future__ import annotations
 

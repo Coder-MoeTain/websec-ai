@@ -38,11 +38,12 @@ CANONICAL_TOOLS: dict[str, dict[str, Any]] = {
     },
     "code_detect": {
         "semantic_family": "local_detection",
-        "description": "Local CodeBERT vulnerability detection on source_code.",
+        "description": "Retired: binary retired binary classifier detect removed. Prefer assessment/scanner tools.",
         "required_args": ["source_code"],
         "optional_args": {"device": "cpu"},
         "side_effects": "local_model_inference",
         "handler": "tool_code_detect",
+        "status": "codebert_removed",
     },
     "platform_status": {
         "semantic_family": "platform_ops",

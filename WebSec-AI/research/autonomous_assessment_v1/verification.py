@@ -47,6 +47,7 @@ def ingest_scanner_alert(
                 duplicate_of=existing.finding_id,
                 evidence_notes=["duplicate_alert_retained_for_provenance"],
                 confirmed=False,
+                system_prediction="POSITIVE",
             )
             assessment.findings.append(dup)
             assessment.append_activity(
@@ -73,6 +74,7 @@ def ingest_scanner_alert(
             "model_explanations_are_not_independent_evidence",
         ],
         confirmed=False,
+        system_prediction="POSITIVE",
     )
     assessment.findings.append(finding)
     assessment.append_activity(

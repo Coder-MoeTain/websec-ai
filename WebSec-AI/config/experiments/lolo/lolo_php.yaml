@@ -1,3 +1,4 @@
+status: codebert_removed  # binary retired binary classifier experiments retired
 dataset_name: WebSec-Dataset
 dataset_version: 1.0.0
 seed: 42
@@ -18,9 +19,9 @@ cwe:
   CWE-798: Hardcoded Credentials
   CWE-327: Weak Cryptography
 model:
-  repository: microsoft/codebert-base
-  local_dir: models/base/codebert-base
-  finetuned_dir: models/finetuned/codebert-vuln
+  repository: RETIRED_CODEBERT_BASE
+  local_dir: models/base/_retired_codebert_base
+  finetuned_dir: models/finetuned/_retired_codebert_vuln
   dropout: 0.1
   num_labels: 2
   pooling: auto
@@ -35,8 +36,8 @@ training:
   warmup_ratio: 0.06
   max_grad_norm: 1.0
   seed: 42
-  base_model_dir: models/base/codebert-base
-  output_dir: models/finetuned/codebert-vuln-lolo-php
+  base_model_dir: models/base/_retired_codebert_base
+  output_dir: models/finetuned/_retired_codebert_vuln-lolo-php
   drop_region_truncated: false
   preserve_vulnerable_region: true
   window_stride_lines: 20

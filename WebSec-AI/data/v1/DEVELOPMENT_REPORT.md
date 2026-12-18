@@ -6,7 +6,7 @@ This report records the local build completed on 27 November 2026 on Windows, us
 
 - Environment files: `requirements.txt`, `setup.sh` for macOS and Linux, and `setup.ps1` for a Windows CPU wheel.
 - Device selection: CUDA, then Apple MPS, then CPU.
-- CodeBERT download and offline reload for `microsoft/codebert-base` only. A failed download does not fetch another model.
+- CodeBERT download and offline reload for `RETIRED_CODEBERT_BASE` only. A failed download does not fetch another model.
 - Collectors for OWASP Benchmark Java, Juliet Java 1.3, the NIST SARD search API, Semgrep rules, the missing Snyk repository, and Project CodeNet metadata.
 - 160 authored synthetic pairs, marked synthetic and not real-world.
 - JSONL schema, normalization, validation, exact and near-duplicate detection, and project-level splits with seed 42.
@@ -18,7 +18,7 @@ This report records the local build completed on 27 November 2026 on Windows, us
 
 ## Downloaded model files
 
-Repository `microsoft/codebert-base`, revision `3b0952feddeffad0063f274080e3c23d75e7eb39`, downloaded 2026-11-27. The local directory is `models/base/codebert-base`.
+Repository `RETIRED_CODEBERT_BASE`, revision `3b0952feddeffad0063f274080e3c23d75e7eb39`, downloaded 2026-11-27. The local directory is `models/base/_retired_codebert_base`.
 
 Verification on CPU loaded the tokenizer and `AutoModel`, tokenized PHP, Python, JavaScript, and Java, and ran a forward pass. The hidden state is 768-dimensional. `pooler_output` is present. The configuration reports RoBERTa, vocabulary size 50265, and maximum position embeddings 514.
 

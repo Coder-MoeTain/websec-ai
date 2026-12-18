@@ -95,7 +95,7 @@ def calibrate_threshold(
         "checkpoint": verification["checkpoint"],
         "checkpoint_sha256": digest,
         "job_id": verification.get("job_id"),
-        "model_version": f"codebert-binary-{digest}",
+        "model_version": f"retired-binary-{digest}",
         "calibrated_at": datetime.now(timezone.utc).isoformat(),
         "dataset_version": manifest.get("dataset_version"),
         "validation_sha256": validation_digest,
@@ -209,7 +209,7 @@ def _validation_probabilities(
     from src.model.tokenizer import CodeTokenizer
 
     training = config.get("training") or {}
-    base_dir = ROOT / (training.get("base_model_dir") or "models/base/codebert-base")
+    base_dir = ROOT / (training.get("base_model_dir") or "models/base/_retired_codebert_base")
     max_length = int(training.get("max_sequence_length") or 256)
     device_info = detect_device(device_preference)
     device = torch.device(device_info["device"])

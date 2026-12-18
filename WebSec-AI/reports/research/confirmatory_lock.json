@@ -44,6 +44,6 @@
       "raw_code_tfidf",
       "syntax_only_tfidf"
     ],
-    "codebert": "not_run"
+    "retired_binary_classifier": "not_run"
   }
 }

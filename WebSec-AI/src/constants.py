@@ -20,9 +20,6 @@ CWE_NAMES = {
     "CWE-327": "Weak Cryptography",
 }
 
-CODEBERT_REPOSITORY = "microsoft/codebert-base"
-CODEBERT_HUB_URL = "https://huggingface.co/microsoft/codebert-base"
-
 LANGUAGE_EXTENSIONS = {
     ".php": "php",
     ".py": "python",

@@ -1,4 +1,4 @@
-"""Shared CodeBERT encoder with binary, CWE, localization, and confidence heads.
+"""Shared encoder with binary, CWE, localization, and confidence heads (legacy; retired).
 
 The encoder object is supplied by the caller. This module does not download
 weights and does not start training.

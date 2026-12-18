@@ -1,5 +1,5 @@
-encoder: microsoft/codebert-base
-local_encoder: models/base/codebert-base
+encoder: RETIRED_CODEBERT_BASE
+local_encoder: models/base/_retired_codebert_base
 dropout: 0.1
 max_length: 256
 compare_lengths: [256, 512, 1024]

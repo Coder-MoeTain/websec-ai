@@ -13,7 +13,7 @@ and deployment contract were preserved.
 | Area | Status | Evidence | Outstanding issues |
 |---|---|---|---|
 | V12.2 baseline | VERIFIED | [Initial audit](V12_3_INITIAL_AUDIT.md) | Baseline is not release acceptance |
-| Frozen CodeBERT identity and `0.45` calibration | VERIFIED | [Model integrity](V12_3_MODEL_INTEGRITY_REPORT.md) | Repeatability is not accuracy |
+| Frozen retired binary classifier identity and `0.45` calibration | VERIFIED | [Model integrity](V12_3_MODEL_INTEGRITY_REPORT.md) | Repeatability is not accuracy |
 | Full-duration mixed workload | IMPLEMENTED BUT NOT VERIFIED | [Soak procedure and rehearsal](V12_3_SOAK_TEST_REPORT.md), [live summary](../reports/v12_3/soak_test_report.json) | Requires a successful terminal verdict after 86,400 continuous seconds |
 | Reviewed VulnShop ZAP passive session | BLOCKED | [Real ZAP fixture vs. reviewed session](V12_3_ZAP_PASSIVE_VERIFICATION.md) | Approved nonempty session and loopback API configuration not supplied |
 | Semgrep and CodeQL on local fixtures | VERIFIED | [Static analyzer execution](V12_3_STATIC_ANALYSIS_VERIFICATION.md) | Not a claim of analyzer coverage |
