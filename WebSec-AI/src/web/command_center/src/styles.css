@@ -31,14 +31,18 @@ body {
 
 .app-shell {
   min-height: 100%;
-  display: grid;
-  grid-template-rows: 56px 1fr;
+  display: flex;
+  flex-direction: column;
+}
+.agent-is-working {
+  box-shadow: inset 6px 0 0 var(--cyan);
 }
 
 .topnav {
   display: flex;
   align-items: center;
   gap: 10px;
+  height: 56px;
   padding: 0 16px;
   border-bottom: 1px solid var(--panel-border);
   background: rgba(5, 8, 20, 0.92);
@@ -46,7 +50,8 @@ body {
   overflow-x: auto;
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 40;
+  flex: 0 0 auto;
 }
 .brand {
   font-family: var(--display);
@@ -86,6 +91,7 @@ body {
 }
 .pill.ok { color: var(--green); border-color: rgba(34,197,94,0.45); }
 .pill.warn { color: var(--amber); border-color: rgba(245,158,11,0.45); }
+.pill.live { color: var(--cyan); border-color: rgba(0, 212, 255, 0.5); }
 .pill.bad { color: var(--red); border-color: rgba(255,59,92,0.45); }
 .dot {
   width: 7px; height: 7px; border-radius: 50%;
@@ -767,6 +773,7 @@ body {
 }
 .kpi-card.ok { border-color: rgba(34, 197, 94, 0.35); }
 .kpi-card.warn { border-color: rgba(245, 158, 11, 0.35); }
+.kpi-card.live { border-color: rgba(0, 212, 255, 0.45); }
 .kpi-card.bad { border-color: rgba(255, 59, 92, 0.35); }
 .kpi-card-label {
   font: 500 12px var(--sans);
@@ -962,7 +969,7 @@ body {
 .rec-row-main {
   width: 100%;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr 1.6fr auto;
+  grid-template-columns: 1.4fr 0.8fr;
   gap: 10px;
   align-items: start;
   text-align: left;
@@ -1044,4 +1051,127 @@ body {
 }
 @media (max-width: 640px) {
   .kpi-grid { grid-template-columns: 1fr; }
+}
+
+/* Agent working — sticky, high-contrast strip */
+.agent-is-working .cc-dashboard,
+.agent-is-working .page-wrap {
+  box-shadow: inset 0 0 0 2px rgba(0, 212, 255, 0.45);
+}
+.agent-working-banner {
+  position: sticky;
+  top: 56px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 0;
+  border: none;
+  border-bottom: 3px solid var(--cyan);
+  background: linear-gradient(90deg, #043044, #071a2e 55%, #050814);
+  color: #e8f7ff;
+  flex: 0 0 auto;
+}
+.agent-now {
+  font: 700 14px var(--mono);
+  color: #fff;
+}
+.agent-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 148px;
+  overflow: auto;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 600 12px var(--mono);
+  color: #b8ecff;
+}
+.agent-step-list li {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.agent-step-list time {
+  flex: 0 0 auto;
+  color: var(--cyan);
+}
+.agent-step-list li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.agent-working-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+.agent-working-copy strong {
+  font: 800 18px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.agent-working-copy span {
+  font: 600 13px var(--mono);
+  color: #b8ecff;
+}
+.agent-progress {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.agent-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.55);
+  border-radius: 99px;
+}
+.agent-progress.indeterminate > span {
+  width: 40% !important;
+  animation: agent-bar 1.1s ease-in-out infinite;
+}
+@keyframes agent-bar {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(280%); }
+}
+.agent-pulse {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.7);
+  animation: agent-pulse 1.1s ease-out infinite;
+  flex-shrink: 0;
+}
+.pulse-dot {
+  animation: agent-pulse 1.4s ease-out infinite;
+}
+@keyframes agent-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.55); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 212, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 212, 255, 0); }
+}
+.agent-first-grid {
+  grid-template-columns: 1.25fr 0.9fr;
+}
+.overview-agent .timeline-panel {
+  min-height: min(48vh, 520px);
+}
+.timeline-live {
+  border-color: rgba(0, 212, 255, 0.45);
+  box-shadow: 0 0 0 1px rgba(0, 212, 255, 0.16);
+}
+.agent-nav-pill {
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .agent-pulse,
+  .pulse-dot { animation: none; }
 }

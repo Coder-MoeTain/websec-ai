@@ -50,10 +50,11 @@ def test_tools_lynis_prowler_out_of_scope_not_auth_blocked():
     app = create_app()
     client = TestClient(app)
     tools = {t["tool_id"]: t for t in client.get("/api/research/command-center/tools").json()["tools"]}
-    assert tools["lynis_audit"]["status"] == "OUT_OF_SCOPE"
     assert tools["prowler_scan"]["status"] == "OUT_OF_SCOPE"
-    assert tools["lynis_audit"]["detail"] == "excluded_web_only_scope"
+    assert tools["prowler_scan"]["detail"] == "excluded_web_only_scope"
+    assert tools["lynis_audit"]["scope_status"] == "IN_SCOPE"
     assert tools["nikto_scan"]["status"] == "NOT_INSTALLED"
+    assert tools["sqlmap_scan"]["status"] in {"NOT_INSTALLED", "IDLE"}
     assert tools["nmap_scan"]["status"] == "COMPLETED"
 
 

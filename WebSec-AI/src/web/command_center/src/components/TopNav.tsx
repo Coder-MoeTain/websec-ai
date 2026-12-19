@@ -1,4 +1,5 @@
 import { useCommandCenter } from "../state/CommandCenterContext";
+import { toolLabel } from "../lib/liveActivity";
 
 const VIEWS = [
   ["command", "Overview"],
@@ -11,12 +12,13 @@ const VIEWS = [
 ] as const;
 
 export function TopNav() {
-  const { view, setView, connected, backendError, status, mode } = useCommandCenter();
+  const { view, setView, connected, backendError, status, mode, agentWorking, agentCurrentTool } =
+    useCommandCenter();
   const liveAuth = Boolean(status?.live_authorization?.live_session_authorized);
 
   return (
     <header className="topnav">
-      <div className="brand">WEBSEC-AI · COMMAND CENTER</div>
+      <div className="brand">WEBSEC-AI</div>
       <nav className="topnav-links" aria-label="Primary">
         {VIEWS.map(([id, label]) => (
           <button
@@ -37,17 +39,18 @@ export function TopNav() {
         </button>
       </nav>
       <div className="nav-spacer" />
+      {agentWorking ? (
+        <span className="pill live agent-nav-pill" data-testid="nav-agent-working">
+          <span className="dot pulse-dot" />
+          AGENT{agentCurrentTool ? ` · ${toolLabel(agentCurrentTool)}` : ""}
+        </span>
+      ) : null}
       <span className={`pill ${connected ? "ok" : "bad"}`}>
         <span className="dot" />
-        {connected ? "BACKEND" : "DISCONNECTED"}
-      </span>
-      <span className={`pill ${status?.ok ? "ok" : "warn"}`}>
-        <span className="dot" />
-        MODEL API
+        {connected ? "API" : "OFF"}
       </span>
       <span className={`pill ${liveAuth ? "ok" : "warn"}`}>
-        <span className="dot" />
-        {liveAuth ? "LIVE LAB AUTH" : "NO LIVE LAB AUTH"}
+        {liveAuth ? "LAB AUTH" : "NO AUTH"}
       </span>
       <span className={`pill ${mode === "LIVE_SESSION" ? "warn" : "ok"}`}>
         {mode === "LIVE_SESSION" ? "LIVE" : "REPLAY"}

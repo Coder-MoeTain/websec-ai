@@ -7,20 +7,14 @@ import {
   fetchAssessmentActivity,
   fetchAssessmentFindings,
   fetchAssessmentReport,
-  reviewAssessmentFinding,
-  deleteAssessmentFinding,
   connectAssessmentEventStream,
   type AssessmentStatus,
 } from "../api/client";
 
-/**
- * Phase 8.12 + Milestones B–F — End-to-end autonomous assessment panel.
- * Default UI path is DRY_RUN. LIVE/GPU require explicit env + Operator auth.
- * HUMAN_CONFIRMED remains human-only via review controls.
- */
+/** Bounded DRY_RUN autonomous assessment (no live scanners). */
 export function AutonomousAgentPanel() {
   const [objective, setObjective] = useState(
-    "Bounded DRY_RUN end-to-end assessment of local web lab http://127.0.0.1:3000",
+    "DRY_RUN assessment of http://127.0.0.1:3000",
   );
   const [operatorId, setOperatorId] = useState("phase8_12_operator");
   const [status, setStatus] = useState<AssessmentStatus | null>(null);
@@ -32,11 +26,7 @@ export function AutonomousAgentPanel() {
   const [busy, setBusy] = useState(false);
   const stopSse = useRef<(() => void) | null>(null);
 
-  useEffect(() => {
-    return () => {
-      stopSse.current?.();
-    };
-  }, []);
+  useEffect(() => () => stopSse.current?.(), []);
 
   const authTemplate = useCallback(
     (sessionId: string) => ({
@@ -70,14 +60,14 @@ export function AutonomousAgentPanel() {
       excluded_targets: [] as string[],
       allow_real_scanner_execution: false,
       max_timeout_seconds: 60,
-      max_tool_invocations: 3,
+      max_tool_invocations: 8,
       max_wall_seconds: 600,
       max_stdout_bytes: 2_000_000,
       expires_at: new Date(Date.now() + 2 * 3600_000).toISOString(),
       revoked: false,
       created_at: new Date().toISOString(),
       user_approval_provenance: { phase: "8.12", ui: true },
-      notes: "UI DRY_RUN operator authorization — not LLM-issued",
+      notes: "UI DRY_RUN operator authorization",
       invocations_used: 0,
     }),
     [operatorId],
@@ -138,210 +128,70 @@ export function AutonomousAgentPanel() {
     }
   }, [status, refresh]);
 
-  const onHumanReview = useCallback(
-    async (findingId: string, decision: "confirm" | "reject") => {
-      if (!status?.assessment_id) return;
-      setBusy(true);
-      setError(null);
-      try {
-        await reviewAssessmentFinding(status.assessment_id, findingId, {
-          decision,
-          reviewer_id: operatorId,
-          note: "ui_human_review",
-        });
-        await refresh(status.assessment_id);
-      } catch (e) {
-        setError(e instanceof Error ? e.message : String(e));
-      } finally {
-        setBusy(false);
-      }
-    },
-    [status, operatorId, refresh],
-  );
-
-  const onDeleteFinding = useCallback(
-    async (findingId: string) => {
-      if (!status?.assessment_id) return;
-      if (!window.confirm(`Delete finding ${findingId}?`)) return;
-      setBusy(true);
-      setError(null);
-      try {
-        await deleteAssessmentFinding(status.assessment_id, findingId);
-        await refresh(status.assessment_id);
-      } catch (e) {
-        setError(e instanceof Error ? e.message : String(e));
-      } finally {
-        setBusy(false);
-      }
-    },
-    [status, refresh],
-  );
-
-  const pending = status?.pending_proposal as
-    | { proposal_id?: string; tool_id?: string; attribution?: string; rationale?: string; arguments?: unknown }
-    | null
-    | undefined;
+  const running = busy || status?.status === "RUNNING";
 
   return (
     <div className="page-wrap">
+      {running ? (
+        <div className="agent-working-banner" role="status">
+          <span className="agent-pulse" aria-hidden />
+          <div className="agent-working-copy">
+            <strong>Agent working</strong>
+            <span>
+              {status?.ooda_stage || status?.status || "DRY_RUN"}
+            </span>
+          </div>
+        </div>
+      ) : null}
+
       <section className="panel">
-        <h2 className="panel-h">Autonomous Assessment (Phase 8.12)</h2>
+        <div className="panel-h">
+          <span>Autonomous (DRY_RUN)</span>
+          <span className="pill">{status?.status || "idle"}</span>
+        </div>
         <div className="panel-b">
-          <p className="meta">
-            Mode badge: <strong>DRY_RUN simulation</strong> — does not launch scanners. LIVE feature
-            availability is separate from Operator authorization. HUMAN_CONFIRMED remains human-only.
-          </p>
           <label>
-            Operator ID
+            Operator
             <input value={operatorId} onChange={(e) => setOperatorId(e.target.value)} />
           </label>
           <label>
             Objective
-            <textarea value={objective} onChange={(e) => setObjective(e.target.value)} rows={3} />
+            <textarea value={objective} onChange={(e) => setObjective(e.target.value)} rows={2} />
           </label>
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <div className="btn-row">
             <button type="button" className="btn" disabled={busy} onClick={() => void runDryE2E()}>
-              {busy ? "Running…" : "Create + authorize + DRY_RUN e2e"}
+              {busy ? "Running…" : "Start DRY_RUN"}
             </button>
-            <button type="button" className="btn" disabled={busy || !status} onClick={() => void onCancel()}>
-              Cancel assessment
+            <button type="button" className="btn ghost" disabled={busy || !status} onClick={() => void onCancel()}>
+              Cancel
             </button>
           </div>
           {error ? <p className="pill bad">{error}</p> : null}
           {status ? (
-            <div className="meta">
-              <div>
-                Assessment: <code>{status.assessment_id}</code>
-              </div>
-              <div>
-                Session: <code>{status.session_id}</code>
-              </div>
-              <div>
-                Status: {status.status} · OODA: {status.ooda_stage || "—"} · Mode: {status.mode}
-              </div>
-              <div>
-                Target: {status.target_url || "http://127.0.0.1:3000"} · Auth bound:{" "}
-                {String(status.authorization_bound)}
-              </div>
-              <div>
-                Simulation: {String(status.is_simulation)} · Scanners executed:{" "}
-                {String(status.scanners_executed)} · Stop: {status.stop_reason || "—"}
-              </div>
-              <div>
-                Findings: {status.n_findings ?? 0} · Human-review queue: {status.n_review_queue ?? 0}
-              </div>
+            <div className="meta-line">
+              {status.assessment_id} · findings {status.n_findings ?? 0} · review{" "}
+              {status.n_review_queue ?? 0}
             </div>
           ) : null}
         </div>
       </section>
 
-      {pending ? (
+      {liveEvents.length || activity.length ? (
         <section className="panel">
-          <h3 className="panel-h">Proposed action (awaiting approval)</h3>
-          <div className="panel-b meta">
-            <div>
-              Attribution: <strong>{String(pending.attribution)}</strong> (DETERMINISTIC_FALLBACK ≠
-              model claim)
-            </div>
-            <div>
-              Tool: <code>{String(pending.tool_id)}</code>
-            </div>
-            <div>Rationale: {String(pending.rationale || "")}</div>
-            <pre style={{ whiteSpace: "pre-wrap", fontSize: "0.8rem" }}>
-              {JSON.stringify(pending.arguments, null, 2)}
-            </pre>
+          <div className="panel-h">
+            <span>Activity</span>
+            <span className="pill">{liveEvents.length || activity.length}</span>
           </div>
-        </section>
-      ) : null}
-
-      {liveEvents.length ? (
-        <section className="panel">
-          <h3 className="panel-h">SSE activity stream (real events)</h3>
-          <pre className="panel-b" style={{ whiteSpace: "pre-wrap", fontSize: "0.75rem", maxHeight: 240, overflow: "auto" }}>
-            {JSON.stringify(liveEvents.slice(-40), null, 2)}
-          </pre>
-        </section>
-      ) : null}
-
-      {activity.length ? (
-        <section className="panel">
-          <h3 className="panel-h">Activity Log</h3>
-          <pre className="panel-b" style={{ whiteSpace: "pre-wrap", fontSize: "0.75rem", maxHeight: 280, overflow: "auto" }}>
-            {JSON.stringify(activity, null, 2)}
-          </pre>
         </section>
       ) : null}
 
       {findings ? (
         <section className="panel">
-          <h3 className="panel-h">Findings / human review queue (Milestone D)</h3>
-          <div className="panel-b">
-            {((findings.findings as Array<Record<string, unknown>>) || []).map((f) => (
-              <div key={String(f.finding_id)} className="meta" style={{ marginBottom: "0.75rem" }}>
-                <div>
-                  Finding <code>{String(f.finding_id)}</code> — {String(f.title || "")} ·{" "}
-                  {String(f.verification_state || "")}
-                </div>
-                <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.35rem", flexWrap: "wrap" }}>
-                  <button
-                    type="button"
-                    className="btn danger compact"
-                    disabled={busy}
-                    onClick={() => void onDeleteFinding(String(f.finding_id))}
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-            ))}
-            {((findings.review_queue as Array<Record<string, unknown>>) || [])
-              .filter((r) => r.status === "PENDING")
-              .map((r) => (
-                <div key={String(r.review_id)} className="meta" style={{ marginBottom: "0.75rem" }}>
-                  <div>
-                    Finding <code>{String(r.finding_id)}</code> — {String(r.title || "")}
-                  </div>
-                  <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.35rem" }}>
-                    <button
-                      type="button"
-                      className="btn"
-                      disabled={busy}
-                      onClick={() => void onHumanReview(String(r.finding_id), "confirm")}
-                    >
-                      Human confirm
-                    </button>
-                    <button
-                      type="button"
-                      className="btn"
-                      disabled={busy}
-                      onClick={() => void onHumanReview(String(r.finding_id), "reject")}
-                    >
-                      Human reject
-                    </button>
-                    <button
-                      type="button"
-                      className="btn danger compact"
-                      disabled={busy}
-                      onClick={() => void onDeleteFinding(String(r.finding_id))}
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              ))}
-            <pre style={{ whiteSpace: "pre-wrap", fontSize: "0.75rem", maxHeight: 280, overflow: "auto" }}>
-              {JSON.stringify(findings, null, 2)}
-            </pre>
+          <div className="panel-h">
+            <span>Findings</span>
+            <span className="pill">{String((findings as { n_findings?: number }).n_findings ?? "")}</span>
           </div>
-        </section>
-      ) : null}
-
-      {report ? (
-        <section className="panel">
-          <h3 className="panel-h">Final assessment report</h3>
-          <pre className="panel-b" style={{ whiteSpace: "pre-wrap", fontSize: "0.75rem", maxHeight: 320, overflow: "auto" }}>
-            {JSON.stringify(report, null, 2)}
-          </pre>
+          <p className="panel-b meta-line">Recheck from Overview.</p>
         </section>
       ) : null}
     </div>

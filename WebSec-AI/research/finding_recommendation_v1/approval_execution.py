@@ -333,27 +333,88 @@ def execute_approved(
             "decision": approved.get("authorization_decision"),
         }
 
-    # Live execution delegated to registry adapter — still fail-closed.
+    # LIVE: lab-only via Command Center live session recheck (127.0.0.1:3000).
     try:
+        from research.phase8_command_center_v1.live_orchestrator import run_finding_recheck
+        from research.phase8_command_center_v1.live_session import STORE as LIVE_SESSIONS
         from research.tool_registry_v1.registry import UnifiedToolRegistry, build_default_specs
-        from research.tool_registry_v1.schemas import LabAuthorization
 
         reg = UnifiedToolRegistry(build_default_specs())
-        spec = reg.get(tool_id)
-        if spec is None:
+        if reg.get(tool_id) is None:
             return {"ok": False, "error": f"unknown_tool:{tool_id}"}
-        # Reconstruct minimal lab auth from approved action fields is insufficient;
-        # LIVE requires caller to re-supply full AgentAuthorization via approve step
-        # with allow_real_scanner_execution and decision.allowed already checked.
+
+        live_session_id = str(
+            approved.get("live_session_id")
+            or selection.get("live_session_id")
+            or rec.get("live_session_id")
+            or ""
+        ).strip()
+        if not live_session_id:
+            return {
+                "ok": False,
+                "error": "live_session_id_required",
+                "note": (
+                    "LIVE recommendation execute requires an authorized Command Center "
+                    "live_session_id bound to http://127.0.0.1:3000."
+                ),
+                "scanners_executed": False,
+            }
+        sess = LIVE_SESSIONS.get(live_session_id)
+        if sess is None:
+            return {"ok": False, "error": "live_session_not_found", "scanners_executed": False}
+
+        result = run_finding_recheck(
+            sess,
+            finding_id=str(rec.get("finding_id") or ""),
+            tool_id=tool_id,
+        )
+        scanners = bool(
+            sess.authorization and sess.authorization.allow_real_scanner_execution
+        ) and live_scan_gate_open()
+        execution = {
+            "execution_id": f"exec_live_{uuid.uuid4().hex[:12]}",
+            "mode": "LIVE",
+            "tool_id": tool_id,
+            "operator_id": operator_id,
+            "started_at": _utc(),
+            "finished_at": _utc(),
+            "scanners_executed": scanners,
+            "status": str((result.get("session") or {}).get("status") or "COMPLETED"),
+            "authorization_id": approved.get("authorization_id"),
+            "target_url": "http://127.0.0.1:3000",
+            "live_session_id": live_session_id,
+            "note": "LIVE lab recheck via Command Center session — never auto-CONFIRMED.",
+        }
+        rec = dict(rec)
+        rec["actual_tool_execution"] = execution
+        rec["recommendation_status"] = "EXECUTED_LIVE"
+        rec["is_execution"] = True
+        _put(rec)
+        STORE.append_activity(
+            category="TOOL_EXECUTION_LIVE",
+            summary=f"LIVE lab recheck executed for {tool_id}",
+            component="phase8_10_approval_execution",
+            component_class="ORCHESTRATOR",
+            outcome="SUCCESS",
+            tool_name=tool_id,
+            details={
+                "recommendation_id": recommendation_id,
+                "execution": execution,
+                "scanners_executed": scanners,
+            },
+            links={
+                "proposal_id": recommendation_id,
+                "execution_id": execution["execution_id"],
+                "authorization_id": approved.get("authorization_id"),
+            },
+        )
         return {
-            "ok": False,
-            "error": "live_execution_not_enabled_in_phase8_10_default",
-            "note": (
-                "Phase 8.10 deliverable uses DRY_RUN by default. "
-                "LIVE scanner launch remains behind existing live_orchestrator "
-                "with a fresh session authorization_v1 — not auto-enabled here."
-            ),
-            "scanners_executed": False,
+            "ok": True,
+            "mode": "LIVE",
+            "scanners_executed": scanners,
+            "recommendation": rec,
+            "execution": execution,
+            "session": result.get("session"),
         }
     except Exception as exc:  # noqa: BLE001
         return {"ok": False, "error": f"live_execution_failed:{exc}", "scanners_executed": False}

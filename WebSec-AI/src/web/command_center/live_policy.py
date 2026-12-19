@@ -22,12 +22,13 @@ from src.paths import CONFIG_DIR
 
 LIVE_SCAN_ENV = "WEBSEC_CC_ALLOW_LIVE_SCAN"
 LIVE_INFER_ENV = "WEBSEC_CC_ALLOW_LIVE_INFER"
+PRODUCTION_ENV = "WEBSEC_PRODUCTION"
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 3000
 DEFAULT_PROTOCOL = "http"
 DEFAULT_TARGET_URL = "http://127.0.0.1:3000/"
-DEFAULT_MAX_TOOL_INVOCATIONS = 3
+DEFAULT_MAX_TOOL_INVOCATIONS = 8
 
 # Explicitly permitted scanner modes for default live sessions.
 PERMITTED_NMAP_MODE = "limited_port_3000_discovery"
@@ -129,10 +130,17 @@ def get_live_policy() -> dict[str, Any]:
 
     env_scan = _truthy(os.environ.get(LIVE_SCAN_ENV))
     env_infer = _truthy(os.environ.get(LIVE_INFER_ENV))
+    production = _truthy(os.environ.get(PRODUCTION_ENV)) is True
 
-    # Env wins when set; otherwise YAML (default true for scan, false for infer).
+    # Env wins when set; otherwise YAML (lab default true for scan, false for infer).
     allow_scan = env_scan if env_scan is not None else bool(yaml_scan if yaml_scan is not None else True)
     allow_infer = env_infer if env_infer is not None else bool(yaml_infer if yaml_infer is not None else False)
+
+    # Production mode is fail-closed: LIVE scanners + GPU infer stay off unless
+    # an operator explicitly re-opens env gates after WEBSEC_PRODUCTION is cleared.
+    if production:
+        allow_scan = False
+        allow_infer = False
 
     modes = section.get("permitted_modes") if isinstance(section.get("permitted_modes"), dict) else {}
     denied = section.get("denied") if isinstance(section.get("denied"), list) else list(DENIED_MODE_TOKENS)
@@ -140,6 +148,7 @@ def get_live_policy() -> dict[str, Any]:
     return {
         "allow_live_scan": allow_scan,
         "allow_live_infer": allow_infer,
+        "production_mode": production,
         "default_target": {
             "host": host,
             "port": port,
@@ -155,7 +164,12 @@ def get_live_policy() -> dict[str, Any]:
         "denied": [str(x) for x in denied],
         "reuse_historical_authorization": bool(section.get("reuse_historical_authorization", False)),
         "config_path": str(CONFIG_DIR / "default.yaml"),
-        "disable_hint": f"Set {LIVE_SCAN_ENV}=0 to disable live scanning immediately.",
+        "disable_hint": (
+            f"Production mode ({PRODUCTION_ENV}=1) forces LIVE scan/infer off. "
+            f"Lab: set {LIVE_SCAN_ENV}=0 to disable live scanning immediately."
+            if production
+            else f"Set {LIVE_SCAN_ENV}=0 to disable live scanning immediately."
+        ),
     }
 
 
@@ -167,7 +181,13 @@ def set_live_infer_gate(enabled: bool, *, source: str = "settings_ui") -> dict[s
     """Operator override for GPU live inference (process env + policy cache).
 
     Enabling the gate does not by itself start GPU work or authorize scanners.
+    Refuses when WEBSEC_PRODUCTION=1 (fail-closed).
     """
+    # Read production without relying on cached allow_* (cache may be stale mid-toggle).
+    if _truthy(os.environ.get(PRODUCTION_ENV)) is True:
+        raise RuntimeError(
+            f"{PRODUCTION_ENV}=1 blocks live-infer gate changes; unset production mode first."
+        )
     os.environ[LIVE_INFER_ENV] = "1" if enabled else "0"
     clear_live_policy_cache()
     snap = policy_snapshot_for_api()
@@ -357,6 +377,7 @@ def policy_snapshot_for_api() -> dict[str, Any]:
     return {
         "allow_live_scan": p["allow_live_scan"],
         "allow_live_infer": p["allow_live_infer"],
+        "production_mode": bool(p.get("production_mode")),
         "default_target": p["default_target"],
         "max_tool_invocations_per_session": p["max_tool_invocations_per_session"],
         "permitted_modes": p["permitted_modes"],

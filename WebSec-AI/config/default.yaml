@@ -126,6 +126,8 @@ sources:
 # Command Center live scanner defaults (local research lab only).
 # Feature-enabled does NOT authorize execution — authorization_v1 session record is still required.
 # Immediate disable: set WEBSEC_CC_ALLOW_LIVE_SCAN=0 (or false/off/no) in the environment.
+# Production deployments: set WEBSEC_PRODUCTION=1 (forces LIVE scan + infer OFF, fail-closed).
+# Unbounded/internet production autonomy is NOT claimed while production_ready remains false.
 command_center_live:
   allow_live_scan: true
   allow_live_infer: false
@@ -134,7 +136,8 @@ command_center_live:
     port: 3000
     protocol: "http"
     url: "http://127.0.0.1:3000/"
-  max_tool_invocations_per_session: 3
+  # Research lab: enough headroom for agentic multi-tool + finding recheck
+  max_tool_invocations_per_session: 8
   permitted_modes:
     nmap: "limited_port_3000_discovery"
     zap: "passive_assessment_only"

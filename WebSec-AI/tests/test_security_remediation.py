@@ -109,6 +109,46 @@ def test_understated_content_length_does_not_bypass_limit():
     assert sent[0]["status"] == 413
 
 
+def test_event_stream_flushes_and_disconnect_does_not_spin():
+    """SSE must pass through, and a later receive must wait on the real connection."""
+    calls = {"n": 0}
+
+    async def receive():
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return {"type": "http.request", "body": b"", "more_body": False}
+        return {"type": "http.disconnect"}
+
+    async def app(scope, receive, send):
+        del scope
+        first = await receive()
+        assert first["type"] == "http.request"
+        second = await receive()
+        assert second["type"] == "http.disconnect"
+        await send(
+            {
+                "type": "http.response.start",
+                "status": 200,
+                "headers": [(b"content-type", b"text/event-stream")],
+            }
+        )
+        await send({"type": "http.response.body", "body": b"event: live\ndata: {}\n\n", "more_body": True})
+        await send({"type": "http.response.body", "body": b"", "more_body": False})
+
+    wrapped = RequestContextMiddleware(app, max_body_bytes=1024)
+    sent: list[dict] = []
+
+    async def send(message):
+        sent.append(message)
+
+    asyncio.run(wrapped(_scope(), receive, send))
+    assert calls["n"] == 2
+    assert sent[0]["type"] == "http.response.start"
+    chunk = next(message for message in sent if message["type"] == "http.response.body" and message.get("body"))
+    assert chunk["body"].startswith(b"event: live")
+    assert chunk.get("more_body") is True
+
+
 def test_rate_identities_do_not_use_token_prefix():
     left = rate_identity(_scope([(b"authorization", b"Bearer aaaaaaaa-one-unique")]))
     right = rate_identity(_scope([(b"authorization", b"Bearer aaaaaaaa-two-unique")]))

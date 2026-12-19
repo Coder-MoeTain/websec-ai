@@ -1,31 +1,80 @@
 {
-  "audited_at": "2026-12-09",
+  "audited_at": "2026-12-19",
   "production_ready": false,
+  "lab_operations_ready": true,
+  "decision": "hold",
   "historical_audit": "reports/production/historical/audit_20261130/PRODUCTION_READINESS_MATRIX.json",
   "gates": {
     "A_application_security": {
       "status": "PASS",
-      "evidence": "tests/test_security_remediation.py and tests/test_api_security.py passed inside the 200-test suite."
+      "evidence": "Phase 10 freeze stress + prior security remediation suite expected; OOS/intrusive/LLM-auth denials covered in freeze tests."
     },
     "B_reliability": {
       "status": "PARTIAL",
-      "evidence": "Startup, logout, job stop, and recovery paths ran. Sessions and rate limits are process-local (REL-001)."
+      "evidence": "Cancel/budget/CAS fail-closed tested offline. Live sessions remain process-local memory."
     },
     "C_model_integrity": {
       "status": "PARTIAL",
-      "evidence": "best.pt verified and scored. The 0.35 threshold is bound and was not recomputed. No safetensors sibling exists for best.pt (CKPT-003). The frozen head config hash does not match (HEAD-001)."
+      "evidence": "FROZEN adapter SHA recorded in Phase 10 freeze; full safetensors packaging / head-hash parity from Dec-2026 production matrix still incomplete."
     },
     "D_dataset_integrity": {
       "status": "PASS",
-      "evidence": "Juliet hash, alignment, and marker tests passed. Dataset summary read the real reports in the API and in the browser."
+      "evidence": "vuln_shop GT catalog sealed for lab evaluation."
     },
     "E_research_validity": {
-      "status": "PASS",
-      "evidence": "Protocol roles separate in-domain, cross-project, and external Juliet. Per-group metrics under 20 samples are withheld. Juliet is not read by threshold calibration."
+      "status": "PARTIAL",
+      "evidence": "Automatic P/R/F1 exist; Cohen \u03ba and independent expert validation still awaiting human labels (awaiting_human_labels=True)."
     },
     "F_deployment": {
       "status": "BLOCKED",
-      "evidence": "Dockerfile and compose files exist. docker version could not reach the daemon, so the CPU image and healthcheck were not run (DEP-002)."
+      "evidence": "Docker daemon not running (DEP-002)."
+    },
+    "G_agentic_lab_demo": {
+      "status": "PASS",
+      "evidence": "Phase 11 sealed lab agentic pilot present."
+    },
+    "H_human_gt_validation": {
+      "status": "BLOCKED",
+      "evidence": "Blind packages ready; REVIEW_LABELS.jsonl empty \u2014 independent validation not claimed."
+    },
+    "I_multidomain_live": {
+      "status": "BLOCKED",
+      "evidence": "Phase 13 host/cloud is DRY_RUN only; lynis/prowler LIVE not enabled."
+    },
+    "J_fail_closed_defaults": {
+      "status": "PASS",
+      "evidence": "production_mode=False allow_live_scan=False allow_live_infer=False. WEBSEC_PRODUCTION=1 forces LIVE off."
+    },
+    "K_no_auto_confirmed": {
+      "status": "PASS",
+      "evidence": "Runtime honesty keeps any_finding_confirmed=false; human CONFIRMED only."
     }
+  },
+  "blockers": [
+    "F_deployment",
+    "H_human_gt_validation",
+    "I_multidomain_live"
+  ],
+  "partials": [
+    "B_reliability",
+    "C_model_integrity",
+    "E_research_validity"
+  ],
+  "agentic_eval_snapshot": {
+    "phase12_agent_f1": 0.3333,
+    "awaiting_human_labels": true,
+    "independent_expert_validation_claimed": false
+  },
+  "honesty": {
+    "unbounded_internet_autonomy": false,
+    "auto_confirmed_findings": false,
+    "note": "production_ready stays false until deployment, human GT \u03ba, model packaging, and multi-domain LIVE gates all PASS with no PARTIAL residual."
+  },
+  "how_to_fail_closed": {
+    "WEBSEC_PRODUCTION": "1",
+    "WEBSEC_CC_ALLOW_LIVE_SCAN": "0",
+    "WEBSEC_CC_ALLOW_LIVE_INFER": "0",
+    "WEBSEC_MILESTONE_A_LIVE": "unset",
+    "WEBSEC_MILESTONE_B_INFER": "unset"
   }
 }

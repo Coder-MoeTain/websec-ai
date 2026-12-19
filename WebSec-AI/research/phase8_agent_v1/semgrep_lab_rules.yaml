@@ -1,0 +1,11 @@
+rules:
+  - id: lab-eval-call
+    languages: [javascript]
+    severity: WARNING
+    message: eval() call in the local lab source
+    pattern: eval(...)
+  - id: lab-innerhtml-assign
+    languages: [javascript]
+    severity: INFO
+    message: innerHTML assignment in the local lab source
+    pattern: $EL.innerHTML = $X

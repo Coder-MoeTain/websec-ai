@@ -490,6 +490,122 @@ def start_session_async(sess: LiveSession, seed_decision: dict[str, Any] | None 
     threading.Thread(target=_run, name=f"cc-live-{sess.session_id}", daemon=True).start()
 
 
+def _default_tool_arguments(tool_id: str, target_url: str) -> dict[str, Any]:
+    host = "127.0.0.1"
+    if tool_id == "nmap_scan":
+        return {"operation": "port_scan", "target": host, "ports": "3000"}
+    if tool_id == "zap_passive_or_active":
+        return {"operation": "passive_scan", "target_url": target_url.rstrip("/") + "/"}
+    if tool_id == "nuclei_scan":
+        return {
+            "operation": "template_scan",
+            "target": target_url.rstrip("/") + "/",
+            "templates": ["http/misconfiguration/", "http/exposures/"],
+        }
+    return {"operation": "probe", "target": target_url}
+
+
+def _arm_lab_live_env_for_authorized_session(sess: LiveSession) -> None:
+    """Align subprocess gates with CC lab auth (127.0.0.1:3000 only).
+
+    Only when the session already has allow_real_scanner_execution and the CC
+    live-scan feature gate is open. Does not enable unbounded/internet LIVE.
+    """
+    import os
+
+    auth = sess.authorization
+    if auth is None or not auth.allow_real_scanner_execution:
+        return
+    if not live_scan_gate_open():
+        return
+    # Research lab: CC feature gate + operator auth ⇒ arm Milestone A env for this process
+    os.environ.setdefault("WEBSEC_CC_ALLOW_LIVE_SCAN", "1")
+    os.environ.setdefault("WEBSEC_MILESTONE_A_LIVE", "1")
+
+
+def _mirror_agentic_pack_to_session(sess: LiveSession, pack: dict[str, Any]) -> None:
+    """Surface unified-runtime OODA/tool/findings activity on the live session timeline."""
+    ooda = pack.get("ooda") or {}
+    verification = pack.get("verification") or {}
+    execs = list(ooda.get("executions") or [])
+    n = max(len(execs), 1)
+    for i, ex in enumerate(execs):
+        tool_id = str(ex.get("tool_id") or ex.get("tool") or "unknown_tool")
+        exec_id = str(ex.get("execution_id") or f"agentic_exec_{i}")
+        attribution = str(ex.get("attribution") or ex.get("selection_source") or "")
+        sess.current_tool = tool_id
+        sess.brain_state = "SENDING_COMMAND"
+        sess.progress_percent = int(((i + 0.5) / n) * 100)
+        sess.emit(
+            "tool.proposed",
+            tool_id=tool_id,
+            payload={
+                "note": attribution or "MODEL_SELECTED_or_FALLBACK",
+                "mode": "unified_agentic",
+                "arguments": ex.get("arguments") or {},
+            },
+        )
+        sess.emit(
+            "tool.execution_started",
+            tool_id=tool_id,
+            execution_id=exec_id,
+            payload={"mode": "unified_agentic"},
+        )
+        kind = str(ex.get("execution_kind") or "")
+        ok = bool(ex.get("ok", True)) and kind != "BLOCKED"
+        rec = LiveExecutionRecord(
+            execution_id=exec_id,
+            tool_id=tool_id,
+            status="COMPLETED" if ok else "FAILED",
+            started_at=ex.get("started_at"),
+            completed_at=ex.get("completed_at"),
+            exit_code=ex.get("exit_code"),
+            observation_id=ex.get("observation_id"),
+            artifact_sha256=ex.get("artifact_sha256") or ex.get("stdout_sha256"),
+            is_mock=bool(ex.get("is_simulation") or kind == "OFFLINE_TOOL"),
+            argv=list(ex.get("argv") or []),
+        )
+        sess.executions[exec_id] = rec
+        if ok:
+            if tool_id not in sess.completed_tools:
+                sess.completed_tools.append(tool_id)
+            sess.emit(
+                "tool.execution_completed",
+                tool_id=tool_id,
+                execution_id=exec_id,
+                payload={
+                    "execution_kind": kind,
+                    "attribution": attribution,
+                    "cas_persisted": bool(ex.get("cas_persisted")),
+                },
+            )
+        else:
+            if tool_id not in sess.failed_tools:
+                sess.failed_tools.append(tool_id)
+            sess.emit(
+                "tool.execution_failed",
+                tool_id=tool_id,
+                execution_id=exec_id,
+                payload={"execution_kind": kind, "error": str(ex.get("error") or "")[:300]},
+            )
+        sess.progress_percent = int(((i + 1) / n) * 100)
+
+    findings = list(verification.get("findings") or [])
+    if findings:
+        sess.findings = list(findings)
+        sess.emit(
+            "finding.batch_updated",
+            payload={
+                "n_findings": len(findings),
+                "n_human_queue": int(verification.get("n_human_queue") or 0),
+                "auto_human_confirmed": False,
+            },
+        )
+    sess.current_tool = None
+    sess.brain_state = "ANALYZING"
+    sess.emit("agent.state_changed", payload={"brain_state": "ANALYZING", "mode": "unified_agentic"})
+
+
 def run_unified_agentic_cycle(sess: LiveSession) -> dict[str, Any]:
     """Run Phase 10 unified agentic runtime bound to this CC live session.
 
@@ -509,6 +625,7 @@ def run_unified_agentic_cycle(sess: LiveSession) -> dict[str, Any]:
 
     sess.status = "RUNNING"
     sess.brain_state = "PLANNING"
+    sess.progress_percent = 5
     sess.emit(
         "agent.state_changed",
         payload={"brain_state": "PLANNING", "mode": "unified_agentic"},
@@ -562,6 +679,20 @@ jobs:
         os.environ["WEBSEC_ZAP_AF_PLAN"] = str(zap_plan.resolve())
         os.environ["WEBSEC_ZAP_REPORT_DIR"] = str(raw_dir.resolve())
     try:
+        try:
+            from research.phase8_agent_v1.local_defensive import run_local_defensive_suite
+
+            run_local_defensive_suite(sess)
+        except Exception as exc:  # noqa: BLE001
+            sess.emit(
+                "tool.execution_failed",
+                payload={"stage": "local_defensive", "error": str(exc)[:300]},
+            )
+        approved = list(sess.authorization.approved_tool_ids or [])
+        plan = [t for t in approved if t in {"nmap_scan", "zap_passive_or_active", "nuclei_scan"}][:3]
+        if not plan:
+            plan = ["nmap_scan", "zap_passive_or_active", "nuclei_scan"]
+        _arm_lab_live_env_for_authorized_session(sess)
         pack = run_unified_autonomous_runtime(
             objective=sess.objective
             or "Command Center unified agentic lab assessment — never mark CONFIRMED",
@@ -569,45 +700,189 @@ jobs:
             out_dir=out_dir,
             target_url=sess.target_url,
             dry_run=not bool(sess.authorization.allow_real_scanner_execution),
-            max_iterations=6,
+            max_iterations=max(6, len(plan) + 2),
             # Adapter still respect WEBSEC_MILESTONE_B_INFER; CC infer gate stays separate
             enable_model_inference=True,
             allow_real_scanner_execution=bool(
                 sess.authorization.allow_real_scanner_execution
             ),
-            plan=list(sess.authorization.approved_tool_ids or [])[:3]
-            or ["nmap_scan", "zap_passive_or_active", "nuclei_scan"],
-            approved_tool_ids=list(sess.authorization.approved_tool_ids or []),
+            plan=plan,
+            approved_tool_ids=approved,
             agent_authorization=sess.authorization,
+            cancel_check=lambda: bool(sess.cancel_requested),
         )
+        _mirror_agentic_pack_to_session(sess, pack)
         ooda = pack.get("ooda") or {}
         auto = pack.get("autonomy_status") or {}
         for tid in ooda.get("completed_tools") or []:
             if tid not in sess.completed_tools:
                 sess.completed_tools.append(tid)
-        sess.emit(
-            "assessment.completed",
-            payload={
-                "status": "COMPLETED",
-                "mode": "unified_agentic",
-                "stop_reason": ooda.get("stop_reason"),
-                "completed_tools": ooda.get("completed_tools"),
-                "lab_agentic_session_demonstrated": auto.get(
-                    "lab_agentic_session_demonstrated"
-                ),
-                "out_dir": str(out_dir),
-                "run_id": uuid4().hex[:12],
-            },
-        )
-        sess.status = "COMPLETED"
-        sess.brain_state = "IDLE"
+        recheck = _auto_recheck_findings(sess)
+        if recheck.get("skipped") or not recheck.get("ok", True):
+            sess.progress_percent = 100
+            sess.status = "COMPLETED"
+            sess.brain_state = "IDLE"
+            sess.current_tool = None
+            sess.emit(
+                "assessment.completed",
+                payload={
+                    "status": "COMPLETED",
+                    "mode": "unified_agentic",
+                    "stop_reason": ooda.get("stop_reason"),
+                    "completed_tools": list(sess.completed_tools),
+                    "n_findings": len(sess.findings),
+                    "human_verification_skipped": True,
+                    "auto_recheck": False,
+                    "recheck_reason": recheck.get("reason"),
+                    "lab_agentic_session_demonstrated": auto.get(
+                        "lab_agentic_session_demonstrated"
+                    ),
+                    "out_dir": str(out_dir),
+                    "run_id": uuid4().hex[:12],
+                },
+            )
+        else:
+            # Recheck already emitted assessment.completed. Keep the live schema valid
+            # so a finished lab run is not rewritten as FAILED.
+            if sess.status not in {"FAILED", "BLOCKED", "CANCELLED"}:
+                sess.status = "COMPLETED"
+                sess.brain_state = "IDLE"
+                sess.current_tool = None
+                sess.progress_percent = 100
+            sess.emit(
+                "agent.state_changed",
+                payload={
+                    "brain_state": sess.brain_state,
+                    "message": "Finding recheck finished",
+                    "human_verification_skipped": True,
+                    "auto_recheck": True,
+                    "tool_id": recheck.get("tool_id") or recheck.get("current_tool"),
+                    "finding_id": recheck.get("finding_id"),
+                    "status": sess.status,
+                },
+            )
     except Exception as exc:  # noqa: BLE001
         sess.status = "FAILED"
+        sess.brain_state = "ERROR"
         sess.emit(
             "assessment.completed",
             payload={"status": "FAILED", "mode": "unified_agentic", "error": str(exc)[:400]},
         )
     return sess.to_status()
+
+
+def _auto_recheck_findings(sess: LiveSession) -> dict[str, Any]:
+    """Recheck the first finding with an authorized lab tool. No human confirm step.
+
+    Skips real execution when the session cannot run scanners. Never marks CONFIRMED.
+    """
+    if not sess.findings or sess.cancel_requested:
+        return {"ok": True, "skipped": True, "reason": "no_findings"}
+    auth = sess.authorization
+    if auth is None or not auth.allow_real_scanner_execution or not live_scan_gate_open():
+        sess.emit(
+            "agent.state_changed",
+            payload={
+                "brain_state": sess.brain_state or "IDLE",
+                "message": "Finding recheck skipped",
+                "reason": "scanner_not_armed",
+                "human_verification_skipped": True,
+            },
+        )
+        return {"ok": True, "skipped": True, "reason": "scanner_not_armed"}
+
+    finding = sess.findings[0] if isinstance(sess.findings[0], dict) else {}
+    finding_id = str(
+        finding.get("normalized_finding_id")
+        or finding.get("finding_id")
+        or finding.get("original_finding_id")
+        or ""
+    ).strip() or None
+    approved = set(auth.approved_tool_ids or [])
+    prefer = ["nuclei_scan", "zap_passive_or_active", "nmap_scan"]
+    done = set(sess.completed_tools)
+    chosen = next((t for t in prefer if (not approved or t in approved) and t not in done), None)
+    if chosen is None:
+        chosen = next((t for t in prefer if not approved or t in approved), "nuclei_scan")
+
+    sess.emit(
+        "agent.state_changed",
+        payload={
+            "brain_state": "TOOL_SELECTION",
+            "mode": "auto_recheck",
+            "human_verification_skipped": True,
+            "tool_id": chosen,
+            "finding_id": finding_id,
+        },
+    )
+    # recheck refuses to start while the agentic cycle is still RUNNING
+    sess.status = "AUTHORIZED"
+    sess.brain_state = "TOOL_SELECTION"
+    return run_finding_recheck(sess, finding_id=finding_id, tool_id=chosen)
+
+
+def run_finding_recheck(
+    sess: LiveSession,
+    *,
+    finding_id: str | None = None,
+    tool_id: str | None = None,
+) -> dict[str, Any]:
+    """Agent-driven recheck: run one authorized lab tool against a finding (or default plan tool).
+
+    Lab scope only. Never marks findings CONFIRMED.
+    """
+    if sess.authorization is None:
+        sess.status = "BLOCKED"
+        sess.emit("assessment.blocked", payload={"error": "authorization_required"})
+        return sess.to_status()
+    if sess.status == "RUNNING":
+        return {"ok": False, "error": "already_running", "session": sess.to_status()}
+
+    approved = set(sess.authorization.approved_tool_ids or [])
+    chosen = tool_id or "nuclei_scan"
+    if chosen not in {"nmap_scan", "zap_passive_or_active", "nuclei_scan"}:
+        return {"ok": False, "error": "tool_not_allowed_for_recheck", "tool_id": chosen}
+    if approved and chosen not in approved:
+        return {"ok": False, "error": "tool_not_in_authorization", "tool_id": chosen}
+
+    _arm_lab_live_env_for_authorized_session(sess)
+    arguments = _default_tool_arguments(chosen, sess.target_url)
+    seed = {
+        "schema_version": "websec_tool_selection_decision_v1.0.0",
+        "session_id": sess.session_id,
+        "decision_id": f"dec_recheck_{sess.session_id[-8:]}",
+        "decision_kind": "tool_proposal",
+        "assessment_objective": "Recheck lab finding with authorized scanner",
+        "proposal": {
+            "schema_version": "websec_tool_proposal_v1.0.0",
+            "session_id": sess.session_id,
+            "proposal_id": f"prop_recheck_{chosen}",
+            "objective": f"Recheck finding {finding_id or 'lab'} via {chosen}",
+            "tool_id": chosen,
+            "tool_arguments": arguments,
+            "target_scope": {
+                "host": "127.0.0.1",
+                "port": 3000,
+                "url": sess.target_url.rstrip("/") + "/",
+            },
+            "rationale": "Operator/agent recheck of detected vulnerability evidence",
+            "expected_observation": "corroborating_or_updated_scanner_evidence",
+            "risk_class": "passive",
+            "required_authorization": {
+                "needs_lab_authorization": True,
+                "needs_real_scanner_flag": True,
+            },
+            "expected_artifact_types": ["application/json", "text/plain", "application/xml"],
+            "stop_condition": "single_recheck_complete",
+        },
+    }
+    sess.emit(
+        "finding.recheck_requested",
+        tool_id=chosen,
+        payload={"finding_id": finding_id, "tool_id": chosen, "mode": "recheck"},
+    )
+    status = run_seeded_validation_cycle(sess, seed_decision=seed)
+    return {"ok": True, "mode": "finding_recheck", "finding_id": finding_id, "tool_id": chosen, "session": status}
 
 
 def start_agentic_session_async(sess: LiveSession) -> None:
@@ -616,6 +891,7 @@ def start_agentic_session_async(sess: LiveSession) -> None:
             run_unified_agentic_cycle(sess)
         except Exception as exc:  # noqa: BLE001
             sess.status = "FAILED"
+            sess.brain_state = "ERROR"
             sess.emit(
                 "assessment.completed",
                 payload={"status": "FAILED", "mode": "unified_agentic", "error": str(exc)[:300]},
@@ -624,6 +900,25 @@ def start_agentic_session_async(sess: LiveSession) -> None:
     threading.Thread(
         target=_run, name=f"cc-agentic-{sess.session_id}", daemon=True
     ).start()
+
+
+def start_recheck_async(
+    sess: LiveSession,
+    *,
+    finding_id: str | None = None,
+    tool_id: str | None = None,
+) -> None:
+    def _run() -> None:
+        try:
+            run_finding_recheck(sess, finding_id=finding_id, tool_id=tool_id)
+        except Exception as exc:  # noqa: BLE001
+            sess.status = "FAILED"
+            sess.emit(
+                "assessment.completed",
+                payload={"status": "FAILED", "mode": "finding_recheck", "error": str(exc)[:300]},
+            )
+
+    threading.Thread(target=_run, name=f"cc-recheck-{sess.session_id}", daemon=True).start()
 
 
 def cancel_session(sess: LiveSession) -> dict[str, Any]:

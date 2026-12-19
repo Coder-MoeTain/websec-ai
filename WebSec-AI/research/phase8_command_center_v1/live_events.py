@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 EventType = Literal[
     "assessment.started",
+    "assessment.blocked",
     "agent.state_changed",
     "model.inference_started",
     "model.inference_completed",
@@ -25,6 +26,8 @@ EventType = Literal[
     "observation.created",
     "evidence_graph.updated",
     "finding.created",
+    "finding.batch_updated",
+    "finding.recheck_requested",
     "agent.replanning",
     "assessment.completed",
     "assessment.cancelled",

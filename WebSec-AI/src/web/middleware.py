@@ -262,7 +262,7 @@ class RequestContextMiddleware:
                     request_id,
                 )
                 return
-            replay = _replayer(buffered)
+            replay = _replayer(buffered, receive)
             await self.app(scope, replay, _ResponseBridge(send, scope, request_id))
         finally:
             request_id_var.reset(token)
@@ -275,12 +275,26 @@ class _ResponseBridge:
         self._request_id = request_id
         self._start: Message | None = None
         self._parts: list[bytes] = []
+        self._passthrough = False
 
     async def __call__(self, message: Message) -> None:
         if message["type"] == "http.response.start":
+            headers = MutableHeaders(raw=list(message.get("headers") or []))
+            content_type = headers.get("content-type", "")
+            # Live event streams must leave the server as each chunk is produced.
+            # Buffering them until the stream closes hides the agent's work.
+            if "text/event-stream" in content_type.lower():
+                self._passthrough = True
+                apply_security_headers(headers, self._request_id)
+                message["headers"] = headers.raw
+                await self._send(message)
+                return
             self._start = message
             return
         if message["type"] != "http.response.body":
+            await self._send(message)
+            return
+        if self._passthrough:
             await self._send(message)
             return
         self._parts.append(message.get("body") or b"")
@@ -326,12 +340,15 @@ async def _buffer_body(receive: Receive, limit: int) -> tuple[list[Message], boo
             return messages, False
 
 
-def _replayer(messages: list[Message]) -> Receive:
+def _replayer(messages: list[Message], original: Receive) -> Receive:
     pending = list(messages)
 
     async def receive() -> Message:
         if pending:
             return pending.pop(0)
-        return {"type": "http.request", "body": b"", "more_body": False}
+        # After the body is replayed, wait on the real connection. A synthetic
+        # http.request here makes StreamingResponse.listen_for_disconnect spin
+        # and freezes every other request on the event loop.
+        return await original()
 
     return receive

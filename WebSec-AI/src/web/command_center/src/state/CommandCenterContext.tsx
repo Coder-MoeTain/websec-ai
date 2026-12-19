@@ -19,6 +19,7 @@ import {
   fetchExecutions,
   fetchFindings,
   fetchLiveEvents,
+  fetchLiveSession,
   fetchPhase8Reports,
   fetchRecommendations,
   fetchStatus,
@@ -28,9 +29,11 @@ import {
   fetchStdout,
   fetchTimeline,
   prepareAssessment,
+  recheckLiveFinding,
   startAssessmentBlocked,
   startLiveSession,
 } from "../api/client";
+import { localLiveEvent } from "../lib/liveActivity";
 import type {
   AgentEvent,
   AssessmentProgress,
@@ -107,11 +110,18 @@ type Ctx = {
   beginLiveSession: (approvalRef: string) => Promise<Record<string, unknown>>;
   runLiveSeededCycle: () => Promise<Record<string, unknown>>;
   runLiveAgenticCycle: () => Promise<Record<string, unknown>>;
+  runLiveRecheck: (opts?: {
+    finding_id?: string;
+    tool_id?: string;
+  }) => Promise<Record<string, unknown>>;
   cancelLive: () => Promise<Record<string, unknown>>;
   prepare: () => Promise<Record<string, unknown>>;
   tryStartBlocked: () => Promise<Record<string, unknown>>;
   refresh: () => Promise<void>;
   elapsedMs: number;
+  agentWorking: boolean;
+  agentBrainState: string;
+  agentCurrentTool: string | null;
 };
 
 const CommandCenterContext = createContext<Ctx | null>(null);
@@ -157,6 +167,9 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
   const [liveEvents, setLiveEvents] = useState<LiveEvent[]>([]);
   const [liveSessionId, setLiveSessionId] = useState<string | null>(null);
   const [liveSessionStatus, setLiveSessionStatus] = useState<Record<string, unknown> | null>(null);
+  const [runPending, setRunPending] = useState(false);
+  const sessionRef = useRef<string | null>(null);
+  const liveSeqRef = useRef(0);
   const [executions, setExecutions] = useState<ToolExecution[]>([]);
   const [terminal, setTerminal] = useState({
     executionId: null as string | null,
@@ -208,11 +221,23 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
     if (t === "agent.state_changed") {
       const bs = String((ev.payload || {}).brain_state || "IDLE") as BrainState;
       setBrain(bs);
+      setLiveSessionStatus((s) => ({
+        ...(s || {}),
+        status: bs === "IDLE" ? String(s?.status || "AUTHORIZED") : "RUNNING",
+        brain_state: bs,
+        current_tool: tool ?? s?.current_tool ?? null,
+      }));
     }
     if (t === "tool.proposed" && tool) {
       setSelectedTool(tool);
       setToolRuntime((m) => ({ ...m, [tool]: "SELECTED" }));
       setBrain("TOOL_SELECTION");
+      setLiveSessionStatus((s) => ({
+        ...(s || {}),
+        status: "RUNNING",
+        brain_state: "TOOL_SELECTION",
+        current_tool: tool,
+      }));
     }
     if (t === "authorization.rejected") {
       if (tool) setToolRuntime((m) => ({ ...m, [tool]: "BLOCKED" }));
@@ -227,6 +252,12 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       setSelectedTool(tool);
       setBrain("SENDING_COMMAND");
       setTraffic({ kind: "request", tool });
+      setLiveSessionStatus((s) => ({
+        ...(s || {}),
+        status: "RUNNING",
+        brain_state: "SENDING_COMMAND",
+        current_tool: tool,
+      }));
     }
     if (t === "tool.execution_blocked" && tool) {
       setToolRuntime((m) => ({ ...m, [tool]: "BLOCKED" }));
@@ -242,13 +273,34 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       setToolRuntime((m) => ({ ...m, [tool]: "FAILED" }));
       setBrain("ERROR");
     }
-    if (t === "observation.created") {
+    if (t === "observation.created" || t === "finding.batch_updated") {
       setBrain("ANALYZING");
       setTraffic({ kind: "response", tool });
     }
+    if (t === "finding.recheck_requested") {
+      setBrain("TOOL_SELECTION");
+      setLiveSessionStatus((s) => ({
+        ...(s || {}),
+        status: "RUNNING",
+        brain_state: "TOOL_SELECTION",
+        current_tool: tool,
+      }));
+    }
+    if (typeof ev.seq === "number") liveSeqRef.current = Math.max(liveSeqRef.current, ev.seq);
     if (t === "assessment.completed" || t === "assessment.cancelled") {
+      setRunPending(false);
       setBrain("IDLE");
       setTraffic(null);
+      const doneStatus =
+        t === "assessment.cancelled"
+          ? "CANCELLED"
+          : String((ev.payload || {}).status || "COMPLETED");
+      setLiveSessionStatus((s) => ({
+        ...(s || {}),
+        status: doneStatus,
+        brain_state: "IDLE",
+        current_tool: null,
+      }));
     }
   }, []);
 
@@ -389,47 +441,76 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
     });
   }, [stopReplay, stopLiveStream]);
 
-  const beginLiveSession = useCallback(
-    async (approvalRef: string) => {
-      stopReplay();
+  const openLabStream = useCallback(
+    (sid: string) => {
       stopLiveStream();
+      if (typeof EventSource === "undefined") return;
+      try {
+        liveStopRef.current = connectLiveEventStream(sid, {
+          onLive: (ev) => applyLiveEvent(ev),
+        });
+      } catch {
+        liveStopRef.current = null;
+      }
+    },
+    [stopLiveStream, applyLiveEvent],
+  );
+
+  const ensureLiveLabSession = useCallback(
+    async (approvalRef = "CC-LAB-127.0.0.1:3000") => {
+      if (sessionRef.current) return sessionRef.current;
+      stopReplay();
       setMode("LIVE_SESSION");
-      setLiveEvents([]);
+      liveSeqRef.current = 0;
+      setLiveEvents([localLiveEvent("Opening the lab session at 127.0.0.1:3000")]);
       setEvents([]);
       const created = await createLiveSession({
         target_url: "http://127.0.0.1:3000",
         user_approval_ref: approvalRef,
         objective: "Passive authorized assessment of local vulnerable lab",
       });
-      if (!created.ok) return created;
-      const sid = created.session.session_id as string;
-      setLiveSessionId(sid);
+      if (!created.ok || !created.session?.session_id) {
+        throw new Error(String(created.error || "lab_session_failed"));
+      }
+      const sid = String(created.session.session_id);
       const authz = await authorizeLiveSession(sid, {
         use_default_lab_template: true,
         allow_real_scanner_execution: true,
         approval_ref: approvalRef,
       });
+      sessionRef.current = sid;
+      setLiveSessionId(sid);
       setLiveSessionStatus(authz.session || created.session);
-      liveStopRef.current = connectLiveEventStream(sid, {
-        onLive: (ev) => applyLiveEvent(ev),
-        onError: (err) => setBackendError(err.message),
-      });
-      return { created, authz };
+      setLiveEvents((prev) => [
+        ...prev,
+        localLiveEvent("Lab session ready · http://127.0.0.1:3000", sid),
+      ]);
+      openLabStream(sid);
+      return sid;
     },
-    [stopReplay, stopLiveStream, applyLiveEvent],
+    [stopReplay, openLabStream],
+  );
+
+  const beginLiveSession = useCallback(
+    async (approvalRef: string) => {
+      sessionRef.current = null;
+      const sid = await ensureLiveLabSession(approvalRef);
+      return { ok: true, session_id: sid };
+    },
+    [ensureLiveLabSession],
   );
 
   const runLiveSeededCycle = useCallback(async () => {
-    if (!liveSessionId) return { ok: false, error: "no_live_session" };
+    const sid = await ensureLiveLabSession();
     const seed = {
       schema_version: "websec_tool_selection_decision_v1.0.0",
-      session_id: liveSessionId,
+      session_id: sid,
       decision_id: `dec_ui_${Date.now()}`,
       decision_kind: "tool_proposal",
       assessment_objective: "Discover service on authorized local lab port 3000",
       proposal: {
         schema_version: "websec_tool_proposal_v1.0.0",
-        session_id: liveSessionId,
+        session_id: sid,
         proposal_id: `prop_ui_${Date.now()}`,
         objective: "Port/service discovery of 127.0.0.1:3000",
         tool_id: "nmap_scan",
@@ -446,33 +527,142 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
         stop_condition: "single_host_port_3000_complete",
       },
     };
-    const result = await startLiveSession(liveSessionId, { seed_decision: seed, run_async: false });
-    setLiveSessionStatus(result.session || null);
-    // Pull events in case SSE missed sync start
-    const ev = await fetchLiveEvents(liveSessionId, 0);
-    for (const e of ev.events || []) applyLiveEvent(e);
-    return result;
-  }, [liveSessionId, applyLiveEvent]);
+    setRunPending(true);
+    setBrain("PLANNING");
+    try {
+      const result = await startLiveSession(sid, { seed_decision: seed, run_async: false });
+      if (result?.ok === false) {
+        setRunPending(false);
+        setBrain("ERROR");
+        return result;
+      }
+      setLiveSessionStatus(result.session || { status: "RUNNING", brain_state: "PLANNING" });
+      const ev = await fetchLiveEvents(sid, 0);
+      for (const e of ev.events || []) applyLiveEvent(e);
+      return result;
+    } catch (err) {
+      setRunPending(false);
+      setBrain("ERROR");
+      throw err;
+    }
+  }, [ensureLiveLabSession, applyLiveEvent]);
 
   const runLiveAgenticCycle = useCallback(async () => {
-    if (!liveSessionId) return { ok: false, error: "no_live_session" };
-    const result = await startLiveSession(liveSessionId, {
-      agentic: true,
-      run_async: false,
-    });
-    setLiveSessionStatus(result.session || null);
-    const ev = await fetchLiveEvents(liveSessionId, 0);
-    for (const e of ev.events || []) applyLiveEvent(e);
-    return result;
-  }, [liveSessionId, applyLiveEvent]);
+    setRunPending(true);
+    setMode("LIVE_SESSION");
+    setBrain("PLANNING");
+    try {
+      const sid = await ensureLiveLabSession();
+      setLiveEvents((prev) => [...prev, localLiveEvent("Agent run started", sid)]);
+      const result = await startLiveSession(sid, {
+        agentic: true,
+        run_async: true,
+      });
+      if (result?.ok === false) {
+        setRunPending(false);
+        setBrain("ERROR");
+        return result;
+      }
+      setLiveSessionStatus(result.session || { status: "RUNNING", brain_state: "PLANNING" });
+      const ev = await fetchLiveEvents(sid, 0);
+      for (const e of ev.events || []) applyLiveEvent(e);
+      return result;
+    } catch (err) {
+      setRunPending(false);
+      setBrain("ERROR");
+      throw err;
+    }
+  }, [ensureLiveLabSession, applyLiveEvent]);
+
+  const runLiveRecheck = useCallback(
+    async (opts?: { finding_id?: string; tool_id?: string }) => {
+      setRunPending(true);
+      setMode("LIVE_SESSION");
+      setBrain("TOOL_SELECTION");
+      try {
+        const sid = await ensureLiveLabSession();
+        const allowed = new Set(["nmap_scan", "zap_passive_or_active", "nuclei_scan"]);
+        const toolId = opts?.tool_id && allowed.has(opts.tool_id) ? opts.tool_id : "nuclei_scan";
+        const result = await recheckLiveFinding(sid, {
+          finding_id: opts?.finding_id,
+          tool_id: toolId,
+          run_async: true,
+        });
+        setLiveSessionStatus(
+          (result.session as Record<string, unknown>) || {
+            status: "RUNNING",
+            brain_state: "TOOL_SELECTION",
+            current_tool: toolId,
+          },
+        );
+        return result as Record<string, unknown>;
+      } catch (err) {
+        setRunPending(false);
+        setBrain("ERROR");
+        throw err;
+      }
+    },
+    [ensureLiveLabSession],
+  );
 
   const cancelLive = useCallback(async () => {
-    if (!liveSessionId) return { ok: false };
-    const r = await cancelLiveSession(liveSessionId);
+    const sid = sessionRef.current || liveSessionId;
+    if (!sid) return { ok: false };
+    setRunPending(false);
+    const r = await cancelLiveSession(sid);
     setLiveSessionStatus(r.session || null);
+    setBrain("IDLE");
     stopLiveStream();
     return r;
   }, [liveSessionId, stopLiveStream]);
+
+  const liveStatus = String(liveSessionStatus?.status || "");
+  const agentWorking = runPending || liveStatus === "RUNNING";
+  const serverBrain = String(liveSessionStatus?.brain_state || "");
+  const agentBrainState =
+    agentWorking && (serverBrain === "" || serverBrain === "IDLE")
+      ? brain === "IDLE"
+        ? "STARTING"
+        : brain
+      : serverBrain || brain || "IDLE";
+
+  useEffect(() => {
+    if (!agentWorking) return;
+    let stop = false;
+    let inFlight = false;
+    const tick = async () => {
+      const sid = sessionRef.current;
+      if (!sid || stop || inFlight) return;
+      inFlight = true;
+      try {
+        const snap = await fetchLiveSession(sid);
+        if (stop) return;
+        const session = (snap.session || snap) as Record<string, unknown>;
+        setLiveSessionStatus(session);
+        const ev = await fetchLiveEvents(sid, liveSeqRef.current);
+        if (stop) return;
+        for (const e of ev.events || []) applyLiveEvent(e);
+        const st = String(session.status || "");
+        if (st === "COMPLETED" || st === "FAILED" || st === "CANCELLED" || st === "BLOCKED") {
+          setRunPending(false);
+        }
+      } catch {
+        /* stream/poll can miss a beat; the next tick retries */
+      } finally {
+        inFlight = false;
+      }
+    };
+    void tick();
+    const id = window.setInterval(() => void tick(), 400);
+    return () => {
+      stop = true;
+      window.clearInterval(id);
+    };
+  }, [agentWorking, liveSessionId, applyLiveEvent]);
+  const agentCurrentTool =
+    typeof liveSessionStatus?.current_tool === "string"
+      ? liveSessionStatus.current_tool
+      : selectedTool;
 
   const loadTerminal = useCallback(async (executionId: string) => {
     const [stdout, stderr] = await Promise.all([
@@ -518,11 +708,15 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       beginLiveSession,
       runLiveSeededCycle,
       runLiveAgenticCycle,
+      runLiveRecheck,
       cancelLive,
       prepare: prepareAssessment,
       tryStartBlocked: startAssessmentBlocked,
       refresh,
       elapsedMs,
+      agentWorking,
+      agentBrainState,
+      agentCurrentTool,
     }),
     [
       view,
@@ -555,9 +749,13 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       beginLiveSession,
       runLiveSeededCycle,
       runLiveAgenticCycle,
+      runLiveRecheck,
       cancelLive,
       refresh,
       elapsedMs,
+      agentWorking,
+      agentBrainState,
+      agentCurrentTool,
     ],
   );
 

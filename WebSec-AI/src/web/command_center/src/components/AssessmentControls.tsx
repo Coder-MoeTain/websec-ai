@@ -11,43 +11,26 @@ export function AssessmentControls() {
     replaying,
     status,
     refresh,
-    beginLiveSession,
     runLiveSeededCycle,
     runLiveAgenticCycle,
     cancelLive,
     liveSessionId,
     liveSessionStatus,
+    agentWorking,
   } = useCommandCenter();
-  const [msg, setMsg] = useState<string>("");
-  const [approvalRef, setApprovalRef] = useState("CC-LIVE-USER-APPROVAL-127.0.0.1:3000");
-  const [confirmLive, setConfirmLive] = useState(false);
+  const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
 
-  const liveAuth = Boolean(
-    status?.live_authorization?.live_session_authorized ||
-      liveSessionStatus?.live_session_authorized,
-  );
+  function brief(result: unknown): string {
+    const r = (result || {}) as Record<string, unknown>;
+    const session = (r.session || {}) as Record<string, unknown>;
+    const status = session.status || r.mode || r.session_id || r.error;
+    return status ? String(status) : r.ok === false ? "failed" : "ok";
+  }
+
   const gateOpen = Boolean(status?.live_authorization?.live_scan_gate_open);
-  const sessionStatus = String(liveSessionStatus?.status || "—");
-  const authBound =
-    Boolean(liveSessionId) &&
-    ["AUTHORIZED", "RUNNING", "COMPLETED", "BLOCKED"].includes(sessionStatus);
-
-  const runDisabledReason = !liveSessionId
-    ? "Create and bind a live session first"
-    : !authBound && sessionStatus === "CREATED"
-      ? "Authorization not bound yet"
-      : !gateOpen
-        ? "Live scan gate is closed (WEBSEC_CC_ALLOW_LIVE_SCAN=0)"
-        : busy
-          ? "Operation in progress"
-          : "";
-
-  const cancelDisabledReason = !liveSessionId
-    ? "No live session to cancel"
-    : busy
-      ? "Operation in progress"
-      : "";
+  const sessionStatus = String(liveSessionStatus?.status || "idle");
+  const runBlocked = busy || agentWorking;
 
   return (
     <section
@@ -55,27 +38,29 @@ export function AssessmentControls() {
       id="assessment-controls"
     >
       <div className="panel-h">
-        <span>ASSESSMENT CONTROLS</span>
-        <span className={`pill ${mode === "LIVE_SESSION" ? "warn" : "ok"}`}>{mode}</span>
+        <span>Controls</span>
+        <span className={`pill ${mode === "LIVE_SESSION" ? "warn" : "ok"}`}>
+          {mode === "LIVE_SESSION" ? "LIVE" : "REPLAY"}
+        </span>
       </div>
       <div className="panel-b assessment-controls-body">
         <div className="control-grid">
           <div className="control-block">
-            <label className="control-label">1. Mode</label>
+            <label className="control-label">Mode</label>
             <div className="mode-toggle">
               <button
                 type="button"
                 className={`btn ${mode === "RECORDED_PILOT_REPLAY" ? "" : "ghost"}`}
                 onClick={() => setMode("RECORDED_PILOT_REPLAY")}
               >
-                RECORDED PILOT REPLAY
+                Replay
               </button>
               <button
                 type="button"
                 className={`btn ${mode === "LIVE_SESSION" ? "" : "ghost"}`}
                 onClick={() => setMode("LIVE_SESSION")}
               >
-                LIVE SESSION
+                Live lab
               </button>
             </div>
           </div>
@@ -83,116 +68,70 @@ export function AssessmentControls() {
           {mode === "LIVE_SESSION" ? (
             <>
               <div className="control-block">
-                <label className="control-label" htmlFor="cc-live-approval-ref">
-                  2. Approval reference
-                </label>
-                <input
-                  id="cc-live-approval-ref"
-                  className="field"
-                  value={approvalRef}
-                  onChange={(e) => setApprovalRef(e.target.value)}
-                  placeholder="Fresh session approval ref (do not reuse pilot)"
-                />
-              </div>
-
-              <div className="control-block">
-                <label className="control-label">3. Bind authorization</label>
-                <div className="btn-row">
-                  <button
-                    type="button"
-                    className="btn"
-                    disabled={busy || approvalRef.trim().length < 3}
-                    title={
-                      approvalRef.trim().length < 3
-                        ? "Approval ref must be at least 3 characters"
-                        : "Creates session and binds default lab authorization_v1"
-                    }
-                    onClick={() => setConfirmLive(true)}
-                  >
-                    Create + bind…
-                  </button>
-                  <button type="button" className="btn ghost" onClick={() => void refresh()}>
-                    Refresh
-                  </button>
-                </div>
-              </div>
-
-              <div className="control-block">
-                <label className="control-label">4. Status</label>
+                <label className="control-label">Lab</label>
                 <div className="status-chips">
-                  <span className={`pill ${authBound ? "ok" : "warn"}`}>
-                    {authBound ? "AUTH BOUND" : "AUTH OPEN"}
-                  </span>
                   <span className={`pill ${gateOpen ? "ok" : "bad"}`}>
                     SCAN {gateOpen ? "ON" : "OFF"}
                   </span>
-                  <span className="pill">{sessionStatus}</span>
+                  <span className={`pill ${agentWorking ? "live" : ""}`}>{sessionStatus}</span>
+                  {liveSessionId ? <span className="pill">SESSION</span> : null}
                 </div>
               </div>
 
               <div className="control-block">
-                <label className="control-label">5. Run</label>
+                <label className="control-label">Agent</label>
                 <div className="btn-row">
                   <button
                     type="button"
                     className="btn"
-                    disabled={Boolean(runDisabledReason)}
-                    title={runDisabledReason || "Start seeded cycle"}
+                    disabled={runBlocked}
                     onClick={async () => {
                       setBusy(true);
                       try {
-                        setMsg(JSON.stringify(await runLiveSeededCycle(), null, 2));
+                        setMsg(brief(await runLiveAgenticCycle()));
                       } finally {
                         setBusy(false);
                       }
                     }}
                   >
-                    Run seeded cycle
+                    {agentWorking ? "Running…" : "Run agent"}
                   </button>
                   <button
                     type="button"
-                    className="btn"
-                    disabled={Boolean(runDisabledReason)}
-                    title={
-                      runDisabledReason ||
-                      "Full agentic: FROZEN planner → LIVE scanners → report (lab only)"
-                    }
+                    className="btn ghost"
+                    disabled={runBlocked}
                     onClick={async () => {
                       setBusy(true);
                       try {
-                        setMsg(JSON.stringify(await runLiveAgenticCycle(), null, 2));
+                        setMsg(brief(await runLiveSeededCycle()));
                       } finally {
                         setBusy(false);
                       }
                     }}
                   >
-                    Run agentic assessment
+                    Single tool
                   </button>
                   <button
                     type="button"
                     className="btn danger"
-                    disabled={Boolean(cancelDisabledReason)}
-                    title={cancelDisabledReason || "Cancel session"}
+                    disabled={!liveSessionId || busy}
                     onClick={async () => {
                       setBusy(true);
                       try {
-                        setMsg(JSON.stringify(await cancelLive(), null, 2));
+                        setMsg(brief(await cancelLive()));
                       } finally {
                         setBusy(false);
                       }
                     }}
                   >
-                    Cancel
+                    Stop
                   </button>
                 </div>
-                {runDisabledReason ? (
-                  <p className="meta-line warn-text">Disabled: {runDisabledReason}</p>
-                ) : null}
               </div>
             </>
           ) : (
             <div className="control-block">
-              <label className="control-label">Actions</label>
+              <label className="control-label">Replay</label>
               <div className="btn-row">
                 <button type="button" className="btn" onClick={() => void refresh()}>
                   Refresh
@@ -200,12 +139,12 @@ export function AssessmentControls() {
                 <button
                   type="button"
                   className="btn ghost"
-                  onClick={async () => setMsg(JSON.stringify(await prepare(), null, 2))}
+                  onClick={async () => setMsg(brief(await prepare()))}
                 >
                   Prepare
                 </button>
                 <button type="button" className="btn" disabled={replaying} onClick={() => startReplay()}>
-                  Replay
+                  Play
                 </button>
                 <button type="button" className="btn ghost" disabled={!replaying} onClick={stopReplay}>
                   Stop
@@ -215,41 +154,7 @@ export function AssessmentControls() {
           )}
         </div>
 
-        {confirmLive ? (
-          <div className="finding-card confirm-card">
-            <p>
-              Bind live auth for <strong>http://127.0.0.1:3000/</strong> only (no auto-scan).
-            </p>
-            <div className="btn-row">
-              <button
-                type="button"
-                className="btn danger"
-                disabled={busy}
-                onClick={async () => {
-                  setBusy(true);
-                  try {
-                    const r = await beginLiveSession(approvalRef.trim());
-                    setMsg(JSON.stringify(r, null, 2));
-                    setConfirmLive(false);
-                  } finally {
-                    setBusy(false);
-                  }
-                }}
-              >
-                Confirm
-              </button>
-              <button type="button" className="btn ghost" onClick={() => setConfirmLive(false)}>
-                Cancel
-              </button>
-            </div>
-          </div>
-        ) : null}
-
-        {msg ? (
-          <pre className="terminal compact-terminal" aria-label="Action result">
-            {msg}
-          </pre>
-        ) : null}
+        {msg ? <p className="meta-line">{msg}</p> : null}
       </div>
     </section>
   );

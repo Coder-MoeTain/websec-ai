@@ -92,36 +92,52 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
 
   it("renders overview KPIs, tools, and activity timeline", async () => {
     render(<App />);
-    expect((await screen.findAllByText(/COMMAND CENTER/i)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/WEBSEC-AI/i)).length).toBeGreaterThan(0);
     expect(await screen.findByTestId("overview-kpis")).toBeInTheDocument();
-    expect(screen.getByTestId("kpi-tools")).toHaveTextContent(/Tools Online/i);
-    expect(screen.getByTestId("kpi-confirmed")).toHaveTextContent(/Confirmed Vulnerabilities/i);
+    expect(screen.getByTestId("kpi-agent")).toHaveTextContent(/Agent/i);
+    expect(screen.getByTestId("kpi-tools")).toHaveTextContent(/Tools online/i);
+    expect(screen.getByTestId("kpi-findings")).toHaveTextContent(/Findings/i);
     expect(screen.getByTestId("security-tools-panel")).toBeInTheDocument();
     expect(screen.getByTestId("agent-timeline")).toBeInTheDocument();
     expect(screen.getByTestId("followup-panel")).toBeInTheDocument();
   });
 
-  it("shows follow-up recommendation status distinct from execution", async () => {
+  it("runs the lab agent from overview without a human review step", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Run agent$/i }));
+    await waitFor(() => expect(screen.getByTestId("agent-working-banner")).toBeInTheDocument());
+    const fetchMock = vi.mocked(fetch);
+    const start = fetchMock.mock.calls.find(([u, init]) => {
+      const url = String(u);
+      const method = String((init as RequestInit | undefined)?.method || "GET").toUpperCase();
+      return method === "POST" && url.includes("/start");
+    });
+    expect(start).toBeTruthy();
+    const body = JSON.parse(String((start?.[1] as RequestInit).body || "{}"));
+    expect(body.agentic).toBe(true);
+    expect(screen.queryByTestId("human-verification")).not.toBeInTheDocument();
+  });
+
+  it("shows agent tool recommendations with run action", async () => {
     const user = userEvent.setup();
     render(<App />);
     const panel = await screen.findByTestId("followup-panel");
-    expect(within(panel).getByText(/Follow-up Recommendations/i)).toBeInTheDocument();
+    expect(within(panel).getByText(/Agent tools/i)).toBeInTheDocument();
     expect(await screen.findByTestId("recommendation-list")).toBeInTheDocument();
     expect(screen.getByText(/Possible SQL Injection/i)).toBeInTheDocument();
     expect(screen.getByText(/^SQLMap$/i)).toBeInTheDocument();
-    expect(screen.getByTestId("rec-status")).toHaveTextContent(/Awaiting Review/i);
+    expect(within(panel).getByRole("button", { name: /Run tool/i })).toBeInTheDocument();
     await user.click(screen.getByTestId("recommendation-row").querySelector("button")!);
     const detail = await screen.findByTestId("recommendation-detail");
-    expect(within(detail).getByText(/Not executed/i)).toBeInTheDocument();
-    expect(within(detail).getByText(/Not selected/i)).toBeInTheDocument();
-    expect(within(detail).getByText(/Not approved/i)).toBeInTheDocument();
+    expect(within(detail).getByText(/expected/i)).toBeInTheDocument();
   });
 
   it("supports page scrolling without clipping live assessment controls", async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
-    const panel = await screen.findByText(/ASSESSMENT CONTROLS/i);
+    const panel = await screen.findByText(/^Controls$/i);
     const section = panel.closest(".assessment-controls-wide") as HTMLElement;
     expect(section).toBeTruthy();
     const style = window.getComputedStyle(section);
@@ -134,7 +150,7 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
       vi.fn(async () => ({ ok: false, status: 503, text: async () => "down", json: async () => ({}) }) as Response),
     );
     render(<App />);
-    await waitFor(() => expect(screen.getByText(/DISCONNECTED/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^OFF$/i)).toBeInTheDocument());
   });
 
   it("shows tool REAL/OFFLINE classification from fixture", async () => {
@@ -165,29 +181,27 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
 
   it("does not claim live lab authorization from fixture", async () => {
     render(<App />);
-    await waitFor(() => expect(screen.getByText(/NO LIVE LAB AUTH/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^NO AUTH$/i)).toBeInTheDocument());
   });
 
-  it("exposes live session controls and disabled run reason", async () => {
+  it("starts the lab agent without an approval form", async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
-    const liveBtn = await screen.findByRole("button", { name: /^LIVE SESSION$/i });
-    await user.click(liveBtn);
-    expect(await screen.findByLabelText(/Approval reference/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Create \+ bind/i })).toBeInTheDocument();
-    const run = screen.getByRole("button", { name: /Run seeded cycle/i });
-    expect(run).toBeDisabled();
-    expect(screen.getByText(/Disabled: Create and bind a live session first/i)).toBeInTheDocument();
+    await user.click(await screen.findByRole("button", { name: /^Live lab$/i }));
+    expect(screen.queryByLabelText(/^Approval$/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Bind lab auth/i })).not.toBeInTheDocument();
+    expect(screen.queryByTestId("human-verification")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Run agent$/i })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /^Single tool$/i })).toBeEnabled();
   });
 
-  it("renders workflow stages from backend-backed labels", async () => {
+  it("renders agent activity panel on live assessment", async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
-    expect(await screen.findByText(/^SESSION$/i)).toBeInTheDocument();
-    expect(screen.getByText(/^AUTH$/i)).toBeInTheDocument();
-    expect(screen.getByText(/^REVIEW$/i)).toBeInTheDocument();
+    expect(await screen.findByTestId("agent-timeline")).toBeInTheDocument();
+    expect(screen.getByText(/^Controls$/i)).toBeInTheDocument();
   });
 
   it("renders actual terminal stdout from fixture execution", async () => {
@@ -197,22 +211,21 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
     expect(screen.getAllByText(/abc123deadbeef/i).length).toBeGreaterThan(0);
   });
 
-  it("progress remains indeterminate when percent is null", async () => {
+  it("live assessment shows agent controls without auto-run", async () => {
     const user = userEvent.setup();
     render(<App />);
     await user.click(await screen.findByRole("button", { name: /^Live Assessment$/i }));
-    await waitFor(() => expect(screen.getByText(/Progress: Indeterminate/i)).toBeInTheDocument());
+    await user.click(await screen.findByRole("button", { name: /^Live lab$/i }));
+    expect(await screen.findByRole("button", { name: /^Run agent$/i })).toBeInTheDocument();
   });
 
   it("shows scanner-reported findings and confirmed=0 without treating alerts as truth", async () => {
     const user = userEvent.setup();
     render(<App />);
-    const confirmedKpi = await screen.findByTestId("kpi-confirmed");
-    expect(within(confirmedKpi).getByText("0")).toBeInTheDocument();
-    expect(confirmedKpi).toHaveTextContent(/Human verification only/i);
+    expect(await screen.findByTestId("kpi-findings")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /^Findings$/i }));
     expect(await screen.findByTestId("findings-panel")).toBeInTheDocument();
-    expect(screen.getByText(/Confirmed 0 · human only/i)).toBeInTheDocument();
+    expect(screen.getByText(/Confirmed 0/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Scanner-reported/i).length).toBeGreaterThan(0);
   });
 
@@ -378,13 +391,10 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
     expect(evidence).toHaveTextContent("12");
     expect(evidence).toHaveTextContent(/CONFIRMED vulnerabilities/i);
 
-    const human = screen.getByTestId("human-verification");
-    expect(human).toHaveTextContent(/ONLY PATH TO CONFIRMED/i);
-    expect(human).toHaveTextContent(/cannot set CONFIRMED/i);
-
+    expect(screen.queryByTestId("human-verification")).not.toBeInTheDocument();
     const limits = screen.getByTestId("research-limitations");
-    expect(limits).toHaveTextContent(/Nuclei was launched by deterministic fallback/i);
-    expect(limits).toHaveTextContent(/3\/8 model decisions failed schema validation/i);
+    expect(limits).toHaveTextContent(/Human review skipped/i);
+    expect(limits).toHaveTextContent(/does not mark findings confirmed/i);
 
     expect(screen.getByTestId("research-disclaimer")).toBeVisible();
     expect(screen.getAllByText(/SCANNER_REPORTED/i).length).toBeGreaterThan(0);

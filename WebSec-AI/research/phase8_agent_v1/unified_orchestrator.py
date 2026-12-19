@@ -6,7 +6,7 @@ authorization → execution → OODA feedback. CAS persistence via ToolExecution
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Callable
 from uuid import uuid4
 
 from research.autonomous_execution_v1.events import utc_now
@@ -92,10 +92,12 @@ class UnifiedAgentOrchestrator:
         allow_real_scanner_execution: bool = False,
         agent_authorization: Any | None = None,
         approved_tool_ids: list[str] | None = None,
+        cancel_check: Callable[[], bool] | None = None,
     ):
         self.objective = objective
         self.dry_run = dry_run
         self.assessment = assessment
+        self._cancel_check = cancel_check
         self.registry = get_canonical_registry()
         tools = list(approved_tool_ids) if approved_tool_ids is not None else (
             list(plan) if plan is not None else None
@@ -590,7 +592,8 @@ class UnifiedAgentOrchestrator:
         blocked = False
         limit = self.auth.state.budget.max_iterations
         while steps < limit:
-            if self.auth.state.cancelled:
+            if self.auth.state.cancelled or (self._cancel_check and self._cancel_check()):
+                self.auth.state.cancelled = True
                 stop_reason = "cancelled"
                 blocked = True
                 self.auth.state.emit("assessment.blocked", reason="cancelled")

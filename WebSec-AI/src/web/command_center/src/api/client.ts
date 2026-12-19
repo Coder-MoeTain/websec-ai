@@ -282,6 +282,34 @@ export async function startLiveSession(
   return r.json();
 }
 
+export async function recheckLiveFinding(
+  sessionId: string,
+  body: { finding_id?: string; tool_id?: string; run_async?: boolean } = {},
+) {
+  const r = await fetch(`${LIVE}/sessions/${encodeURIComponent(sessionId)}/recheck`, {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      finding_id: body.finding_id,
+      tool_id: body.tool_id ?? "nuclei_scan",
+      run_async: body.run_async ?? true,
+    }),
+  });
+  if (!r.ok) {
+    const detail = await r.text();
+    throw new Error(`HTTP ${r.status}: ${detail.slice(0, 200)}`);
+  }
+  return r.json() as Promise<{
+    ok: boolean;
+    mode?: string;
+    finding_id?: string | null;
+    tool_id?: string | null;
+    started_async?: boolean;
+    session?: Record<string, unknown>;
+  }>;
+}
+
 export async function cancelLiveSession(sessionId: string) {
   const r = await fetch(`${LIVE}/sessions/${encodeURIComponent(sessionId)}/cancel`, {
     method: "POST",
@@ -304,6 +332,7 @@ export async function fetchLiveGates() {
   return getJson<{
     live_scan_gate_open: boolean;
     live_infer_gate_open: boolean;
+    production_mode?: boolean;
     policy?: Record<string, unknown>;
     note?: string;
     infer_toggle_writable?: boolean;
@@ -325,6 +354,8 @@ export async function updateLiveGates(body: { allow_live_infer: boolean }) {
     ok: boolean;
     live_scan_gate_open: boolean;
     live_infer_gate_open: boolean;
+    production_mode?: boolean;
+    infer_toggle_writable?: boolean;
     policy?: Record<string, unknown>;
     note?: string;
   }>;

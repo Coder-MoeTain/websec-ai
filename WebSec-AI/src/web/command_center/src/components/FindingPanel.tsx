@@ -7,7 +7,7 @@ const FILTERS = [
   { key: "ALL", label: "All" },
   { key: "SCANNER_ALERT", label: "Scanner-reported" },
   { key: "CORROBORATED", label: "Corroborated" },
-  { key: "HUMAN_REVIEW_REQUIRED", label: "Human review" },
+  { key: "HUMAN_REVIEW_REQUIRED", label: "Recheck" },
   { key: "CONFIRMED", label: "Confirmed" },
   { key: "CANDIDATE", label: "Candidate" },
   { key: "REJECTED", label: "Rejected" },
@@ -16,7 +16,7 @@ const FILTERS = [
 function statusLabel(bucketKey: string, f: Finding): string {
   const v = (f.verification_status || f.state || "").toUpperCase();
   if (v.includes("CONFIRM")) return "Confirmed";
-  if (v.includes("HUMAN") || bucketKey === "HUMAN_REVIEW_REQUIRED") return "Human review required";
+  if (v.includes("HUMAN") || bucketKey === "HUMAN_REVIEW_REQUIRED") return "Recheck";
   if (v.includes("CORROBOR") || bucketKey === "CORROBORATED") return "Corroborated";
   if (bucketKey === "SCANNER_ALERT" || v.includes("SCANNER")) return "Scanner-reported";
   if (bucketKey === "CANDIDATE") return "Candidate";
@@ -26,7 +26,7 @@ function statusLabel(bucketKey: string, f: Finding): string {
 
 function statusTone(label: string): string {
   if (label === "Confirmed") return "bad";
-  if (label === "Human review required") return "warn";
+  if (label === "Recheck") return "warn";
   if (label === "Corroborated") return "ok";
   return "";
 }
@@ -38,7 +38,8 @@ function findingIdOf(f: Finding, fallback: string): string {
 }
 
 export function FindingPanel() {
-  const { findings, evidence, setView, refresh } = useCommandCenter();
+  const { findings, evidence, setView, refresh, runLiveRecheck, agentWorking } =
+    useCommandCenter();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["key"]>("ALL");
   const [active, setActive] = useState<Finding | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -82,7 +83,7 @@ export function FindingPanel() {
     <section className="panel findings-panel" data-testid="findings-panel">
       <div className="panel-h">
         <span>Findings</span>
-        <span className="pill">Confirmed {confirmed} · human only</span>
+        <span className="pill">Confirmed {confirmed}</span>
       </div>
       <div className="panel-b">
         <div className="filter-row">
@@ -180,21 +181,32 @@ export function FindingPanel() {
                       </div>
                       <div>
                         <dt>Actions</dt>
-                        <dd>
+                        <dd className="btn-row">
+                          <button
+                            type="button"
+                            className="btn compact"
+                            disabled={agentWorking || busyId === id}
+                            onClick={() => {
+                              setBusyId(id);
+                              setError(null);
+                              void runLiveRecheck({
+                                finding_id: id,
+                                tool_id: "nuclei_scan",
+                              })
+                                .catch((e) => setError((e as Error).message))
+                                .finally(() => setBusyId(null));
+                            }}
+                          >
+                            Recheck
+                          </button>
                           <button
                             type="button"
                             className="btn danger compact"
                             disabled={busyId === id}
                             onClick={() => void onDelete(f, `row-${i}`)}
                           >
-                            Delete finding
+                            Delete
                           </button>
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>Raw record</dt>
-                        <dd>
-                          <pre className="activity-pre">{JSON.stringify(f, null, 2)}</pre>
                         </dd>
                       </div>
                     </dl>

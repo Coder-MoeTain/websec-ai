@@ -31,6 +31,7 @@ def _client() -> TestClient:
 def _reset_env() -> None:
     os.environ.pop("WEBSEC_CC_ALLOW_LIVE_SCAN", None)
     os.environ.pop("WEBSEC_CC_ALLOW_LIVE_INFER", None)
+    os.environ.pop("WEBSEC_PRODUCTION", None)
     clear_live_policy_cache()
 
 
@@ -50,6 +51,46 @@ def test_gpu_inference_remains_disabled_by_default():
     assert live_infer_feature_enabled() is False
     g = _client().get("/api/research/command-center/live/gates").json()
     assert g["live_infer_gate_open"] is False
+
+
+def test_production_mode_forces_live_gates_closed():
+    _reset_env()
+    os.environ["WEBSEC_PRODUCTION"] = "1"
+    # Even if lab scan env is open, production mode wins fail-closed.
+    os.environ["WEBSEC_CC_ALLOW_LIVE_SCAN"] = "1"
+    clear_live_policy_cache()
+    policy = get_live_policy()
+    assert policy["production_mode"] is True
+    assert policy["allow_live_scan"] is False
+    assert policy["allow_live_infer"] is False
+    assert live_scan_feature_enabled() is False
+    g = _client().get("/api/research/command-center/live/gates").json()
+    assert g["live_scan_gate_open"] is False
+    assert g["production_mode"] is True
+    assert g["infer_toggle_writable"] is False
+    _reset_env()
+
+
+def test_production_mode_blocks_infer_gate_toggle():
+    _reset_env()
+    os.environ["WEBSEC_PRODUCTION"] = "1"
+    clear_live_policy_cache()
+    c = _client()
+    blocked = c.post(
+        "/api/research/command-center/live/gates",
+        json={"allow_live_infer": True},
+    )
+    assert blocked.status_code == 403
+    detail = blocked.json()["detail"]
+    assert detail["error"] == "production_mode_fail_closed"
+    assert live_infer_feature_enabled() is False
+    try:
+        set_live_infer_gate(True, source="test_should_fail")
+        raise AssertionError("set_live_infer_gate must refuse under WEBSEC_PRODUCTION=1")
+    except RuntimeError as exc:
+        assert "WEBSEC_PRODUCTION" in str(exc) or "production" in str(exc).lower()
+    finally:
+        _reset_env()
 
 
 def test_missing_authorization_still_blocks_execution():
@@ -198,10 +239,10 @@ def test_risky_scanner_modes_rejected():
     assert not any(e["event_type"] == "tool.execution_started" for e in events)
 
 
-def test_default_max_invocations_is_three():
+def test_default_max_invocations_supports_agentic_recheck():
     _reset_env()
-    assert default_max_tool_invocations() == 3
-    assert get_live_policy()["max_tool_invocations_per_session"] == 3
+    assert default_max_tool_invocations() == 8
+    assert get_live_policy()["max_tool_invocations_per_session"] == 8
 
 
 def test_historical_pilot_authorization_not_reused():

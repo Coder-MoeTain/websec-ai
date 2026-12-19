@@ -63,6 +63,17 @@ class ValidateProposalBody(BaseModel):
     decision: dict[str, Any]
 
 
+class RecheckBody(BaseModel):
+    """Agent/operator recheck of a finding with an authorized lab tool."""
+
+    finding_id: str | None = None
+    tool_id: str | None = Field(
+        default="nuclei_scan",
+        description="nmap_scan | zap_passive_or_active | nuclei_scan",
+    )
+    run_async: bool = True
+
+
 def _sess(session_id: str):
     s = STORE.get(session_id)
     if not s:
@@ -79,24 +90,51 @@ class GatesUpdateBody(BaseModel):
 @router.get("/gates")
 def gates(_auth: RequireRead) -> dict[str, Any]:
     policy = policy_snapshot_for_api()
-    return {
-        "live_scan_gate_open": live_scan_gate_open(),
-        "live_infer_gate_open": live_infer_gate_open(),
-        "policy": policy,
-        "infer_toggle_writable": True,
-        "note": (
-            "Live scanner feature defaults ON for the local lab (config/default.yaml). "
+    prod = bool(policy.get("production_mode"))
+    scan_open = live_scan_gate_open()
+    if prod:
+        note = (
+            "WEBSEC_PRODUCTION=1 — fail-closed: LIVE scan and GPU infer are forced OFF. "
+            "Not a production-autonomy claim; clears when production mode is unset and "
+            "lab gates are explicitly re-opened. Authorization_v1 is still required for any live work."
+        )
+    elif scan_open:
+        note = (
+            "Live scanner feature is OPEN for the local lab. "
             "GPU live inference defaults OFF until enabled in Settings (or WEBSEC_CC_ALLOW_LIVE_INFER=1). "
             "Opening the gate does not start GPU work by itself and does not authorize scanners — "
             "a fresh session-bound authorization_v1 is still required. "
-            "Immediate disable: set WEBSEC_CC_ALLOW_LIVE_INFER=0 or toggle OFF in Settings."
-        ),
+            "Immediate disable: WEBSEC_CC_ALLOW_LIVE_SCAN=0 or WEBSEC_PRODUCTION=1."
+        )
+    else:
+        note = (
+            "Live scanner feature is CLOSED. "
+            "GPU live inference remains OFF unless explicitly enabled. "
+            "Lab enable: WEBSEC_CC_ALLOW_LIVE_SCAN=1 (never for unbounded/internet targets)."
+        )
+    return {
+        "live_scan_gate_open": scan_open,
+        "live_infer_gate_open": live_infer_gate_open(),
+        "production_mode": prod,
+        "policy": policy,
+        "infer_toggle_writable": not prod,
+        "note": note,
     }
 
 
 @router.post("/gates")
 def update_gates(body: GatesUpdateBody, _auth: RequireRead) -> dict[str, Any]:
     """Toggle GPU live-inference feature gate (Settings). Read-only for scan gate."""
+    from src.web.command_center.live_policy import get_live_policy
+
+    if get_live_policy().get("production_mode"):
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "error": "production_mode_fail_closed",
+                "message": "WEBSEC_PRODUCTION=1 blocks gate changes. Unset production mode first.",
+            },
+        )
     if body.allow_live_infer is None:
         raise HTTPException(
             status_code=400,
@@ -105,11 +143,19 @@ def update_gates(body: GatesUpdateBody, _auth: RequireRead) -> dict[str, Any]:
                 "message": "Provide allow_live_infer true|false. Live scan remains env/YAML only.",
             },
         )
-    snap = set_live_infer_gate(bool(body.allow_live_infer), source="settings_ui")
+    try:
+        snap = set_live_infer_gate(bool(body.allow_live_infer), source="settings_ui")
+    except RuntimeError as exc:
+        raise HTTPException(
+            status_code=403,
+            detail={"error": "production_mode_fail_closed", "message": str(exc)},
+        ) from exc
     return {
         "ok": True,
         "live_scan_gate_open": live_scan_gate_open(),
         "live_infer_gate_open": live_infer_gate_open(),
+        "production_mode": bool(snap.get("production_mode")),
+        "infer_toggle_writable": not bool(snap.get("production_mode")),
         "policy": snap,
         "note": (
             "GPU live inference gate updated for this API process. "
@@ -186,20 +232,14 @@ def start_session(session_id: str, body: StartBody, _auth: RequireRead) -> dict[
     if sess.status in {"RUNNING"}:
         raise HTTPException(status_code=409, detail={"error": "already_running"})
     if body.agentic:
-        if body.run_async:
-            orch.start_agentic_session_async(sess)
-            return {
-                "ok": True,
-                "started_async": True,
-                "mode": "unified_agentic",
-                "session": sess.to_status(),
-            }
-        status = orch.run_unified_agentic_cycle(sess)
+        # Always background the lab cycle so status/event polls stay responsive
+        # while Nmap, ZAP, and Nuclei run.
+        orch.start_agentic_session_async(sess)
         return {
             "ok": True,
-            "started_async": False,
+            "started_async": True,
             "mode": "unified_agentic",
-            "session": status,
+            "session": sess.to_status(),
         }
     if body.run_async:
         orch.start_session_async(sess, seed_decision=body.seed_decision)
@@ -211,6 +251,36 @@ def start_session(session_id: str, body: StartBody, _auth: RequireRead) -> dict[
 @router.post("/sessions/{session_id}/cancel")
 def cancel_session(session_id: str, _auth: RequireRead) -> dict[str, Any]:
     return {"ok": True, "session": orch.cancel_session(_sess(session_id))}
+
+
+@router.post("/sessions/{session_id}/recheck")
+def recheck_finding(session_id: str, body: RecheckBody, _auth: RequireRead) -> dict[str, Any]:
+    """Drive an authorized lab tool to recheck a finding. Never auto-CONFIRMED."""
+    sess = _sess(session_id)
+    if sess.status in {"RUNNING"}:
+        raise HTTPException(status_code=409, detail={"error": "already_running"})
+    if body.run_async:
+        orch.start_recheck_async(
+            sess,
+            finding_id=body.finding_id,
+            tool_id=body.tool_id,
+        )
+        return {
+            "ok": True,
+            "started_async": True,
+            "mode": "finding_recheck",
+            "finding_id": body.finding_id,
+            "tool_id": body.tool_id,
+            "session": sess.to_status(),
+        }
+    result = orch.run_finding_recheck(
+        sess,
+        finding_id=body.finding_id,
+        tool_id=body.tool_id,
+    )
+    if not result.get("ok", True) and result.get("error"):
+        raise HTTPException(status_code=400, detail=result)
+    return result
 
 
 @router.get("/sessions/{session_id}/events")

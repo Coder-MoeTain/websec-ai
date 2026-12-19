@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useCommandCenter } from "../state/CommandCenterContext";
+import { describeLiveEvent, toolLabel } from "../lib/liveActivity";
 import type { AgentEvent, LiveEvent } from "../types";
 
 type TimelineRow = {
@@ -26,6 +27,8 @@ function shortTitle(category: string, summary: string, tool: string | null): str
     return t ? `${prettyTool(t)} via fallback` : "Deterministic fallback";
   }
   if (c.includes("OBSERVATION") || c.includes("EVIDENCE")) return "Evidence saved";
+  if (c.includes("RECHECK")) return t ? `Recheck via ${prettyTool(t)}` : "Finding recheck";
+  if (c.includes("FINDING")) return "Findings updated";
   if (c.includes("AUTHORIZATION")) return t ? `Authorization · ${prettyTool(t)}` : "Authorization check";
   if (c.includes("BLOCK")) return "Blocked";
   if (c.includes("ERROR") || c.includes("FAIL")) return t ? `${prettyTool(t)} failed` : "Error";
@@ -35,15 +38,7 @@ function shortTitle(category: string, summary: string, tool: string | null): str
 }
 
 function prettyTool(id: string): string {
-  const map: Record<string, string> = {
-    nmap_scan: "Nmap",
-    zap_passive_or_active: "ZAP",
-    nuclei_scan: "Nuclei",
-    nikto_scan: "Nikto",
-    lynis_audit: "Lynis",
-    prowler_scan: "Prowler",
-  };
-  return map[id] || id;
+  return toolLabel(id);
 }
 
 function attributionOf(e: {
@@ -79,20 +74,21 @@ function statusOf(e: { ok?: boolean; category?: string; event_type?: string; sum
 }
 
 export function AgentTimeline() {
-  const { events, liveEvents, mode, executions } = useCommandCenter();
+  const { events, liveEvents, mode, executions, agentWorking } = useCommandCenter();
   const [activeId, setActiveId] = useState<string | null>(null);
 
   const rows = useMemo((): TimelineRow[] => {
     if (mode === "LIVE_SESSION") {
       return liveEvents.map((e) => {
         const tool = e.tool_id || null;
+        const described = describeLiveEvent(e);
         return {
           id: e.event_id,
-          title: shortTitle(e.event_type, String((e.payload && (e.payload.message || e.payload.reason)) || e.event_type), tool),
+          title: described.text,
           tool,
-          status: statusOf({ event_type: e.event_type, summary: String(e.payload?.reason || "") }),
+          status: statusOf({ event_type: e.event_type, summary: String(e.payload?.reason || e.payload?.error || "") }),
           attribution: attributionOf({ event_type: e.event_type, summary: String(e.payload?.note || "") }),
-          time: e.timestamp ? e.timestamp.replace("T", " ").slice(0, 19) : "Time not recorded",
+          time: described.time || (e.timestamp ? e.timestamp.replace("T", " ").slice(0, 19) : "Time not recorded"),
           raw: e,
         };
       });
@@ -115,15 +111,33 @@ export function AgentTimeline() {
       : null;
 
   return (
-    <section className="panel timeline-panel" data-testid="agent-timeline">
+    <section
+      className={`panel timeline-panel ${agentWorking ? "timeline-live" : ""}`}
+      data-testid="agent-timeline"
+    >
       <div className="panel-h">
-        <span>AI Agent Activity</span>
-        <span className="pill">{mode === "LIVE_SESSION" ? `${liveEvents.length} live` : `${events.length} recorded`}</span>
+        <span>Agent activity</span>
+        <span className={`pill ${agentWorking ? "live" : ""}`}>
+          {agentWorking
+            ? describeLiveEvent(liveEvents[liveEvents.length - 1] || {
+                event_id: "pending",
+                seq: 0,
+                session_id: "",
+                timestamp: "",
+                event_type: "agent.state_changed",
+                payload: { message: "Starting the lab agent" },
+                source: "LIVE_SESSION",
+                recorded: false,
+              }).text
+            : mode === "LIVE_SESSION"
+              ? `${liveEvents.length} events`
+              : `${events.length} events`}
+        </span>
       </div>
       <div className="panel-b">
         {rows.length ? (
           <ul className="timeline-clean">
-            {rows.map((e) => (
+            {[...rows].reverse().map((e) => (
               <li key={e.id}>
                 <button
                   type="button"
@@ -148,7 +162,7 @@ export function AgentTimeline() {
           </ul>
         ) : (
           <p className="empty-state">
-            {mode === "LIVE_SESSION" ? "No live events yet." : "No recorded events loaded."}
+            {agentWorking ? "Starting the lab agent…" : mode === "LIVE_SESSION" ? "No live events yet." : "No events yet."}
           </p>
         )}
 
@@ -197,23 +211,12 @@ export function AgentTimeline() {
               ) : null}
               {activeExec?.artifact_sha256 ? (
                 <div>
-                  <dt>Artifact SHA-256</dt>
+                  <dt>Artifact</dt>
                   <dd>
-                    <code>{activeExec.artifact_sha256}</code>
+                    <code>{activeExec.artifact_sha256.slice(0, 12)}</code>
                   </dd>
                 </div>
-              ) : (
-                <div>
-                  <dt>Artifact</dt>
-                  <dd>NOT RECORDED</dd>
-                </div>
-              )}
-              <div>
-                <dt>Raw payload</dt>
-                <dd>
-                  <pre className="activity-pre">{JSON.stringify(active.raw, null, 2)}</pre>
-                </dd>
-              </div>
+              ) : null}
             </dl>
           </aside>
         ) : null}

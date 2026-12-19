@@ -1,33 +1,40 @@
 import { useCommandCenter } from "../state/CommandCenterContext";
+import { describeLiveEvent } from "../lib/liveActivity";
 import { isToolOnline } from "../lib/toolStatus";
 
 export function OverviewKpis() {
-  const { tools, toolRuntime, findings } = useCommandCenter();
+  const { tools, toolRuntime, findings, agentWorking, liveEvents } =
+    useCommandCenter();
 
   const toolsOnline = tools.filter((t) => {
     const id = String(t.tool_id);
     return isToolOnline(t, String(toolRuntime[id] || t.status || ""));
   }).length;
 
-  // Findings detected = scanner-reported + candidates — never CONFIRMED
   const findingsDetected =
     (findings.SCANNER_ALERT?.n ?? 0) +
     (findings.CANDIDATE?.n ?? 0) +
     (findings.CORROBORATED?.n ?? 0);
 
-  const needsReview = findings.HUMAN_REVIEW_REQUIRED?.n ?? 0;
-  const confirmed = findings.CONFIRMED?.n ?? 0;
-
   const cards = [
-    { id: "tools", label: "Tools Online", value: toolsOnline, tone: toolsOnline > 0 ? "ok" : "warn" },
-    { id: "findings", label: "Findings Detected", value: findingsDetected, tone: "" },
-    { id: "review", label: "Needs Human Review", value: needsReview, tone: needsReview > 0 ? "warn" : "" },
     {
-      id: "confirmed",
-      label: "Confirmed Vulnerabilities",
-      value: confirmed,
-      tone: confirmed > 0 ? "bad" : "ok",
-      hint: "Human verification only",
+      id: "agent",
+      label: "Agent",
+      value: agentWorking ? "WORKING" : "IDLE",
+      tone: agentWorking ? "live" : "ok",
+      hint: agentWorking
+        ? (liveEvents.length
+            ? describeLiveEvent(liveEvents[liveEvents.length - 1]).text
+            : "Starting the lab agent")
+        : "Ready",
+    },
+    { id: "tools", label: "Tools online", value: toolsOnline, tone: toolsOnline > 0 ? "ok" : "warn" },
+    { id: "findings", label: "Findings", value: findingsDetected, tone: "" },
+    {
+      id: "review",
+      label: "Live events",
+      value: liveEvents.length,
+      tone: agentWorking ? "live" : "",
     },
   ] as const;
 

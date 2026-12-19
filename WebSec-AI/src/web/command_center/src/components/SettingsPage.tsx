@@ -5,6 +5,7 @@ import { useCommandCenter } from "../state/CommandCenterContext";
 type GatesPayload = {
   live_scan_gate_open: boolean;
   live_infer_gate_open: boolean;
+  production_mode?: boolean;
   policy?: Record<string, unknown>;
   note?: string;
   infer_toggle_writable?: boolean;
@@ -117,17 +118,28 @@ export function SettingsPage() {
     }
   };
 
+  const productionMode =
+    gates?.production_mode === true || Boolean(policy.production_mode);
+  const inferWritable = gates?.infer_toggle_writable !== false && !productionMode;
+
   const setLiveInfer = async (next: boolean) => {
+    if (!inferWritable) {
+      setGatesError("WEBSEC_PRODUCTION=1 blocks gate changes.");
+      return;
+    }
     setInferSaving(true);
     setGatesError(null);
     try {
-      const res = await updateLiveGates({ allow_live_infer: next });
+      const res = (await updateLiveGates({ allow_live_infer: next })) as GatesPayload & {
+        ok?: boolean;
+      };
       setGates({
         live_scan_gate_open: res.live_scan_gate_open,
         live_infer_gate_open: res.live_infer_gate_open,
+        production_mode: res.production_mode,
         policy: res.policy,
         note: res.note,
-        infer_toggle_writable: true,
+        infer_toggle_writable: res.infer_toggle_writable !== false,
       });
       await refresh();
     } catch (e) {
@@ -145,10 +157,7 @@ export function SettingsPage() {
             <div>
               <p className="reports-kicker">Operator configuration</p>
               <h1 className="reports-title">Settings</h1>
-              <p className="meta-line">
-                Frontend preferences and read-only security policy. The UI never grants authorization
-                or starts scanners by itself.
-              </p>
+              <p className="meta-line">Lab gates and display. Scanners start only when the agent runs.</p>
             </div>
             <div className="btn-row">
               <button type="button" className="btn ghost" onClick={() => void refresh()}>
@@ -174,6 +183,9 @@ export function SettingsPage() {
             </span>
             <span className={`pill ${inferOpen ? "warn" : "ok"}`}>
               Live infer {inferOpen ? "ON" : "OFF"}
+            </span>
+            <span className={`pill ${productionMode ? "bad" : "ok"}`}>
+              {productionMode ? "PRODUCTION FAIL-CLOSED" : "LAB MODE"}
             </span>
             <span className={`pill ${frozen ? "ok" : "warn"}`}>
               {frozen ? "FROZEN MODEL" : "MODEL"}
@@ -226,34 +238,54 @@ export function SettingsPage() {
           </div>
           <div className="panel-b">
             <div className="settings-banner">
-              GPU live inference can be toggled here for this API process. Opening the gate does{" "}
-              <strong>not</strong> start GPU work by itself and does <strong>not</strong> authorize
-              scanners — session <code>authorization_v1</code> is still required. Live scanner feature
-              remains env/YAML only.
+              {productionMode
+                ? "Production mode forces scan and infer off."
+                : "Infer toggle does not start a scan. The agent binds the lab session itself."}
             </div>
             <ToggleRow
               label="Live scanner feature"
               description="WEBSEC_CC_ALLOW_LIVE_SCAN — feature enablement only; still requires session authorization_v1."
               checked={Boolean(scanOpen)}
               disabled
-              disabledReason="Set WEBSEC_CC_ALLOW_LIVE_SCAN=0 to disable immediately (restart API)."
+              disabledReason={
+                productionMode
+                  ? "Forced OFF by WEBSEC_PRODUCTION=1."
+                  : "Set WEBSEC_CC_ALLOW_LIVE_SCAN=0 to disable immediately (restart API)."
+              }
             />
             <ToggleRow
               label="GPU live inference"
               description="WEBSEC_CC_ALLOW_LIVE_INFER — opens the FROZEN model live-inference feature gate for Command Center live sessions."
               checked={Boolean(inferOpen)}
-              disabled={inferSaving || gatesLoading || !connected}
+              disabled={
+                !inferWritable || inferSaving || gatesLoading || !connected
+              }
               disabledReason={
-                !connected
-                  ? "Backend disconnected."
-                  : inferSaving
-                    ? "Updating gate…"
-                    : undefined
+                productionMode
+                  ? "Forced OFF by WEBSEC_PRODUCTION=1; gate toggle locked."
+                  : !connected
+                    ? "Backend disconnected."
+                    : inferSaving
+                      ? "Updating gate…"
+                      : undefined
               }
               onChange={(next) => void setLiveInfer(next)}
             />
             {gatesError ? <p className="meta-line warn-text">{gatesError}</p> : null}
             <dl className="kv-list">
+              <div>
+                <dt>Fail-closed production</dt>
+                <dd className="hash-row">
+                  <code>WEBSEC_PRODUCTION=1</code>
+                  <button
+                    type="button"
+                    className="btn ghost compact"
+                    onClick={() => void copyText("prod", "WEBSEC_PRODUCTION=1")}
+                  >
+                    {copied === "prod" ? "Copied" : "Copy"}
+                  </button>
+                </dd>
+              </div>
               <div>
                 <dt>Disable live scan</dt>
                 <dd className="hash-row">
@@ -308,7 +340,7 @@ export function SettingsPage() {
               </div>
               <div>
                 <dt>Max tool invocations</dt>
-                <dd>{String(policy.max_tool_invocations_per_session ?? 3)}</dd>
+                <dd>{String(policy.max_tool_invocations_per_session ?? 8)}</dd>
               </div>
               <div>
                 <dt>Authorization</dt>
@@ -380,15 +412,9 @@ export function SettingsPage() {
         </div>
         <div className="panel-b">
           <ul className="settings-notes">
-            <li>Frontend never grants authorization and never starts scanners on page load.</li>
-            <li>Feature-enabled live scan still requires a fresh session-bound authorization record.</li>
-            <li>Do not reuse historical Phase 8 pilot approval refs.</li>
+            <li>Page load does not start scanners.</li>
             <li>
-              Docs: <code>docs/COMMAND_CENTER_LIVE_SCANNER_POLICY.md</code>
-            </li>
-            <li>
-              Missing backends:{" "}
-              {(status?.missing_backend || []).join(" · ") || "none reported"}
+              Missing backends: {(status?.missing_backend || []).join(" · ") || "none"}
             </li>
           </ul>
         </div>

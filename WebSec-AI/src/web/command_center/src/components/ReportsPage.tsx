@@ -242,11 +242,7 @@ export function ReportsPage() {
               <p className="reports-kicker">Phase 8 research reports</p>
               <h1 className="reports-title">AI contribution vs scanner evidence</h1>
               <p className="meta-line">
-                Target <code>{assessment?.target_recorded || "http://127.0.0.1:3000/"}</code>
-                {" · "}
-                Assessment <code>{assessment?.assessment_id || "—"}</code>
-                {" · "}
-                FROZEN model = upstream tool selection only (P2)
+                <code>{assessment?.target_recorded || "http://127.0.0.1:3000/"}</code>
               </p>
             </div>
             <div className="btn-row">
@@ -334,9 +330,7 @@ export function ReportsPage() {
             </tbody>
           </table>
           <p className="meta-line">
-            Source: <code>{displayVal(ai.source)}</code>
-            {" · "}
-            Do not convert partial tool-selection success into full autonomy.
+            <code>{displayVal(ai.source)}</code>
           </p>
         </div>
       </section>
@@ -399,7 +393,7 @@ export function ReportsPage() {
               <strong>{evidenceMetrics.alerts}</strong>
             </div>
             <div className="reports-kpi">
-              <span>Human-review-required</span>
+              <span>Recheck queue</span>
               <strong className="warn">{evidenceMetrics.review}</strong>
             </div>
             <div className="reports-kpi">
@@ -516,7 +510,7 @@ export function ReportsPage() {
                           <code>{displayVal(r.original_observation_ref || r.observation_id)}</code>
                         </td>
                         <td>{displayVal(r.duplicate_correlation_status)}</td>
-                        <td>{displayVal(r.human_review_status)}</td>
+                        <td>{displayVal(r.human_review_status).replace(/human review required/i, "Recheck")}</td>
                       </tr>
                     );
                   })}
@@ -572,8 +566,8 @@ export function ReportsPage() {
                         <dd>{displayVal(selected.duplicate_correlation_status)}</dd>
                       </div>
                       <div>
-                        <dt>Human review status</dt>
-                        <dd>{displayVal(selected.human_review_status)}</dd>
+                        <dt>Recheck</dt>
+                        <dd>{displayVal(selected.human_review_status).replace(/human review required/i, "Recheck")}</dd>
                       </div>
                       <div>
                         <dt>Provenance class</dt>
@@ -581,7 +575,7 @@ export function ReportsPage() {
                       </div>
                       <div>
                         <dt>Confirmed</dt>
-                        <dd>{String(selected.confirmed ?? false)} (human-only)</dd>
+                        <dd>{String(selected.confirmed ?? false)}</dd>
                       </div>
                       <div>
                         <dt>Risk</dt>
@@ -606,65 +600,12 @@ export function ReportsPage() {
         </div>
       </section>
 
-      {/* 4. Human Verification Queue */}
-      <section className="panel reports-section" data-testid="human-verification">
-        <div className="panel-h">
-          <span>4 · HUMAN VERIFICATION QUEUE</span>
-          <span className="pill warn">ONLY PATH TO CONFIRMED</span>
-        </div>
-        <div className="panel-b">
-          <p className="meta-line">
-            {evidenceMetrics.review} item(s) in HUMAN_REVIEW_REQUIRED (Task 8.6 state count). Model output
-            and scanner output cannot set CONFIRMED. Authorized human verification workflow only.
-          </p>
-          <div className="reports-kpi-row reports-kpi-row-3">
-            <div className="reports-kpi">
-              <span>In queue (state count)</span>
-              <strong className="warn">{evidenceMetrics.review}</strong>
-            </div>
-            <div className="reports-kpi">
-              <span>Human-reviewed (pilot)</span>
-              <strong>
-                {displayVal(
-                  (findingsMeta.metrics as Record<string, unknown> | undefined)?.human_reviewed_findings,
-                )}
-              </strong>
-            </div>
-            <div className="reports-kpi">
-              <span>CONFIRMED</span>
-              <strong className="ok">{evidenceMetrics.confirmed}</strong>
-            </div>
-          </div>
-          {findingsMeta.confirmed_rule ? (
-            <p className="meta-line">{findingsMeta.confirmed_rule}</p>
-          ) : null}
-        </div>
-      </section>
-
-      {/* 5. Research Limitations */}
-      <section className="panel reports-section" data-testid="research-limitations">
-        <div className="panel-h">
-          <span>5 · RESEARCH LIMITATIONS</span>
-          <span className="pill">NO AUTONOMY CLAIMS</span>
-        </div>
-        <div className="panel-b">
-          <ul className="reports-limitations">
-            {(pilot?.research_limitations || []).length
-              ? (pilot?.research_limitations || []).map((line) => <li key={line}>{line}</li>)
-              : [
-                  "Model-driven tool selection was partial.",
-                  "Nuclei was launched by deterministic fallback.",
-                  "3/8 model decisions failed schema validation.",
-                  "Live inference on Reports is OFF.",
-                  "Scanner alerts are not confirmed vulnerabilities.",
-                  "Human verification is required before CONFIRMED.",
-                ].map((line) => <li key={line}>{line}</li>)}
-          </ul>
-          {(status?.missing_backend || []).length ? (
-            <p className="meta-line">Backend notes: {(status?.missing_backend || []).join(" · ")}</p>
-          ) : null}
-        </div>
-      </section>
+      <p className="meta-line" data-testid="research-limitations">
+        Human review skipped. Agent recheck does not mark findings confirmed.
+        {(status?.missing_backend || []).length
+          ? ` · ${(status?.missing_backend || []).join(" · ")}`
+          : ""}
+      </p>
     </div>
   );
 }

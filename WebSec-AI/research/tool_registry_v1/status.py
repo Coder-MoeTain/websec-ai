@@ -16,13 +16,11 @@ ToolClass = Literal["REAL", "MOCK", "OFFLINE"]
 # Default Command Center lab target — scope judgements are relative to this URL only.
 WEB_LAB_TARGET = "http://127.0.0.1:3000"
 
-# Tools whose domain does not apply to the default web-lab URL target.
+# Cloud posture stays outside the lab agent. Host audit and local source
+# checks have their own fixed paths in local_defensive.py.
 WEB_LAB_OUT_OF_SCOPE_IDS = frozenset(
     {
-        "lynis_audit",  # host OS auditor
-        "prowler_scan",  # cloud posture
-        "gitleaks_scan",  # repository secrets — needs a repo path, not the lab URL
-        "semgrep_scan",  # SAST — needs source tree, not the lab URL
+        "prowler_scan",
     }
 )
 

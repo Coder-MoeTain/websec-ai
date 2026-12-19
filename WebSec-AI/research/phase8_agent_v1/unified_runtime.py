@@ -58,6 +58,7 @@ def run_unified_autonomous_runtime(
     plan: tuple[str, ...] | list[str] | None = None,
     agent_authorization: Any | None = None,
     approved_tool_ids: list[str] | None = None,
+    cancel_check: Any | None = None,
 ) -> dict[str, Any]:
     """Canonical autonomous assessment runtime.
 
@@ -115,6 +116,7 @@ def run_unified_autonomous_runtime(
         allow_real_scanner_execution=bool(allow_real_scanner_execution and not dry_run),
         agent_authorization=agent_authorization,
         approved_tool_ids=approved_tool_ids,
+        cancel_check=cancel_check,
     )
     if agent_authorization is not None and assessment is not None:
         try:

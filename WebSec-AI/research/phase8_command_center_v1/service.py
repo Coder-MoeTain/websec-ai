@@ -173,9 +173,12 @@ def tools_status(*, probe: bool = True) -> list[dict[str, Any]]:
     """
     from research.tool_registry_v1.status import command_center_tools_status
 
+    from research.phase8_agent_v1.local_defensive import ledger_artifacts
+
     inv = inventory_from_preflight()
     manifest = load_manifest()
     arts = {a["tool_id"]: a for a in manifest.get("artifacts", [])}
+    arts.update(ledger_artifacts())
     findings = (_read_json(PILOT / "candidate_findings.json") or {}).get("candidates") or []
     by_scanner: dict[str, int] = {}
     for c in findings:
