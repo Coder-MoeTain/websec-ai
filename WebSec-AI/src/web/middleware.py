@@ -17,6 +17,8 @@ from typing import Any
 from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from urllib.parse import parse_qs
+
 from src.web.logging_utils import request_id_var
 from src.web.redact import redact_absolute_paths
 
@@ -37,8 +39,11 @@ SECURITY_CSP = (
     "font-src 'self' https://fonts.gstatic.com; "
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
     "script-src 'self'; "
-    "connect-src 'self'"
+    "connect-src 'self'; "
+    "frame-src 'self'"
 )
+
+EMBED_CSP = SECURITY_CSP.replace("frame-ancestors 'none'", "frame-ancestors 'self'")
 
 
 def _header(scope: Scope, name: str) -> str:
@@ -68,21 +73,32 @@ def ensure_request_id(scope: Scope) -> str:
     return request_id
 
 
-def security_headers(request_id: str) -> list[tuple[bytes, bytes]]:
+def allow_same_origin_embed(scope: Scope | None) -> bool:
+    """Allow Command Center to iframe the research console at /?embed=1 only."""
+    if not scope:
+        return False
+    if (scope.get("path") or "") != "/":
+        return False
+    query = parse_qs((scope.get("query_string") or b"").decode("latin1"))
+    return query.get("embed") == ["1"]
+
+
+def security_headers(request_id: str, scope: Scope | None = None) -> list[tuple[bytes, bytes]]:
+    embed = allow_same_origin_embed(scope)
     pairs = {
         "X-Request-ID": request_id,
         "X-Content-Type-Options": "nosniff",
-        "X-Frame-Options": "DENY",
+        "X-Frame-Options": "SAMEORIGIN" if embed else "DENY",
         "Referrer-Policy": "no-referrer",
         "Cache-Control": "no-store",
-        "Content-Security-Policy": SECURITY_CSP,
+        "Content-Security-Policy": EMBED_CSP if embed else SECURITY_CSP,
         "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
     }
     return [(key.encode("latin1"), value.encode("latin1")) for key, value in pairs.items()]
 
 
-def apply_security_headers(headers: MutableHeaders, request_id: str) -> None:
-    for key, value in security_headers(request_id):
+def apply_security_headers(headers: MutableHeaders, request_id: str, scope: Scope | None = None) -> None:
+    for key, value in security_headers(request_id, scope):
         headers[key.decode("latin1")] = value.decode("latin1")
 
 
@@ -285,7 +301,7 @@ class _ResponseBridge:
             # Buffering them until the stream closes hides the agent's work.
             if "text/event-stream" in content_type.lower():
                 self._passthrough = True
-                apply_security_headers(headers, self._request_id)
+                apply_security_headers(headers, self._request_id, self._scope)
                 message["headers"] = headers.raw
                 await self._send(message)
                 return
@@ -314,7 +330,7 @@ class _ResponseBridge:
                 headers["content-length"] = str(len(body))
             except (json.JSONDecodeError, UnicodeError, TypeError, ValueError):
                 pass
-        apply_security_headers(headers, self._request_id)
+        apply_security_headers(headers, self._request_id, self._scope)
         self._start["headers"] = headers.raw
         await self._send(self._start)
         await self._send({"type": "http.response.body", "body": body, "more_body": False})

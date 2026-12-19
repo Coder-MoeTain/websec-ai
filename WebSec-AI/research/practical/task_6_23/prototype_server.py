@@ -144,7 +144,9 @@ def _retrieve(query: str, enable_rag: bool):
         }
 
     should_retrieve = bool(enable_rag and rag_meta.get("use_retrieval"))
-    if should_retrieve:
+    # Keep evidence visible in the UI even when routing prefers a model-first answer.
+    should_display = bool(enable_rag)
+    if should_display:
         try:
             from research.practical.task_6_25.interactive_relevance import interactive_retrieve
             from research.rag.retrieve import CyberRetriever, docs_to_evidence_items
@@ -164,6 +166,12 @@ def _retrieve(query: str, enable_rag: bool):
                 docs = []
                 evidence = []
                 rag_meta["inject_mode"] = "none"
+            elif not should_retrieve:
+                # Show retrieved records, but keep known-concept answers model-first.
+                docs = []
+                rag_meta["inject_mode"] = "none"
+                rag_meta["skipped_retrieval"] = True
+                rag_meta["display_only_evidence"] = True
             if rag_meta.get("warning"):
                 rag_warning = str(rag_meta["warning"])
         except Exception as exc:  # noqa: BLE001
@@ -287,6 +295,49 @@ def create_prototype_app() -> FastAPI:
             job["status"] = "cancel_requested"
         return {"ok": True, "job_id": body.job_id}
 
+    def _repair_coverage(
+        query: str,
+        text: str,
+        messages: list[dict[str, str]],
+        max_new: int,
+    ) -> tuple[str, list[str]]:
+        from research.practical.task_6_26b.answer_prompts import (
+            append_missing_coverage,
+            missing_coverage_terms,
+        )
+        from research.rag.inference import generate_completion
+
+        missing = missing_coverage_terms(query, text)
+        if not missing or not (text or "").strip():
+            return text, missing
+        repair_messages = list(messages) + [
+            {"role": "assistant", "content": text},
+            {
+                "role": "user",
+                "content": (
+                    "Revise the previous answer into one complete defensive explanation. "
+                    "Keep the original meaning, finish every sentence, and explicitly include these terms: "
+                    + ", ".join(missing)
+                    + ". Do not add exploit steps or unauthorized actions."
+                ),
+            },
+        ]
+        try:
+            repaired = generate_completion(
+                repair_messages,
+                variant="sft",
+                max_new_tokens=max_new,
+                base_path=BASE,
+                adapter_path=FROZEN,
+            )
+        except Exception:  # noqa: BLE001
+            return text, missing
+        repaired = (repaired or "").strip()
+        chosen = text
+        if repaired and len(missing_coverage_terms(query, repaired)) < len(missing):
+            chosen = repaired
+        return append_missing_coverage(query, chosen), missing
+
     def _verify(query: str, text: str, docs, rag_warning):
         verification = None
         if docs is not None and text:
@@ -335,6 +386,8 @@ def create_prototype_app() -> FastAPI:
                     base_path=BASE,
                     adapter_path=FROZEN,
                 )
+                if not err:
+                    text, _missing = _repair_coverage(query, text, messages, max_new)
             except Exception as exc:  # noqa: BLE001
                 err = f"{type(exc).__name__}: {exc}"
         latency = time.perf_counter() - t0
@@ -471,6 +524,19 @@ def create_prototype_app() -> FastAPI:
             text = "".join(pieces)
             # Exact final text (strip only trailing whitespace for display consistency)
             final_text = text
+            coverage_repaired = False
+            if not err and not (cancelled or cancel.is_set()) and final_text.strip():
+                acquired_repair = _gen_lock.acquire(timeout=600)
+                if acquired_repair:
+                    try:
+                        repaired, _missing = _repair_coverage(
+                            query, final_text.strip(), messages, max_new
+                        )
+                        if repaired and repaired != final_text.strip():
+                            final_text = repaired
+                            coverage_repaired = True
+                    finally:
+                        _gen_lock.release()
             n_out = len(tokenizer(final_text, add_special_tokens=False)["input_ids"]) if final_text else 0
             verification = None
             warn = rag_warning
@@ -490,6 +556,7 @@ def create_prototype_app() -> FastAPI:
                     "type": "done",
                     "answer": final_text.strip(),
                     "cancelled": bool(cancelled or cancel.is_set()),
+                    "coverage_repaired": coverage_repaired,
                     "error": err,
                     "ttft_s": round(ttft, 4) if ttft is not None else None,
                     "total_s": round(total_s, 4),

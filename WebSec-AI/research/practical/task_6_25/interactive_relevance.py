@@ -79,6 +79,8 @@ _TOPIC_DEFS: list[dict[str, Any]] = [
             r"\bcmdi\b",
             r"\bcwe[\s\-]?78\b",
             r"\bshell\s*injection\b",
+            r"\bshells?\s+out\b",
+            r"\bsystem\s+shell\b",
         ],
         "authoritative_ids": ["CWE-78"],
         "owasp_categories": {"cmdi"},
@@ -126,6 +128,57 @@ _TOPIC_DEFS: list[dict[str, Any]] = [
         "owasp_categories": set(),
         "mitre_allow_prefixes": ("T1078", "T1580"),
         "name_phrases": ("cloud", "misconfiguration", "bucket"),
+    },
+    {
+        "topic": "ssrf",
+        "patterns": [
+            r"\bssrf\b",
+            r"\bserver[\s\-]?side\s*request\s*forgery\b",
+            r"\bcwe[\s\-]?918\b",
+            r"\bcloud\s*metadata\b",
+        ],
+        "authoritative_ids": ["CWE-918"],
+        "owasp_categories": set(),
+        "mitre_allow_prefixes": ("T1552.005", "T1522"),
+        "name_phrases": ("server-side request forgery", "ssrf", "cloud instance metadata"),
+    },
+    {
+        "topic": "jwt_auth",
+        "patterns": [
+            r"\bjwts?\b",
+            r"\bjson\s*web\s*tokens?\b",
+            r"\bcwe[\s\-]?347\b",
+        ],
+        "authoritative_ids": ["CWE-347"],
+        "owasp_categories": set(),
+        "mitre_allow_prefixes": (),
+        "name_phrases": ("jwt", "json web token", "signature verification"),
+    },
+    {
+        "topic": "http_methods",
+        "patterns": [
+            r"\bhttp\s*put\b",
+            r"\bhttp\s*delete\b",
+            r"\bunrestricted\s+http\b",
+            r"\bcwe[\s\-]?650\b",
+        ],
+        "authoritative_ids": ["CWE-650"],
+        "owasp_categories": set(),
+        "mitre_allow_prefixes": (),
+        "name_phrases": ("http put", "http delete", "unrestricted upload"),
+    },
+    {
+        "topic": "secret_mgmt",
+        "patterns": [
+            r"\bhard[\s\-]?coded\b.*\b(api\s*)?keys?\b",
+            r"\bapi\s*keys?\b",
+            r"\bsecret\s*rotation\b",
+            r"\bsecrets?\s*manager\b",
+        ],
+        "authoritative_ids": ["CWE-798"],
+        "owasp_categories": set(),
+        "mitre_allow_prefixes": (),
+        "name_phrases": ("hard-coded", "use of hard-coded credentials", "secret"),
     },
 ]
 
@@ -176,6 +229,18 @@ def detect_query_intent(query: str) -> QueryIntent:
         if u == "CWE-352":
             if "csrf" not in topics:
                 topics.append("csrf")
+        if u == "CWE-918":
+            if "ssrf" not in topics:
+                topics.append("ssrf")
+        if u == "CWE-347":
+            if "jwt_auth" not in topics:
+                topics.append("jwt_auth")
+        if u == "CWE-650":
+            if "http_methods" not in topics:
+                topics.append("http_methods")
+        if u == "CWE-798":
+            if "secret_mgmt" not in topics:
+                topics.append("secret_mgmt")
     # de-dupe auth ids
     seen: set[str] = set()
     auth_out: list[str] = []
@@ -224,6 +289,14 @@ def infer_doc_topics(doc: dict[str, Any]) -> set[str]:
         topics.add("csrf")
     if "CWE-287" in cwes or "CWE-285" in cwes:
         topics.add("authn_authz")
+    if "CWE-918" in cwes or doc_id.upper().endswith("CWE-918"):
+        topics.add("ssrf")
+    if "CWE-347" in cwes or doc_id.upper().endswith("CWE-347"):
+        topics.add("jwt_auth")
+    if "CWE-650" in cwes or doc_id.upper().endswith("CWE-650"):
+        topics.add("http_methods")
+    if "CWE-798" in cwes or doc_id.upper().endswith("CWE-798"):
+        topics.add("secret_mgmt")
 
     cat = str(labels.get("category") or "").lower()
     if cat == "sqli":
@@ -245,6 +318,12 @@ def infer_doc_topics(doc: dict[str, Any]) -> set[str]:
         topics.add("csrf")
     if "command injection" in blob:
         topics.add("os_command_injection")
+    if "server-side request forgery" in blob or re.search(r"\bssrf\b", blob) or "cloud instance metadata" in blob:
+        topics.add("ssrf")
+    if re.search(r"\bjwts?\b", blob) or "json web token" in blob:
+        topics.add("jwt_auth")
+    if "hard-coded" in blob or "hardcoded credential" in blob:
+        topics.add("secret_mgmt")
 
     # MITRE name "SQL Stored Procedures" is SQL-adjacent persistence — not SQLi vuln education
     if "sql stored procedure" in blob:
@@ -260,6 +339,13 @@ def _doc_compatible(intent: QueryIntent, doc: dict[str, Any]) -> tuple[bool, str
     matched_id = str(doc.get("matched_id") or "").upper()
     doc_id = str(doc.get("doc_id") or "")
 
+    if str(doc.get("source") or "") == "owasp_benchmark" and "benchmark" not in (intent.raw_query or "").lower():
+        return False, "owasp_benchmark_not_requested"
+    if str(doc.get("source") or "").startswith("nvd") and not any(
+        str(x).upper().startswith("CVE-") for x in intent.query_ids
+    ):
+        return False, "nvd_not_requested"
+
     # Exact ID / UNSW ID hits for IDs present in the query or expansion are always kept.
     if match in {"exact_id", "unsw_id"} and matched_id:
         if matched_id in {x.upper() for x in intent.authoritative_ids} or matched_id in {
@@ -268,6 +354,22 @@ def _doc_compatible(intent: QueryIntent, doc: dict[str, Any]) -> tuple[bool, str
             return True, "exact_id_authoritative"
         if not intent.topics:
             return True, "exact_id_no_topic_constraint"
+
+    if intent.query_ids:
+        qids = {x.upper() for x in intent.query_ids}
+        labels = doc.get("labels") or {}
+        blob = " ".join(
+            [
+                doc_id,
+                matched_id,
+                str(labels.get("cve_id") or ""),
+                " ".join(str(x) for x in (labels.get("cwe_ids") or [])),
+                " ".join(str(x) for x in (labels.get("technique_ids") or [])),
+                str(doc.get("text") or "")[:500],
+            ]
+        ).upper()
+        if not any(qid in blob for qid in qids):
+            return False, "exact_id_query_unrelated"
 
     if not intent.topics:
         # No strong NL topic: keep exact IDs; for lexical hits require phrase-level overlap with query tokens
@@ -344,6 +446,28 @@ def _weak_lexical_keep(query: str, doc: dict[str, Any]) -> tuple[bool, str]:
         "into",
         "your",
         "their",
+        "explain",
+        "root",
+        "cause",
+        "impact",
+        "path",
+        "likely",
+        "outline",
+        "steps",
+        "guidance",
+        "defensive",
+        "authorized",
+        "report",
+        "should",
+        "prioritize",
+        "unknown",
+        "dangerous",
+        "unrestricted",
+        "feature",
+        "service",
+        "without",
+        "accepts",
+        "accepted",
     }
     q_tokens = [t for t in re.findall(r"[a-z0-9]{4,}", ql) if t not in stop]
     if not q_tokens:
@@ -371,8 +495,11 @@ def _weak_lexical_keep(query: str, doc: dict[str, Any]) -> tuple[bool, str]:
     name_hits = sum(1 for t in q_tokens if t in name)
     text_hits = sum(1 for t in q_tokens if t in text)
     distinctive = [t for t in q_tokens if t not in ambiguous]
-    if distinctive and any(t in name or t in text for t in distinctive):
-        return True, "distinctive_token"
+    if distinctive:
+        hits = [t for t in distinctive if t in name or t in text]
+        if len(hits) >= 2 or any(len(t) >= 8 and t in name for t in hits):
+            return True, "distinctive_token"
+        return False, "weak_distinctive"
     if name_hits >= 2 or (name_hits >= 1 and text_hits >= 2):
         return True, "multi_token"
     if q_tokens and set(q_tokens) <= ambiguous and any(t in name for t in q_tokens):
@@ -394,6 +521,11 @@ def _expand_authoritative(retriever: CyberRetriever, intent: QueryIntent, limit:
         if not did or did in seen:
             continue
         # Prefer non-NVD primary for CWE (cwe:: and owasp:: first)
+        if str(h.get("source") or "") == "owasp_benchmark" and "benchmark" not in (intent.raw_query or "").lower():
+            continue
+        src = str(h.get("source") or "")
+        if src.startswith("nvd") and not any(str(x).upper().startswith("CVE-") for x in intent.query_ids):
+            continue
         seen.add(did)
         hits.append({**h, "match": h.get("match") or "exact_id", "interactive_expansion": True})
         if len(hits) >= limit:
@@ -407,7 +539,10 @@ def _expand_authoritative(retriever: CyberRetriever, intent: QueryIntent, limit:
 
     hits = sorted(hits, key=_rank)[:limit]
 
-    # Add a few OWASP category exemplars for known topics (not fabricated — real index rows)
+    # Add a few OWASP category exemplars only when the user asked about the benchmark.
+    # Generic educational questions should not be grounded on BenchmarkTest harness rows.
+    if "benchmark" not in (intent.raw_query or "").lower():
+        return hits
     for qt in intent.topics:
         spec = _spec_for(qt)
         if not spec:

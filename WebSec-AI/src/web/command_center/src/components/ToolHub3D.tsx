@@ -66,6 +66,12 @@ export function ToolHub3D({ standalone = false }: { standalone?: boolean }) {
   const { tools, toolRuntime, selectedTool, prefer2d, setPrefer2d, executions } = useCommandCenter();
   const [expanded, setExpanded] = useState<string | null>(null);
   const [showAllDetails, setShowAllDetails] = useState(false);
+  const [query, setQuery] = useState("");
+  const visibleTools = tools.filter((t) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return `${t.tool_id} ${t.name || ""} ${t.status || ""}`.toLowerCase().includes(q);
+  });
 
   const lastByTool = new Map<string, { at?: string; duration?: number; status?: string; exit?: number }>();
   for (const ex of executions) {
@@ -120,8 +126,17 @@ export function ToolHub3D({ standalone = false }: { standalone?: boolean }) {
           </div>
         ) : null}
 
+        <div className="filter-row">
+          <input
+            className="field"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search tools…"
+            aria-label="Search tools"
+          />
+        </div>
         <ul className="tool-rows" aria-label="Security tools">
-          {tools.map((t) => {
+          {visibleTools.map((t) => {
             const id = String(t.tool_id);
             const st = String(toolRuntime[id] || t.status || "IDLE");
             const klass = classifyTool(t, st);

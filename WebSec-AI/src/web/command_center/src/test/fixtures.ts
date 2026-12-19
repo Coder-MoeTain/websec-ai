@@ -196,6 +196,8 @@ export const MOCK_FIXTURE_FINDINGS = {
         {
           finding_id: "cand_mock",
           alert: "MOCK",
+          risk: "Medium (High)",
+          asset: "http://127.0.0.1:3000",
           scanner_source: "zap_passive_or_active",
           observation_id: "obs_mock",
           artifact_sha256: "abc123deadbeef",
@@ -217,6 +219,8 @@ export const MOCK_FIXTURE_FINDINGS = {
         {
           finding_id: "cand_mock",
           alert: "MOCK",
+          risk: "Medium (High)",
+          asset: "http://127.0.0.1:3000",
           scanner_source: "zap_passive_or_active",
           observation_id: "obs_mock",
           artifact_sha256: "abc123deadbeef",

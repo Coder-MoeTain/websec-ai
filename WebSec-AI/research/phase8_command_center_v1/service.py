@@ -1855,3 +1855,155 @@ def activity_log_pack() -> dict[str, Any]:
         ),
         "recommendation_activity_n": len(rec_events),
     }
+
+
+WORKSPACE_ROOTS = {
+    "pilot": PILOT,
+    "task86": TASK86,
+    "runtime": CC_RUNTIME,
+}
+WORKSPACE_TEXT_SUFFIXES = {".md", ".json", ".jsonl", ".yaml", ".yml", ".txt", ".csv", ".log"}
+
+
+def workspace_pack(limit: int = 500) -> dict[str, Any]:
+    """Read-only listing of lab report and evidence files."""
+    entries: list[dict[str, Any]] = []
+    for key, root in WORKSPACE_ROOTS.items():
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob("*")):
+            if not path.is_file():
+                continue
+            rel = f"{key}/{path.relative_to(root).as_posix()}"
+            suffix = path.suffix.lower()
+            entries.append(
+                {
+                    "path": rel,
+                    "name": path.name,
+                    "folder": "/".join(rel.split("/")[:-1]),
+                    "size": path.stat().st_size,
+                    "kind": "text" if suffix in WORKSPACE_TEXT_SUFFIXES else "binary",
+                    "mtime": datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(),
+                }
+            )
+            if len(entries) >= limit:
+                break
+        if len(entries) >= limit:
+            break
+    return {
+        "read_only": True,
+        "writable": False,
+        "roots": list(WORKSPACE_ROOTS),
+        "n_entries": len(entries),
+        "entries": entries,
+        "note": "Read-only lab report and evidence files. Upload, edit, and delete are disabled.",
+    }
+
+
+def workspace_target(rel: str) -> Path:
+    cleaned = (rel or "").replace("\\", "/").lstrip("/")
+    parts = [p for p in cleaned.split("/") if p]
+    if not parts or any(p in {".", ".."} for p in parts):
+        raise ValueError("invalid_path")
+    root_key, rest = parts[0], parts[1:]
+    root = WORKSPACE_ROOTS.get(root_key)
+    if root is None or not rest:
+        raise ValueError("path_not_allowed")
+    target = (root.joinpath(*rest)).resolve()
+    try:
+        target.relative_to(root.resolve())
+    except ValueError as exc:
+        raise ValueError("path_not_allowed") from exc
+    if not target.is_file():
+        raise FileNotFoundError(cleaned)
+    return target
+
+
+def workspace_list(rel: str = "") -> dict[str, Any]:
+    """Read-only directory listing for the lab workspace. Does not upload, edit, or delete."""
+    cleaned = (rel or "").replace("\\", "/").strip("/")
+    if not cleaned:
+        entries = []
+        for key, root in WORKSPACE_ROOTS.items():
+            entries.append(
+                {
+                    "path": key,
+                    "name": key,
+                    "kind": "dir",
+                    "size": 0,
+                    "exists": root.exists(),
+                }
+            )
+        return {
+            "path": "",
+            "read_only": True,
+            "writable": False,
+            "n_entries": len(entries),
+            "entries": entries,
+            "note": "Workspace roots only. Upload, edit, and delete are disabled.",
+        }
+    parts = [p for p in cleaned.split("/") if p]
+    if any(p in {".", ".."} for p in parts):
+        raise ValueError("invalid_path")
+    root_key, rest = parts[0], parts[1:]
+    root = WORKSPACE_ROOTS.get(root_key)
+    if root is None:
+        raise ValueError("path_not_allowed")
+    target = root.joinpath(*rest).resolve() if rest else root.resolve()
+    try:
+        target.relative_to(root.resolve())
+    except ValueError as exc:
+        raise ValueError("path_not_allowed") from exc
+    if not target.exists() or not target.is_dir():
+        raise FileNotFoundError(cleaned)
+    entries = []
+    for path in sorted(target.iterdir(), key=lambda p: (not p.is_dir(), p.name.lower())):
+        child = f"{cleaned}/{path.name}"
+        if path.is_dir():
+            entries.append({"path": child, "name": path.name, "kind": "dir", "size": 0})
+            continue
+        suffix = path.suffix.lower()
+        entries.append(
+            {
+                "path": child,
+                "name": path.name,
+                "kind": "text" if suffix in WORKSPACE_TEXT_SUFFIXES else "binary",
+                "size": path.stat().st_size,
+            }
+        )
+    parent = "/".join(parts[:-1])
+    return {
+        "path": cleaned,
+        "parent": parent,
+        "read_only": True,
+        "writable": False,
+        "n_entries": len(entries),
+        "entries": entries,
+        "note": "Read-only lab directory. Upload, edit, and delete are disabled.",
+    }
+
+
+def workspace_read(rel: str, max_bytes: int = 200_000) -> dict[str, Any]:
+    target = workspace_target(rel)
+    cleaned = (rel or "").replace("\\", "/").lstrip("/")
+    suffix = target.suffix.lower()
+    size = target.stat().st_size
+    data = target.read_bytes()[:max_bytes]
+    truncated = size > max_bytes
+    if suffix not in WORKSPACE_TEXT_SUFFIXES:
+        return {
+            "path": cleaned,
+            "binary": True,
+            "size": size,
+            "preview": None,
+            "truncated": truncated,
+            "sha256": hashlib.sha256(target.read_bytes()).hexdigest() if size <= 5_000_000 else None,
+        }
+    return {
+        "path": cleaned,
+        "binary": False,
+        "size": size,
+        "preview": data.decode("utf-8", errors="replace"),
+        "truncated": truncated,
+        "sha256": hashlib.sha256(target.read_bytes()).hexdigest() if size <= 5_000_000 else None,
+    }

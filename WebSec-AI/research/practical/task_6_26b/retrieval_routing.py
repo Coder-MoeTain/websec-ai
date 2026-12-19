@@ -67,7 +67,7 @@ def decide_retrieval_route(query: str, *, enable_rag: bool) -> RetrievalRoute:
     if has_ids and any(x.upper().startswith(("CVE-", "CWE-", "T")) for x in intent.query_ids):
         return RetrievalRoute(
             use_retrieval=True,
-            inject_mode="compact_ids",
+            inject_mode="full_evidence",
             reason="exact_identifier_lookup",
             intent=intent,
             prefer_model_knowledge=False,
@@ -97,7 +97,7 @@ def decide_retrieval_route(query: str, *, enable_rag: bool) -> RetrievalRoute:
     if intent.primary == QuestionIntent.VULNERABILITY_ANALYSIS and has_ids:
         return RetrievalRoute(
             use_retrieval=True,
-            inject_mode="compact_ids",
+            inject_mode="full_evidence",
             reason="vulnerability_id_analysis",
             intent=intent,
             prefer_model_knowledge=False,

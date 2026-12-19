@@ -1,4 +1,7 @@
 (() => {
+  if (new URLSearchParams(window.location.search).get("embed") === "1") {
+    document.documentElement.classList.add("embed-mode");
+  }
   const state = {
     view: "overview",
     status: null,

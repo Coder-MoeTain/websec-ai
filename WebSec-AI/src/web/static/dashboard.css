@@ -57,6 +57,11 @@ body { background: var(--bg); }
 body::before { display: none; }
 [data-theme="dark"] { scrollbar-color: #3a374d #14141e; }
 .app { grid-template-columns: var(--dash-rail-width) minmax(0, 1fr); }
+
+html.embed-mode .app { grid-template-columns: minmax(0, 1fr); }
+html.embed-mode .dash-rail,
+html.embed-mode .dash-top,
+html.embed-mode .skip-link { display: none !important; }
 .app :is(button, form, div, section)[hidden] { display: none !important; }
 .dash-rail {
   height: 100dvh;

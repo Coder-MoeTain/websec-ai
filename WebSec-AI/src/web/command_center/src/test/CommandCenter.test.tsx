@@ -12,8 +12,72 @@ import {
 } from "./fixtures";
 
 function mockFetchOk(url: string) {
+  if (url.includes("/chat-bridge/status")) {
+    return {
+      ok: true,
+      bind: "127.0.0.1",
+      status: "loaded",
+      loaded: true,
+      gpu: 1,
+      device: "cuda:1",
+      model: { loaded: true, gpu: "1", interactive_default_profile: "detailed" },
+    };
+  }
+  if (url.includes("/agent/foundation/registry")) {
+    return {
+      ok: true,
+      tools: [{ tool_id: "cve_lookup" }],
+      safety: { arbitrary_shell: false },
+      summary: { n_tools: 1 },
+    };
+  }
+  if (url.includes("/agent/status")) {
+    return { passive_only: true, active_scan: false, tools: [] };
+  }
+  if (url.includes("/authorization")) {
+    return {
+      live_session_authorized: false,
+      approval_ref: "MOCK_FIXTURE",
+      approved_urls: ["http://127.0.0.1:3000"],
+      note: "A new assessment requires separate explicit user approval.",
+    };
+  }
+  if (url.includes("/model")) {
+    return MOCK_FIXTURE_STATUS.model;
+  }
   if (url.includes("/status")) return MOCK_FIXTURE_STATUS;
   if (url.includes("/activity-log")) return MOCK_FIXTURE_ACTIVITY_LOG;
+  if (url.includes("/workspace/read")) {
+    return {
+      path: "pilot/final_research_report.md",
+      binary: false,
+      size: 24,
+      preview: "MOCK workspace report",
+      truncated: false,
+    };
+  }
+  if (url.includes("/search")) {
+    return { query: "mock", n: 1, hits: [{ kind: "finding", id: "f_mock", title: "MOCK", view: "findings" }] };
+  }
+  if (url.includes("/logs")) {
+    return MOCK_FIXTURE_ACTIVITY_LOG;
+  }
+  if (url.includes("/workspace")) {
+    return {
+      read_only: true,
+      writable: false,
+      n_entries: 1,
+      entries: [
+        {
+          path: "pilot/final_research_report.md",
+          name: "final_research_report.md",
+          folder: "pilot",
+          size: 24,
+          kind: "text",
+        },
+      ],
+    };
+  }
   if (url.includes("/recommendations")) return MOCK_FIXTURE_RECOMMENDATIONS;
   if (url.includes("/timeline")) return MOCK_FIXTURE_EVENTS;
   if (url.includes("/executions") && !url.includes("stdout") && !url.includes("stderr")) {
@@ -88,12 +152,15 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
       addEventListener: vi.fn(),
       removeEventListener: vi.fn(),
     })) as unknown as typeof window.matchMedia;
+    window.history.replaceState({}, "", "/command-center/");
+    localStorage.clear();
   });
 
   it("renders overview KPIs, tools, and activity timeline", async () => {
     render(<App />);
     expect((await screen.findAllByText(/WEBSEC-AI/i)).length).toBeGreaterThan(0);
     expect(await screen.findByTestId("overview-kpis")).toBeInTheDocument();
+    expect(await screen.findByTestId("dashboard-engagement")).toBeInTheDocument();
     expect(screen.getByTestId("kpi-agent")).toHaveTextContent(/Agent/i);
     expect(screen.getByTestId("kpi-tools")).toHaveTextContent(/Tools online/i);
     expect(screen.getByTestId("kpi-findings")).toHaveTextContent(/Findings/i);
@@ -227,6 +294,71 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
     expect(await screen.findByTestId("findings-panel")).toBeInTheDocument();
     expect(screen.getByText(/Confirmed 0/i)).toBeInTheDocument();
     expect(screen.getAllByText(/Scanner-reported/i).length).toBeGreaterThan(0);
+    expect(screen.getByText("MOCK")).toBeInTheDocument();
+    expect(screen.getAllByText(/Medium \(High\)/i).length).toBeGreaterThan(0);
+  });
+
+  it("opens research workspace links with hash views", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Research$/i }));
+    expect(await screen.findByTestId("research-page")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Datasets$/i })).toHaveAttribute("href", "/#dataset");
+    expect(screen.getByRole("link", { name: /^Train$/i })).toHaveAttribute("href", "/#train");
+    expect(screen.getByRole("link", { name: /^Evaluate$/i })).toHaveAttribute("href", "/#evaluate");
+    expect(screen.getByRole("link", { name: /^Detect$/i })).toHaveAttribute("href", "/#detect");
+    expect(screen.getByRole("link", { name: /^Scans$/i })).toHaveAttribute("href", "/#passive");
+    expect(screen.getByTestId("research-frame")).toHaveAttribute("src", "/?embed=1#dataset");
+    expect(screen.getByRole("button", { name: /^Readiness$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Model$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Pilot$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Console settings$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Experiments$/i })).toBeInTheDocument();
+  });
+
+  it("opens Evidence from the sidebar", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Evidence$/i }));
+    expect(window.location.pathname).toContain("/command-center/evidence");
+    expect(await screen.findByText(/nmap_scan/i)).toBeInTheDocument();
+  });
+
+  it("searches findings by title", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Findings$/i }));
+    expect(await screen.findByLabelText(/Search findings/i)).toBeInTheDocument();
+    expect(screen.getByText("MOCK")).toBeInTheDocument();
+    await user.type(screen.getByLabelText(/Search findings/i), "zzzz-no-match");
+    expect(screen.queryByText("MOCK")).not.toBeInTheDocument();
+    expect(screen.getByText(/No findings in this filter/i)).toBeInTheDocument();
+  });
+
+  it("renders chat evidence, cancel, and detailed default profile", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Chat$/i }));
+    expect(await screen.findByTestId("chat-page")).toBeInTheDocument();
+    expect(screen.getByTestId("chat-evidence")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Cancel$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Safe workflow$/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Agent dry-run$/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/Profile/i)).toHaveValue("detailed");
+    expect(screen.getByLabelText(/RAG evidence/i)).toBeChecked();
+    expect(screen.getByLabelText(/Stream tokens/i)).toBeChecked();
+    expect(screen.getByText(/Agent foundation/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Delete conversation/i })).toBeInTheDocument();
+  });
+
+  it("restores findings snapshot and assessment status strip", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    expect(await screen.findByText(/FINDINGS SNAPSHOT/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Assessment summary/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Live Assessment$/i }));
+    expect(await screen.findByLabelText(/Workflow status/i)).toBeInTheDocument();
+    expect(screen.getByText(/^PROGRESS$/i)).toBeInTheDocument();
   });
 
   it("does not auto-start live scan on page load", async () => {
@@ -366,6 +498,69 @@ describe("Command Center UI (MOCK_FIXTURE)", () => {
     await user.selectOptions(screen.getByLabelText(/Model vs deterministic/i), "deterministic");
     expect(within(timeline).getByText(/FALLBACK_TRIGGERED/i)).toBeInTheDocument();
     expect(within(timeline).queryByText(/Model proposed nmap_scan/i)).not.toBeInTheDocument();
+  });
+
+  it("opens lab engagement workspace pages from the sidebar", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Tasks$/i }));
+    expect(await screen.findByTestId("tasks-page")).toBeInTheDocument();
+    expect(screen.getByText(/does not start scanners/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Assets$/i }));
+    expect(await screen.findByTestId("assets-page")).toBeInTheDocument();
+    expect(screen.getAllByText("http://127.0.0.1:3000").length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: /^Coverage$/i }));
+    expect(await screen.findByTestId("coverage-page")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Tool Execution$/i }));
+    expect(await screen.findByTestId("executions-page")).toBeInTheDocument();
+    expect(screen.getByText("exec_mock")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^LLM$/i }));
+    expect(await screen.findByTestId("llm-page")).toBeInTheDocument();
+    expect(screen.getByText(/FROZEN LoRA/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Approvals$/i }));
+    expect(await screen.findByTestId("approvals-page")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Notifications$/i }));
+    expect(await screen.findByTestId("notifications-page")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Logs$/i }));
+    expect(await screen.findByTestId("logs-page")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Workspace$/i }));
+    expect(await screen.findByTestId("workspace-page")).toBeInTheDocument();
+    expect(await screen.findByText("pilot/final_research_report.md")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^LLM Recording$/i }));
+    expect(await screen.findByTestId("llm-records-page")).toBeInTheDocument();
+    expect(await screen.findByText(/Model proposed nmap_scan/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Agent$/i }));
+    expect(await screen.findByTestId("agents-page")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Chat bot$/i }));
+    expect(await screen.findByTestId("chatbot-page")).toBeInTheDocument();
+  });
+
+  it("opens global search and grouped findings without leaving lab views", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /Global search/i }));
+    const search = await screen.findByTestId("global-search");
+    await user.type(screen.getByLabelText(/Global search query/i), "MOCK");
+    expect(await within(search).findByText("MOCK")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Close search/i }));
+    await user.click(screen.getByRole("button", { name: /^Findings$/i }));
+    await user.click(await screen.findByRole("button", { name: /Group by asset/i }));
+    expect(await screen.findByTestId("finding-groups")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Asset tree/i }));
+    expect(await screen.findByTestId("finding-asset-tree")).toBeInTheDocument();
+  });
+
+  it("filters findings by scanner and keeps unique mock finding", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(await screen.findByRole("button", { name: /^Findings$/i }));
+    expect(await screen.findByLabelText(/Filter scanner/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Export CSV/i })).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText(/Filter scanner/i), "zap_passive_or_active");
+    expect(screen.getByText("MOCK")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^MOCK$/i }));
+    expect(await screen.findByTestId("finding-detail")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Export Markdown/i })).toBeInTheDocument();
   });
 
   it("separates AI tool-selection provenance from scanner evidence on Reports", async () => {

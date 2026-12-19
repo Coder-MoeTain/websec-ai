@@ -149,14 +149,14 @@ export function AutonomousAgentPanel() {
           <span>Autonomous (DRY_RUN)</span>
           <span className="pill">{status?.status || "idle"}</span>
         </div>
-        <div className="panel-b">
+        <div className="panel-b auto-form">
           <label>
             Operator
-            <input value={operatorId} onChange={(e) => setOperatorId(e.target.value)} />
+            <input className="field" value={operatorId} onChange={(e) => setOperatorId(e.target.value)} />
           </label>
           <label>
             Objective
-            <textarea value={objective} onChange={(e) => setObjective(e.target.value)} rows={2} />
+            <textarea className="field" value={objective} onChange={(e) => setObjective(e.target.value)} rows={2} />
           </label>
           <div className="btn-row">
             <button type="button" className="btn" disabled={busy} onClick={() => void runDryE2E()}>

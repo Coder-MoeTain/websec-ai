@@ -33,6 +33,7 @@ import {
   startAssessmentBlocked,
   startLiveSession,
 } from "../api/client";
+import { readLocale, type Locale } from "../i18n/shell";
 import { localLiveEvent } from "../lib/liveActivity";
 import type {
   AgentEvent,
@@ -48,30 +49,105 @@ import type {
   ToolUiStatus,
 } from "../types";
 
-type View =
+export type View =
   | "command"
+  | "chat"
   | "scan"
   | "autonomous"
+  | "tasks"
   | "findings"
+  | "assets"
+  | "coverage"
+  | "workspace"
   | "evidence"
+  | "executions"
   | "tools"
   | "reports"
   | "activity"
+  | "llm"
+  | "llm-records"
+  | "agents"
+  | "chatbot"
+  | "research"
+  | "approvals"
+  | "notifications"
+  | "logs"
   | "settings";
+
+const VIEW_PATHS: Partial<Record<View, string>> = {
+  activity: "/command-center/activity-log/",
+  chat: "/command-center/chat/",
+  research: "/command-center/research/",
+  evidence: "/command-center/evidence/",
+  findings: "/command-center/findings/",
+  tasks: "/command-center/tasks/",
+  assets: "/command-center/assets/",
+  coverage: "/command-center/coverage/",
+  workspace: "/command-center/workspace/",
+  executions: "/command-center/executions/",
+  llm: "/command-center/llm/",
+  "llm-records": "/command-center/llm-records/",
+  agents: "/command-center/agents/",
+  chatbot: "/command-center/chatbot/",
+  approvals: "/command-center/approvals/",
+  notifications: "/command-center/notifications/",
+  logs: "/command-center/logs/",
+};
+
+const DEEP_LINK_MARKERS = [
+  "/activity-log",
+  "/command-center/chat",
+  "/command-center/research",
+  "/command-center/evidence",
+  "/command-center/findings",
+  "/command-center/tasks",
+  "/command-center/assets",
+  "/command-center/coverage",
+  "/command-center/workspace",
+  "/command-center/executions",
+  "/command-center/llm",
+  "/command-center/llm-records",
+  "/command-center/agents",
+  "/command-center/chatbot",
+  "/command-center/approvals",
+  "/command-center/notifications",
+  "/command-center/logs",
+];
 
 function viewFromPathname(pathname: string): View | null {
   if (pathname.includes("/activity-log")) return "activity";
+  if (pathname.includes("/command-center/chatbot")) return "chatbot";
+  if (pathname.includes("/command-center/chat")) return "chat";
+  if (pathname.includes("/command-center/research")) return "research";
+  if (pathname.includes("/command-center/evidence")) return "evidence";
+  if (pathname.includes("/command-center/findings")) return "findings";
+  if (pathname.includes("/command-center/tasks")) return "tasks";
+  if (pathname.includes("/command-center/assets")) return "assets";
+  if (pathname.includes("/command-center/coverage")) return "coverage";
+  if (pathname.includes("/command-center/workspace")) return "workspace";
+  if (pathname.includes("/command-center/executions")) return "executions";
+  if (pathname.includes("/command-center/llm-records")) return "llm-records";
+  if (pathname.includes("/command-center/llm")) return "llm";
+  if (pathname.includes("/command-center/agents")) return "agents";
+  if (pathname.includes("/command-center/approvals")) return "approvals";
+  if (pathname.includes("/command-center/notifications")) return "notifications";
+  if (pathname.includes("/command-center/logs")) return "logs";
   return null;
 }
 
 function pathForView(v: View): string | null {
-  if (v === "activity") return "/command-center/activity-log/";
-  return null;
+  return VIEW_PATHS[v] ?? null;
+}
+
+function isDeepLinkedPath(pathname: string): boolean {
+  return DEEP_LINK_MARKERS.some((marker) => pathname.includes(marker));
 }
 
 type Ctx = {
   view: View;
   setView: (v: View) => void;
+  locale: Locale;
+  setLocale: (locale: Locale) => void;
   mode: SessionMode;
   setMode: (m: SessionMode) => void;
   connected: boolean;
@@ -149,9 +225,18 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
       }
       return;
     }
-    // Leaving activity-log deep link restores base CC URL without breaking other view-state pages.
-    if (window.location.pathname.includes("/activity-log")) {
+    // Leaving a deep-linked page restores the base console URL.
+    if (isDeepLinkedPath(window.location.pathname)) {
       window.history.pushState({ view: v }, "", "/command-center/");
+    }
+  }, []);
+  const [locale, setLocaleState] = useState<Locale>(() => readLocale());
+  const setLocale = useCallback((next: Locale) => {
+    setLocaleState(next);
+    try {
+      localStorage.setItem("websec_cc_locale", next);
+    } catch {
+      /* ignore */
     }
   }, []);
   const [mode, setMode] = useState<SessionMode>("RECORDED_PILOT_REPLAY");
@@ -676,6 +761,8 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
     () => ({
       view,
       setView,
+      locale,
+      setLocale,
       mode,
       setMode,
       connected,
@@ -720,6 +807,8 @@ export function CommandCenterProvider({ children }: { children: ReactNode }) {
     }),
     [
       view,
+      locale,
+      setLocale,
       mode,
       connected,
       backendError,

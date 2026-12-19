@@ -70,6 +70,10 @@ router.include_router(command_center_live_router)
 router.include_router(command_center_autonomous_router)
 router.include_router(command_center_assessment_router)
 
+from src.web.chat_bridge import router as chat_bridge_router
+
+router.include_router(chat_bridge_router)
+
 
 def _request_id(request: Request) -> str:
     return str(getattr(request.state, "request_id", None) or uuid.uuid4().hex)

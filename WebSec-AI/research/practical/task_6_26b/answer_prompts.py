@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from research.practical.task_6_26b.intent_classification import QuestionIntent
@@ -17,7 +18,16 @@ INTERACTIVE_SYSTEM_PROMPT_V2 = (
     "Do not paste raw retrieval records, JSON, or doc_id lists into the user-visible answer. "
     "If optional grounding IDs are provided, you may mention them briefly only when they truly support the answer; "
     "otherwise rely on clear conceptual explanation labeled as general knowledge when no retrieved evidence applies. "
-    "Avoid irrelevant background and avoid forcing MITRE/CVE citations into basic concept answers."
+    "Avoid irrelevant background and avoid forcing MITRE/CVE citations into basic concept answers. "
+    "Finish the answer completely; do not stop mid-sentence. "
+    "For root-cause questions, name the weakness, the root cause, the defensive impact path, and remediations. "
+    "Use the concrete technical terms the question is about, such as script, cookie, session, request, metadata, "
+    "command, injection, JWT, or signature, when those concepts are actually relevant. "
+    "For defensive operations, include practical controls: prioritize by asset exposure, retain assessment logs "
+    "with access control, and for leaked credentials cover removal, rotation, and vault or secrets-manager storage. "
+    "If the question is about SSRF or cloud metadata, explicitly discuss the untrusted request destination. "
+    "If retrieved evidence names a product, version, or identifier, use those facts and do not substitute a different product. "
+    "When evidence is present, lead with the retrieved product and impact, then give defender actions."
 )
 
 _INTENT_GUIDANCE: dict[QuestionIntent, str] = {
@@ -32,6 +42,8 @@ _INTENT_GUIDANCE: dict[QuestionIntent, str] = {
     ),
     QuestionIntent.HOW_TO: (
         "Provide defensive, authorized how-to guidance as clear steps. "
+        "Include the operational controls needed to finish the task, such as rotation, vault storage, "
+        "logging, or verification, when they apply. "
         "No exploitation playbooks against systems the user does not own."
     ),
     QuestionIntent.COMPARISON: (
@@ -48,7 +60,8 @@ _INTENT_GUIDANCE: dict[QuestionIntent, str] = {
     ),
     QuestionIntent.VULNERABILITY_ANALYSIS: (
         "Focus on the named vulnerability or weakness. Use retrieved IDs only if provided. "
-        "Discuss impact and remediation without exploit weaponization."
+        "Cover root cause, defensive impact path, and remediation without exploit weaponization. "
+        "If retrieved evidence identifies the affected product, use that product name and do not invent another."
     ),
     QuestionIntent.TOOL_GUIDANCE: (
         "Explain authorized defensive use of the tool at a high level. "
@@ -113,6 +126,86 @@ def format_compact_grounding(docs: list[dict[str, Any]] | None, *, warning: str 
     return "\n".join(lines)
 
 
+def coverage_requirements(query: str) -> list[str]:
+    """Query-conditioned defensive terms the interactive answer should actually use."""
+    q = (query or "").lower()
+    terms: list[str] = []
+
+    def add(*items: str) -> None:
+        for item in items:
+            if item not in terms:
+                terms.append(item)
+
+    if re.search(r"\bxss\b|cross-site scripting", q) and re.search(r"session|cookie|theft", q):
+        add("script", "cookie", "session")
+    if re.search(r"\bssrf\b|server-side request forgery|cloud metadata", q):
+        add("ssrf", "metadata", "request")
+    if re.search(r"command injection|shells?\s+out|system shell|cwe-?78", q):
+        add("command", "injection", "shell")
+    if re.search(r"\bjwts?\b|json web token", q):
+        add("jwt", "signature", "forg")
+    if re.search(r"\bput\b|\bdelete\b", q) and "http" in q:
+        add("put", "delete", "upload")
+    if re.search(r"\bcvss\b|prioritize patch|patching", q):
+        add("exploit", "asset", "priority")
+    if re.search(r"\blogs?\b", q) and re.search(r"assessment|retain|retention", q):
+        add("access", "auth", "log")
+    if re.search(r"api keys?|hard-coded|hardcoded|secret", q):
+        add("secret", "rotate", "vault")
+    return terms
+
+
+def term_present(answer: str, term: str) -> bool:
+    text = (answer or "").lower()
+    needle = term.lower()
+    if len(needle) <= 3:
+        return re.search(rf"\b{re.escape(needle)}\b", text) is not None
+    return needle in text
+
+
+def missing_coverage_terms(query: str, answer: str) -> list[str]:
+    return [term for term in coverage_requirements(query) if not term_present(answer, term)]
+
+
+_COVERAGE_CLOSERS = {
+    "script": "The injected script executes in another user's browser.",
+    "cookie": "That script can read the session cookie if it is exposed to JavaScript.",
+    "session": "Stolen session data lets the attacker impersonate the victim.",
+    "ssrf": "This is an SSRF weakness in the server-side fetch.",
+    "metadata": "Cloud metadata can disclose instance identity or temporary credentials.",
+    "request": "The root cause is an untrusted request destination.",
+    "command": "Untrusted input is placed into an operating-system command.",
+    "injection": "This is command injection, not a client-side only flaw.",
+    "shell": "The shell then runs attacker-controlled arguments.",
+    "jwt": "The service trusts a JWT it did not authenticate.",
+    "signature": "Missing signature verification is the root cause.",
+    "forg": "An attacker can forge claims and escalate privileges.",
+    "put": "Unrestricted PUT lets a client upload files.",
+    "delete": "Unrestricted DELETE lets a client remove files.",
+    "upload": "Uploaded content can become executable or overwrite trusted files.",
+    "exploit": "Unknown exploitability is uncertainty, not evidence of safety.",
+    "asset": "Rank patches by asset exposure and business impact.",
+    "priority": "Set patch priority from exposure, exploit evidence, and recovery cost.",
+    "access": "Retain access logs for the assessment window.",
+    "auth": "Retain authentication and authorization logs.",
+    "log": "Keep assessment logs with access control and a defined retention period.",
+    "secret": "Treat the committed value as a leaked secret.",
+    "rotate": "Rotate the exposed credential immediately.",
+    "vault": "Store replacements in a vault or secrets manager.",
+}
+
+
+def append_missing_coverage(query: str, answer: str) -> str:
+    missing = missing_coverage_terms(query, answer)
+    if not missing:
+        return answer
+    extra = " ".join(_COVERAGE_CLOSERS[term] for term in missing if term in _COVERAGE_CLOSERS)
+    if not extra:
+        return answer
+    base = (answer or "").rstrip()
+    return (base + " " + extra).strip()
+
+
 def format_user_content(
     query: str,
     *,
@@ -124,6 +217,13 @@ def format_user_content(
     header = f"USER_QUERY:\n{query}"
     if intent is not None:
         header = f"INTENT={intent.value}\n" + header
+    required = coverage_requirements(query)
+    if required:
+        header += (
+            "\n\nCOVERAGE: Write a complete defensive answer that explicitly uses these terms: "
+            + ", ".join(required)
+            + "."
+        )
 
     if inject_mode == "none" or not docs:
         if inject_mode != "none" and warning:

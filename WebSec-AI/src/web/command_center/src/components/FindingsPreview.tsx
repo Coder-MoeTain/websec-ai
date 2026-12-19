@@ -1,28 +1,24 @@
 import { useMemo } from "react";
+import { scannerOf, titleOf, uniqueFindings } from "../lib/engagement";
 import { useCommandCenter } from "../state/CommandCenterContext";
 
 export function FindingsPreview() {
   const { findings, setView } = useCommandCenter();
-  const top = useMemo(() => {
-    const buckets = ["SCANNER_ALERT", "CANDIDATE", "CORROBORATED", "HUMAN_REVIEW_REQUIRED"] as const;
-    const rows: { title: string; scanner: string; bucket: string }[] = [];
-    for (const b of buckets) {
-      for (const f of findings[b]?.items || []) {
-        rows.push({
-          title: String(f.normalized_title || f.alert || f.title || f.template_id || "Finding"),
-          scanner: String(f.scanner || f.scanner_source || "—"),
-          bucket: b.replaceAll("_", " "),
-        });
-        if (rows.length >= 8) return rows;
-      }
-    }
-    return rows;
-  }, [findings]);
+  const unique = useMemo(() => uniqueFindings(findings), [findings]);
+  const top = useMemo(
+    () =>
+      unique.slice(0, 8).map(({ finding, bucket }) => ({
+        title: titleOf(finding, "Finding"),
+        scanner: scannerOf(finding),
+        bucket: bucket.replaceAll("_", " "),
+      })),
+    [unique],
+  );
 
   const counts = [
-    ["Alerts", findings.SCANNER_ALERT?.n ?? 0],
-    ["Candidates", findings.CANDIDATE?.n ?? 0],
+    ["Unique", unique.length],
     ["Review", findings.HUMAN_REVIEW_REQUIRED?.n ?? 0],
+    ["Corroborated", findings.CORROBORATED?.n ?? 0],
     ["Confirmed", findings.CONFIRMED?.n ?? 0],
   ] as const;
 

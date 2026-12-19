@@ -1,5 +1,6 @@
 import { useCommandCenter } from "../state/CommandCenterContext";
 import { describeLiveEvent } from "../lib/liveActivity";
+import { uniqueFindings } from "../lib/engagement";
 import { isToolOnline } from "../lib/toolStatus";
 
 export function OverviewKpis() {
@@ -11,10 +12,7 @@ export function OverviewKpis() {
     return isToolOnline(t, String(toolRuntime[id] || t.status || ""));
   }).length;
 
-  const findingsDetected =
-    (findings.SCANNER_ALERT?.n ?? 0) +
-    (findings.CANDIDATE?.n ?? 0) +
-    (findings.CORROBORATED?.n ?? 0);
+  const findingsDetected = uniqueFindings(findings).length;
 
   const cards = [
     {

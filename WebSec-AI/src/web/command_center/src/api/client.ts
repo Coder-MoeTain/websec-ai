@@ -207,6 +207,180 @@ export async function fetchActivityLog(): Promise<ActivityLogPack> {
   return getJson("/activity-log");
 }
 
+export type WorkspaceEntry = {
+  path: string;
+  name: string;
+  folder: string;
+  size: number;
+  kind: "text" | "binary" | string;
+  mtime?: string;
+};
+
+export type WorkspacePack = {
+  read_only: boolean;
+  writable: boolean;
+  n_entries: number;
+  entries: WorkspaceEntry[];
+  note?: string;
+};
+
+export type WorkspaceFile = {
+  path: string;
+  binary: boolean;
+  size: number;
+  preview: string | null;
+  truncated: boolean;
+  sha256?: string | null;
+};
+
+export async function fetchWorkspace(): Promise<WorkspacePack> {
+  return getJson("/workspace");
+}
+
+export async function fetchWorkspaceList(path = ""): Promise<{
+  path: string;
+  parent?: string;
+  entries: Array<{ path: string; name: string; kind: string; size: number }>;
+}> {
+  const suffix = path ? `?path=${encodeURIComponent(path)}` : "";
+  return getJson(`/workspace/list${suffix}`);
+}
+
+export async function fetchWorkspaceFile(path: string): Promise<WorkspaceFile> {
+  return getJson(`/workspace/read?path=${encodeURIComponent(path)}`);
+}
+
+export function workspaceDownloadUrl(path: string): string {
+  return `${BASE}/workspace/download?path=${encodeURIComponent(path)}`;
+}
+
+export async function fetchStats() {
+  return getJson<Record<string, unknown>>("/stats");
+}
+
+export async function fetchTasks() {
+  return getJson<{ tasks: Array<Record<string, unknown>>; active?: string }>("/tasks");
+}
+
+export async function fetchFindingDetail(findingId: string) {
+  return getJson<{
+    finding: Finding;
+    finding_id: string;
+    title: string;
+    report_markdown?: string;
+    lineage?: { nodes: EvidenceNode[]; edges: EvidenceEdge[]; note?: string };
+  }>(`/findings/item/${encodeURIComponent(findingId)}`);
+}
+
+export async function fetchFindingLineage(findingId: string) {
+  return getJson<{ nodes: EvidenceNode[]; edges: EvidenceEdge[]; note?: string }>(
+    `/findings/item/${encodeURIComponent(findingId)}/lineage`,
+  );
+}
+
+export async function fetchFindingRetests(findingId: string) {
+  return getJson<{ n: number; retests: Array<Record<string, unknown>>; note?: string }>(
+    `/findings/item/${encodeURIComponent(findingId)}/retests`,
+  );
+}
+
+export async function fetchFindingsAssetTree() {
+  return getJson<{ root: string; n_nodes: number; nodes: Array<{ asset: string; n_findings: number; scanners: string[] }> }>(
+    "/findings/asset-tree",
+  );
+}
+
+export async function fetchTaskDetail(taskId: string) {
+  return getJson<Record<string, unknown>>(`/tasks/${encodeURIComponent(taskId)}`);
+}
+
+export async function fetchLogsHistory(offset = 0, limit = 80, query = "", klass = "") {
+  const params = new URLSearchParams();
+  params.set("offset", String(offset));
+  params.set("limit", String(limit));
+  if (query) params.set("q", query);
+  if (klass) params.set("klass", klass);
+  return getJson<{ n: number; offset: number; limit: number; events: ActivityLogEvent[] }>(
+    `/logs/history?${params.toString()}`,
+  );
+}
+
+export async function fetchAudit() {
+  return getJson<Record<string, unknown>>("/audit");
+}
+
+export async function fetchReportPack() {
+  return getJson<Record<string, unknown>>("/report");
+}
+
+export async function fetchChatMentions(query = "") {
+  const suffix = query ? `?q=${encodeURIComponent(query)}` : "";
+  return getJson<{ n: number; mentions: Array<{ kind: string; id: string; title: string; view: string }> }>(
+    `/chat/mentions${suffix}`,
+  );
+}
+
+export async function fetchAgents() {
+  return getJson<{ agents: Array<Record<string, unknown>>; note?: string }>("/agents");
+}
+
+export async function fetchLlmSummary() {
+  return getJson<Record<string, unknown>>("/llm/context/summary");
+}
+
+export async function fetchFindingsExport(format: "json" | "csv" | "md" = "json") {
+  return getJson<Record<string, unknown>>(`/findings/export?format=${encodeURIComponent(format)}`);
+}
+
+export async function fetchAssets() {
+  return getJson<{ n_assets: number; assets: Array<Record<string, unknown>> }>("/assets");
+}
+
+export async function fetchAssetCounts() {
+  return getJson<Record<string, number>>("/assets/counts");
+}
+
+export async function fetchCommands(query = "", toolId = "") {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (toolId) params.set("tool_id", toolId);
+  const suffix = params.toString() ? `?${params.toString()}` : "";
+  return getJson<{ n: number; commands: ToolExecution[]; stats: Record<string, unknown> }>(`/commands${suffix}`);
+}
+
+export async function fetchCommandStats() {
+  return getJson<Record<string, unknown>>("/commands/stats");
+}
+
+export async function fetchLlmRecords(query = "") {
+  const suffix = query ? `?q=${encodeURIComponent(query)}` : "";
+  return getJson<{ n: number; records: ActivityLogEvent[] }>(`/llm/records${suffix}`);
+}
+
+export async function fetchLogs(query = "", klass = "") {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (klass) params.set("klass", klass);
+  const suffix = params.toString() ? `?${params.toString()}` : "";
+  return getJson<{ n: number; events: ActivityLogEvent[]; classes?: string[] }>(`/logs${suffix}`);
+}
+
+export async function fetchNotifications() {
+  return getJson<{ n: number; notices: Array<{ id: string; tone: string; title: string; detail: string; view?: string }> }>(
+    "/notifications",
+  );
+}
+
+export async function fetchSearch(query: string) {
+  return getJson<{ query: string; n: number; hits: Array<{ kind: string; id: string; title: string; view: string; detail?: string }> }>(
+    `/search?q=${encodeURIComponent(query)}`,
+  );
+}
+
+export async function fetchCoverage() {
+  return getJson<Record<string, unknown>>("/coverage");
+}
+
 export async function fetchEvidenceGraph(): Promise<{
   nodes: EvidenceNode[];
   edges: EvidenceEdge[];

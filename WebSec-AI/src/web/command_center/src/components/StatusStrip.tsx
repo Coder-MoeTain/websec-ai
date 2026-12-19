@@ -13,7 +13,10 @@ export function StatusStrip() {
     const st = String(toolRuntime[String(t.tool_id)] || t.status);
     return st === "COMPLETED";
   }).length;
-  const candidates = Object.values(findings).reduce((n, b) => n + (b?.n || 0), 0);
+  const candidates =
+    (findings.SCANNER_ALERT?.n ?? 0) +
+    (findings.CANDIDATE?.n ?? 0) +
+    (findings.CORROBORATED?.n ?? 0);
   const confirmed = findings.CONFIRMED?.n ?? 0;
   const sessionLabel =
     mode === "LIVE_SESSION"

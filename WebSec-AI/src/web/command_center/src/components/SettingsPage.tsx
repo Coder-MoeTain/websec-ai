@@ -61,6 +61,8 @@ export function SettingsPage() {
     refresh,
     mode,
     liveSessionId,
+    locale,
+    setLocale,
   } = useCommandCenter();
 
   const [gates, setGates] = useState<GatesPayload | null>(null);
@@ -223,6 +225,17 @@ export function SettingsPage() {
               disabled
               disabledReason="Controlled by the operating system / browser."
             />
+            <label className="locale-switch">
+              Language
+              <select
+                aria-label="Settings language"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value === "my" ? "my" : "en")}
+              >
+                <option value="en">English</option>
+                <option value="my">Myanmar</option>
+              </select>
+            </label>
             <p className="meta-line">
               Session id: <code>{liveSessionId || "none"}</code>
             </p>
@@ -405,6 +418,40 @@ export function SettingsPage() {
           </div>
         </section>
       </div>
+
+      <section className="panel">
+        <div className="panel-h">
+          <span>KEYBOARD SHORTCUTS</span>
+        </div>
+        <div className="panel-b">
+          <dl className="kv-list" data-testid="keyboard-shortcuts">
+            <div>
+              <dt>Global search</dt>
+              <dd>
+                <code>Ctrl+K</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Close search</dt>
+              <dd>
+                <code>Esc</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Chat send</dt>
+              <dd>
+                <code>Enter</code> · new line <code>Shift+Enter</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Chat mentions</dt>
+              <dd>
+                Type <code>@</code> to mention a recorded finding or lab asset
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
       <section className="panel">
         <div className="panel-h">

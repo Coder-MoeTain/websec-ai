@@ -38,6 +38,164 @@ def test_executions_and_stdout_from_pilot():
     assert len(out.content) > 0
 
 
+def test_workspace_listing_and_path_guard():
+    app = create_app()
+    client = TestClient(app)
+    listed = client.get("/api/research/command-center/workspace")
+    assert listed.status_code == 200
+    body = listed.json()
+    assert body["read_only"] is True
+    assert body["writable"] is False
+    blocked = client.get("/api/research/command-center/workspace/read", params={"path": "../secrets.txt"})
+    assert blocked.status_code == 400
+    entries = body.get("entries") or []
+    text_entry = next((e for e in entries if e.get("kind") == "text"), None)
+    if text_entry:
+        preview = client.get("/api/research/command-center/workspace/read", params={"path": text_entry["path"]})
+        assert preview.status_code == 200
+        assert preview.json()["binary"] is False
+        assert isinstance(preview.json().get("preview"), str)
+
+
+def test_engagement_read_apis_are_lab_safe():
+    app = create_app()
+    client = TestClient(app)
+    stats = client.get("/api/research/command-center/stats")
+    assert stats.status_code == 200
+    body = stats.json()
+    assert body["read_only"] is True
+    assert body["n_confirmed"] == 0
+    assert body["n_findings_unique"] >= 0
+
+    tasks = client.get("/api/research/command-center/tasks")
+    assert tasks.status_code == 200
+    assert tasks.json()["tasks"]
+    task_id = tasks.json()["tasks"][0]["id"]
+    detail = client.get(f"/api/research/command-center/tasks/{task_id}")
+    assert detail.status_code == 200
+    missing = client.get("/api/research/command-center/tasks/does-not-exist")
+    assert missing.status_code == 404
+
+    findings_stats = client.get("/api/research/command-center/findings/stats")
+    assert findings_stats.status_code == 200
+    assert findings_stats.json()["n_confirmed"] == 0
+    groups = client.get("/api/research/command-center/findings/groups")
+    assert groups.status_code == 200
+    tree = client.get("/api/research/command-center/findings/asset-tree")
+    assert tree.status_code == 200
+    exported = client.get("/api/research/command-center/findings/export", params={"format": "csv"})
+    assert exported.status_code == 200
+    assert exported.json()["format"] == "csv"
+
+    assets = client.get("/api/research/command-center/assets")
+    assert assets.status_code == 200
+    counts = client.get("/api/research/command-center/assets/counts")
+    assert counts.status_code == 200
+    coverage = client.get("/api/research/command-center/coverage")
+    assert coverage.status_code == 200
+    assert "graph" in coverage.json()
+
+    commands = client.get("/api/research/command-center/commands")
+    assert commands.status_code == 200
+    cmd_stats = client.get("/api/research/command-center/commands/stats")
+    assert cmd_stats.status_code == 200
+
+    records = client.get("/api/research/command-center/llm/records")
+    assert records.status_code == 200
+    logs = client.get("/api/research/command-center/logs")
+    assert logs.status_code == 200
+    notes = client.get("/api/research/command-center/notifications")
+    assert notes.status_code == 200
+    search = client.get("/api/research/command-center/search", params={"q": "lab"})
+    assert search.status_code == 200
+
+    listed = client.get("/api/research/command-center/workspace")
+    text_entry = next((e for e in (listed.json().get("entries") or []) if e.get("kind") == "text"), None)
+    if text_entry:
+        item = None
+        findings = client.get("/api/research/command-center/findings").json()
+        for bucket in (findings.get("buckets") or {}).values():
+            for row in bucket.get("items") or []:
+                fid = row.get("normalized_finding_id") or row.get("finding_id") or row.get("original_finding_id")
+                if fid:
+                    item = fid
+                    break
+            if item:
+                break
+        if item:
+            detail = client.get(f"/api/research/command-center/findings/item/{item}")
+            assert detail.status_code == 200
+            lineage = client.get(f"/api/research/command-center/findings/item/{item}/lineage")
+            assert lineage.status_code == 200
+        download = client.get(
+            "/api/research/command-center/workspace/download",
+            params={"path": text_entry["path"]},
+        )
+        assert download.status_code == 200
+        blocked = client.get(
+            "/api/research/command-center/workspace/download",
+            params={"path": "../secrets.txt"},
+        )
+        assert blocked.status_code == 400
+
+    retests_active = client.get("/api/research/command-center/findings/retests/active")
+    assert retests_active.status_code == 200
+    assert retests_active.json()["n"] >= 0
+
+    history = client.get("/api/research/command-center/logs/history", params={"limit": 5, "offset": 0})
+    assert history.status_code == 200
+    assert "events" in history.json()
+
+    listed_root = client.get("/api/research/command-center/workspace/list")
+    assert listed_root.status_code == 200
+    assert listed_root.json()["read_only"] is True
+    blocked_dir = client.get("/api/research/command-center/workspace/list", params={"path": "../secrets"})
+    assert blocked_dir.status_code == 400
+
+    task_id = tasks.json()["tasks"][0]["id"]
+    for suffix in ("scope", "goals", "constraints", "outcome", "sessions", "asset-refs", "retests"):
+        pack = client.get(f"/api/research/command-center/tasks/{task_id}/{suffix}")
+        assert pack.status_code == 200
+
+    audit = client.get("/api/research/command-center/audit")
+    assert audit.status_code == 200
+    assert audit.json()["read_only"] is True
+    report = client.get("/api/research/command-center/report")
+    assert report.status_code == 200
+    summary = client.get("/api/research/command-center/llm/context/summary")
+    assert summary.status_code == 200
+    assert summary.json()["tokens"] == "NOT RECORDED"
+    by_model = client.get("/api/research/command-center/llm/records/by-model")
+    assert by_model.status_code == 200
+    mentions = client.get("/api/research/command-center/chat/mentions", params={"q": "lab"})
+    assert mentions.status_code == 200
+    agents = client.get("/api/research/command-center/agents")
+    assert agents.status_code == 200
+    assert agents.json()["agents"]
+    notify = client.get("/api/research/command-center/notify/meta")
+    assert notify.status_code == 200
+    assert notify.json()["telegram"] is False
+    conversations = client.get("/api/research/command-center/conversations")
+    assert conversations.status_code == 200
+    tools = client.get("/api/research/command-center/tools/nmap_scan")
+    assert tools.status_code == 200
+    activity = client.get("/api/research/command-center/activity/1")
+    assert activity.status_code in {200, 404}
+
+    findings = client.get("/api/research/command-center/findings").json()
+    fid = None
+    for bucket in (findings.get("buckets") or {}).values():
+        for row in bucket.get("items") or []:
+            fid = row.get("normalized_finding_id") or row.get("finding_id") or row.get("original_finding_id")
+            if fid:
+                break
+        if fid:
+            break
+    if fid:
+        retests = client.get(f"/api/research/command-center/findings/item/{fid}/retests")
+        assert retests.status_code == 200
+
+
 def test_findings_confirmed_zero():
     app = create_app()
     client = TestClient(app)

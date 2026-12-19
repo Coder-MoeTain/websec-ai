@@ -21,7 +21,28 @@ function spaDeepLinkDirs(dirs: string[]): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), spaDeepLinkDirs(["activity-log"])],
+  plugins: [
+    react(),
+    spaDeepLinkDirs([
+      "activity-log",
+      "chat",
+      "research",
+      "evidence",
+      "findings",
+      "tasks",
+      "assets",
+      "coverage",
+      "workspace",
+      "executions",
+      "llm",
+      "llm-records",
+      "agents",
+      "chatbot",
+      "approvals",
+      "notifications",
+      "logs",
+    ]),
+  ],
   base: "/command-center/",
   build: {
     outDir: path.resolve(__dirname, "../static/command_center"),

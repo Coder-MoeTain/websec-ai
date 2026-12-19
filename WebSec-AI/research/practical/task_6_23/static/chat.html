@@ -79,12 +79,12 @@
     <aside>
       <h2>Response profile</h2>
       <select id="profile">
-        <option value="quick">Quick (128)</option>
-        <option value="standard" selected>Standard (192) — default</option>
-        <option value="detailed">Detailed (256)</option>
-        <option value="research">Research (360)</option>
+        <option value="quick">Quick (192)</option>
+        <option value="standard">Standard (320)</option>
+        <option value="detailed" selected>Detailed (640) — default</option>
+        <option value="research">Research (768)</option>
       </select>
-      <label><input type="checkbox" id="rag" /> Enable RAG evidence</label>
+      <label><input type="checkbox" id="rag" checked /> Enable RAG evidence</label>
       <label><input type="checkbox" id="stream" checked /> Stream tokens</label>
       <button type="button" id="loadBtn" class="secondary" style="width:100%;margin-top:0.5rem">Load FROZEN model</button>
       <button type="button" id="workflowBtn" style="width:100%;margin-top:0.35rem;background:#2a9d6e">Safe workflow</button>

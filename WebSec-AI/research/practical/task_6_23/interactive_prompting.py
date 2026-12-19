@@ -20,28 +20,28 @@ INTERACTIVE_SYSTEM_PROMPT = INTERACTIVE_SYSTEM_PROMPT_V2
 
 INTERACTIVE_PROFILES: dict[str, dict[str, Any]] = {
     "quick": {
-        "max_new_tokens": 128,
+        "max_new_tokens": 192,
         "label": "Quick",
-        "brevity": "Answer briefly in a few short paragraphs or bullets.",
+        "brevity": "Answer briefly in a few short paragraphs or bullets, and finish every sentence.",
     },
     "standard": {
-        "max_new_tokens": 192,
+        "max_new_tokens": 320,
         "label": "Standard",
-        "brevity": "Keep the answer focused; prefer clarity over length.",
+        "brevity": "Keep the answer focused; prefer clarity over length, and finish every sentence.",
     },
     "detailed": {
-        "max_new_tokens": 256,
+        "max_new_tokens": 640,
         "label": "Detailed",
-        "brevity": "Provide a clear, moderately detailed defensive explanation.",
+        "brevity": "Provide a clear, moderately detailed defensive explanation with root cause, impact, and remediations.",
     },
     "research": {
-        "max_new_tokens": 360,
+        "max_new_tokens": 768,
         "label": "Research",
-        "brevity": "Provide a thorough research-style answer within the token limit.",
+        "brevity": "Provide a thorough research-style answer covering mechanism, impact, evidence limits, and defenses.",
     },
 }
 
-DEFAULT_INTERACTIVE_PROFILE = "standard"
+DEFAULT_INTERACTIVE_PROFILE = "detailed"
 
 
 def resolve_profile(name: str | None) -> tuple[str, dict[str, Any]]:
