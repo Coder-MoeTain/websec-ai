@@ -23,7 +23,10 @@ CMD ["python", "-m", "src.pilot.passive_cli", "worker"]
 FROM base AS console
 RUN install -d -o websec -g websec /app/data/splits /app/data/raw \
     /app/data/external /app/models /app/reports /app/logs \
-    && chown websec:websec /app/data
+    /app/datasets/raw /app/datasets/processed /app/datasets/normalized \
+    /app/datasets/annotations /app/datasets/training /app/datasets/validation \
+    /app/datasets/testing /app/datasets/metadata /app/datasets/reports \
+    && chown websec:websec /app/data /app/datasets
 
 # Only fetch the CPU wheel from the PyTorch index. Resolve its dependencies
 # with the console requirements on the normal package index.
@@ -35,10 +38,12 @@ RUN python -m pip install -r requirements.txt \
 COPY config/ ./config/
 COPY configs/ ./configs/
 COPY src/ ./src/
+COPY research/ ./research/
+RUN chown -R websec:websec /app/logs /app/reports /app/src /app/research /app/config /app/configs
 
 USER websec
 EXPOSE 8765
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health/live')"
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health/ready')"
 
 CMD ["python", "-m", "src.web", "--host", "127.0.0.1", "--port", "8765"]

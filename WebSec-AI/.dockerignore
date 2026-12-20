@@ -9,6 +9,7 @@ src/**
 !src/**/*.py
 !src/web/static/**/*.css
 !src/web/static/**/*.js
+!src/web/static/**/*.html
 !src/web/templates/**/*.html
 !config/
 config/**
@@ -16,3 +17,7 @@ config/**
 !configs/
 configs/**
 !configs/**/*.yaml
+!research/
+research/**
+!research/**/*.py
+!research/**/*.yaml

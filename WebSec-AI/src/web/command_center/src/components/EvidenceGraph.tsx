@@ -2,12 +2,12 @@ import { useMemo, useState } from "react";
 import { useCommandCenter } from "../state/CommandCenterContext";
 
 const COLORS: Record<string, string> = {
-  Scanner: "#00d4ff",
-  Execution: "#3b82f6",
-  Observation: "#a78bfa",
-  Artifact: "#22c55e",
-  CandidateFinding: "#f59e0b",
-  HumanReview: "#d946ef",
+  Scanner: "#0f766e",
+  Execution: "#14958a",
+  Observation: "#2dd4bf",
+  Artifact: "#067647",
+  CandidateFinding: "#b54708",
+  HumanReview: "#a23254",
 };
 
 export function EvidenceGraph() {
@@ -69,14 +69,14 @@ export function EvidenceGraph() {
                   y1={a.y}
                   x2={b.x}
                   y2={b.y}
-                  stroke="rgba(37,99,235,0.28)"
+                  stroke="var(--accent-line)"
                   strokeWidth={1}
                 />
               );
             })}
             {layout.nodes.map((n) => (
               <g key={n.id} onClick={() => setSelected(n.id)} style={{ cursor: "pointer" }}>
-                <circle cx={n.x} cy={n.y} r={selected === n.id ? 8 : 6} fill={COLORS[n.type] || "#94a3b8"} />
+                <circle cx={n.x} cy={n.y} r={selected === n.id ? 8 : 6} fill={COLORS[n.type] || "var(--muted)"} />
                 <text className="node-label" x={n.x + 10} y={n.y + 3}>
                   {n.label.slice(0, 28)}
                 </text>

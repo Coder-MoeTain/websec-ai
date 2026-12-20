@@ -119,10 +119,76 @@ def load_token_roles() -> dict[str, str]:
 
 _sessions: dict[str, dict[str, Any]] = {}
 _session_lock = threading.Lock()
+_sessions_loaded = False
+
+
+def _session_store_path() -> Path | None:
+    explicit = os.environ.get("WEBSEC_SESSION_STORE", "").strip()
+    if explicit:
+        return Path(explicit)
+    if production_mode() or os.environ.get("WEBSEC_PERSIST_SESSIONS", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+    }:
+        from src.paths import LOGS_DIR
+
+        return LOGS_DIR / "web_sessions.json"
+    return None
+
+
+def _load_sessions_locked() -> None:
+    global _sessions_loaded
+    if _sessions_loaded:
+        return
+    _sessions_loaded = True
+    path = _session_store_path()
+    if path is None or not path.is_file():
+        return
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return
+    if not isinstance(payload, dict):
+        return
+    now = time.time()
+    for sid, record in payload.items():
+        if not isinstance(record, dict):
+            continue
+        if float(record.get("expires_at", 0)) <= now:
+            continue
+        if record.get("role") not in ROLE_RANK or not record.get("fingerprint"):
+            continue
+        _sessions[str(sid)] = {
+            "role": str(record["role"]),
+            "fingerprint": str(record["fingerprint"]),
+            "created_at": float(record.get("created_at", now)),
+            "expires_at": float(record["expires_at"]),
+        }
+
+
+def reset_sessions() -> None:
+    """Drop in-memory sessions and reload from disk on next access. Tests use this."""
+    global _sessions_loaded
+    with _session_lock:
+        _sessions.clear()
+        _sessions_loaded = False
+
+
+def _save_sessions_locked() -> None:
+    path = _session_store_path()
+    if path is None:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(_sessions, indent=2), encoding="utf-8")
+    tmp.replace(path)
 
 
 def production_mode() -> bool:
-    return os.environ.get("WEBSEC_ENV", "").strip().lower() in {"production", "prod"}
+    env = os.environ.get("WEBSEC_ENV", "").strip().lower()
+    flag = os.environ.get("WEBSEC_PRODUCTION", "").strip().lower()
+    return env in {"production", "prod"} or flag in {"1", "true", "yes", "on"}
 
 
 def cookie_settings() -> dict[str, Any]:
@@ -144,6 +210,7 @@ def cookie_settings() -> dict[str, Any]:
 
 
 def _purge_sessions(now: float) -> None:
+    _load_sessions_locked()
     expired = [sid for sid, record in _sessions.items() if float(record.get("expires_at", 0)) <= now]
     for sid in expired:
         _sessions.pop(sid, None)
@@ -168,6 +235,7 @@ def create_session(token: str) -> tuple[str, Principal] | None:
             "expires_at": now + SESSION_TTL_SECONDS,
         }
         _purge_sessions(now)
+        _save_sessions_locked()
     return sid, principal
 
 
@@ -176,6 +244,7 @@ def principal_from_session(session_id: str | None) -> Principal | None:
         return None
     now = time.time()
     with _session_lock:
+        _load_sessions_locked()
         record = _sessions.get(session_id)
         if record is None:
             return None
@@ -184,6 +253,7 @@ def principal_from_session(session_id: str | None) -> Principal | None:
             for token, role in load_token_roles().items()
         ):
             _sessions.pop(session_id, None)
+            _save_sessions_locked()
             return None
         return Principal(role=str(record["role"]), token_fingerprint=str(record["fingerprint"]), via="cookie")
 
@@ -192,7 +262,9 @@ def revoke_session(session_id: str | None) -> None:
     if not session_id:
         return
     with _session_lock:
+        _load_sessions_locked()
         _sessions.pop(session_id, None)
+        _save_sessions_locked()
 
 
 def session_count() -> int:

@@ -1,4 +1,7 @@
-"""Localhost-only WebSec-AI FROZEN research prototype (Tasks 6.23 / 6.24 / 6.25).
+"""Localhost-only WebSec-AI interactive research prototype (Tasks 6.23 / 6.24 / 6.25).
+
+Live chat uses the Strategy E checkpoint-20 adapter after sealed gates passed.
+FROZEN weights remain the research/eval default and the rollback adapter.
 
 Interactive profiles + SSE streaming + relevance-aware RAG (chat only).
 Research/eval prompts and CyberRetriever ranking unchanged for eval paths.
@@ -31,7 +34,14 @@ from research.practical.task_6_23.interactive_prompting import (  # noqa: E402
     build_interactive_messages,
     resolve_profile,
 )
-from research.practical.task_6_23.paths import BASE, FROZEN, REPORT_DIR, verify_frozen_adapter  # noqa: E402
+from research.practical.task_6_23.paths import (  # noqa: E402
+    BASE,
+    CHAT_ADAPTER,
+    CHAT_MODEL_NAME,
+    REPORT_DIR,
+    verify_chat_adapter,
+    verify_frozen_adapter,
+)
 
 STATIC = Path(__file__).resolve().parent / "static"
 
@@ -44,7 +54,7 @@ _state: dict[str, Any] = {
     "adapter_sha256": None,
     "gpu": None,
     "load_time_s": None,
-    "model_name": "FROZEN Qwen3.5-9B+LoRA",
+    "model_name": CHAT_MODEL_NAME,
     "interactive_default_profile": DEFAULT_INTERACTIVE_PROFILE,
     "interactive_profiles": {k: v["max_new_tokens"] for k, v in INTERACTIVE_PROFILES.items()},
 }
@@ -85,11 +95,12 @@ def _ensure_model() -> None:
         _state["loading"] = True
         _state["error"] = None
     try:
-        sha = verify_frozen_adapter()
+        verify_frozen_adapter()
+        sha = verify_chat_adapter()
         from research.rag.inference import load_model
 
         t0 = time.perf_counter()
-        load_model(variant="sft", base_path=BASE, adapter_path=FROZEN, device_map="cuda:0")
+        load_model(variant="sft", base_path=BASE, adapter_path=CHAT_ADAPTER, device_map="cuda:0")
         load_s = time.perf_counter() - t0
         with _lock:
             _state.update(
@@ -270,7 +281,10 @@ def create_prototype_app() -> FastAPI:
                 },
             },
             "policy": {
-                "frozen_only": True,
+                "frozen_only": False,
+                "chat_adapter": "strategy-e-checkpoint-20",
+                "research_eval_adapter": "FROZEN",
+                "frozen_preserved": True,
                 "strategy_b": False,
                 "active_scan": False,
                 "public_bind": False,
@@ -328,7 +342,7 @@ def create_prototype_app() -> FastAPI:
                 variant="sft",
                 max_new_tokens=max_new,
                 base_path=BASE,
-                adapter_path=FROZEN,
+                adapter_path=CHAT_ADAPTER,
             )
         except Exception:  # noqa: BLE001
             return text, missing
@@ -384,7 +398,7 @@ def create_prototype_app() -> FastAPI:
                     variant="sft",
                     max_new_tokens=max_new,
                     base_path=BASE,
-                    adapter_path=FROZEN,
+                    adapter_path=CHAT_ADAPTER,
                 )
                 if not err:
                     text, _missing = _repair_coverage(query, text, messages, max_new)
@@ -404,7 +418,7 @@ def create_prototype_app() -> FastAPI:
             "latency_s": round(latency, 4),
             "profile": profile_name,
             "max_new_tokens": max_new,
-            "model": "FROZEN",
+            "model": CHAT_MODEL_NAME,
             "adapter_sha256": _state.get("adapter_sha256"),
             "rag_enabled": body.enable_rag,
             "evidence": evidence,
@@ -464,7 +478,7 @@ def create_prototype_app() -> FastAPI:
                 }
             )
 
-            model, tokenizer = load_model(variant="sft", base_path=BASE, adapter_path=FROZEN)
+            model, tokenizer = load_model(variant="sft", base_path=BASE, adapter_path=CHAT_ADAPTER)
             try:
                 prompt = tokenizer.apply_chat_template(
                     messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
@@ -592,7 +606,7 @@ def create_prototype_app() -> FastAPI:
             enable_rag=body.enable_rag,
             rag_meta=rag_meta,
         )
-        model, tokenizer = load_model(variant="sft", base_path=BASE, adapter_path=FROZEN)
+        model, tokenizer = load_model(variant="sft", base_path=BASE, adapter_path=CHAT_ADAPTER)
         try:
             prompt = tokenizer.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=True, enable_thinking=False
@@ -676,7 +690,8 @@ def create_prototype_app() -> FastAPI:
 
         audit = {
             "utc": datetime.now(timezone.utc).isoformat(),
-            "frozen_only": True,
+            "frozen_only": False,
+            "chat_adapter": "strategy-e-checkpoint-20",
             "active_scan": False,
             "adapter_sha256": _state.get("adapter_sha256"),
         }
@@ -708,7 +723,7 @@ def create_prototype_app() -> FastAPI:
         t0 = time.perf_counter()
         with _gen_lock:
             text = generate_completion(
-                messages, variant="sft", max_new_tokens=512, base_path=BASE, adapter_path=FROZEN
+                messages, variant="sft", max_new_tokens=512, base_path=BASE, adapter_path=CHAT_ADAPTER
             )
         latency = time.perf_counter() - t0
         if docs is not None:

@@ -130,7 +130,9 @@ def get_live_policy() -> dict[str, Any]:
 
     env_scan = _truthy(os.environ.get(LIVE_SCAN_ENV))
     env_infer = _truthy(os.environ.get(LIVE_INFER_ENV))
-    production = _truthy(os.environ.get(PRODUCTION_ENV)) is True
+    from src.web.auth import production_mode
+
+    production = production_mode()
 
     # Env wins when set; otherwise YAML (lab default true for scan, false for infer).
     allow_scan = env_scan if env_scan is not None else bool(yaml_scan if yaml_scan is not None else True)
@@ -184,9 +186,11 @@ def set_live_infer_gate(enabled: bool, *, source: str = "settings_ui") -> dict[s
     Refuses when WEBSEC_PRODUCTION=1 (fail-closed).
     """
     # Read production without relying on cached allow_* (cache may be stale mid-toggle).
-    if _truthy(os.environ.get(PRODUCTION_ENV)) is True:
+    from src.web.auth import production_mode
+
+    if production_mode():
         raise RuntimeError(
-            f"{PRODUCTION_ENV}=1 blocks live-infer gate changes; unset production mode first."
+            f"{PRODUCTION_ENV}=1 or WEBSEC_ENV=production blocks live-infer gate changes; unset production mode first."
         )
     os.environ[LIVE_INFER_ENV] = "1" if enabled else "0"
     clear_live_policy_cache()

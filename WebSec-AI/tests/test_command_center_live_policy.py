@@ -32,6 +32,7 @@ def _reset_env() -> None:
     os.environ.pop("WEBSEC_CC_ALLOW_LIVE_SCAN", None)
     os.environ.pop("WEBSEC_CC_ALLOW_LIVE_INFER", None)
     os.environ.pop("WEBSEC_PRODUCTION", None)
+    os.environ.pop("WEBSEC_ENV", None)
     clear_live_policy_cache()
 
 
@@ -53,6 +54,11 @@ def test_gpu_inference_remains_disabled_by_default():
     assert g["live_infer_gate_open"] is False
 
 
+def _production_headers() -> dict[str, str]:
+    os.environ["WEBSEC_API_TOKEN"] = "test-admin-token-websec"
+    return {"Authorization": "Bearer test-admin-token-websec"}
+
+
 def test_production_mode_forces_live_gates_closed():
     _reset_env()
     os.environ["WEBSEC_PRODUCTION"] = "1"
@@ -64,10 +70,22 @@ def test_production_mode_forces_live_gates_closed():
     assert policy["allow_live_scan"] is False
     assert policy["allow_live_infer"] is False
     assert live_scan_feature_enabled() is False
-    g = _client().get("/api/research/command-center/live/gates").json()
+    g = _client().get("/api/research/command-center/live/gates", headers=_production_headers()).json()
     assert g["live_scan_gate_open"] is False
     assert g["production_mode"] is True
     assert g["infer_toggle_writable"] is False
+    os.environ.pop("WEBSEC_API_TOKEN", None)
+    _reset_env()
+
+
+def test_websec_env_production_forces_live_gates_closed():
+    _reset_env()
+    os.environ["WEBSEC_ENV"] = "production"
+    os.environ["WEBSEC_CC_ALLOW_LIVE_SCAN"] = "1"
+    clear_live_policy_cache()
+    policy = get_live_policy()
+    assert policy["production_mode"] is True
+    assert policy["allow_live_scan"] is False
     _reset_env()
 
 
@@ -79,6 +97,7 @@ def test_production_mode_blocks_infer_gate_toggle():
     blocked = c.post(
         "/api/research/command-center/live/gates",
         json={"allow_live_infer": True},
+        headers=_production_headers(),
     )
     assert blocked.status_code == 403
     detail = blocked.json()["detail"]
@@ -90,6 +109,7 @@ def test_production_mode_blocks_infer_gate_toggle():
     except RuntimeError as exc:
         assert "WEBSEC_PRODUCTION" in str(exc) or "production" in str(exc).lower()
     finally:
+        os.environ.pop("WEBSEC_API_TOKEN", None)
         _reset_env()
 
 

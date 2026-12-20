@@ -189,6 +189,12 @@ def enforce_authorization(
         decision.reasons.append(f"tool_not_permitted:{tool_id}")
         return decision
 
+    from research.lab_scope import ALWAYS_DENIED_TOOLS, enforce_designated_lab
+
+    if tool_id in ALWAYS_DENIED_TOOLS:
+        decision.reasons.append(f"offensive_tool_denied:{tool_id}")
+        return decision
+
     spec = reg.get(tool_id)
     if spec is None:
         decision.reasons.append(f"unknown_tool:{tool_id}")
@@ -229,6 +235,16 @@ def enforce_authorization(
                 _assert_exact_scope(scope_target, auth)
             except AuthorizationError as exc:
                 decision.reasons.append(str(exc))
+                return decision
+            from research.lab_scope import enforce_designated_lab
+
+            lab = enforce_designated_lab(
+                tool_id=tool_id,
+                arguments={**arguments, "target": scope_target},
+                auth=auth,
+            )
+            if not lab.get("ok"):
+                decision.reasons.append(str(lab.get("reason") or "target_outside_designated_lab"))
                 return decision
         decision.allowed = True
         return decision
@@ -276,6 +292,11 @@ def enforce_authorization(
         _assert_exact_scope(scope_target, auth)
     except AuthorizationError as exc:
         decision.reasons.append(str(exc))
+        return decision
+
+    lab = enforce_designated_lab(tool_id=tool_id, arguments={**arguments, "target": scope_target}, auth=auth)
+    if not lab.get("ok"):
+        decision.reasons.append(str(lab.get("reason") or "target_outside_designated_lab"))
         return decision
 
     # Optional soft check against ToolSpec schema required keys

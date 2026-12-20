@@ -87,6 +87,8 @@ def api(tmp_path, monkeypatch):
         "WEBSEC_MAX_BODY_BYTES": "2000000",
     }.items():
         monkeypatch.setenv(key, value)
+    monkeypatch.setenv("WEBSEC_SESSION_STORE", str(tmp_path / "web_sessions.json"))
+    auth.reset_sessions()
     monkeypatch.setattr(auth, "_sessions", {})
     # In-process HTTP with no socket and no app startup recovery against host reports.
     with closing(TestClient(create_app(), base_url="https://testserver")) as client:

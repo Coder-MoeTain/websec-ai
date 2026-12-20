@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WebSec-AI Practical Prototype (FROZEN)</title>
+  <title>WebSec-AI Practical Prototype (Strategy E chat)</title>
   <style>
     :root {
-      --bg: #0f1419; --panel: #1a2332; --text: #e7ecf3; --muted: #8b9bb4;
-      --accent: #3d8bfd; --ok: #3dd68c; --warn: #f0b429; --err: #f07178; --border: #2a3548;
+      --bg: #0c1419; --panel: #152129; --text: #e8eef2; --muted: #9bb0bc;
+      --accent: #2dd4bf; --on-accent: #042f2e; --ok: #32d583; --warn: #fdb022; --err: #f97066; --border: #2a3b46;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
-      background: radial-gradient(1200px 600px at 10% -10%, #1b2a44 0%, var(--bg) 55%);
+      background: radial-gradient(1200px 600px at 10% -10%, #123040 0%, var(--bg) 55%);
       color: var(--text); min-height: 100vh;
     }
     header {
@@ -31,29 +31,32 @@
       max-width: 92%; padding: 0.75rem 0.9rem; border-radius: 12px; line-height: 1.45;
       white-space: pre-wrap; border: 1px solid var(--border); background: var(--panel);
     }
-    .bubble.user { align-self: flex-end; background: #24324a; }
+    .bubble.user { align-self: flex-end; background: #16352f; border-color: #1f6f68; }
     .bubble.assistant { align-self: flex-start; }
     .meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; }
     form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
     textarea {
       flex: 1; min-height: 64px; resize: vertical; border-radius: 10px; border: 1px solid var(--border);
-      background: #121a26; color: var(--text); padding: 0.65rem 0.75rem; font: inherit;
+      background: #101920; color: var(--text); padding: 0.65rem 0.75rem; font: inherit;
     }
-    button { border: 0; border-radius: 10px; padding: 0.65rem 1rem; background: var(--accent); color: white; font-weight: 600; cursor: pointer; }
+    button { border: 0; border-radius: 10px; padding: 0.65rem 1rem; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-    button.secondary { background: #3a4a63; }
-    button.danger { background: #a33b45; }
+    button:focus-visible, textarea:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    button.secondary { background: #1a2831; color: var(--text); border: 1px solid var(--border); }
+    button.danger { background: transparent; color: var(--err); border: 1px solid color-mix(in srgb, var(--err) 55%, var(--border)); }
     aside { padding: 1rem; background: rgba(0,0,0,0.15); }
     aside h2 { font-size: 0.9rem; margin: 0.75rem 0 0.5rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     aside h2:first-child { margin-top: 0; }
     label { display: flex; gap: 0.4rem; align-items: center; font-size: 0.9rem; margin: 0.35rem 0; }
     select {
-      width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #121a26; color: var(--text);
+      width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #101920; color: var(--text);
       padding: 0.45rem 0.55rem; font: inherit;
     }
     #evidence { font-size: 0.8rem; color: var(--muted); max-height: 36vh; overflow: auto; }
-    .banner { padding: 0.5rem 0.75rem; border-radius: 8px; background: #2a2110; color: #ffd27a; font-size: 0.85rem; margin-bottom: 0.5rem; }
-    .errbox { background: #2a1518; color: #ffb4b8; }
+    .banner { padding: 0.5rem 0.75rem; border-radius: 8px; background: color-mix(in srgb, var(--warn) 16%, var(--panel)); color: var(--warn); font-size: 0.85rem; margin-bottom: 0.5rem; border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--border)); }
+    .errbox { background: color-mix(in srgb, var(--err) 14%, var(--panel)); color: var(--err); border-color: color-mix(in srgb, var(--err) 40%, var(--border)); }
     .cursor { display: inline-block; width: 0.45rem; background: var(--accent); animation: blink 1s step-end infinite; margin-left: 2px; }
     @keyframes blink { 50% { opacity: 0; } }
   </style>
@@ -61,8 +64,8 @@
 <body>
   <header>
     <div>
-      <h1>WebSec-AI · FROZEN interactive prototype</h1>
-      <div class="status">Localhost only · streaming profiles · Strategy B disabled · research eval settings unchanged</div>
+      <h1>WebSec-AI · Strategy E interactive prototype</h1>
+      <div class="status">Localhost only · streaming profiles · FROZEN preserved for research eval · chat adapter Strategy E ckpt-20</div>
     </div>
     <div class="status" id="modelStatus"><span class="dot" id="dot"></span><span id="statusText">checking…</span></div>
   </header>
@@ -86,8 +89,8 @@
       </select>
       <label><input type="checkbox" id="rag" checked /> Enable RAG evidence</label>
       <label><input type="checkbox" id="stream" checked /> Stream tokens</label>
-      <button type="button" id="loadBtn" class="secondary" style="width:100%;margin-top:0.5rem">Load FROZEN model</button>
-      <button type="button" id="workflowBtn" style="width:100%;margin-top:0.35rem;background:#2a9d6e">Safe workflow</button>
+      <button type="button" id="loadBtn" class="secondary" style="width:100%;margin-top:0.5rem">Load chat model</button>
+      <button type="button" id="workflowBtn" class="secondary" style="width:100%;margin-top:0.35rem">Safe workflow</button>
       <button type="button" id="dryRunBtn" class="secondary" style="width:100%;margin-top:0.35rem">Agent dry-run plan</button>
       <h2>Agent foundation</h2>
       <div id="foundationStatus" class="status">dry-run only · active blocked</div>
@@ -139,7 +142,7 @@
         const r = await fetch('/api/prototype/status');
         const j = await r.json();
         const m = j.model || {};
-        if (m.loading) setStatus('loading', 'Loading FROZEN…');
+        if (m.loading) setStatus('loading', 'Loading chat model…');
         else if (m.loaded) setStatus('ok', `Ready · CVD=${m.gpu || '?'} · ${String(m.adapter_sha256||'').slice(0,12)}… · default ${j.default_profile}`);
         else if (m.error) setStatus('err', m.error);
         else setStatus('', 'Model not loaded');
@@ -147,7 +150,7 @@
     }
 
     document.getElementById('loadBtn').onclick = async () => {
-      setStatus('loading', 'Loading FROZEN…');
+      setStatus('loading', 'Loading chat model…');
       banner.innerHTML = '<div class="banner">Loading Base+LoRA…</div>';
       try {
         const r = await fetch('/api/prototype/load', { method: 'POST' });

@@ -10,17 +10,17 @@ function BrainMesh({ state }: { state: BrainState }) {
   const color = useMemo(() => {
     switch (state) {
       case "ERROR":
-        return "#ff3b5c";
+        return "#f97066";
       case "ANALYZING":
       case "RECEIVING_RESULT":
-        return "#d946ef";
+        return "#a23254";
       case "SENDING_COMMAND":
       case "TOOL_SELECTION":
-        return "#00d4ff";
+        return "#2dd4bf";
       case "THINKING":
-        return "#3b82f6";
+        return "#14958a";
       default:
-        return "#60a5fa";
+        return "#5eead4";
     }
   }, [state]);
   const speed = state === "IDLE" ? 0.4 : state === "ERROR" ? 0.2 : 1.2;
@@ -126,7 +126,7 @@ export function AIModelBrain() {
           ) : (
             <Canvas camera={{ position: [0, 0, 4.2], fov: 42 }} dpr={[1, 1.5]}>
               <ambientLight intensity={0.35} />
-              <pointLight position={[3, 3, 4]} intensity={1.2} color="#00d4ff" />
+              <pointLight position={[3, 3, 4]} intensity={1.2} color="#2dd4bf" />
               <Suspense fallback={null}>
                 <BrainMesh state={brain} />
               </Suspense>

@@ -13,12 +13,15 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px 12px;
-  background: #fff;
-  border-right: 1px solid var(--panel-border);
+  background: #0a1820;
+  border-right: 1px solid #16303c;
+  color: #e8eef2;
+  color-scheme: dark;
 }
 
 html[data-theme="dark"] .artex-sidebar {
-  background: #14141c;
+  background: #071117;
+  border-right-color: #16303c;
 }
 
 .artex-brand {
@@ -34,8 +37,8 @@ html[data-theme="dark"] .artex-sidebar {
   border-radius: 8px;
   display: grid;
   place-items: center;
-  background: #111827;
-  color: #fff;
+  background: #2dd4bf;
+  color: #042f2e;
   font: 700 13px var(--sans);
 }
 
@@ -43,12 +46,13 @@ html[data-theme="dark"] .artex-sidebar {
   display: block;
   font: 700 13px var(--sans);
   letter-spacing: 0.04em;
+  color: #e8eef2;
 }
 
 .artex-brand span {
   display: block;
   font: 500 11px var(--sans);
-  color: var(--muted);
+  color: #93a8b5;
 }
 
 .artex-nav {
@@ -63,7 +67,7 @@ html[data-theme="dark"] .artex-sidebar {
   font: 600 11px var(--sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #8eabb6;
 }
 
 .artex-nav-item {
@@ -73,7 +77,7 @@ html[data-theme="dark"] .artex-sidebar {
   gap: 8px;
   border: 0;
   background: transparent;
-  color: #374151;
+  color: #c5d4dd;
   padding: 8px 10px;
   border-radius: 8px;
   cursor: pointer;
@@ -82,19 +86,19 @@ html[data-theme="dark"] .artex-sidebar {
 }
 
 html[data-theme="dark"] .artex-nav-item {
-  color: #d1d5db;
+  color: #b7c8d2;
 }
 
 .artex-nav-item:hover,
 .artex-nav-item.active {
-  background: #f3f4f6;
-  color: #111827;
+  background: rgba(45, 212, 191, 0.16);
+  color: #ffffff;
 }
 
 html[data-theme="dark"] .artex-nav-item:hover,
 html[data-theme="dark"] .artex-nav-item.active {
-  background: #23232e;
-  color: #fff;
+  background: rgba(45, 212, 191, 0.18);
+  color: #ffffff;
 }
 
 .artex-main {
@@ -186,22 +190,22 @@ html[data-theme="dark"] .artex-nav-item.active {
 .activity-item,
 .finding-detail,
 .detail-drawer {
-  background: #f9fafb;
+  background: var(--surface);
   color: var(--text);
   border-color: var(--panel-border);
 }
 
 .reports-banner {
-  background: #fffbeb;
-  border-color: #fcd34d;
+  background: color-mix(in srgb, var(--amber) 12%, var(--panel));
+  border-color: color-mix(in srgb, var(--amber) 45%, var(--panel-border));
   color: var(--text);
 }
 
 .scene-wrap {
   background:
-    linear-gradient(rgba(37, 99, 235, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgba(37, 99, 235, 0.06) 1px, transparent 1px) 0 0 / 24px 24px,
-    #eef2f7;
+    linear-gradient(rgba(15, 118, 110, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(15, 118, 110, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--surface);
 }
 
 .auto-form {
@@ -222,7 +226,7 @@ html[data-theme="dark"] .artex-nav-item.active {
 }
 
 .switch {
-  background: #e5e7eb;
+  background: var(--bg1);
   border-color: var(--panel-border);
   color: var(--text);
 }
@@ -242,19 +246,19 @@ html[data-theme="dark"] .activity-item,
 html[data-theme="dark"] .finding-detail,
 html[data-theme="dark"] .detail-drawer,
 html[data-theme="dark"] .switch {
-  background: #12121a;
+  background: var(--surface);
 }
 
 html[data-theme="dark"] .reports-banner {
-  background: #2a2112;
-  border-color: rgba(245, 158, 11, 0.45);
+  background: color-mix(in srgb, var(--amber) 16%, var(--panel));
+  border-color: color-mix(in srgb, var(--amber) 45%, var(--panel-border));
 }
 
 html[data-theme="dark"] .scene-wrap {
   background:
-    linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
-    rgba(0, 0, 0, 0.35);
+    linear-gradient(rgba(45, 212, 191, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(45, 212, 191, 0.08) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--bg1);
 }
 
 .terminal {
@@ -266,9 +270,17 @@ html[data-theme="dark"] .terminal {
 }
 
 .btn {
-  background: #111827;
-  color: #fff;
-  border-color: #111827;
+  background: var(--cyan);
+  color: var(--on-accent);
+  border-color: var(--cyan);
+}
+
+.btn:hover:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+html[data-theme="dark"] .btn:hover:not(:disabled) {
+  filter: brightness(1.08);
 }
 
 .btn.ghost {
@@ -278,9 +290,9 @@ html[data-theme="dark"] .terminal {
 }
 
 .btn.danger {
-  background: #fff;
+  background: transparent;
   color: var(--red);
-  border-color: #fecaca;
+  border-color: color-mix(in srgb, var(--red) 45%, var(--panel-border));
 }
 
 .data-table th,
@@ -314,7 +326,7 @@ html[data-theme="dark"] .terminal {
 }
 
 .finding-table tr.active td {
-  background: #f8fafc;
+  background: var(--accent-soft);
 }
 
 .finding-title-btn {
@@ -358,11 +370,11 @@ html[data-theme="dark"] .terminal {
 .chat-list {
   border-right: 1px solid var(--panel-border);
   padding: 12px;
-  background: #fafafa;
+  background: var(--surface);
 }
 
 html[data-theme="dark"] .chat-list {
-  background: #16161f;
+  background: var(--surface);
 }
 
 .chat-new {
@@ -398,7 +410,7 @@ html[data-theme="dark"] .chat-list {
 .severity-track {
   height: 8px;
   border-radius: 999px;
-  background: #e5e7eb;
+  background: var(--bg1);
   overflow: hidden;
 }
 
@@ -406,19 +418,19 @@ html[data-theme="dark"] .chat-list {
 .coverage-meter-fill {
   display: block;
   height: 100%;
-  background: #2563eb;
+  background: var(--cyan);
 }
 
 .coverage-meter {
   height: 10px;
   border-radius: 999px;
-  background: #e5e7eb;
+  background: var(--bg1);
   overflow: hidden;
   margin-bottom: 8px;
 }
 
 .count-chip.active {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--cyan);
 }
 
 .pager-row {
@@ -475,7 +487,7 @@ html[data-theme="dark"] .chat-list {
 
 .chat-list-item.active,
 .chat-list-item:hover {
-  background: #eef2ff;
+  background: var(--accent-soft);
 }
 
 .chat-main {
@@ -521,20 +533,24 @@ html[data-theme="dark"] .chat-list {
   white-space: pre-wrap;
   line-height: 1.45;
   border: 1px solid var(--panel-border);
-  background: #f9fafb;
+  background: var(--surface);
 }
 
 .chat-bubble.user {
   align-self: flex-end;
-  background: #111827;
-  color: #fff;
-  border-color: #111827;
+  background: var(--cyan);
+  color: var(--on-accent);
+  border-color: var(--cyan);
 }
 
 .chat-bubble small {
   display: block;
   margin-top: 6px;
   color: var(--muted);
+}
+
+.chat-bubble.user small {
+  color: color-mix(in srgb, var(--on-accent) 78%, transparent);
 }
 
 .chat-composer {
@@ -571,9 +587,9 @@ html[data-theme="dark"] .chat-list {
 }
 
 .research-links .btn.active {
-  border-color: #111827;
-  background: #111827;
-  color: #fff;
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: var(--on-accent);
 }
 
 .research-frame {
@@ -590,11 +606,11 @@ html[data-theme="dark"] .chat-list {
   max-height: min(78vh, 920px);
   border: 1px solid var(--panel-border);
   border-radius: 12px;
-  background: #f8fafc;
+  background: var(--surface);
 }
 
 html[data-theme="dark"] .graph-wrap {
-  background: #12121a;
+  background: var(--surface);
 }
 
 .graph-svg {
@@ -604,12 +620,12 @@ html[data-theme="dark"] .graph-wrap {
 }
 
 .node-label {
-  fill: #334155;
+  fill: var(--muted);
   font: 11px var(--sans);
 }
 
 html[data-theme="dark"] .node-label {
-  fill: #e5e7eb;
+  fill: var(--text);
 }
 
 .status-strip {
@@ -642,12 +658,12 @@ html[data-theme="dark"] .node-label {
 }
 
 .count-chip {
-  background: #f8fafc;
+  background: var(--surface);
   border-color: var(--panel-border);
 }
 
 .workflow-step {
-  background: #f8fafc;
+  background: var(--surface);
   border: 1px solid var(--panel-border);
   color: var(--text);
 }
@@ -661,12 +677,12 @@ html[data-theme="dark"] .node-label {
 .chat-evidence {
   border-left: 1px solid var(--panel-border);
   padding: 12px;
-  background: #fafafa;
+  background: var(--surface);
   overflow: auto;
 }
 
 html[data-theme="dark"] .chat-evidence {
-  background: #16161f;
+  background: var(--surface);
 }
 
 .chat-evidence h2 {
@@ -718,7 +734,7 @@ button.kpi-card {
 .filter-row select {
   border: 1px solid var(--panel-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--panel);
   color: var(--text);
   padding: 8px 10px;
   font: 13px var(--sans);
@@ -764,7 +780,7 @@ button.kpi-card {
   padding: 12px;
   border: 1px solid var(--panel-border);
   border-radius: 8px;
-  background: #f8fafc;
+  background: var(--surface);
   font: 12px var(--mono, ui-monospace, monospace);
 }
 
@@ -783,18 +799,18 @@ button.kpi-card {
 }
 
 .notice.warn {
-  border-color: #fde68a;
-  background: #fffbeb;
+  border-color: color-mix(in srgb, var(--amber) 45%, var(--panel-border));
+  background: color-mix(in srgb, var(--amber) 12%, var(--panel));
 }
 
 .notice.bad {
-  border-color: #fecaca;
-  background: #fef2f2;
+  border-color: color-mix(in srgb, var(--red) 45%, var(--panel-border));
+  background: color-mix(in srgb, var(--red) 10%, var(--panel));
 }
 
 .notice.ok {
-  border-color: #bbf7d0;
-  background: #f0fdf4;
+  border-color: color-mix(in srgb, var(--green) 40%, var(--panel-border));
+  background: color-mix(in srgb, var(--green) 12%, var(--panel));
 }
 
 .notice p {
@@ -809,7 +825,7 @@ button.kpi-card {
   min-width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #dc2626;
+  background: var(--red);
   color: #fff;
   font: 700 9px var(--sans);
   display: grid;
@@ -830,7 +846,7 @@ button.kpi-card {
 .search-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.35);
+  background: rgba(10, 24, 32, 0.48);
   display: grid;
   place-items: start center;
   padding-top: 12vh;
@@ -839,7 +855,7 @@ button.kpi-card {
 
 .search-panel {
   width: min(640px, calc(100vw - 32px));
-  background: #fff;
+  background: var(--panel);
   border: 1px solid var(--panel-border);
   border-radius: 12px;
   padding: 14px;
@@ -872,7 +888,7 @@ button.kpi-card {
 .locale-switch select {
   border: 1px solid var(--panel-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--panel);
   color: var(--text);
   padding: 6px 8px;
   font: 600 12px var(--sans);
@@ -888,6 +904,15 @@ button.kpi-card {
   height: 1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.artex-sidebar :focus-visible {
+  outline-color: #2dd4bf;
 }
 
 @media (max-width: 960px) {

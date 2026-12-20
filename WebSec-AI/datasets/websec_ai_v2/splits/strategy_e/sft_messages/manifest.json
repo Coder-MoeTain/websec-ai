@@ -1,0 +1,9 @@
+{
+  "dataset_version": "websec_ai_v2.5.0-strategy-e",
+  "base_train": 407,
+  "overlay_train": 36,
+  "train_total": 443,
+  "development": 63,
+  "continue_from": "strategy_d_checkpoint_25",
+  "sealed_overlap": 0
+}

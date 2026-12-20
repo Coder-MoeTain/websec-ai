@@ -8,7 +8,7 @@ import { GlobalSearch } from "./GlobalSearch";
 
 const TITLES: Record<string, { title: string; hint: string }> = {
   command: { title: "Dashboard", hint: "Operations overview for the authorized lab." },
-  chat: { title: "Chat", hint: "Defensive questions against the FROZEN research model." },
+  chat: { title: "Chat", hint: "Defensive questions against the live Strategy E chat model." },
   scan: { title: "Live Assessment", hint: "Authorized local lab assessment controls." },
   autonomous: { title: "Autonomous", hint: "Passive agent workflow with evidence." },
   tasks: { title: "Tasks", hint: "Recorded lab assessment tasks." },
@@ -24,7 +24,7 @@ const TITLES: Record<string, { title: string; hint: string }> = {
   llm: { title: "LLM", hint: "FROZEN local model and chat prototype status." },
   "llm-records": { title: "LLM Recording", hint: "Read-only FROZEN model decision records." },
   agents: { title: "Agent", hint: "Passive lab agent and dry-run foundation status." },
-  chatbot: { title: "Chat bot", hint: "Localhost FROZEN chat bridge status." },
+  chatbot: { title: "Chat bot", hint: "Localhost Strategy E chat bridge status." },
   research: { title: "Research", hint: "Dataset, model, training, and evaluation status." },
   approvals: { title: "Approvals", hint: "Lab authorization records." },
   notifications: { title: "Notifications", hint: "Local lab alerts and review items." },

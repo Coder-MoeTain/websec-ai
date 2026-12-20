@@ -7,6 +7,7 @@ import uuid
 from typing import Any
 
 from research.agent.events import log_agent_event
+from research.agent.lab_authz import authorize_live_tool_call
 from research.agent.report import build_report
 from research.agent.schemas import AgentRun, ToolCall
 from research.agent.tools import (
@@ -106,6 +107,19 @@ def plan_tools(
     return ordered
 
 
+def _unauthorized_call(name: str, args: dict[str, Any], decision: dict[str, Any]) -> ToolCall:
+    return ToolCall(
+        tool=name,  # type: ignore[arg-type]
+        arguments=args,
+        outcome="unauthorized",
+        execution_verified=False,
+        simulated_tool_output=False,
+        request_redacted={"tool": name},
+        response_redacted={"authz": decision},
+        error=str(decision.get("reason") or "unauthorized"),
+    )
+
+
 def _execute(name: str, args: dict[str, Any]) -> ToolCall:
     if name == "rag_retrieve":
         return tool_rag_retrieve(args["query"], top_k=int(args.get("top_k") or 5), sources=args.get("sources"))
@@ -141,6 +155,9 @@ def run_agent(
     evidence_kind: str = "assessment",
     max_steps: int = 6,
     generate_narrative: bool = False,
+    token_id: str | None = None,
+    scope: Any | None = None,
+    model_asserted_authorized: bool = False,
 ) -> AgentRun:
     run_id = uuid.uuid4().hex
     refuse = refuse_if_unauthorized(query)
@@ -171,7 +188,26 @@ def run_agent(
         max_steps=max_steps,
     )
     tool_calls: list[ToolCall] = []
+    authz_decisions: list[dict[str, Any]] = []
     for name, args in plan:
+        decision = authorize_live_tool_call(
+            name,
+            args,
+            token_id=token_id,
+            scope=scope,
+            model_asserted_authorized=model_asserted_authorized,
+        )
+        authz_decisions.append(decision)
+        if not decision.get("allowed"):
+            log_agent_event(
+                "agent_tool_denied",
+                {"run_id": run_id, "tool": name, "reason": decision.get("reason"), "decision_id": decision.get("decision_id")},
+            )
+            try:
+                tool_calls.append(_unauthorized_call(name, args, decision))
+            except Exception:
+                continue
+            continue
         # Never pass large evidence blobs into the audit planner list
         tool_calls.append(_execute(name, args))
 
@@ -186,6 +222,7 @@ def run_agent(
         narrative=narrative,
         verification_status=report.verification_status,
         audit_logged=True,
+        authz_decisions=authz_decisions,
     )
     log_agent_event(
         "agent_run",
@@ -195,6 +232,7 @@ def run_agent(
             "steps": run.steps_planned,
             "n_tools": len(tool_calls),
             "outcomes": [c.outcome for c in tool_calls],
+            "authz_allowed": [bool(d.get("allowed")) for d in authz_decisions],
             "verification_status": run.verification_status,
             "human_review_recommended": report.human_review_recommended,
             "narrative_preview": narrative[:400],

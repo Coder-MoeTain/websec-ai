@@ -25,6 +25,8 @@ def client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     web_dir = tmp_path / "web"
     web_dir.mkdir()
     monkeypatch.setenv("WEBSEC_API_TOKENS", TOKEN_MAP_JSON)
+    monkeypatch.setenv("WEBSEC_REQUIRE_AUTH", "1")
+    monkeypatch.setenv("WEBSEC_OPEN_ACCESS", "0")
     monkeypatch.setenv("WEBSEC_RATE_LIMIT", "1000")
     monkeypatch.setattr(jobs, "WEB_REPORTS", web_dir)
     monkeypatch.setattr(jobs, "TRAIN_STATE", web_dir / "train_job.json")
@@ -165,6 +167,7 @@ def test_open_access_without_tokens(monkeypatch: pytest.MonkeyPatch, tmp_path: P
     monkeypatch.delenv("WEBSEC_API_TOKENS", raising=False)
     monkeypatch.delenv("WEBSEC_API_TOKEN", raising=False)
     monkeypatch.delenv("WEBSEC_ENV", raising=False)
+    monkeypatch.delenv("WEBSEC_PRODUCTION", raising=False)
     web_dir = tmp_path / "web"
     web_dir.mkdir()
     monkeypatch.setattr(jobs, "WEB_REPORTS", web_dir)

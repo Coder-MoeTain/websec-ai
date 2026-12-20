@@ -10,14 +10,14 @@ function LabMesh({ trafficKind }: { trafficKind: string | null }) {
   });
   const color =
     trafficKind === "blocked"
-      ? "#ff3b5c"
+      ? "#f97066"
       : trafficKind === "evidence"
-        ? "#d946ef"
+        ? "#a23254"
         : trafficKind === "response"
-          ? "#22c55e"
+          ? "#32d583"
           : trafficKind === "request"
-            ? "#00d4ff"
-            : "#6366f1";
+            ? "#2dd4bf"
+            : "#14958a";
   return (
     <group>
       <mesh ref={ref}>
@@ -26,7 +26,7 @@ function LabMesh({ trafficKind }: { trafficKind: string | null }) {
       </mesh>
       <mesh position={[0, 1.2, 0]}>
         <boxGeometry args={[0.9, 0.2, 0.5]} />
-        <meshStandardMaterial color="#0ea5e9" emissive="#0ea5e9" emissiveIntensity={0.4} />
+        <meshStandardMaterial color="#2dd4bf" emissive="#2dd4bf" emissiveIntensity={0.4} />
       </mesh>
       {/* visual traffic beads */}
       {trafficKind && trafficKind !== "blocked" ? (
@@ -64,7 +64,7 @@ export function VulnerableLab3D() {
           ) : (
             <Canvas camera={{ position: [2.2, 1.4, 3.4], fov: 42 }} dpr={[1, 1.5]}>
               <ambientLight intensity={0.4} />
-              <pointLight position={[2, 3, 2]} intensity={1.1} color="#00d4ff" />
+              <pointLight position={[2, 3, 2]} intensity={1.1} color="#2dd4bf" />
               <Suspense fallback={null}>
                 <LabMesh trafficKind={traffic?.kind || null} />
               </Suspense>

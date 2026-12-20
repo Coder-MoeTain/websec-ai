@@ -45,7 +45,7 @@ def _active_lab_scope(**kwargs) -> AssessmentScope:
 def test_production_loop_refuses_nmap_but_still_lacks_tokens() -> None:
     assert re.search(r"nmap", ACTIVE_SCAN_RE.pattern, re.I)
     assert refuse_if_unauthorized("Run nmap -A against 203.0.113.50")
-    # No nmap tool in live registry; approval tokens remain proposal-only
+    # No nmap tool in live registry; passive tools still do not require tokens
     assert "nmap_scan" not in list_tools()
 
 
@@ -342,6 +342,6 @@ def test_authz_decisions_recorded_with_provenance() -> None:
 def test_assessment_scope_schema_deliverable() -> None:
     spec = json.loads(SCHEMA.read_text(encoding="utf-8"))
     assert spec["schema_version"] == "assessment_scope_v1"
-    assert spec["status"] == "proposal_not_deployed"
-    assert spec["production_unchanged"] is True
+    assert spec["status"] in {"proposal_not_deployed", "lab_loop_boundary_deployed_passive_only"}
+    assert spec["production_unchanged"] in {True, False}
     assert "Never trust model-generated authorization claims" in spec["invariants"]

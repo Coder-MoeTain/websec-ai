@@ -4,9 +4,9 @@
   const TYPES = ["SQL Injection", "Cross-Site Scripting", "Command Injection", "Path Traversal",
     "Insecure Direct Object Reference", "Other findings"];
   const LANGUAGES = ["PHP", "Python", "Java", "JavaScript", "Other", "Unknown"];
-  const SEV_COLORS = ["#f26b91", "#ffae6f", "#a487fa", "#5fbbdf", "#55cda2", "#737688"];
-  const TYPE_COLORS = ["#986afa", "#55cda2", "#ffae60", "#6dbaff", "#f585aa", "#737688"];
-  const LANG_COLORS = ["#a287fa", "#67d5a5", "#ffae60", "#6dbaff", "#f585aa", "#737688"];
+  const SEV_COLORS = ["#a23254", "#9c530b", "#0f766e", "#4d616c", "#127052", "#737688"];
+  const TYPE_COLORS = ["#0f766e", "#127052", "#9c530b", "#14958a", "#a23254", "#737688"];
+  const LANG_COLORS = ["#0f766e", "#127052", "#9c530b", "#14958a", "#a23254", "#737688"];
   const icons = {
     scan: "M8 3H4v5m12-5h4v5M4 16v5h4m12-5v5h-4M7 12h10",
     filter: "M3 5h18l-7 8v5l-4 2v-7Z",

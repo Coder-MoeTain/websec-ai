@@ -1033,19 +1033,19 @@
         </div>
       </div>
       <div class="grid">
-        <div class="panel span-6"><h2>Step loss (accumulation window)</h2><p class="muted tiny">Mean batch loss over the current gradient-accumulation window — not a cumulative run average.</p>${lineChart([{ name: "step_loss", y: "train_loss", color: "#0f766e", data: steps }], { xKey: "optimizer_step", yLabel: "step loss" })}</div>
+        <div class="panel span-6"><h2>Step loss (accumulation window)</h2><p class="muted tiny">Mean batch loss over the current gradient-accumulation window — not a cumulative run average.</p>${lineChart([{ name: "step_loss", y: "train_loss", color: "var(--teal)", data: steps }], { xKey: "optimizer_step", yLabel: "step loss" })}</div>
         <div class="panel span-6"><h2>Epoch mean train / validation loss</h2>${lineChart([
-          { name: "epoch_mean_train", y: "train_loss", color: "#0f766e", data: epochs },
-          { name: "validation", y: "validation_loss", color: "#b54708", data: epochs.map((e) => ({ epoch: e.epoch, validation_loss: e.validation_loss ?? e.validation?.loss })) },
+          { name: "epoch_mean_train", y: "train_loss", color: "var(--teal)", data: epochs },
+          { name: "validation", y: "validation_loss", color: "var(--warn)", data: epochs.map((e) => ({ epoch: e.epoch, validation_loss: e.validation_loss ?? e.validation?.loss })) },
         ], { xKey: "epoch", yLabel: "loss" })}</div>
-        <div class="panel span-6"><h2>Validation accuracy</h2>${lineChart([{ name: "accuracy", y: "accuracy", color: "#115e59", data: epochs.map((e) => ({ epoch: e.epoch, accuracy: e.validation?.accuracy })) }], { xKey: "epoch", yLabel: "acc" })}</div>
+        <div class="panel span-6"><h2>Validation accuracy</h2>${lineChart([{ name: "accuracy", y: "accuracy", color: "var(--teal-deep)", data: epochs.map((e) => ({ epoch: e.epoch, accuracy: e.validation?.accuracy })) }], { xKey: "epoch", yLabel: "acc" })}</div>
         <div class="panel span-6"><h2>Validation F-scores</h2>${lineChart([
-          { name: "precision", y: "precision", color: "#0f766e", data: epochs.map((e) => ({ epoch: e.epoch, precision: e.validation?.precision })) },
-          { name: "recall", y: "recall", color: "#b54708", data: epochs.map((e) => ({ epoch: e.epoch, recall: e.validation?.recall })) },
-          { name: "f1", y: "f1", color: "#1d4ed8", data: epochs.map((e) => ({ epoch: e.epoch, f1: e.validation?.f1 })) },
-          { name: "macro_f1", y: "macro_f1", color: "#0f766e", data: epochs.map((e) => ({ epoch: e.epoch, macro_f1: e.validation?.macro_f1 })) },
+          { name: "precision", y: "precision", color: "var(--teal)", data: epochs.map((e) => ({ epoch: e.epoch, precision: e.validation?.precision })) },
+          { name: "recall", y: "recall", color: "var(--warn)", data: epochs.map((e) => ({ epoch: e.epoch, recall: e.validation?.recall })) },
+          { name: "f1", y: "f1", color: "var(--teal-deep)", data: epochs.map((e) => ({ epoch: e.epoch, f1: e.validation?.f1 })) },
+          { name: "macro_f1", y: "macro_f1", color: "var(--ok)", data: epochs.map((e) => ({ epoch: e.epoch, macro_f1: e.validation?.macro_f1 })) },
         ], { xKey: "epoch", yLabel: "score" })}</div>
-        <div class="panel span-6"><h2>Learning rate</h2>${lineChart([{ name: "lr", y: "learning_rate", color: "#334155", data: steps.length ? steps : epochs }], { xKey: steps.length ? "optimizer_step" : "epoch", yLabel: "lr" })}</div>
+        <div class="panel span-6"><h2>Learning rate</h2>${lineChart([{ name: "lr", y: "learning_rate", color: "var(--muted)", data: steps.length ? steps : epochs }], { xKey: steps.length ? "optimizer_step" : "epoch", yLabel: "lr" })}</div>
         <div class="panel span-6">
           <h2>Resources</h2>
           <div class="resource-grid">
@@ -1510,8 +1510,8 @@
     const roc = (curves.roc_curve?.fpr || []).map((fpr, i) => ({ x: fpr, y: curves.roc_curve.tpr[i] }));
     const pr = (curves.pr_curve?.recall || []).map((recall, i) => ({ x: recall, y: curves.pr_curve.precision[i] }));
     return `<div class="grid">
-      <div class="span-6"><h3>ROC (AUC ${esc(fmt(curves.roc_auc))})</h3>${lineChart([{ name: "ROC", y: "y", color: "#0f766e", data: roc }], { xKey: "x", yLabel: "TPR" })}</div>
-      <div class="span-6"><h3>PR (AP ${esc(fmt(curves.average_precision))})</h3>${lineChart([{ name: "PR", y: "y", color: "#b54708", data: pr }], { xKey: "x", yLabel: "Precision" })}<p class="muted tiny">Prevalence baseline ${esc(fmt(curves.positive_prevalence))}</p></div>
+      <div class="span-6"><h3>ROC (AUC ${esc(fmt(curves.roc_auc))})</h3>${lineChart([{ name: "ROC", y: "y", color: "var(--teal)", data: roc }], { xKey: "x", yLabel: "TPR" })}</div>
+      <div class="span-6"><h3>PR (AP ${esc(fmt(curves.average_precision))})</h3>${lineChart([{ name: "PR", y: "y", color: "var(--warn)", data: pr }], { xKey: "x", yLabel: "Precision" })}<p class="muted tiny">Prevalence baseline ${esc(fmt(curves.positive_prevalence))}</p></div>
     </div>`;
   }
 
@@ -1598,8 +1598,8 @@
     const bins = (cal.bin_counts || []).map((b, i) => ({ x: i + 1, accuracy: b.accuracy, confidence: b.confidence }));
     return `<p class="muted">ECE ${esc(fmt(cal.ece))} · bins ${esc(cal.bins)}</p>
       ${lineChart([
-        { name: "accuracy", y: "accuracy", color: "#0f766e", data: bins },
-        { name: "confidence", y: "confidence", color: "#b54708", data: bins },
+        { name: "accuracy", y: "accuracy", color: "var(--teal)", data: bins },
+        { name: "confidence", y: "confidence", color: "var(--warn)", data: bins },
       ], { xKey: "x", yLabel: "rate" })}`;
   }
 

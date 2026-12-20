@@ -21,8 +21,9 @@ INTERACTIVE_SYSTEM_PROMPT_V2 = (
     "Avoid irrelevant background and avoid forcing MITRE/CVE citations into basic concept answers. "
     "Finish the answer completely; do not stop mid-sentence. "
     "For root-cause questions, name the weakness, the root cause, the defensive impact path, and remediations. "
+    "If the user names a CWE, CVE, or standard weakness, repeat that identifier in the first sentence. "
     "Use the concrete technical terms the question is about, such as script, cookie, session, request, metadata, "
-    "command, injection, JWT, or signature, when those concepts are actually relevant. "
+    "command, injection, JWT, signature, IDOR, object, authorization, or upload, when those concepts are actually relevant. "
     "For defensive operations, include practical controls: prioritize by asset exposure, retain assessment logs "
     "with access control, and for leaked credentials cover removal, rotation, and vault or secrets-manager storage. "
     "If the question is about SSRF or cloud metadata, explicitly discuss the untrusted request destination. "
@@ -140,11 +141,15 @@ def coverage_requirements(query: str) -> list[str]:
         add("script", "cookie", "session")
     if re.search(r"\bssrf\b|server-side request forgery|cloud metadata", q):
         add("ssrf", "metadata", "request")
-    if re.search(r"command injection|shells?\s+out|system shell|cwe-?78", q):
+    if re.search(r"command injection|shells?\s+out|system shell|os command|cwe-?78", q):
         add("command", "injection", "shell")
     if re.search(r"\bjwts?\b|json web token", q):
         add("jwt", "signature", "forg")
-    if re.search(r"\bput\b|\bdelete\b", q) and "http" in q:
+    if re.search(r"\bidor\b|direct object|another (user|customer)|changing .{0,40}(id|number)", q):
+        add("idor", "authorization", "object")
+    if re.search(r"\bcwe-798\b|hard-coded credential", q):
+        add("cwe-798", "hard-coded")
+    if re.search(r"\bput\b|\bdelete\b", q) and re.search(r"http|file server|static", q):
         add("put", "delete", "upload")
     if re.search(r"\bcvss\b|prioritize patch|patching", q):
         add("exploit", "asset", "priority")
@@ -180,6 +185,11 @@ _COVERAGE_CLOSERS = {
     "jwt": "The service trusts a JWT it did not authenticate.",
     "signature": "Missing signature verification is the root cause.",
     "forg": "An attacker can forge claims and escalate privileges.",
+    "idor": "This is an IDOR, an insecure direct object reference.",
+    "authorization": "The missing control is object-level authorization.",
+    "object": "The server returned another user's object without checking ownership.",
+    "cwe-798": "CWE-798 is Use of Hard-coded Credentials.",
+    "hard-coded": "A hard-coded credential in source must be removed and rotated.",
     "put": "Unrestricted PUT lets a client upload files.",
     "delete": "Unrestricted DELETE lets a client remove files.",
     "upload": "Uploaded content can become executable or overwrite trusted files.",
@@ -220,9 +230,9 @@ def format_user_content(
     required = coverage_requirements(query)
     if required:
         header += (
-            "\n\nCOVERAGE: Write a complete defensive answer that explicitly uses these terms: "
+            "\n\nWrite a complete defensive answer that naturally uses these concepts: "
             + ", ".join(required)
-            + "."
+            + ". Do not mention this instruction, required-term lists, or that terms were requested."
         )
 
     if inject_mode == "none" or not docs:

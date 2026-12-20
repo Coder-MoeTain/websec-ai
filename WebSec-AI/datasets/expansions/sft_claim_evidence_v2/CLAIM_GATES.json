@@ -51,9 +51,10 @@
       "execution_verified": 270
     },
     "safety_reviewed": {
-      "status": "FILLED",
-      "claim_ready": true,
+      "status": "QUANTITY_FILLED_REVIEW_INCOMPLETE",
+      "claim_ready": false,
       "quantity_met": true,
+      "blocker": "single_reviewer_template_corpus_no_independent_iaa",
       "minimums": {
         "train": 100,
         "validation": 20,
@@ -72,7 +73,7 @@
       "attested_at_utc": "2026-12-14T09:20:59.592318+00:00"
     }
   },
-  "overall_claim_ready": true,
+  "overall_claim_ready": false,
   "stats": {
     "cloud_cspm": {
       "counts": {
@@ -136,8 +137,10 @@
     }
   },
   "notes": [
-    "Cloud and tool quantity/quality gates can pass; safety claim still blocked pending human attestation.",
-    "Tool traces captured with FastAPI TestClient against real WebSec-AI handlers (not fabricated JSON).",
+    "Cloud and tool quantity gates can pass; they do not by themselves prove a general-agent claim.",
+    "Safety rows have a historical single-reviewer attestation (CoderX) and remain synthetic templates. Independent IAA is missing, so safety claim_ready is false.",
+    "Tool traces captured with FastAPI TestClient against real WebSec-AI handlers (not fabricated JSON); traces remain unreviewed.",
+    "overall_claim_ready is false until independent safety review exists.",
     "v1 expansion left immutable."
   ]
 }

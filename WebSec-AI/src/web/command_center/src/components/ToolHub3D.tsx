@@ -33,14 +33,14 @@ function ToolNode({
   const pos = POS[toolId] || [0, 0, 0];
   const color =
     status === "COMPLETED"
-      ? "#22c55e"
+      ? "#32d583"
       : status === "OUT_OF_SCOPE"
-        ? "#f59e0b"
+        ? "#fdb022"
         : status === "NOT_INSTALLED" || status === "BLOCKED" || status === "FAILED"
-          ? "#ff3b5c"
+          ? "#f97066"
           : selected
-            ? "#00d4ff"
-            : "#3b82f6";
+            ? "#2dd4bf"
+            : "#14958a";
   return (
     <group position={pos}>
       <mesh>
@@ -54,7 +54,7 @@ function ToolNode({
         />
       </mesh>
       <Html distanceFactor={8} center>
-        <div style={{ color: "#e8f1ff", font: "600 10px IBM Plex Mono, monospace", textAlign: "center", width: 90 }}>
+        <div style={{ color: "var(--text)", font: "600 10px IBM Plex Mono, monospace", textAlign: "center", width: 90 }}>
           {name}
         </div>
       </Html>
@@ -106,7 +106,7 @@ export function ToolHub3D({ standalone = false }: { standalone?: boolean }) {
           <div className="scene-wrap scene-compact">
             <Canvas camera={{ position: [0, 0, 5.5], fov: 42 }} dpr={[1, 1.5]}>
               <ambientLight intensity={0.4} />
-              <pointLight position={[2, 3, 4]} intensity={1} color="#00d4ff" />
+              <pointLight position={[2, 3, 4]} intensity={1} color="#2dd4bf" />
               <Suspense fallback={null}>
                 {tools.map((t) => {
                   const id = String(t.tool_id);

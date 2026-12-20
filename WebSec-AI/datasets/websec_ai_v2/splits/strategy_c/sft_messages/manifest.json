@@ -1,0 +1,11 @@
+{
+  "dataset_version": "websec_ai_v2.3.0-strategy-c",
+  "base_train": 391,
+  "recovery_train": 18,
+  "train_total": 409,
+  "development": 63,
+  "sealed_overlap": 0,
+  "excludes": [
+    "datasets/evaluation/capability_baseline_v1/cases.jsonl"
+  ]
+}

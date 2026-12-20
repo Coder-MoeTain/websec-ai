@@ -461,7 +461,7 @@ export function FindingPanel() {
           </button>
         </div>
 
-        {error ? <p className="empty-state" style={{ color: "var(--danger, #ff3b5c)" }}>{error}</p> : null}
+        {error ? <p className="empty-state" style={{ color: "var(--red)" }}>{error}</p> : null}
 
         {layout === "list" ? (
         <div className="finding-table-wrap">

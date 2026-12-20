@@ -13,7 +13,14 @@ def main() -> None:
     parser.add_argument("--reload", action="store_true")
     args = parser.parse_args()
 
-    from src.web.auth import public_bind_allowed
+    from src.web.auth import auth_configured, production_mode, public_bind_allowed
+
+    if production_mode() and not auth_configured():
+        print(
+            "Refusing to start in production without WEBSEC_API_TOKEN or WEBSEC_API_TOKENS.",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
 
     allowed, reason = public_bind_allowed(args.host)
     if not allowed:

@@ -28,8 +28,15 @@ def _isolate(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     web_dir = tmp_path / "web"
     web_dir.mkdir()
     monkeypatch.setenv("WEBSEC_API_TOKENS", TOKEN_MAP_JSON)
+    monkeypatch.setenv("WEBSEC_REQUIRE_AUTH", "1")
+    monkeypatch.setenv("WEBSEC_OPEN_ACCESS", "0")
     monkeypatch.setenv("WEBSEC_RATE_LIMIT", "1000")
     monkeypatch.delenv("WEBSEC_ENV", raising=False)
+    monkeypatch.delenv("WEBSEC_PRODUCTION", raising=False)
+    monkeypatch.setenv("WEBSEC_SESSION_STORE", str(tmp_path / "web_sessions.json"))
+    from src.web.auth import reset_sessions
+
+    reset_sessions()
     monkeypatch.setattr(jobs, "WEB_REPORTS", web_dir)
     monkeypatch.setattr(jobs, "TRAIN_STATE", web_dir / "train_job.json")
     monkeypatch.setattr(jobs, "TRAIN_LOG", web_dir / "train_job.log")
@@ -208,7 +215,7 @@ def test_ready_fails_when_splits_are_missing(tmp_path: Path, monkeypatch: pytest
     monkeypatch.setattr(health, "DATA_DIR", data)
     monkeypatch.setattr(health, "REPORTS_DIR", reports)
     monkeypatch.setenv("WEBSEC_API_TOKEN", "x" * 16)
-    payload = health.health_ready()
+    payload = health.readiness_payload()
     assert payload["ready"] is False
     assert "splits_dir" in payload["failed_checks"]
 

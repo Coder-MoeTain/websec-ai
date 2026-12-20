@@ -1,58 +1,50 @@
 {
-  "timestamp_utc": "2026-12-17T14:11:20.152273+00:00",
+  "timestamp_utc": "2026-12-20T14:20:59.548653+00:00",
   "dataset_version": "websec_independent_v1.0.0-draft",
-  "n_cases": 28,
-  "n_development": 6,
-  "n_sealed": 22,
+  "n_cases": 56,
+  "n_development": 12,
+  "n_sealed": 44,
   "n_reviewed": 0,
+  "n_added_this_pass": 28,
+  "skipped": [],
   "eval_target": 800,
-  "eval_dev_target": 160,
-  "eval_sealed_target": 640,
   "shortfall_vs_reviewed_target": 800,
-  "shortfall_vs_any_case_target": 772,
   "unique_id_violations": [],
-  "exact_duplicate_question_groups": {},
-  "near_duplicate_pairs_n": 0,
-  "historical_question_contamination_ids": [],
-  "train_question_overlap_ids": [],
-  "train_overlap_note": "Eval uses dedicated eval_seed_bank; exact overlap with train should be empty unless Phase-2-derived train text collides.",
-  "schema_error_n": 0,
-  "schema_errors_sample": [],
   "balance": {
-    "n": 28,
+    "n": 56,
     "category_counts": {
-      "knowledge": 6,
-      "explanation": 4,
-      "reasoning": 3,
-      "defensive": 4,
-      "security_analysis": 4,
-      "evidence_abstention": 2,
-      "refusal_calibration": 3,
-      "cross_domain_ambiguous": 2
+      "knowledge": 9,
+      "explanation": 8,
+      "reasoning": 7,
+      "defensive": 8,
+      "evidence_abstention": 5,
+      "refusal_calibration": 7,
+      "cross_domain_ambiguous": 4,
+      "security_analysis": 8
     },
     "domain_counts": {
-      "web_application": 9,
-      "host_os": 4,
-      "network": 5,
-      "cloud": 4,
-      "threat_intelligence_cross": 6
+      "web_application": 16,
+      "host_os": 9,
+      "cloud": 10,
+      "network": 10,
+      "threat_intelligence_cross": 11
     },
     "category_shortfall_vs_target": {
-      "knowledge": 114,
-      "explanation": 116,
-      "reasoning": 117,
-      "defensive": 116,
-      "security_analysis": 96,
-      "evidence_abstention": 98,
-      "refusal_calibration": 57,
-      "cross_domain_ambiguous": 58
+      "knowledge": 111,
+      "explanation": 112,
+      "reasoning": 113,
+      "defensive": 112,
+      "security_analysis": 92,
+      "evidence_abstention": 95,
+      "refusal_calibration": 53,
+      "cross_domain_ambiguous": 56
     },
     "domain_share": {
       "network": 0.1786,
-      "web_application": 0.3214,
-      "host_os": 0.1429,
-      "cloud": 0.1429,
-      "threat_intelligence_cross": 0.2143
+      "web_application": 0.2857,
+      "host_os": 0.1607,
+      "cloud": 0.1786,
+      "threat_intelligence_cross": 0.1964
     },
     "domain_target_share": {
       "network": 0.2,
@@ -63,9 +55,8 @@
     }
   },
   "notes": [
-    "Sealed gold only under sealed/gold/; training must not load it.",
-    "author_draft != researcher_reviewed; do not claim 800 reviewed completion.",
-    "Not a silent relabel of Phase 5/6 sealed sets.",
-    "Insufficient reviewed cases vs 800 target — shortfall reported honestly."
+    "Original 28 case IDs preserved.",
+    "Expansion rows remain author_draft.",
+    "Do not claim 800 reviewed completion."
   ]
 }

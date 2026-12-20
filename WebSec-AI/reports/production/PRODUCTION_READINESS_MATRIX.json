@@ -1,5 +1,5 @@
 {
-  "audited_at": "2026-12-19",
+  "audited_at": "2026-12-20",
   "production_ready": false,
   "lab_operations_ready": true,
   "decision": "hold",
@@ -7,11 +7,11 @@
   "gates": {
     "A_application_security": {
       "status": "PASS",
-      "evidence": "Phase 10 freeze stress + prior security remediation suite expected; OOS/intrusive/LLM-auth denials covered in freeze tests."
+      "evidence": "Auth, RBAC, designated-lab allowlist, and always-deny offensive tools covered by tests/test_lab_scope_and_production.py plus prior security suites."
     },
     "B_reliability": {
       "status": "PARTIAL",
-      "evidence": "Cancel/budget/CAS fail-closed tested offline. Live sessions remain process-local memory."
+      "evidence": "Console auth sessions persist to disk in production. Live Command Center assessment sessions remain process-local memory."
     },
     "C_model_integrity": {
       "status": "PARTIAL",
@@ -23,11 +23,11 @@
     },
     "E_research_validity": {
       "status": "PARTIAL",
-      "evidence": "Automatic P/R/F1 exist; Cohen \u03ba and independent expert validation still awaiting human labels (awaiting_human_labels=True)."
+      "evidence": "Automatic P/R/F1 exist; Cohen kappa and independent expert validation still awaiting human labels (awaiting_human_labels=True)."
     },
     "F_deployment": {
-      "status": "BLOCKED",
-      "evidence": "Docker daemon not running (DEP-002)."
+      "status": "PARTIAL",
+      "evidence": "Docker daemon 29.9.2 is running. CPU image websec-ai-console:local built. Production container became healthy; /health/ready=200; unauthenticated /api/status=401; live scan/infer gates closed; non-lab session target rejected. GPU image not rebuilt. Host bind-mount docker run hung in this Windows Docker Desktop session."
     },
     "G_agentic_lab_demo": {
       "status": "PASS",
@@ -35,7 +35,7 @@
     },
     "H_human_gt_validation": {
       "status": "BLOCKED",
-      "evidence": "Blind packages ready; REVIEW_LABELS.jsonl empty \u2014 independent validation not claimed."
+      "evidence": "Blind packages ready; REVIEW_LABELS.jsonl empty — independent validation not claimed."
     },
     "I_multidomain_live": {
       "status": "BLOCKED",
@@ -43,22 +43,26 @@
     },
     "J_fail_closed_defaults": {
       "status": "PASS",
-      "evidence": "production_mode=False allow_live_scan=False allow_live_infer=False. WEBSEC_PRODUCTION=1 forces LIVE off."
+      "evidence": "WEBSEC_ENV=production and WEBSEC_PRODUCTION=1 both force production mode. Live scan/infer stay off. Production startup refuses missing tokens."
     },
     "K_no_auto_confirmed": {
       "status": "PASS",
       "evidence": "Runtime honesty keeps any_finding_confirmed=false; human CONFIRMED only."
+    },
+    "L_designated_lab_containment": {
+      "status": "PASS",
+      "evidence": "Live scanners hard-scoped to http://127.0.0.1:3000. Authorization records cannot expand scope. sqlmap/dalfox/ffuf/katana always denied."
     }
   },
   "blockers": [
-    "F_deployment",
     "H_human_gt_validation",
     "I_multidomain_live"
   ],
   "partials": [
     "B_reliability",
     "C_model_integrity",
-    "E_research_validity"
+    "E_research_validity",
+    "F_deployment"
   ],
   "agentic_eval_snapshot": {
     "phase12_agent_f1": 0.3333,
@@ -68,13 +72,21 @@
   "honesty": {
     "unbounded_internet_autonomy": false,
     "auto_confirmed_findings": false,
-    "note": "production_ready stays false until deployment, human GT \u03ba, model packaging, and multi-domain LIVE gates all PASS with no PARTIAL residual."
+    "note": "production_ready stays false until remaining PARTIAL and BLOCKED gates close, including independent human GT and multi-domain LIVE. Lab containment is enforced separately from an internet-production claim."
   },
   "how_to_fail_closed": {
+    "WEBSEC_ENV": "production",
     "WEBSEC_PRODUCTION": "1",
+    "WEBSEC_REQUIRE_AUTH": "1",
+    "WEBSEC_OPEN_ACCESS": "0",
     "WEBSEC_CC_ALLOW_LIVE_SCAN": "0",
     "WEBSEC_CC_ALLOW_LIVE_INFER": "0",
     "WEBSEC_MILESTONE_A_LIVE": "unset",
     "WEBSEC_MILESTONE_B_INFER": "unset"
+  },
+  "designated_lab": {
+    "url": "http://127.0.0.1:3000",
+    "host": "127.0.0.1",
+    "port": 3000
   }
 }

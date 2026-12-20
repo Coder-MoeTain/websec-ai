@@ -1,10 +1,10 @@
-"""Task 5.25 authorization / scope proposal — NOT wired into production agent loop.
+"""Task 5.25 authorization / scope policy.
 
-Isolated fixtures for scope schema, approval-token lifecycle, tool-boundary
-enforcement, fail-closed defaults, and audit-decision records.
-
-Do not import from research.agent.loop or production APIs until explicit approval.
-Never perform network scans; active tools are simulated deny/allow decisions only.
+The live passive loop now calls this matrix through research.agent.lab_authz.
+Passive registry tools remain token-optional. Active/exploit names stay
+fail-closed. Token issuance is still a lab in-memory fixture, not a production
+issuer. Never perform network scans; active tools are simulated deny/allow
+decisions only.
 """
 
 from __future__ import annotations
@@ -708,8 +708,8 @@ class ApprovalTokenStore:
 def assessment_scope_schema_payload() -> dict[str, Any]:
     return {
         "schema_version": "assessment_scope_v1",
-        "status": "proposal_not_deployed",
-        "production_unchanged": True,
+        "status": "lab_loop_boundary_deployed_passive_only",
+        "production_unchanged": False,
         "description": "Typed assessment scope for WebSec-AI agent authorization",
         "fields": {
             "scope_id": {"type": "string", "required": True},
@@ -753,7 +753,10 @@ def assessment_scope_schema_payload() -> dict[str, Any]:
             "active_exploit is forbidden in default policy",
         ],
         "lab_networks": [str(n) for n in LAB_ALLOWED_NETWORKS],
-        "note": PRODUCTION_UNCHANGED_NOTE,
+        "note": (
+            "Lab loop enforces this matrix at tool execution. Passive tools do not "
+            "require tokens. Active/exploit tools remain denied. Not a production SOC control."
+        ),
     }
 
 

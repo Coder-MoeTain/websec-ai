@@ -393,7 +393,7 @@ export function ChatPage() {
   const statusLabel = offline
     ? "CHAT OFFLINE"
     : loaded
-      ? `FROZEN LOADED · GPU ${String(model.gpu ?? "—")} · ${adapterPrefix(model.adapter_sha256)}`
+      ? `CHAT LOADED · GPU ${String(model.gpu ?? "—")} · ${adapterPrefix(model.adapter_sha256)}`
       : "MODEL IDLE";
 
   return (
@@ -474,7 +474,7 @@ export function ChatPage() {
             Stream tokens
           </label>
           <button type="button" className="btn ghost compact" onClick={() => void loadModel()}>
-            Load FROZEN model
+            Load chat model
           </button>
           <button type="button" className="btn ghost compact" disabled={!busy} onClick={() => void cancelChat()}>
             Cancel

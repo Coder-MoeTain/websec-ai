@@ -17,7 +17,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 from src.paths import DATA_DIR, REPORTS_DIR, ROOT
-from src.web.auth import auth_configured, open_access_allowed
+from src.web.auth import auth_configured, open_access_allowed, production_mode
 
 router = APIRouter(tags=["health"])
 
@@ -58,11 +58,10 @@ def health_passive() -> JSONResponse:
                         status_code=200 if ready else 503)
 
 
-@router.get("/health/ready")
-def health_ready() -> dict[str, Any]:
+def readiness_payload() -> dict[str, Any]:
     """Ready when local resources are present and auth is configured or open local mode is allowed."""
     checks = {
-        "auth": auth_configured() or open_access_allowed(),
+        "auth": (auth_configured() if production_mode() else (auth_configured() or open_access_allowed())),
         "data_dir": DATA_DIR.is_dir(),
         "splits_dir": (DATA_DIR / "splits").is_dir(),
         "reports_dir": REPORTS_DIR.is_dir() and _writable(REPORTS_DIR),
@@ -75,6 +74,12 @@ def health_ready() -> dict[str, Any]:
         "failed_checks": failed,
         "gpu_required": False,
     }
+
+
+@router.get("/health/ready")
+def health_ready() -> JSONResponse:
+    payload = readiness_payload()
+    return JSONResponse(payload, status_code=200 if payload["ready"] else 503)
 
 
 @router.get("/health/model")

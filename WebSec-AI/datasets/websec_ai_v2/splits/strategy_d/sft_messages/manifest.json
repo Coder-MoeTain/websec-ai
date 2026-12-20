@@ -1,0 +1,10 @@
+{
+  "dataset_version": "websec_ai_v2.4.0-strategy-d",
+  "base_train": 391,
+  "overlay_train": 16,
+  "train_total": 407,
+  "development": 63,
+  "system_prompt": "research.rag.prompting.SYSTEM_PROMPT",
+  "sealed_overlap": 0,
+  "continue_from": "FROZEN"
+}

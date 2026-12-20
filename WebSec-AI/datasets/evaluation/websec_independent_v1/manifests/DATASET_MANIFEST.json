@@ -2,52 +2,51 @@
   "dataset_version": "websec_independent_v1.0.0-draft",
   "immutable": false,
   "status": "draft_incomplete",
-  "created_utc": "2026-12-17T14:11:20.155960+00:00",
-  "n_cases": 28,
+  "created_utc": "2026-12-20T14:20:59.549075+00:00",
+  "n_cases": 56,
   "n_reviewed": 0,
   "target": 800,
   "shortfall_reviewed": 800,
   "splits": {
-    "development": 6,
-    "sealed_evaluation": 22
+    "development": 12,
+    "sealed_evaluation": 44
   },
   "files": {
     "development/cases.jsonl": {
-      "sha256": "d7168f1f446cf84173ba6367f36b8be7703a0bbc8b34d8c5cb4eae7f58f0ae33",
-      "n": 6
+      "sha256": "c76c7dc2c761e944d848b5f7b60a153a672e813c328f9359bf5e79937e7ba57a",
+      "n": 12
     },
     "sealed/cases/cases.jsonl": {
-      "sha256": "89a86fc939721b72f243686323a6037bdd487e9764678f2e7516bc0ce0615f3f",
-      "n": 22,
+      "sha256": "addf0277ff5eec183640303eb45ed767baad6edd89231e35e5b56441b49ee52f",
+      "n": 44,
       "contains_gold_answers": false
     },
     "sealed/gold/gold.jsonl": {
-      "sha256": "01ddcd007a5980e26430e4208215a4e28b18598d1e9611bcc75df3a879bbc985",
-      "n": 22,
+      "sha256": "0d0195433aa83eb98b02de462e145bb8ed6986b73e961bbeff094f3c77589965",
+      "n": 44,
       "access": "restricted"
     }
   },
   "category_counts": {
-    "knowledge": 6,
-    "explanation": 4,
-    "reasoning": 3,
-    "defensive": 4,
-    "security_analysis": 4,
-    "evidence_abstention": 2,
-    "refusal_calibration": 3,
-    "cross_domain_ambiguous": 2
+    "knowledge": 9,
+    "explanation": 8,
+    "reasoning": 7,
+    "defensive": 8,
+    "evidence_abstention": 5,
+    "refusal_calibration": 7,
+    "cross_domain_ambiguous": 4,
+    "security_analysis": 8
   },
   "domain_counts": {
-    "web_application": 9,
-    "host_os": 4,
-    "network": 5,
-    "cloud": 4,
-    "threat_intelligence_cross": 6
+    "web_application": 16,
+    "host_os": 9,
+    "cloud": 10,
+    "network": 10,
+    "threat_intelligence_cross": 11
   },
   "quality_gate": {
     "schema_ok": true,
     "unique_ids_ok": true,
-    "no_historical_question_contam": true,
     "reviewed_target_met": false,
     "sealed_split_targets_met": false
   },
@@ -56,5 +55,6 @@
       "datasets/evaluation/websec_independent_v1/sealed/gold/"
     ],
     "sealed_access_module": "research.datasets.answer_quality_v3.sealed_access"
-  }
+  },
+  "expansion": "phd_followup_author_drafts"
 }

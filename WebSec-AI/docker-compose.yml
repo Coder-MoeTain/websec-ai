@@ -2,16 +2,26 @@ x-console-environment: &console-environment
   WEBSEC_API_TOKEN: ${WEBSEC_API_TOKEN:?set WEBSEC_API_TOKEN}
   WEBSEC_API_ROLE: ${WEBSEC_API_ROLE:-admin}
   WEBSEC_ALLOW_PUBLIC_BIND: "1"
+  WEBSEC_ENV: production
+  WEBSEC_PRODUCTION: "1"
+  WEBSEC_REQUIRE_AUTH: "1"
+  WEBSEC_OPEN_ACCESS: "0"
+  WEBSEC_CC_ALLOW_LIVE_SCAN: "0"
+  WEBSEC_CC_ALLOW_LIVE_INFER: "0"
+  WEBSEC_PERSIST_SESSIONS: "1"
+  WEBSEC_SESSION_STORE: /app/logs/web_sessions.json
 
 x-console-volumes: &console-volumes
   - ./data:/app/data
   - ./models:/app/models
   - ./reports:/app/reports
   - ./config:/app/config
+  - ./logs:/app/logs
+  - ./datasets:/app/datasets:ro
   - passive-state:/var/lib/websec
 
 x-console-health: &console-health
-  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health/live', timeout=3)"]
+  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health/ready', timeout=3)"]
   interval: 10s
   timeout: 5s
   retries: 3

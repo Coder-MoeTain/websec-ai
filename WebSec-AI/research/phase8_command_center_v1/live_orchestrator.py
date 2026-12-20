@@ -50,6 +50,17 @@ def bind_authorization(sess: LiveSession, auth: AgentAuthorization) -> dict[str,
     approved = [u.rstrip("/") for u in auth.approved_urls]
     if target not in approved:
         return {"ok": False, "error": "target_not_in_approved_urls", "target": target, "approved": approved}
+    from research.lab_scope import authorization_targets_are_lab_only, target_in_designated_lab
+
+    if not target_in_designated_lab(sess.target_url).get("ok"):
+        return {"ok": False, "error": "session_target_outside_designated_lab", "target": sess.target_url}
+    lab_auth = authorization_targets_are_lab_only(auth)
+    if not lab_auth.get("ok"):
+        return {
+            "ok": False,
+            "error": "authorization_scope_outside_designated_lab",
+            "reasons": lab_auth.get("reasons"),
+        }
     sess.authorization = auth
     sess.status = "AUTHORIZED"
     sess.emit(

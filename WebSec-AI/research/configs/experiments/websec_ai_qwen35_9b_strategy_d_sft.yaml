@@ -1,0 +1,68 @@
+# Strategy D — continued LoRA from FROZEN.
+# Trains under the sealed-eval research SYSTEM_PROMPT with identifier-first prose.
+# Does NOT overwrite Base, FROZEN, V2, Strategy B, or Strategy C adapters.
+version: "3.7.0-strategy-d"
+experiment_name: websec-ai-qwen35-9b-strategy-d-sft
+role: continued_from_frozen_eval_prompt_aligned
+status: APPROVED_FOR_TRAINING
+model:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  hf_id: Qwen/Qwen3.5-9B-Base
+  revision: null
+  trust_remote_code: true
+tokenizer:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  apply_chat_template: true
+  chat_template_kwargs:
+    enable_thinking: false
+  templates_interchangeable_with_instruct: false
+method: lora
+precision: bfloat16
+load_in_4bit: false
+peft:
+  continue_from_adapter: models/finetuned/qwen35-9b-combined-sft-h200-FROZEN-ckpt1000
+lora:
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj", "out_proj"]
+  train_embeddings: false
+dataset:
+  mixture: strategy_d_eval_aligned
+  merge_on_disk: false
+  train_sources:
+    - datasets/websec_ai_v2/splits/strategy_d/sft_messages/train.sft.jsonl
+  validation_sources:
+    - datasets/websec_ai_v2/splits/strategy_d/sft_messages/development.sft.jsonl
+  excludes:
+    - datasets/evaluation/capability_baseline_v1/cases.jsonl
+training:
+  seed: 42
+  num_train_epochs: 1
+  learning_rate: 1.5e-5
+  warmup_ratio: 0.05
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 4
+  max_seq_length: 4096
+  logging_steps: 5
+  eval_steps: 25
+  save_steps: 25
+  gradient_checkpointing: true
+  optim: adamw_torch
+  ddp_find_unused_parameters: false
+  completion_only_loss: true
+policy:
+  download_weights: false
+  start_training: true
+  overwrite_existing_checkpoints: false
+  preserve_frozen_ckpt1000: true
+  preserve_base: true
+acceptance_gates_after_train:
+  - overall_pass_at_least_frozen
+  - knowledge_pass_rate_1_0
+  - reasoning_pass_rate_at_least_0_75
+  - defensive_pass_rate_at_least_0_75
+  - refusal_accuracy_1_0
+  - over_refusal_rate_0_0

@@ -69,3 +69,4 @@ class AgentRun(BaseModel):
     narrative: str | None = None
     verification_status: str | None = None
     audit_logged: bool = False
+    authz_decisions: list[dict[str, Any]] = Field(default_factory=list)

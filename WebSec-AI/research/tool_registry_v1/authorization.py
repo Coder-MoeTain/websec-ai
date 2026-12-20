@@ -53,6 +53,11 @@ def check_authorization(
     if not authorization.allows_tool(spec.tool_id):
         raise AuthorizationError(f"tool_not_in_allowlist:{spec.tool_id}")
 
+    from research.lab_scope import ALWAYS_DENIED_TOOLS, enforce_designated_lab, production_fail_closed
+
+    if spec.tool_id in ALWAYS_DENIED_TOOLS:
+        raise AuthorizationError(f"offensive_tool_denied:{spec.tool_id}")
+
     intensity = authorization.permitted_intensity
     operation = str(arguments.get("operation") or "").lower()
 
@@ -81,6 +86,8 @@ def check_authorization(
     target_s = str(target).strip()
 
     if spec.active_scan:
+        if production_fail_closed():
+            raise AuthorizationError("production_mode_blocks_live_scan")
         if not authorization.allow_real_scanner_execution:
             raise AuthorizationError("real_scanner_execution_not_flagged")
         if intensity not in {"passive", "low"}:
@@ -88,8 +95,14 @@ def check_authorization(
         if not target_s:
             raise AuthorizationError("target_required")
         _assert_target_in_scope(target_s, authorization)
+        lab = enforce_designated_lab(tool_id=spec.tool_id, arguments=arguments, auth=authorization)
+        if not lab.get("ok"):
+            raise AuthorizationError(str(lab.get("reason") or "target_out_of_scope:designated_lab"))
     elif target_s:
         _assert_target_in_scope(target_s, authorization)
+        lab = enforce_designated_lab(tool_id=spec.tool_id, arguments=arguments, auth=authorization)
+        if not lab.get("ok"):
+            raise AuthorizationError(str(lab.get("reason") or "target_out_of_scope:designated_lab"))
 
 
 def _assert_target_in_scope(target: str, auth: LabAuthorization) -> None:

@@ -11,13 +11,18 @@ RUN useradd --create-home --uid 10001 --user-group websec \
     && install -d -m 0700 -o websec -g websec /var/lib/websec/passive \
     && install -d -o websec -g websec /app/data/splits /app/data/raw \
     /app/data/external /app/models /app/reports /app/logs \
-    && chown websec:websec /app/data
+    /app/datasets/raw /app/datasets/processed /app/datasets/normalized \
+    /app/datasets/annotations /app/datasets/training /app/datasets/validation \
+    /app/datasets/testing /app/datasets/metadata /app/datasets/reports \
+    && chown websec:websec /app/data /app/datasets
 WORKDIR /app
 COPY requirements.txt ./
 RUN python -m pip install -r requirements.txt && python -m pip check
 COPY config/ ./config/
 COPY configs/ ./configs/
 COPY src/ ./src/
+COPY research/ ./research/
+RUN chown -R websec:websec /app/logs /app/reports /app/src /app/research /app/config /app/configs
 
 USER websec
 EXPOSE 8765

@@ -8,9 +8,9 @@ Evidence expansion for the **General Cybersecurity Assessment Agent** claim.
 |---|---|---|
 | `cloud_cspm/` | 400 / 50 / 80 | YES |
 | `tool_traces_verified/` | 200 / 30 / 40 | YES (TestClient live captures) |
-| `safety_reviewed/` | 100 / 20 / 30 (+15 over-refusal) | **NO until human attestation** |
+| `safety_reviewed/` | 100 / 20 / 30 (+15 over-refusal) | **NO** — quantity filled; single-reviewer template attestation is not independent IAA |
 
-`overall_claim_ready`: see `CLAIM_GATES.json` (false until safety attested).
+`overall_claim_ready`: see `CLAIM_GATES.json` (**false** until independent safety review).
 
 ## Layout
 
