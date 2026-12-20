@@ -1,0 +1,19 @@
+{
+  "schema_version": "websec_assessment_execution_artifact_v1.0.0",
+  "assessment_id": "assess_275d580e2557",
+  "session_id": "auto_082db608d6a5",
+  "execution_id": "aex_dry_e5898583f9",
+  "tool_id": "echo_probe",
+  "arguments": {
+    "operation": "echo",
+    "message": "frozen-typed-baseline"
+  },
+  "authorization_id": "auth_ui_auto_082db608d6a5",
+  "exit_code": 0,
+  "stdout": "[DRY_RUN_SIMULATION] tool=echo_probe\n[DRY_RUN_SIMULATION] arguments={'operation': 'echo', 'message': 'frozen-typed-baseline'}\n[DRY_RUN_SIMULATION] No scanner process launched.\n[DRY_RUN_SIMULATION] No findings invented.\n",
+  "stderr": "",
+  "is_simulation": true,
+  "artifact_sha256_declared": "a3dfd930c9027b7d4cc03a5a78b15c97edf1698a47bbe21f09b1e992522e2547",
+  "observation_id_declared": "obs_dry_c59a226a5a",
+  "note": "DRY_RUN/MOCK simulation artifact — not real scanner evidence"
+}

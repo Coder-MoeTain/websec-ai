@@ -1,23 +1,4 @@
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "job_created", "timestamp": "2026-12-15T03:36:05.455736+00:00", "mode": "qwen_sft_lora", "device": "cuda", "pipeline": "qwen_sft", "nproc": 1, "owner_role": "admin", "owner_fingerprint": "open"}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "training_started", "timestamp": "2026-12-15T03:36:55.579637+00:00", "total_steps": 1066}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T04:02:06.128155+00:00", "eval_loss": 0.5765970349311829}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T04:27:44.494084+00:00", "eval_loss": 0.5413146615028381}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T04:52:21.738267+00:00", "eval_loss": 0.5212110280990601}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T05:17:04.791800+00:00", "eval_loss": 0.5059849619865417}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T05:41:49.418043+00:00", "eval_loss": 0.4925329387187958}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T06:04:38.091608+00:00", "eval_loss": 0.48564544320106506}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T06:31:01.533763+00:00", "eval_loss": 0.47710147500038147}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T06:52:38.465289+00:00", "eval_loss": 0.47237059473991394}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T07:15:36.558893+00:00", "eval_loss": 0.46947625279426575}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "evaluation", "timestamp": "2026-12-15T07:42:44.109620+00:00", "eval_loss": 0.4675188958644867}
-{"job_id": "train-20261215T033605Z-c96ca204", "event": "training_completed", "timestamp": "2026-12-15T07:53:52.673120+00:00"}
-{"job_id": "phase3-targeted-sft-v2", "event": "training_started", "timestamp": "2026-12-17T00:05:12.680233+00:00", "total_steps": 75}
-{"job_id": "phase3-targeted-sft-v2", "event": "evaluation", "timestamp": "2026-12-17T00:09:03.332842+00:00", "eval_loss": 1.4779129028320312}
-{"job_id": "phase3-targeted-sft-v2", "event": "evaluation", "timestamp": "2026-12-17T00:12:50.926441+00:00", "eval_loss": 1.5519376993179321}
-{"job_id": "phase3-targeted-sft-v2", "event": "evaluation", "timestamp": "2026-12-17T00:16:38.804924+00:00", "eval_loss": 1.6504085063934326}
-{"job_id": "phase3-targeted-sft-v2", "event": "training_completed", "timestamp": "2026-12-17T00:16:39.980929+00:00"}
-{"job_id": "phase35-strategy-b-sft", "event": "training_started", "timestamp": "2026-12-17T01:45:38.338784+00:00", "total_steps": 75}
-{"job_id": "phase35-strategy-b-sft", "event": "evaluation", "timestamp": "2026-12-17T01:49:30.600647+00:00", "eval_loss": 1.6744710206985474}
-{"job_id": "phase35-strategy-b-sft", "event": "evaluation", "timestamp": "2026-12-17T01:53:25.164283+00:00", "eval_loss": 1.7077960968017578}
-{"job_id": "phase35-strategy-b-sft", "event": "evaluation", "timestamp": "2026-12-17T01:57:19.131242+00:00", "eval_loss": 1.8384919166564941}
-{"job_id": "phase35-strategy-b-sft", "event": "training_completed", "timestamp": "2026-12-17T01:57:20.333434+00:00"}
+{"job_id": "train-20261220T151431Z-d3f7808a", "event": "job_created", "timestamp": "2026-12-20T15:14:31.615753+00:00", "mode": "smoke", "device": "auto", "pipeline": "qwen_sft", "nproc": 1, "owner_role": "admin", "owner_fingerprint": "open"}
+{"job_id": "train-20261220T151431Z-d3f7808a", "event": "training_started", "timestamp": "2026-12-20T15:15:07.030211+00:00", "total_steps": 1}
+{"job_id": "train-20261220T151431Z-d3f7808a", "event": "evaluation", "timestamp": "2026-12-20T15:16:40.789331+00:00", "eval_loss": 2.562904119491577}
+{"job_id": "train-20261220T151431Z-d3f7808a", "event": "training_completed", "timestamp": "2026-12-20T15:16:41.871227+00:00"}

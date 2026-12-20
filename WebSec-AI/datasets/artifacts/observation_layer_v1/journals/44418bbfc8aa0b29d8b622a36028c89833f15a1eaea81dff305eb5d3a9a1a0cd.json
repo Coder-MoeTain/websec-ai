@@ -1,0 +1,13 @@
+{
+  "phase": "committed",
+  "idempotency_key": "44418bbfc8aa0b29d8b622a36028c89833f15a1eaea81dff305eb5d3a9a1a0cd",
+  "assessment_id": "assess_275d580e2557",
+  "execution_id": "aex_dry_2a197b89fc",
+  "tool_id": "nmap_scan",
+  "content_sha256": "e308093eea5f5babce94638c85a53a6541261145974aa5f7601b1934fa0cff45",
+  "updated_at": "2026-12-19T16:35:55.786233+00:00",
+  "artifact_ref": "cas:sha256:e308093eea5f5babce94638c85a53a6541261145974aa5f7601b1934fa0cff45",
+  "artifact_sha256": "e308093eea5f5babce94638c85a53a6541261145974aa5f7601b1934fa0cff45",
+  "observation_id": "obs_dry_2ac0376a88",
+  "verified": true
+}

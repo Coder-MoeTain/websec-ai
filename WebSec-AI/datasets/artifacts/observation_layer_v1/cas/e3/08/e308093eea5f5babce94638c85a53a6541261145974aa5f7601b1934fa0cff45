@@ -1,0 +1,20 @@
+{
+  "schema_version": "websec_assessment_execution_artifact_v1.0.0",
+  "assessment_id": "assess_275d580e2557",
+  "session_id": "auto_082db608d6a5",
+  "execution_id": "aex_dry_2a197b89fc",
+  "tool_id": "nmap_scan",
+  "arguments": {
+    "host": "127.0.0.1",
+    "ports": "3000",
+    "operation": "version"
+  },
+  "authorization_id": "auth_ui_auto_082db608d6a5",
+  "exit_code": 0,
+  "stdout": "[DRY_RUN_SIMULATION] tool=nmap_scan\n[DRY_RUN_SIMULATION] arguments={'host': '127.0.0.1', 'ports': '3000', 'operation': 'version'}\n[DRY_RUN_SIMULATION] No scanner process launched.\n[DRY_RUN_SIMULATION] No findings invented.\n",
+  "stderr": "",
+  "is_simulation": true,
+  "artifact_sha256_declared": "57b15b4f9e1584a366f4062c164079dc1d8c7e90c0fb8f284cfba938db449f30",
+  "observation_id_declared": "obs_dry_2ac0376a88",
+  "note": "DRY_RUN/MOCK simulation artifact — not real scanner evidence"
+}

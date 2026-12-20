@@ -1,0 +1,68 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_beb2f7fdb98a48b6904bfb1d36dec45f",
+  "assessment_id": "asmt_phase8_real_pilot_01",
+  "execution_id": "exec_b46f8c09aa8e4a259e0a3eb430ebff85",
+  "tool_id": "nuclei_scan",
+  "tool_version": "[\u001b[34mINF\u001b[0m] Nuclei Engine Version: v3.11.1",
+  "timestamp": "2026-12-19T03:52:52.739483+00:00",
+  "observation_type": "template_match",
+  "target_reference": "http://127.0.0.1:3000",
+  "normalized_data": {
+    "n_findings": 28,
+    "template_ids": [
+      "cookies-without-secure",
+      "cookies-without-httponly",
+      "missing-sri",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "missing-cookie-samesite-strict",
+      "cookies-without-secure",
+      "cookies-without-httponly",
+      "missing-sri",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "http-missing-security-headers",
+      "missing-cookie-samesite-strict"
+    ],
+    "approval_ref": "PHASE8-USER-AUTHORIZED-127.0.0.1:3000"
+  },
+  "raw_artifact_ref": "cas:sha256:7c2ebc2675be62f52e13ca55e2ace56e81517fe080123f48970ac1f49ee9c29f",
+  "artifact_sha256": "7c2ebc2675be62f52e13ca55e2ace56e81517fe080123f48970ac1f49ee9c29f",
+  "execution_status": "COMPLETED",
+  "provenance": {
+    "producer": "phase8_real_autonomous_pilot",
+    "sources": [
+      {
+        "scanner": "nuclei_scan"
+      }
+    ],
+    "request_hash": "4a40f08556688c7a8677bda965181f24b17d18e16f40cae76da1e5a7b401a3a9",
+    "parent_observation_ids": [],
+    "idempotency_key": "16889a7b0de670939b845696d617f2ec56755852384253f8e27f40b6f0b9a1ce"
+  },
+  "confidence": 0.5,
+  "errors": [],
+  "limitations": [
+    "Scanner alert ≠ confirmed vulnerability."
+  ],
+  "summary": "nuclei_scan:COMPLETED",
+  "is_mock": false,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}

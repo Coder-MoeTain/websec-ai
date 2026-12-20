@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-12-10T10:08:18.749684+00:00",
+  "created_at": "2026-12-20T15:19:01.053715+00:00",
   "version": "websec-dataset-production-gate-1",
   "gate_ok": true,
   "reasons": [],
   "splits": {
     "train": {
       "present": true,
-      "path": "E:/Projects/WebSec-AI/data/splits/train.jsonl",
+      "path": "D:/CKKO/WebSec-AI/WebSec-AI/data/splits/train.jsonl",
       "sha256": "07a6230cb48fc65fd8fb695a691bae476b675ff4e9d748a2ef35c28be364e242",
       "records": 1978,
       "label_distribution": {
@@ -34,7 +34,7 @@
     },
     "validation": {
       "present": true,
-      "path": "E:/Projects/WebSec-AI/data/splits/validation.jsonl",
+      "path": "D:/CKKO/WebSec-AI/WebSec-AI/data/splits/validation.jsonl",
       "sha256": "d001041cf3e02894be208b04b93d51ce46973f36c6cce76edbb6d21e840be2aa",
       "records": 443,
       "label_distribution": {
@@ -62,7 +62,7 @@
     },
     "test": {
       "present": true,
-      "path": "E:/Projects/WebSec-AI/data/splits/test.jsonl",
+      "path": "D:/CKKO/WebSec-AI/WebSec-AI/data/splits/test.jsonl",
       "sha256": "e5ce5be37cfff6e87f2e423e4e83b6f698f41a53ce5a791737872565b2c31c0f",
       "records": 454,
       "label_distribution": {
@@ -90,7 +90,7 @@
     },
     "external_juliet": {
       "present": true,
-      "path": "E:/Projects/WebSec-AI/data/splits/external_juliet.jsonl",
+      "path": "D:/CKKO/WebSec-AI/WebSec-AI/data/splits/external_juliet.jsonl",
       "sha256": "93a3b885966b6bbca617818614d706929263399fe17b4075eb99c0bcb897d59f",
       "records": 259,
       "label_distribution": {
@@ -111,7 +111,7 @@
     },
     "external_juliet_sanitized": {
       "present": true,
-      "path": "E:/Projects/WebSec-AI/data/splits/external_juliet_sanitized.jsonl",
+      "path": "D:/CKKO/WebSec-AI/WebSec-AI/data/splits/external_juliet_sanitized.jsonl",
       "sha256": "5157add82568d960c6de75367d283531d8f00ae3406aa86150f454be171246a7",
       "records": 259,
       "label_distribution": {
@@ -132,7 +132,7 @@
     },
     "cross_project_test": {
       "present": true,
-      "path": "E:/Projects/WebSec-AI/data/splits/cross_project_test.jsonl",
+      "path": "D:/CKKO/WebSec-AI/WebSec-AI/data/splits/cross_project_test.jsonl",
       "sha256": "f40a65289dd81943d096ea980e4d11c0125c82ef8d49ebe6a0ecff57713cebff",
       "records": 98,
       "label_distribution": {

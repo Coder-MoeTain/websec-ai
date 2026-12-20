@@ -1,0 +1,13 @@
+{
+  "phase": "committed",
+  "idempotency_key": "16968010f5ea397be6ab42cf39f66aa57cc62643e35a5553a583077c5f28838f",
+  "assessment_id": "asmt_phase8_real_pilot_01",
+  "execution_id": "exec_99cea7c006974943b6d82c1e5da3849c",
+  "tool_id": "nuclei_scan",
+  "content_sha256": "55607d7bee33a9a903bf0e5e049c5d880d9942c6b47398c43f68c84ccb230030",
+  "updated_at": "2026-12-19T03:03:44.605323+00:00",
+  "artifact_ref": "cas:sha256:55607d7bee33a9a903bf0e5e049c5d880d9942c6b47398c43f68c84ccb230030",
+  "artifact_sha256": "55607d7bee33a9a903bf0e5e049c5d880d9942c6b47398c43f68c84ccb230030",
+  "observation_id": "obs_b7493e9883fd48be8f247f5a2db1cabe",
+  "verified": true
+}

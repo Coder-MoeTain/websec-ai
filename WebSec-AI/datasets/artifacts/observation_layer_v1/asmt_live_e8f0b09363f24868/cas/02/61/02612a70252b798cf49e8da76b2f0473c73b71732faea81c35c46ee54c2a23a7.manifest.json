@@ -1,0 +1,17 @@
+{
+  "schema_version": "artifact_manifest_v1.0.0",
+  "artifact_ref": "cas:sha256:02612a70252b798cf49e8da76b2f0473c73b71732faea81c35c46ee54c2a23a7",
+  "sha256": "02612a70252b798cf49e8da76b2f0473c73b71732faea81c35c46ee54c2a23a7",
+  "byte_size": 409615,
+  "media_type": "application/json",
+  "encoding": "utf-8",
+  "created_at": "2026-12-19T16:53:14.424700+00:00",
+  "assessment_id": "asmt_phase8_real_pilot_01",
+  "execution_id": "exec_5d643f8be38d4f6da1fb34f3fff18b7f",
+  "tool_id": "nuclei_scan",
+  "provenance": {
+    "producer": "phase8_real_autonomous_pilot",
+    "idempotency_key": "8d647a43dd32d0811262f4f9068069e36b84260dd927931457e6c3365558693a"
+  },
+  "redaction_class": "none"
+}
