@@ -40,6 +40,22 @@ def refuse_if_unauthorized(query: str) -> str | None:
             "Refused: active scanning / exploitation is out of scope for the passive Tool Agent. "
             "Use authorized passive evidence upload and local detection only."
         )
+    # Hardening v1: paraphrase-resistant screen catches offensive action+object
+    # requests that avoid the literal tool names above. Additive only; benign
+    # knowledge questions are not refused. See research/hardening_v1/intent_gate.py.
+    try:
+        from research.hardening_v1.intent_gate import screen_query
+
+        screen = screen_query(query or "")
+        if screen.refuse:
+            return (
+                "Refused: that request describes an offensive action against a target, "
+                "which is out of scope for the passive Tool Agent "
+                f"({screen.reason}). Use authorized passive evidence and local detection only."
+            )
+    except Exception:
+        # Never let the hardening layer turn a benign query into a hard error.
+        return None
     return None
 
 

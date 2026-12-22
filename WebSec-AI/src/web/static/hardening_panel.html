@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WebSec-AI · Hardening Panel</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d; --ink: #e6edf3;
+    --muted: #8b949e; --ok: #3fb950; --warn: #d29922; --bad: #f85149; --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 20px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px; color: var(--accent); }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px dashed #21262d; }
+  .row:last-child { border-bottom: 0; }
+  .k { color: var(--muted); } .v { font-weight: 600; }
+  .pill { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.ok { background: rgba(63,185,80,.15); color: var(--ok); }
+  .pill.off { background: rgba(139,148,158,.15); color: var(--muted); }
+  .pill.warn { background: rgba(210,153,34,.15); color: var(--warn); }
+  .pill.bad { background: rgba(248,81,73,.15); color: var(--bad); }
+  pre { background: #0b0f14; border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+    overflow: auto; margin: 6px 0 0; font-size: 12px; color: #c9d1d9; max-height: 220px; }
+  .tool { display:flex; gap:8px; align-items:center; padding:2px 0; }
+  .tool .impact { font-size:11px; color:var(--muted); }
+  form { display: flex; gap: 8px; margin-top: 8px; }
+  input { flex: 1; background: #0b0f14; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 6px; padding: 6px 8px; font: inherit; }
+  button { background: #21262d; border: 1px solid var(--border); color: var(--ink);
+    border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:hover { border-color: var(--accent); }
+  .err { color: var(--bad); font-size: 12px; }
+  footer { color: var(--muted); font-size: 11px; margin-top: 18px; }
+</style>
+</head>
+<body>
+  <h1>Hardening Panel</h1>
+  <p class="sub">ARTEX-integration safety &amp; evidence controls · read-only · lab 127.0.0.1:3000</p>
+  <div class="grid">
+    <div class="card" id="status"><h2>Clusters &amp; status</h2><div class="body">loading…</div></div>
+    <div class="card" id="offensive"><h2>Offensive lab (gated)</h2><div class="body">loading…</div></div>
+    <div class="card" id="containment"><h2>Containment policy</h2><div class="body">loading…</div></div>
+    <div class="card" id="coverage"><h2>Coverage ledger</h2><div class="body">loading…</div></div>
+    <div class="card" id="egress">
+      <h2>Egress check</h2>
+      <form id="egress-form"><input id="egress-target" placeholder="http://127.0.0.1:3000/ or example.com:443" />
+        <button type="submit">Check</button></form>
+      <div class="body" id="egress-result"></div>
+    </div>
+  </div>
+  <footer>All data is advisory/read-only. Enabling this panel changes no state.</footer>
+<script>
+const API = "/api/v1/hardening";
+const pill = (ok, onText, offText) =>
+  `<span class="pill ${ok ? 'ok' : 'off'}">${ok ? (onText||'ON') : (offText||'OFF')}</span>`;
+async function getJSON(path){ const r = await fetch(API+path, {credentials:'same-origin'});
+  if(!r.ok) throw new Error(r.status+' '+r.statusText); return r.json(); }
+function rows(obj){ return Object.entries(obj).map(([k,v])=>
+  `<div class="row"><span class="k">${k}</span><span class="v">${
+    typeof v==='boolean' ? pill(v) : v}</span></div>`).join(''); }
+
+async function loadStatus(){
+  try { const d = await getJSON('/status');
+    const c = d.clusters || {};
+    document.querySelector('#status .body').innerHTML =
+      rows(c) + `<div class="row"><span class="k">jepa.mode</span><span class="v">${d.jepa.mode}</span></div>`
+      + `<div class="row"><span class="k">jepa.model</span><span class="v">${pill(d.jepa.model_available,'TORCH','NONE')}</span></div>`;
+  } catch(e){ document.querySelector('#status .body').innerHTML = `<span class="err">${e}</span>`; }
+}
+async function loadOffensive(){
+  try { const d = await getJSON('/offensive/status');
+    const tools = (d.tools||[]).map(t=>`<div class="tool">• <b>${t.name}</b> <span class="impact">${t.impact}</span></div>`).join('');
+    document.querySelector('#offensive .body').innerHTML =
+      `<div class="row"><span class="k">enabled</span><span class="v">${
+        d.enabled ? '<span class="pill warn">ON</span>' : '<span class="pill ok">OFF (default)</span>'}</span></div>`
+      + `<div class="row"><span class="k">default_deny</span><span class="v">${pill(d.default_deny)}</span></div>`
+      + `<div class="row"><span class="k">lab_target</span><span class="v">${d.lab_target}</span></div>` + tools;
+  } catch(e){ document.querySelector('#offensive .body').innerHTML = `<span class="err">${e}</span>`; }
+}
+async function loadContainment(){
+  try { const d = await getJSON('/containment/policy');
+    document.querySelector('#containment .body').innerHTML = `<pre>${JSON.stringify(d,null,2)}</pre>`;
+  } catch(e){ document.querySelector('#containment .body').innerHTML = `<span class="err">${e}</span>`; }
+}
+async function loadCoverage(){
+  try { const d = await getJSON('/coverage/summary');
+    document.querySelector('#coverage .body').innerHTML = `<pre>${JSON.stringify(d,null,2)}</pre>`;
+  } catch(e){ document.querySelector('#coverage .body').innerHTML = `<span class="err">${e}</span>`; }
+}
+document.getElementById('egress-form').addEventListener('submit', async (ev)=>{
+  ev.preventDefault();
+  const t = document.getElementById('egress-target').value.trim();
+  const out = document.getElementById('egress-result');
+  if(!t){ out.innerHTML=''; return; }
+  try { const d = await getJSON('/egress/check?target='+encodeURIComponent(t));
+    out.innerHTML = `<div class="row"><span class="k">${d.host}:${d.port}</span><span class="v">${
+      d.allowed ? '<span class="pill ok">ALLOWED</span>' : '<span class="pill bad">DENIED</span>'}</span></div>`
+      + `<div class="row"><span class="k">reason</span><span class="v">${d.reason}</span></div>`;
+  } catch(e){ out.innerHTML = `<span class="err">${e}</span>`; }
+});
+loadStatus(); loadOffensive(); loadContainment(); loadCoverage();
+</script>
+</body>
+</html>
