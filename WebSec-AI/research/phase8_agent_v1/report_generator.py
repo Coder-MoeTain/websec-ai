@@ -107,7 +107,16 @@ def _severity_summary(findings: list[dict[str, Any]]) -> dict[str, int]:
 def _remediations(findings: list[dict[str, Any]]) -> list[dict[str, Any]]:
     recs = []
     for f in findings:
-        if f.get("detection_type") in {"web_alert", "Missing Security Header"} or "header" in str(
+        if f.get("detection_type") == "code_weakness":
+            recs.append(
+                {
+                    "finding_id": f.get("finding_id"),
+                    "recommendation": (f.get("details") or {}).get("fix"),
+                    "evidence_ref": f.get("raw_evidence_reference"),
+                    "source": "AI suggestion, not checked",
+                }
+            )
+        elif f.get("detection_type") in {"web_alert", "Missing Security Header"} or "header" in str(
             f.get("title") or ""
         ).lower():
             recs.append(

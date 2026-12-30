@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from research.evidence_write_guard import assert_no_human_work
 from research.finding_recommendation_eval_v1.dataset import DATASET_ID, DATASET_VERSION, build_cases
 from research.finding_recommendation_eval_v1.evaluate import evaluate_method
 from research.finding_recommendation_review_v1.schema import (
@@ -252,6 +253,7 @@ def build_review_package(*, write: bool = True) -> dict[str, Any]:
             "registry": registry,
         }
 
+    assert_no_human_work(DATA_DIR)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     blinded_dir = DATA_DIR / "blinded"

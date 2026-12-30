@@ -1,0 +1,41 @@
+{
+  "schema_version": "websec_observation_v1.0.0",
+  "observation_id": "obs_dry_1cea7d70e9",
+  "assessment_id": "assess_c63ad4f0d46d",
+  "execution_id": "aex_dry_994e0c7d67",
+  "tool_id": "zap_passive_or_active",
+  "tool_version": "websec-agent-tools@research",
+  "timestamp": "2026-12-24T13:28:02.702600+00:00",
+  "observation_type": "mock_dry_run",
+  "target_reference": "http://127.0.0.1:3000",
+  "normalized_data": {
+    "tool_id": "zap_passive_or_active",
+    "is_simulation": true,
+    "exit_code": 0
+  },
+  "raw_artifact_ref": "cas:sha256:b3d3035e2e3bee2483af0f2cd0e3d47e0428a2f56d7f18669b9b1a0cfe7b24f7",
+  "artifact_sha256": "b3d3035e2e3bee2483af0f2cd0e3d47e0428a2f56d7f18669b9b1a0cfe7b24f7",
+  "execution_status": "DRY_RUN",
+  "provenance": {
+    "producer": "autonomous_assessment_v1.cas_bridge",
+    "sources": [
+      {
+        "kind": "execution",
+        "execution_id": "aex_dry_994e0c7d67",
+        "authorization_id": "auth_ui_auto_0ead7ee13f90"
+      }
+    ],
+    "request_hash": null,
+    "parent_observation_ids": [],
+    "idempotency_key": "93e438623baa1ca2c691b593eaa2b35c468b4dd3b6806398c03f827dd86bb84a"
+  },
+  "confidence": 0.2,
+  "errors": [],
+  "limitations": [
+    "simulation_not_scanner_evidence"
+  ],
+  "summary": "zap_passive_or_active execution capture",
+  "is_mock": true,
+  "is_rag_derived": false,
+  "media_type": "application/json"
+}

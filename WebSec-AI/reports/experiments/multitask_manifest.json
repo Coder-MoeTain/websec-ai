@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-11T04:27:19.662787+00:00",
+  "created_at": "2026-12-28T04:35:40.664109+00:00",
   "status": "configured_not_trained",
   "training": {
     "seed": 42,
@@ -21,7 +21,7 @@
     "device": "auto",
     "apple_mps_batch_size": 2,
     "apple_mps_max_length": 256,
-    "output_dir": "models/finetuned/retired_binary_classifier-multitask",
+    "output_dir": "models/finetuned/codebert-multitask",
     "execute": false,
     "notes": [
       "Test records are not read by the training loop.",

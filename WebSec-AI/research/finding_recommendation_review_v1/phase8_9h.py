@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from research.evidence_write_guard import assert_no_human_work
 from research.finding_recommendation_eval_v1.dataset_8_9g import (
     DATASET_ID as DATASET_8_9G_ID,
     DATASET_VERSION as DATASET_8_9G_VERSION,
@@ -261,6 +262,7 @@ def build_8_9h_package(*, write: bool = True) -> dict[str, Any]:
             "author_consistency_audit": consistency,
         }
 
+    assert_no_human_work(DATA_DIR)
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     blinded_dir = DATA_DIR / "blinded"

@@ -37,7 +37,7 @@
   "construction_method": "Independently authored finding vignettes for Phase 8.9G generalization testing. Alert wording and case_ids are new relative to task_8_9c. No repetitive template expansion. Labels are author-intended only.",
   "sha256": "f472c20a0b03680790e5a03a11bfa3a876a236f67d7bd270e100db030bc2eb1c",
   "path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9g/finding_recommendation_eval_cases.jsonl",
-  "created_at": "2026-12-18T09:10:04.854830+00:00",
+  "created_at": "2026-12-22T07:44:36.017750+00:00",
   "label_note": "Author-intended expectations for research evaluation. Not expert-reviewed ground truth.",
   "sealed_held_out_policy": "held_out cases must not be used for prompt or classification-rule tuning",
   "independent_of_task_8_9c": true

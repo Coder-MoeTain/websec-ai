@@ -59,6 +59,8 @@ def run_unified_autonomous_runtime(
     agent_authorization: Any | None = None,
     approved_tool_ids: list[str] | None = None,
     cancel_check: Any | None = None,
+    executor_factory: Any | None = None,
+    code_reviewer: Any | None = None,
 ) -> dict[str, Any]:
     """Canonical autonomous assessment runtime.
 
@@ -67,6 +69,8 @@ def run_unified_autonomous_runtime(
 
     Safety defaults: dry_run=True, enable_model_inference=False,
     allow_real_scanner_execution=False. Never marks findings CONFIRMED.
+
+    code_reviewer (off by default) adds an LLM reading of the lab source code; see code_review.py.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -117,6 +121,7 @@ def run_unified_autonomous_runtime(
         agent_authorization=agent_authorization,
         approved_tool_ids=approved_tool_ids,
         cancel_check=cancel_check,
+        executor_factory=executor_factory,
     )
     if agent_authorization is not None and assessment is not None:
         try:
@@ -150,6 +155,20 @@ def run_unified_autonomous_runtime(
     step("7_cas_evidence", n_cas_persisted=n_cas)
 
     normalized = normalize_ooda_evidence(ooda)
+    if code_reviewer is not None:
+        review = code_reviewer.run()
+        (out_dir / "CODE_REVIEW.json").write_text(
+            json.dumps(review, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        normalized["findings"].extend(review["findings"])
+        normalized["n_findings"] = len(normalized["findings"])
+        step(
+            "7b_code_review",
+            model=review["model"],
+            n_units=review["n_units"],
+            n_claims=len(review["claims"]),
+            n_findings=len(review["findings"]),
+        )
     verification = verify_findings(normalized)
     ingest_verified_findings(assessment, verification)
     graph = build_cross_domain_graph(verification)

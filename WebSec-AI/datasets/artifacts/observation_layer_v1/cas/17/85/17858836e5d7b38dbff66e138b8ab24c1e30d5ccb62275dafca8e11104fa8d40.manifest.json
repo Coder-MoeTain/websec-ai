@@ -1,0 +1,17 @@
+{
+  "schema_version": "artifact_manifest_v1.0.0",
+  "artifact_ref": "cas:sha256:17858836e5d7b38dbff66e138b8ab24c1e30d5ccb62275dafca8e11104fa8d40",
+  "sha256": "17858836e5d7b38dbff66e138b8ab24c1e30d5ccb62275dafca8e11104fa8d40",
+  "byte_size": 887,
+  "media_type": "application/json",
+  "encoding": "utf-8",
+  "created_at": "2026-12-24T13:28:02.685037+00:00",
+  "assessment_id": "assess_c63ad4f0d46d",
+  "execution_id": "aex_dry_0ba687448c",
+  "tool_id": "nmap_scan",
+  "provenance": {
+    "producer": "autonomous_assessment_v1.cas_bridge",
+    "idempotency_key": "3b7d36c17d517cfa90f36df5bebefd2a2cbb45717073998a84ffd005999aab8e"
+  },
+  "redaction_class": "none"
+}

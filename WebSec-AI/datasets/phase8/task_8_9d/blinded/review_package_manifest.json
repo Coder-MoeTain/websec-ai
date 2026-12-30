@@ -1,10 +1,10 @@
 {
   "package_id": "phase8_task_8_9d_independent_human_review_v1",
   "package_version": "1.0.0",
-  "created_at": "2026-12-18T09:25:29.568986+00:00",
+  "created_at": "2026-12-22T07:44:20.154300+00:00",
   "source_dataset_id": "phase8_task_8_9c_finding_recommendation_eval_v1",
   "source_dataset_version": "1.0.0",
-  "source_manifest_sha256": "8a752e2c0e0d7a4b05513960fa4737806d01d5aa8824ba1b22c3dfd2df0ed076",
+  "source_manifest_sha256": "387c40ee2c8e746a2dbb26e6eb1d51f09800ba696b68a5575294a3e1a37e6416",
   "n_cases": 29,
   "n_reviewer_slots": 2,
   "reviewer_slot_ids": [
@@ -21,7 +21,7 @@
   "strategy_b_promoted": false,
   "original_dataset_overwritten": false,
   "note": "Review workflow prepared only. No reviewer judgments have been collected. Do not claim human validation until real independent reviewers complete reviews.",
-  "blinded_cases_sha256": "25ff9839a0c98c7a1cd84930bcca95bf1fb4711dcecffb5c66dab419846f6a38",
+  "blinded_cases_sha256": "fb774eebd2d127a95cba626dc4abf3350fdc04c418deb3363d4a0003e84210d5",
   "blinded_cases_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9d/blinded/cases_blinded.jsonl",
   "registry_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9d/blinded/tool_registry_snapshot.json"
 }

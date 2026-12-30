@@ -467,6 +467,11 @@ def main() -> None:
             flush=True,
         )
 
+    # Optional cap for a GPU shared with other services: this run fails before it can starve them.
+    if train_cfg.get("gpu_memory_cap_gb") and torch.cuda.is_available():
+        total = torch.cuda.get_device_properties(rank).total_memory
+        torch.cuda.set_per_process_memory_fraction(float(train_cfg["gpu_memory_cap_gb"]) * 2**30 / total, rank)
+
     model = build_model(cfg, model_path, use_qlora=use_qlora)
     if train_cfg.get("gradient_checkpointing", True):
         model.gradient_checkpointing_enable()
@@ -512,7 +517,7 @@ def main() -> None:
         "eval_strategy": "steps",
         "eval_steps": eval_steps,
         "save_steps": int(train_cfg.get("save_steps", 200)),
-        "save_total_limit": 3,
+        "save_total_limit": int(train_cfg.get("save_total_limit", 3)),
         "bf16": True,
         "gradient_checkpointing": bool(train_cfg.get("gradient_checkpointing", True)),
         "optim": str(train_cfg.get("optim", default_optim)),
@@ -569,6 +574,8 @@ def main() -> None:
     metrics["method"] = "qlora" if use_qlora else "lora"
     metrics["world_size"] = int(os.environ.get("WORLD_SIZE", "1"))
     metrics["job_id"] = job_id
+    if torch.cuda.is_available():
+        metrics["peak_gpu_memory_gb"] = round(torch.cuda.max_memory_reserved() / 2**30, 2)
     if rank == 0:
         (log_dir / "run_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
         (out_dir / "train_metrics.json").write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")

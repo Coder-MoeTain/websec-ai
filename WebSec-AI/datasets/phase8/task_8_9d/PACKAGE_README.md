@@ -7,7 +7,7 @@
 | Source dataset | `phase8_task_8_9c_finding_recommendation_eval_v1` v1.0.0 |
 | N cases | 29 |
 | Reviewer slots | 2 (reviewer_slot_01, reviewer_slot_02) |
-| Blinded cases SHA-256 | `25ff9839a0c98c7a1cd84930bcca95bf1fb4711dcecffb5c66dab419846f6a38` |
+| Blinded cases SHA-256 | `fb774eebd2d127a95cba626dc4abf3350fdc04c418deb3363d4a0003e84210d5` |
 | Author labels SHA-256 | `28d58f27bb1cfd7abf55781654a0717e530c0197d7c0358ab2ea49bb5a052d64` |
 | Human validation claimed | **False** |
 | Reviews completed | **False** |

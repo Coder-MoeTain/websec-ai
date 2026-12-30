@@ -64,6 +64,10 @@ def verify_findings(normalized: dict[str, Any]) -> dict[str, Any]:
                     "reason": "simulation_requires_human_or_live_corroboration",
                 }
             )
+        elif f.get("source_kind") == "AI_CODE_REVIEW":
+            # Model text is not independent evidence, whatever its severity.
+            row["verification_status"] = "HUMAN_REVIEW_REQUIRED"
+            human_queue.append({"finding_id": row["finding_id"], "reason": "ai_code_review"})
         elif str(f.get("severity") or "").lower() in {"high", "critical"}:
             row["verification_status"] = "HUMAN_REVIEW_REQUIRED"
             human_queue.append({"finding_id": row["finding_id"], "reason": "high_severity"})

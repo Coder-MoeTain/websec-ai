@@ -1,0 +1,46 @@
+# LoRA from Qwen3.5-9B-Base on the v4 set (code and CVE records shown in the question).
+# Launch on one GPU: python research/scripts/train_qwen35_sft.py --config research/configs/experiments/websec_ai_qwen35_9b_source_grounded_v4_sft.yaml
+version: "1.0.0"
+experiment_name: qwen35-9b-source-grounded-v4-sft
+role: source_grounded_sft
+model:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  hf_id: Qwen/Qwen3.5-9B-Base
+  trust_remote_code: true
+tokenizer:
+  name_or_path: models/qwen35/Qwen3.5-9B-Base
+  apply_chat_template: true
+  chat_template_kwargs:
+    enable_thinking: false
+method: lora
+precision: bfloat16
+load_in_4bit: false
+lora:   # same as FROZEN
+  r: 32
+  alpha: 64
+  dropout: 0.05
+  bias: none
+  target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj", "out_proj"]
+dataset:
+  train: datasets/training/websec_source_grounded_v4/train.jsonl            # 4729
+  validation: datasets/training/websec_source_grounded_v4/validation.jsonl  # 571
+training:
+  seed: 42
+  num_train_epochs: 2
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.03
+  per_device_train_batch_size: 2    # 2 x 8 = 16, the effective batch FROZEN had (8 x 2)
+  per_device_eval_batch_size: 2
+  gradient_accumulation_steps: 8
+  max_seq_length: 4096              # longest item is 2044 tokens, so nothing is cut
+  completion_only_loss: true        # FROZEN learned the question text too
+  logging_steps: 10
+  eval_steps: 148                   # half an epoch
+  save_steps: 148
+  save_total_limit: 4
+  gradient_checkpointing: true
+  optim: adamw_torch
+  gpu_memory_cap_gb: 40             # the GPU is shared with other services
+policy:
+  overwrite_frozen: false
+  promote_adapter: false

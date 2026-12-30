@@ -33,7 +33,7 @@
   "checkpoint": null,
   "checkpoint_sha256": null,
   "dataset_manifest": "data/splits/lolo/java/dataset_manifest.json",
-  "dataset_manifest_sha256": "07d6748918bfad6c7c71fef94c2a4f2a2984b833e90cbfb2edbae0e54fd4b2dc",
+  "dataset_manifest_sha256": "6bc886dde087f66ad724dbf03f7bae9e6238645c145ebd935aa1cefa7301b833",
   "split_dir": "data/splits/lolo/java",
   "config_path": "config/experiments/lolo/lolo_java.yaml",
   "isolation": {

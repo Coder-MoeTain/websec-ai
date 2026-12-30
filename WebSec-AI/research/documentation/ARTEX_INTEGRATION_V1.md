@@ -148,6 +148,39 @@ Library idea, Google Research, Apache-2.0). Modes via `WEBSEC_RSI_LESSONS`:
 prompt unchanged), `inject` (append a code-owned block *after* the rendered
 prompt). Enabling `inject` is an explicit owner action per the contract.
 
+## v1.3 — orchestration, capture, graph, model adapter (C12–C15)
+
+Four further strengths, all lab-bound and clean-room MIT.
+
+### C12 — Planner / worker orchestration  (`research/orchestration_v1/`)
+Maps ARTEX's planner/worker onto the OODA loop. `Planner` normalizes a goal into
+an ordered `Plan` (deterministic; no model call). `Orchestrator` screens every
+step through the C1 gates — offensive/paraphrase intents refused, offensive
+binaries denied, any target pinned to the designated lab — and only then
+dispatches to a `Worker`, which is **dry-run by default** (executes nothing
+unless an explicit executor is injected). A step with a non-lab target is
+refused, never dispatched. An optional side-question board (C4) can block a step.
+
+### C13 — Traffic capture → evidence  (`research/traffic_capture_v1/`)
+A passive recorder (no requests of its own, no MITM code). `record()` **refuses
+off-lab exchanges** (`TrafficScopeError`), redacts credentials/secrets (C3)
+before storing, and assigns a stable id. `TrafficEvidenceBinder` attaches
+recorded exchanges to findings via the C2 binding store with evidence roles.
+
+### C14 — Exploration graph  (`research/exploration_graph_v1/`)
+A typed graph for the path **Asset → ToolExecution → Observation → Finding**,
+complementing evidence_graph_v1. Edges may only connect the correct types, so a
+finding is always traceable to its asset; `path_to_finding`, `findings_for_asset`
+and `coverage` (tested vs untested assets) are provided. Pure data; no network.
+
+### C15 — Model provider adapter  (`research/model_provider_adapter_v1/`)
+An OpenAI-compatible `/v1/chat/completions` shim so a local client (e.g. a local
+ARTEX worker) can call the **frozen** model through a standard shape. It changes
+nothing about the model — it translates request/response and delegates
+generation to an injected `generate` callable; without one it returns
+`model_unavailable` rather than fabricating output. The optional FastAPI router
+is **local-only** (serve on 127.0.0.1 exclusively) and not mounted by default.
+
 ## Tests and status
 
 New tests: C1–C4 `tests/test_hardening_v1_*.py`,
@@ -156,15 +189,17 @@ New tests: C1–C4 `tests/test_hardening_v1_*.py`,
 `tests/test_offensive_lab_v1.py`, `tests/test_jepa_v1.py`,
 `tests/test_containment_v1.py`, `tests/test_hardening_api_v1.py`; C9–C11
 `tests/test_dreamer_v1.py`, `tests/test_identity_diff_v1.py`,
-`tests/test_rsi_lessons_v1.py` (~145 tests in all). The 29 failures in a full
-run are pre-existing (identical to the pre-change baseline) and unrelated to
-this work; extra skips are the AES vault test when `cryptography` is absent and
-the JEPA model test when PyTorch is absent.
+`tests/test_rsi_lessons_v1.py`; C12–C15 `tests/test_orchestration_v1.py`,
+`tests/test_traffic_capture_v1.py`, `tests/test_exploration_graph_v1.py`,
+`tests/test_model_provider_adapter_v1.py` (~175 tests in all). The 29 failures
+in a full run are pre-existing (identical to the pre-change baseline) and
+unrelated to this work; extra skips are the AES vault test when `cryptography` is
+absent and the JEPA model test when PyTorch is absent.
 
 ## Thesis posture note
 
-C1–C4, C6–C11 preserve the defensive/passive/lab-only stance (C9–C11 are all
-default-off and advisory/passive). C5 does not: it
+C1–C4, C6–C15 preserve the defensive/passive/lab-only stance (C9–C15 are all
+default-off or lab-bound and advisory/passive). C5 does not: it
 adds a real (though lab-pinned, opt-in, fail-closed) offensive capability. Any
 publication or claim that describes WebSec-AI as "non-offensive" must either
 keep C5 disabled and uninstalled, or be revised to describe the gated lab-only
@@ -178,3 +213,48 @@ set PYTHONPATH=<repo>\.venv\Lib\site-packages
 "C:\Program Files\Python312\python.exe" -S -m pytest tests -q -o addopts=
 ```
 (`-S` avoids a stray system `tests` package shadowing the repo's.)
+
+## v1.4 — Live wiring (console mount + end-to-end assessment)
+
+Earlier clusters were *added and monitored* but not *used* by the live product.
+v1.4 wires them into the running console and into one runnable assessment flow.
+
+**C8 mounted on the main console (`:8765`).** `src/web/app.py` `create_app()` now
+calls `include_hardening_routes(app)` (and `include_assessment_routes(app)`) inside
+a fail-safe `try/except`, so the hardening panel and API are part of the console
+and a mount failure can never stop the console from starting. Backup:
+`src/web/app.py.bak`. The panel's JavaScript was moved out of an inline
+`<script>` into `src/web/static/hardening_panel.js`, because the console's CSP is
+`script-src 'self'` (no `'unsafe-inline'`): an inline script is blocked by the
+browser and the panel hangs on "loading…". Serving the script same-origin keeps
+the CSP intact. View it at `/static/hardening_panel.html`.
+
+**`research/lab_assessment_v1/` — the end-to-end pipeline.** A passive, lab-only
+assessment that actually *uses* the clusters together:
+
+    C1  screen_query + pin_and_check  -> refuse offensive / off-lab up front
+    C13 TrafficRecorder.record         -> store provided lab exchanges (C3 redacted)
+    C14 ExplorationGraph               -> asset -> tool_execution -> observation
+    C12 Planner/Orchestrator/Worker    -> screen + dispatch the correlation step
+    C10 diff_identity + classify       -> flag a *possible* BOLA/BFLA (advisory)
+    C2  EvidenceBindingStore.bind      -> bind proof/verification traffic to finding
+    C14 add_finding                    -> finding attaches to its observation
+    C2  CoverageLedger.record          -> which assets were actually tested
+
+`run_assessment(target, exchanges)` writes to the default persistent artifact
+stores, so the console's Coverage card reflects real runs; tests inject temp
+roots. It never makes a request (passive); off-lab targets and off-lab exchanges
+are refused; findings are advisory (`needs_human_confirmation`), never
+auto-confirmed. Console endpoint `POST /api/v1/assessment/run` (in
+`research/lab_assessment_v1/api.py`) is **local-only** (non-loopback clients get
+403) and lab-only. Tests: `tests/test_lab_assessment_v1.py` (9).
+
+**Not mounted:** C15 model-provider adapter stays opt-in (it is a *generation*
+endpoint; mounting it would change the console's passive posture). Enable later
+behind a flag when a frozen-model `generate` is wired.
+
+Live verification (2026-12-22): a BOLA pair (same request, two identities, same
+successful response) produced one advisory finding with proof+verification
+evidence and the full graph path `asset -> tool_execution -> observation ->
+finding`; coverage `n_assets=2` appeared on the live `:8765` panel; demo
+artifacts were then removed.

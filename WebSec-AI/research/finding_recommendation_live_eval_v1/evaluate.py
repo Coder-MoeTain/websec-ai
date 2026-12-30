@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from research.evidence_write_guard import assert_completions_not_lost
 from research.finding_recommendation_eval_v1.dataset import DATASET_ID, DATASET_VERSION, build_cases
 from research.finding_recommendation_eval_v1.evaluate import evaluate_method
 from research.finding_recommendation_eval_v1.metrics import aggregate, score_case, wilson_interval
@@ -330,6 +331,7 @@ def _write_reports(
 ) -> None:
     import hashlib
 
+    assert_completions_not_lost(REPORT_DIR / "PER_CASE_RESULTS.jsonl", captures)
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
     (REPORT_DIR / "PREFLIGHT.json").write_text(

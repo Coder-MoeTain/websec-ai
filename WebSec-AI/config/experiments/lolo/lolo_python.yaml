@@ -1,4 +1,3 @@
-status: codebert_removed  # binary retired binary classifier experiments retired
 dataset_name: WebSec-Dataset
 dataset_version: 1.0.0
 seed: 42
@@ -19,14 +18,18 @@ cwe:
   CWE-798: Hardcoded Credentials
   CWE-327: Weak Cryptography
 model:
-  repository: RETIRED_CODEBERT_BASE
+  status: codebert_removed
+  repository: null
   local_dir: models/base/_retired_codebert_base
   finetuned_dir: models/finetuned/_retired_codebert_vuln
   dropout: 0.1
   num_labels: 2
-  pooling: auto
+  pooling: null
   max_sequence_length: 256
+training_defaults:
+  epochs: 10
 training:
+  status: codebert_removed
   learning_rate: 2.0e-05
   epochs: 3
   batch_size: 8
@@ -106,6 +109,29 @@ sources:
     url: https://github.com/IBM/Project_CodeNet.git
     dataset_archive_url: https://dax-cdn.cdn.appdomain.cloud/dax-project-codenet/1.0.0/Project_CodeNet.tar.gz
     download_full_dataset: false
+command_center_live:
+  allow_live_scan: true
+  allow_live_infer: false
+  default_target:
+    host: 127.0.0.1
+    port: 3000
+    protocol: http
+    url: http://127.0.0.1:3000/
+  max_tool_invocations_per_session: 8
+  permitted_modes:
+    nmap: limited_port_3000_discovery
+    zap: passive_assessment_only
+    nuclei: selected_non_intrusive_safe_templates_only
+  denied:
+  - external_targets
+  - other_ports
+  - arbitrary_shell_execution
+  - exploitation
+  - brute_force
+  - denial_of_service
+  - destructive_requests
+  - intrusive_templates
+  reuse_historical_authorization: false
 experiment:
   name: lolo_python
   protocol: leave_one_language_out

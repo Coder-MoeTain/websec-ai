@@ -70,6 +70,14 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(api_router)
     app.include_router(passive_router)
+    # C8 (ARTEX-integration): mount read-only hardening API + panel on the main console.
+    try:
+        from src.web.hardening_api import include_hardening_routes
+        include_hardening_routes(app)
+        from research.lab_assessment_v1.api import include_assessment_routes
+        include_assessment_routes(app)
+    except Exception:  # optional surface; never block the console from starting
+        configure_logging().exception("hardening api mount skipped")
 
     # Additive Phase 8 Command Center SPA (built assets under static/command_center).
     # Mount the full dist with html=True so /command-center/ serves index.html and

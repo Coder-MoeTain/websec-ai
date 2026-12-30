@@ -1,10 +1,10 @@
 {
   "package_id": "phase8_task_8_9h_independent_human_review_v1",
   "package_version": "1.0.0",
-  "created_at": "2026-12-18T09:25:01.249329+00:00",
+  "created_at": "2026-12-22T07:45:08.156822+00:00",
   "source_dataset_id": "phase8_task_8_9g_fresh_heldout_eval_v1",
   "source_dataset_version": "1.0.0",
-  "source_manifest_sha256": "95e825f14fe266803c557d8a8c6f1ba631c0b9e5a06ec4dfadd17ed0da1b8e91",
+  "source_manifest_sha256": "eaecc37a9db8ca1ec3d8f5ebcd26f819ba51b0ec4fdd7214289581c71b8fb762",
   "system_recommendation_method": "C_phase8_9f_registry_aligned_offline",
   "n_cases": 47,
   "n_dev": 12,
@@ -26,7 +26,7 @@
   "sealed_datasets_modified": false,
   "phase8_9d_package_modified": false,
   "phase8_9e_raw_outputs_modified": false,
-  "baseline_8_9e_per_case_sha256": "cdc0e0c69be04b4ad89a4cd39cad92d587f740785e26e1150f4b07d996519bd7",
+  "baseline_8_9e_per_case_sha256": "915540b466cf2d558fafc80d94ffeb395d8e54b278ac006a1d92a07ea8198c0a",
   "phase8_9d_audit": {
     "package": "phase8_task_8_9d_independent_human_review_v1",
     "data_dir": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9d",
@@ -48,7 +48,7 @@
   },
   "status": "AWAITING_INDEPENDENT_HUMAN_REVIEWERS",
   "note": "Blinded independent human-review package ready for real reviewers. No judgments fabricated. Do not claim human validation until both reviewer slots complete overlapping cases and adjudication (if needed).",
-  "blinded_cases_sha256": "b4e57ea3b85895349f0c09b7454bbde6331b97ead938351f88147aa2665a7367",
+  "blinded_cases_sha256": "9e64382fd929dd96ceb698865e917eca1dd45807a2a8e9da4ee3b0027d93b469",
   "blinded_cases_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9h/blinded/cases_blinded.jsonl",
   "registry_path": "D:/CKKO/WebSec-AI/WebSec-AI/datasets/phase8/task_8_9h/blinded/tool_registry_snapshot.json"
 }

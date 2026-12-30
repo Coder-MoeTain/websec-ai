@@ -8,7 +8,7 @@
 | System method | `C_phase8_9f_registry_aligned_offline` |
 | N cases | 47 (dev=12, held_out=35) |
 | Reviewer slots | 2 (reviewer_slot_01, reviewer_slot_02) |
-| Blinded cases SHA-256 | `b4e57ea3b85895349f0c09b7454bbde6331b97ead938351f88147aa2665a7367` |
+| Blinded cases SHA-256 | `9e64382fd929dd96ceb698865e917eca1dd45807a2a8e9da4ee3b0027d93b469` |
 | Author labels SHA-256 | `5d6430a608cb8e9c6355cc3a1bc79c3f433a0e52dfa7e6adea2deb9751611cdb` |
 | Human validation claimed | **False** |
 | Reviews completed | **False** |

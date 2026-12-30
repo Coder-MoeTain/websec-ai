@@ -47,7 +47,7 @@
       "tool_id": "lynis_audit",
       "tool_name": "Lynis",
       "domain": "host_os",
-      "web_lab_scope": "OUT_OF_SCOPE",
+      "web_lab_scope": "IN_SCOPE",
       "active_scan": true,
       "description": "Lynis host audit. Real install required."
     },
@@ -127,7 +127,7 @@
       "tool_id": "gitleaks_scan",
       "tool_name": "Gitleaks",
       "domain": "passive",
-      "web_lab_scope": "OUT_OF_SCOPE",
+      "web_lab_scope": "IN_SCOPE",
       "active_scan": false,
       "description": "Gitleaks secret detection. Out of scope for default web-lab URL (requires repository path)."
     },
@@ -135,7 +135,7 @@
       "tool_id": "semgrep_scan",
       "tool_name": "Semgrep",
       "domain": "passive",
-      "web_lab_scope": "OUT_OF_SCOPE",
+      "web_lab_scope": "IN_SCOPE",
       "active_scan": false,
       "description": "Semgrep SAST. Out of scope for default web-lab URL (requires source tree)."
     },

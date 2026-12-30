@@ -93,6 +93,7 @@ class UnifiedAgentOrchestrator:
         agent_authorization: Any | None = None,
         approved_tool_ids: list[str] | None = None,
         cancel_check: Callable[[], bool] | None = None,
+        executor_factory: Callable[..., ToolExecutionService] | None = None,
     ):
         self.objective = objective
         self.dry_run = dry_run
@@ -109,7 +110,7 @@ class UnifiedAgentOrchestrator:
             allow_real_scanner_execution=bool(allow_real_scanner_execution),
             budget=budget or ExecutionBudget(max_iterations=6, max_tool_calls=12),
         )
-        self.executor = ToolExecutionService(
+        self.executor = (executor_factory or ToolExecutionService)(
             self.auth,
             assessment=assessment,
             require_prior_authorization=True,

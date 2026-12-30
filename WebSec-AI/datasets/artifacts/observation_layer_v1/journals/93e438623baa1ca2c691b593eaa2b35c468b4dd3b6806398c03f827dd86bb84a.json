@@ -1,0 +1,13 @@
+{
+  "phase": "committed",
+  "idempotency_key": "93e438623baa1ca2c691b593eaa2b35c468b4dd3b6806398c03f827dd86bb84a",
+  "assessment_id": "assess_c63ad4f0d46d",
+  "execution_id": "aex_dry_994e0c7d67",
+  "tool_id": "zap_passive_or_active",
+  "content_sha256": "b3d3035e2e3bee2483af0f2cd0e3d47e0428a2f56d7f18669b9b1a0cfe7b24f7",
+  "updated_at": "2026-12-24T13:28:02.697598+00:00",
+  "artifact_ref": "cas:sha256:b3d3035e2e3bee2483af0f2cd0e3d47e0428a2f56d7f18669b9b1a0cfe7b24f7",
+  "artifact_sha256": "b3d3035e2e3bee2483af0f2cd0e3d47e0428a2f56d7f18669b9b1a0cfe7b24f7",
+  "observation_id": "obs_dry_1cea7d70e9",
+  "verified": true
+}

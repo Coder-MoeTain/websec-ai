@@ -57,3 +57,24 @@ Live-chat quality and Phase 5 research scores are not interchangeable.
 - Do not change the research `SYSTEM_PROMPT` or sealed eval ranking to recover keywords.
 - Do not fabricate reviewer identities, kappa, or gold labels.
 - Do not add offensive pentest, exploit playbooks, or unauthorized scanning.
+
+## Proposed addendum, 2026-12-28
+
+Proposed after an AI-assisted audit. The author must accept or reject it. The text above is unchanged. Evidence: `BASELINE_AND_SCORER_FINDINGS_20261228.md` and `EVIDENCE_INTEGRITY_INCIDENT_20261228.md`.
+
+Limits on allowed claims:
+
+| ID | Limit |
+|---|---|
+| A1 | "Passive" does not cover `offensive_lab_v1`, added on 2026-12-22. Leave that module out of the thesis, or amend A1 and the non-actions list. |
+| A4 | Report 84/86 only with these facts: the same set was used to choose the checkpoint, and the scorer passes some false answers. |
+| A5, A6 | State that Base scored 39/40 on Phase 5, above FROZEN (36), Strategy B (37), Strategy E (37) and Strategy B with RAG (32). |
+
+New blocked claims:
+
+| ID | Blocked claim | Gate |
+|---|---|---|
+| B10 | Fine-tuning improves on Base or on the vendor Instruct model | Blinded human scoring by two reviewers on a set not used for checkpoint selection |
+| B11 | An automatic pass means the answer is factually correct | Scorer checked against human labels |
+| B12 | Strategy E answers are grounded in NVD, CWE or OWASP records | Answers compared with retrieved records; four checked answers were false |
+| B13 | Phase 8.9E live results | Approved re-run; the original results were lost |
