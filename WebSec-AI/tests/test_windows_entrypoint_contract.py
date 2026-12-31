@@ -14,6 +14,8 @@ def test_windows_launcher_binds_loopback_and_requires_authentication():
 def test_active_lab_scan_is_explicit_opt_in_and_inference_stays_off():
     script = (ROOT / "run-windows.ps1").read_text(encoding="utf-8")
     assert "[switch]$EnableLabLiveScan" in script
+    assert "[switch]$EnableAI" in script
+    assert '$env:WEBSEC_AI_ENABLE = if ($EnableAI) { "1" } else { "0" }' in script
     assert '$env:WEBSEC_CC_ALLOW_LIVE_SCAN = if ($EnableLabLiveScan) { "1" } else { "0" }' in script
     assert '$env:WEBSEC_CC_ALLOW_LIVE_INFER = "0"' in script
     assert "fresh session-bound user authorization" in script
