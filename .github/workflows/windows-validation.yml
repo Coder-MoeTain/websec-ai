@@ -22,7 +22,7 @@ jobs:
             WebSec-AI/config
             WebSec-AI/setup.ps1
             WebSec-AI/run-windows.ps1
-          sparse-checkout-cone-mode: true
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
