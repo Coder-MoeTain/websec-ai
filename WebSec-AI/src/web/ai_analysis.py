@@ -38,8 +38,15 @@ def model_status() -> dict[str, Any]:
     )
     import hashlib
 
-    base_ok = (BASE / "config.json").is_file()
-    adapter_ok = CHAT_ADAPTER_FILE.is_file()
+    base_ok = (
+        (BASE / "config.json").is_file()
+        and (BASE / "tokenizer_config.json").is_file()
+        and any(BASE.glob("*.safetensors"))
+    )
+    adapter_ok = (
+        CHAT_ADAPTER_FILE.is_file()
+        and (CHAT_ADAPTER_FILE.parent / "adapter_config.json").is_file()
+    )
     digest = None
     verified = False
     error = None
@@ -53,13 +60,24 @@ def model_status() -> dict[str, Any]:
                 digest = hashlib.sha256(CHAT_ADAPTER_FILE.read_bytes()).hexdigest()
             except OSError:
                 digest = None
+    memory_gb = None
+    quantization_ready = True
     try:
         import torch
         cuda = bool(torch.cuda.is_available())
         gpu = torch.cuda.get_device_name(0) if cuda else None
+        if cuda:
+            memory_gb = round(torch.cuda.get_device_properties(0).total_memory / (1024 ** 3), 2)
+            if memory_gb < 10:
+                cuda = False
+            elif memory_gb < 24:
+                try:
+                    import bitsandbytes  # noqa: F401
+                except ImportError:
+                    quantization_ready = False
     except Exception:
-        cuda, gpu = False, None
-    ready = bool(_enabled() and base_ok and adapter_ok and verified and cuda)
+        cuda, gpu, memory_gb = False, None, None
+    ready = bool(_enabled() and base_ok and adapter_ok and verified and cuda and quantization_ready)
     reasons = []
     if not _enabled():
         reasons.append("Set WEBSEC_AI_ENABLE=1 to enable local model inference.")
@@ -70,7 +88,9 @@ def model_status() -> dict[str, Any]:
     if adapter_ok and not verified:
         reasons.append("Strategy-E adapter SHA-256 verification failed.")
     if not cuda:
-        reasons.append("CUDA GPU is unavailable; this 9B inference path requires a supported NVIDIA GPU.")
+        reasons.append("A supported NVIDIA GPU with at least 10 GiB VRAM is required.")
+    if not quantization_ready:
+        reasons.append("This GPU needs 4-bit inference; install a Windows-compatible bitsandbytes build.")
     return {
         "ready": ready,
         "enabled": _enabled(),
@@ -81,6 +101,8 @@ def model_status() -> dict[str, Any]:
         "expected_adapter_sha256": EXPECTED_CHAT_ADAPTER_SHA256,
         "cuda_available": cuda,
         "gpu_name": gpu,
+        "gpu_memory_gb": memory_gb,
+        "quantization_ready": quantization_ready,
         "model": "Qwen3.5-9B + Strategy-E LoRA",
         "reasons": reasons,
         "finding_confirmation": "human_review_required",
