@@ -1,0 +1,37 @@
+name: Windows validation
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  windows-contract:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            WebSec-AI/src
+            WebSec-AI/tests
+            WebSec-AI/config
+            WebSec-AI/setup.ps1
+            WebSec-AI/run-windows.ps1
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: ""
+      - name: Install lightweight validation dependencies
+        run: python -m pip install pytest PyYAML
+      - name: Compile Python sources
+        working-directory: WebSec-AI
+        run: python -m compileall -q src tests
+      - name: Run Windows launcher and lab-scope contract tests
+        working-directory: WebSec-AI
+        run: python -m pytest tests/test_windows_entrypoint_contract.py tests/test_ai_analysis.py

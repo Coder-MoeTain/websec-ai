@@ -2,7 +2,8 @@
 # Default: CUDA PyTorch (needed for NVIDIA GPUs including RTX 50-series / Blackwell).
 # Use -CpuOnly for machines without an NVIDIA GPU.
 param(
-    [switch]$CpuOnly
+    [switch]$CpuOnly,
+    [switch]$InstallAI
 )
 
 $ErrorActionPreference = "Stop"
@@ -26,6 +27,15 @@ if ($CpuOnly) {
     # Ensure torch itself comes from the CUDA index even if an older CPU build was present.
     & $pip -m pip uninstall -y torch
     & $pip -m pip install "torch>=2.7.0" --index-url https://download.pytorch.org/whl/cu128
+}
+
+if ($InstallAI) {
+    if ($CpuOnly) {
+        throw "Qwen3.5 AI inference requires a supported NVIDIA CUDA GPU. Do not combine -InstallAI with -CpuOnly."
+    }
+    Write-Host "Installing Qwen3.5 AI inference dependencies..."
+    & $pip -m pip install -r requirements-qwen35.txt
+    if ($LASTEXITCODE -ne 0) { throw "Qwen3.5 dependency installation failed." }
 }
 
 Write-Host "Environment ready. Activate it with: .\.venv\Scripts\Activate.ps1"

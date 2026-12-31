@@ -337,35 +337,44 @@ def api_evaluate_threshold(_principal: RequireRead) -> dict[str, Any]:
     return payload
 
 
+@router.get("/ai/status")
+def api_ai_status(_principal: RequireDetect) -> dict[str, Any]:
+    from src.web.ai_analysis import model_status
+
+    return model_status()
+
+
 @router.get("/detect/checkpoint")
 def api_detect_checkpoint(_principal: RequireDetect) -> dict[str, Any]:
-    choice = detect_checkpoint_choice()
-    raise HTTPException(
-        status_code=410,
-        detail={
-            "error": "codebert_removed",
-            "message": choice.get("message") or "Binary retired binary classifier detect has been removed.",
-            "mode": choice.get("mode"),
-        },
-    )
+    from src.web.ai_analysis import model_status
+
+    return model_status()
+
+
+@router.post("/ai/analyze")
+def api_ai_analyze(body: DetectBody, request: Request, _principal: RequireDetect) -> dict[str, Any]:
+    return _run_ai_analysis(body, request)
 
 
 @router.post("/detect")
 def api_detect(body: DetectBody, request: Request, _principal: RequireDetect) -> dict[str, Any]:
+    return _run_ai_analysis(body, request)
+
+
+def _run_ai_analysis(body: DetectBody, request: Request) -> dict[str, Any]:
+    from src.web.ai_analysis import AIUnavailable, analyze_source
+
     request_id = _request_id(request)
-    source = (body.source_code or "").strip()
-    if not source:
-        raise HTTPException(status_code=400, detail={"error": "empty_source", "message": "source_code is required."})
-    choice = detect_checkpoint_choice()
-    raise HTTPException(
-        status_code=410,
-        detail={
-            "error": "codebert_removed",
-            "message": choice.get("message") or "Binary retired binary classifier detect has been removed.",
-            "request_id": request_id,
-            "mode": choice.get("mode"),
-        },
-    )
+    try:
+        result = analyze_source(body.source_code, body.language)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail={"error": "invalid_input", "message": str(exc), "request_id": request_id}) from exc
+    except AIUnavailable as exc:
+        raise HTTPException(status_code=503, detail={"error": "ai_unavailable", "message": str(exc), "request_id": request_id}) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail={"error": "ai_output_rejected", "message": str(exc)[:240], "request_id": request_id}) from exc
+    result["request_id"] = request_id
+    return result
 
 
 @router.get("/pilot/status")
