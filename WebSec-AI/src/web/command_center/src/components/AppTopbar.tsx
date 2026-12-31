@@ -26,6 +26,8 @@ const TITLES: Record<string, { title: string; hint: string }> = {
   agents: { title: "Agent", hint: "Passive lab agent and dry-run foundation status." },
   chatbot: { title: "Chat bot", hint: "Localhost Strategy E chat bridge status." },
   research: { title: "Research", hint: "Dataset, model, training, and evaluation status." },
+  "human-validation": { title: "Human Validation", hint: "Blinded human review for research ground truth." },
+  artex: { title: "ARTEX", hint: "Compare two accounts, try the request gate." },
   approvals: { title: "Approvals", hint: "Lab authorization records." },
   notifications: { title: "Notifications", hint: "Local lab alerts and review items." },
   logs: { title: "Logs", hint: "Console and timeline status." },

@@ -1,0 +1,18 @@
+{
+  "note": "Demo accounts published by the local VulnShop lab itself (README.md and sql/seed.sql). They exist only in that lab. Never put a real account here.",
+  "login": {"path": "/login", "user_field": "username", "password_field": "password"},
+  "logout": "/logout",
+  "pairs": [
+    {
+      "id": "customer_customer",
+      "first": {"label": "eve", "username": "eve", "password": "password"},
+      "second": {"label": "frank", "username": "frank", "password": "password"}
+    },
+    {
+      "id": "admin_customer",
+      "first": {"label": "admin", "username": "admin", "password": "admin123"},
+      "second": {"label": "frank", "username": "frank", "password": "password"}
+    }
+  ],
+  "test_order": {"list": "/orders", "add": "/cart/add", "item": {"product_id": "1", "quantity": "1"}, "place": "/checkout"}
+}

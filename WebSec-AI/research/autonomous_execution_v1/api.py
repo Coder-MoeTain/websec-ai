@@ -56,6 +56,9 @@ def list_sessions(_auth: RequireRead) -> dict[str, Any]:
 
 @router.post("/sessions")
 def create_session(body: CreateBody, _auth: RequireRead) -> dict[str, Any]:
+    from src.web.artex_api import refuse_attack_objective
+
+    refuse_attack_objective(body.objective)
     if body.mode not in {"DRY_RUN", "LIVE"}:
         raise HTTPException(status_code=400, detail={"error": "invalid_mode"})
     try:

@@ -1,0 +1,11 @@
+claim_id,claim,supporting_evidence,independent_verification,limitations,current_status
+C01,Fine-tuning superiority over Base or Instruct,"Phase 5 automatic: Base 39/40, Instruct 39/40, FROZEN 36/40, Strategy E 37/40. Lab agent: Base 13/20, FROZEN 9/20, v4 11/20.",No independent human labels,Automatic scorer invalid for ranking; shop n=20; v4 in-domain set used for checkpoint choice,NOT_PROVEN
+C02,RAG benefit,Phase 5 Strategy B 37/40 vs Strategy B+RAG 32/40,No human claim-level scoring,One sealed set; retrieval telemetry incomplete,NOT_PROVEN
+C03,Verifier benefit,Phase 5 Strategy B+RAG 32/40 vs +verifier 32/40; 0/40 discordant,No claim-level human P/R/F1,Verifier inactive on this aggregate,NOT_PROVEN
+C04,Agentic tool-use / code-reading benefit vs scanners,Lab agent Base 13/20 vs scanner 1/20; historical McNemar p=0.0015,Shop key not human-checked,Agent reads source; scanner does not; one website,INCONCLUSIVE_PENDING_HUMAN_GT
+C05,General cybersecurity assessment agent,Lab prototype on 127.0.0.1:3000; independent eval 56 drafts,n_reviewed=0; no multi-domain LIVE human GT,Title claim blocked as B1,BLOCKED
+C06,Human-confirmed finding accuracy,Review packages exist,No completed dual review,AI-authored shop key,NOT_PROVEN
+C07,Strategy E 84/86 capability pass,Stored automatic score,Same set chose checkpoint; scorer passes false answers,Do not report as 98% accuracy,AUTOMATIC_ONLY
+C08,v4 in-domain 145/145,CHOICE.json balanced accuracy 1.0 at step 444,Shop transfer failed; OWASP fragment overlap,Not general code accuracy,IN_DOMAIN_ONLY
+C09,research_ready,reports/research/RESEARCH_READINESS.md 2026-12-28,Human kappa skipped by that gate,Lab scope only,TRUE_FOR_LAB_RESEARCH_GATE
+C10,production_ready,reports/production/PRODUCTION_READINESS.md,Human GT and multi-domain LIVE blocked,Hold,FALSE

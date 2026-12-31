@@ -1,0 +1,54 @@
+.hv-page .hv-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.hv-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.hv-project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: inherit;
+  cursor: pointer;
+}
+.hv-dl {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 6px 12px;
+}
+.hv-mono { font-family: ui-monospace, monospace; font-size: 12px; word-break: break-all; }
+.hv-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 12px 0; }
+.hv-toolbar label, .hv-workspace label { display: flex; flex-direction: column; gap: 4px; }
+.hv-table { width: 100%; border-collapse: collapse; }
+.hv-table th, .hv-table td { border-bottom: 1px solid var(--panel-border); padding: 6px 8px; text-align: left; }
+.hv-evidence pre {
+  white-space: pre-wrap;
+  background: color-mix(in srgb, var(--panel) 80%, #000 8%);
+  padding: 10px;
+  border-radius: 8px;
+  overflow: auto;
+  font: 12px/1.45 ui-monospace, monospace;
+}
+.hv-workspace fieldset { border: 1px solid var(--panel-border); border-radius: 8px; margin: 8px 0; }
+.hv-workspace label { margin: 4px 0; }
+.hv-error { color: var(--red, #a33); }
+.hv-notice { color: var(--green, #1a7); }
+.hv-warning { font-weight: 600; }
+.hv-confirm { border: 1px solid var(--accent-line); padding: 12px; border-radius: 8px; margin-top: 8px; }
+.hv-identity { opacity: 0.8; }
+.hv-list { padding-left: 18px; }
+@media (max-width: 800px) {
+  .hv-dl { grid-template-columns: 1fr; }
+}

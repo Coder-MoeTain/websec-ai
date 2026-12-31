@@ -41,6 +41,8 @@ export default defineConfig({
       "approvals",
       "notifications",
       "logs",
+      "human-validation",
+      "artex",
     ]),
   ],
   base: "/command-center/",

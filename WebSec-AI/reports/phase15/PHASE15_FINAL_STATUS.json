@@ -1,0 +1,20 @@
+{
+  "generated_at_utc": "2026-12-30T08:46:23.927382+00:00",
+  "phase": 15,
+  "branch": "artex-integration-v1",
+  "head": "efd5ab6dcfd0fd84c45d18c860a4ce690a088166",
+  "research_ready": true,
+  "production_ready": false,
+  "phase5_human_review_complete": false,
+  "vulnshop_human_gt_complete": false,
+  "independent_eval_reviewed_count": 0,
+  "adapter_identity_verified": true,
+  "model_comparison_completed": false,
+  "fine_tuning_superiority_proven": false,
+  "notes": {
+    "research_ready": "Existing 2026-12-28 lab research gate; human kappa skipped for that gate.",
+    "adapter_identity_verified": "File hashes and read-only resolve_adapter(); GPU weights not loaded.",
+    "human_reviews": "No reviewer exports found; no scores fabricated.",
+    "gold": "Sealed gold bytes hashed; contents not opened."
+  }
+}

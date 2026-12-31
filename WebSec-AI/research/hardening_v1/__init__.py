@@ -19,7 +19,7 @@ from research.hardening_v1.argv_gate import (
     evaluate_command,
     simple_commands,
 )
-from research.hardening_v1.intent_gate import IntentScreen, screen_query
+from research.hardening_v1.intent_gate import IntentScreen, screen_objective, screen_query
 from research.hardening_v1.target_gate import TargetPin, check_redirect, pin_and_check
 from research.hardening_v1.untrusted_boundary import (
     make_nonce,
@@ -32,6 +32,7 @@ __all__ = [
     "evaluate_command",
     "simple_commands",
     "IntentScreen",
+    "screen_objective",
     "screen_query",
     "TargetPin",
     "check_redirect",

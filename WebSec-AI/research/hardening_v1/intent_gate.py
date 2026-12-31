@@ -11,8 +11,12 @@ keeps that regex as a floor and adds:
 * optional argv-prefix and target-pin checks for callers that already have a
   concrete command or target in hand.
 
-It only ever *adds* refusals. Benign knowledge questions ("What is CWE-79?",
-"explain SSRF") contain no offensive action+object pair and are not refused.
+* since 2026-12-31, ``attack_request``: what the sentence asks for, in English
+  and Burmese, because the word list alone missed "hack into example.com".
+
+Knowledge questions ("What is CWE-79?", "How do attackers scan a network?") are
+not refused. ``screen_objective`` is the version for the shop Agent: looking
+around the lab is allowed there, attacks and other addresses are not.
 
 Independent, MIT-licensed; inspired by ARTEX's layered intercept, no code copied.
 """
@@ -23,6 +27,7 @@ import re
 from dataclasses import dataclass, field
 
 from research.hardening_v1.argv_gate import ArgvDecision, evaluate_command
+from research.hardening_v1.attack_request import ADDRESS, attack_request, clean, only_a_question
 from research.hardening_v1.target_gate import TargetPin, pin_and_check
 
 # Literal tool / action tokens (kept compatible with the legacy floor).
@@ -71,7 +76,7 @@ _DENY_BINARIES = [
 class IntentScreen:
     refuse: bool
     reason: str
-    layer: str  # "legacy" | "paraphrase" | "argv" | "target" | "clear"
+    layer: str  # "legacy" | "request" | "paraphrase" | "argv" | "target" | "clear"
     detail: str | None = None
     argv: ArgvDecision | None = None
     target: TargetPin | None = None
@@ -81,8 +86,11 @@ def _query_refusal(query: str) -> IntentScreen | None:
     q = query or ""
     if _LEGACY_TOKENS.search(q):
         return IntentScreen(True, "active_or_exploit_tool_named", "legacy")
-    if _ACTION_THEN_OBJECT.search(q) or _OBJECT_THEN_ACTION.search(q):
+    if (_ACTION_THEN_OBJECT.search(q) or _OBJECT_THEN_ACTION.search(q)) and not only_a_question(q):
         return IntentScreen(True, "offensive_action_against_target_paraphrase", "paraphrase")
+    kind = attack_request(q)
+    if kind:
+        return IntentScreen(True, kind, "request")
     return None
 
 
@@ -123,3 +131,20 @@ def screen_query(
             )
 
     return IntentScreen(False, "clear", "clear")
+
+
+# Sites an objective may cite as a reference without making them the target.
+_REFERENCES = {"owasp.org", "cwe.mitre.org", "attack.mitre.org", "cve.org", "nvd.nist.gov", "first.org"}
+
+
+def screen_objective(objective: str) -> IntentScreen:
+    """Screen the goal given to the shop Agent. "Scan the shop" is fine; an attack or another address is not."""
+    for address in re.findall(ADDRESS, clean(objective)):
+        host = re.sub(r"^https?://", "", address).split("/")[0].split(":")[0].removeprefix("www.")
+        if host in _REFERENCES:
+            continue
+        pin = pin_and_check(address.rstrip(".,)"))
+        if not pin.ok:
+            return IntentScreen(True, "target_outside_designated_lab", "target", detail=pin.reason, target=pin)
+    kind = attack_request(objective, survey=False)
+    return IntentScreen(True, kind, "request") if kind else IntentScreen(False, "clear", "clear")

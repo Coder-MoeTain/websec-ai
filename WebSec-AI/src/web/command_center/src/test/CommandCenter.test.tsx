@@ -125,6 +125,27 @@ function mockFetchOk(url: string) {
       policy: { allow_live_infer: false },
     };
   }
+  if (url.includes("/human-validation/dashboard")) {
+    return {
+      identity: { user_id: "open", role: "admin", manager: true },
+      totals: {
+        total_validation_projects: 3,
+        total_cases: 236,
+        assigned_cases: 0,
+        pending_reviews: 472,
+        completed_reviews: 0,
+        reviewer_a_completion: 0,
+        reviewer_b_completion: 0,
+        disagreement_count: 0,
+        adjudication_pending: 0,
+        validation_progress: 0,
+      },
+      projects: [
+        { id: "p5", name: "Phase 5 Human Review", status: "imported", statistics: { paired_complete: 0, total_cases: 160, validation_progress: 0 } },
+      ],
+      my_assignments: [],
+    };
+  }
   if (url.includes("/live/sessions") && !url.includes("/authorize") && !url.includes("/start")) {
     return { ok: true, session: { session_id: "sess_test", status: "CREATED" } };
   }

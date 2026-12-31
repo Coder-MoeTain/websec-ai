@@ -69,6 +69,8 @@ export type View =
   | "agents"
   | "chatbot"
   | "research"
+  | "human-validation"
+  | "artex"
   | "approvals"
   | "notifications"
   | "logs"
@@ -78,6 +80,8 @@ const VIEW_PATHS: Partial<Record<View, string>> = {
   activity: "/command-center/activity-log/",
   chat: "/command-center/chat/",
   research: "/command-center/research/",
+  "human-validation": "/command-center/human-validation/",
+  artex: "/command-center/artex/",
   evidence: "/command-center/evidence/",
   findings: "/command-center/findings/",
   tasks: "/command-center/tasks/",
@@ -98,6 +102,8 @@ const DEEP_LINK_MARKERS = [
   "/activity-log",
   "/command-center/chat",
   "/command-center/research",
+  "/command-center/human-validation",
+  "/command-center/artex",
   "/command-center/evidence",
   "/command-center/findings",
   "/command-center/tasks",
@@ -119,6 +125,8 @@ function viewFromPathname(pathname: string): View | null {
   if (pathname.includes("/command-center/chatbot")) return "chatbot";
   if (pathname.includes("/command-center/chat")) return "chat";
   if (pathname.includes("/command-center/research")) return "research";
+  if (pathname.includes("/command-center/human-validation")) return "human-validation";
+  if (pathname.includes("/command-center/artex")) return "artex";
   if (pathname.includes("/command-center/evidence")) return "evidence";
   if (pathname.includes("/command-center/findings")) return "findings";
   if (pathname.includes("/command-center/tasks")) return "tasks";

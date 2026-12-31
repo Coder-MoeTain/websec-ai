@@ -3,6 +3,8 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./styles.css";
 import "./artex-shell.css";
+import "./human-validation.css";
+import "./artex-page.css";
 
 try {
   const saved = localStorage.getItem("websec_cc_theme");

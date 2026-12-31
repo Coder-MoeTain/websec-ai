@@ -76,7 +76,11 @@ def create_app() -> FastAPI:
         include_hardening_routes(app)
         from research.lab_assessment_v1.api import include_assessment_routes
         include_assessment_routes(app)
+        from src.web.artex_api import include_artex_routes
+        include_artex_routes(app)
     except Exception:  # optional surface; never block the console from starting
+        from src.web.logging_utils import configure_logging
+
         configure_logging().exception("hardening api mount skipped")
 
     # Additive Phase 8 Command Center SPA (built assets under static/command_center).

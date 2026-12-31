@@ -6,9 +6,9 @@ Auto-train: **False**
 
 | held-out | status | train n | eval n | dataset manifest sha256 |
 | --- | --- | --- | --- | --- |
-| php | PLANNED | 1643 | 89 | `58a3473f13a9287f84f6f0a1546865c346adca6cd5f56bda697426c0ee9ee0c8` |
-| python | PLANNED | 1651 | 77 | `fd9ee2569a48da4a07486a1661f911e023e5b6bd6abb130a516a322f511ff050` |
-| javascript | INSUFFICIENT_DATA | 1926 | 14 | `6ed4c4667169378be4d2cffaba83b5b3bd3aa1a97f9df4324483b8caf26755f7` |
-| java | PLANNED | 714 | 274 | `6bc886dde087f66ad724dbf03f7bae9e6238645c145ebd935aa1cefa7301b833` |
+| php | PLANNED | 1643 | 89 | `5f4b818700171ac4e76be6b59df23cec56d202aeb0e384c349e4577f5ccc3d5e` |
+| python | PLANNED | 1651 | 77 | `cf39f553dc85dbfd1231275c8708826f4d0eeeaf3a7777da9cd1cf6e71a476de` |
+| javascript | INSUFFICIENT_DATA | 1926 | 14 | `0b29053f328d288ad8f88e3388e071b6c632d7f71662aa1a05f99c5193f1c246` |
+| java | PLANNED | 714 | 274 | `6fb1eb180de981ffa6322cab7f08293e54242edfa4b9389b87d2837bc6872b46` |
 
 Historical prepared manifests are preserved under `reports/experiments/lolo`.

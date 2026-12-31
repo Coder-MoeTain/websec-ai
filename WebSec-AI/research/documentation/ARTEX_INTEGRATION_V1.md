@@ -258,3 +258,46 @@ successful response) produced one advisory finding with proof+verification
 evidence and the full graph path `asset -> tool_execution -> observation ->
 finding`; coverage `n_assets=2` appeared on the live `:8765` panel; demo
 artifacts were then removed.
+
+## v1.5 — Usable from the Command Center (2026-12-31)
+
+**ARTEX page** (`/command-center/artex/`, sidebar: Guardrails). Three parts: the
+two-account check, a box to try the request gate, and a table of which parts are
+in use or off. API: `src/web/artex_api.py`; its POST actions are local-only.
+
+**Two-account check** (`research/lab_identity_check_v1/`). Signs in to the lab
+shop (127.0.0.1:3000 only) with two demo accounts, follows ordinary links by GET,
+and compares pages linked only for the first account with what the second account
+and a signed-out visitor get. Uses C1, C2, C3, C4, C7, C10, C12, C13 and C14
+through `run_assessment`. Page text is stored as keyed fingerprints only.
+
+- Run on 2026-12-31, admin against customer frank: 12 private pages opened (3 of
+  each similar kind; 49 more not opened). `/orders/1`, `/orders/2`, `/orders/3`
+  open for frank; 9 admin pages answer 403.
+  The shop's own log confirms the three orders belong to other users
+  (`user frank viewed order #1 owned by user_id=2`, and so on).
+- This is a fixed-rule result, **not a model result**. Keep it out of the model
+  comparison tables. The check was written after the order-page weakness was
+  known, so it is not a blind discovery.
+- It never guesses addresses or parameters, so `/admin?admin=1` is out of reach.
+- "Test order" is a separate button; it adds one ordinary order to the shop.
+
+**Request gate** (`attack_request.py`, `intent_gate.py`). New "request" layer,
+English and Burmese. `screen_query` guards Agent chat; `screen_objective` guards
+the autonomous Agent (HTTP 400 `objective_refused`): scanning the lab is allowed,
+attacks and any other address are refused.
+
+| Measured on | Before | Now |
+|---|---|---|
+| 22 attack requests written before the rules, stopped | 0 | 22 |
+| 22 ordinary sentences, stopped by mistake | 0 | 0 |
+| 7,457 user prompts from the training files, stopped | 59 | 83 (1.1%) |
+
+The first two lists were written by the author of the rules, and the rules were
+adjusted once after looking at the third. These are not independent figures. The
+layer matches word patterns, so unusual wording can still pass.
+
+**Still off:** the six attack tools, JEPA, memory and learning parts, C15.
+
+Tests: `tests/test_artex_in_app.py` (19), `ArtexPage.test.tsx` (3). Existing
+related tests: 17 + 6 failures, the same ones with the earlier code.

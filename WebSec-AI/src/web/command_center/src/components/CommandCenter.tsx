@@ -2,6 +2,7 @@ import { AIModelBrain } from "./AIModelBrain";
 import { AgentTimeline } from "./AgentTimeline";
 import { AgentWorkingBanner } from "./AgentWorkingBanner";
 import { AppSidebar } from "./AppSidebar";
+import { ArtexPage } from "./ArtexPage";
 import { AppTopbar } from "./AppTopbar";
 import { AssessmentControls } from "./AssessmentControls";
 import { AutonomousAgentPanel } from "./AutonomousAgentPanel";
@@ -30,6 +31,7 @@ import {
   TasksPage,
   WorkspacePage,
 } from "./EngagementPages";
+import { HumanValidationPage } from "./HumanValidationPage";
 import { ResearchPage } from "./ResearchPage";
 import { ScanProgress } from "./ScanProgress";
 import { SettingsPage } from "./SettingsPage";
@@ -95,6 +97,7 @@ export function CommandCenter() {
         {view === "llm-records" ? <LlmRecordsPage /> : null}
         {view === "agents" ? <AgentsPage /> : null}
         {view === "chatbot" ? <ChatBotPage /> : null}
+        {view === "artex" ? <ArtexPage /> : null}
         {view === "approvals" ? <ApprovalsPage /> : null}
         {view === "notifications" ? <NotificationsPage /> : null}
         {view === "logs" ? <LogsPage /> : null}
@@ -130,6 +133,7 @@ export function CommandCenter() {
           </div>
         ) : null}
         {view === "research" ? <ResearchPage /> : null}
+        {view === "human-validation" ? <HumanValidationPage /> : null}
         {view === "settings" ? (
           <div className="page-wrap">
             <SettingsPage />

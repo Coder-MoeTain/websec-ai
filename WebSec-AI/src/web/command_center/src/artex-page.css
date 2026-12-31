@@ -1,0 +1,16 @@
+.artex-page .panel-b p { margin: 0 0 10px; line-height: 1.7; }
+.artex-page .ax-row { align-items: end; margin-bottom: 10px; }
+.artex-page .ax-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: 12px; }
+.artex-page .ax-sentence { flex: 1 1 260px; min-width: 0; }
+.artex-page .ax-note { color: var(--muted); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.artex-page .ax-error { color: var(--red); }
+.artex-page .ax-headline { font-size: 15px; font-weight: 600; }
+.artex-page .ax-found { color: var(--red); }
+.artex-page .ax-result { margin-top: 12px; }
+.artex-page .ax-result .finding-table-wrap { margin-bottom: 10px; }
+.artex-page .ax-more { margin-top: 6px; }
+.artex-page .ax-more summary { cursor: pointer; }
+.artex-page .ax-run { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.artex-page .finding-table td { vertical-align: top; line-height: 1.6; }
+.artex-page .finding-table .pill { white-space: normal; overflow: visible; max-width: 100%; height: auto; line-height: 1.5; border-radius: 10px; }
+.artex-page .ax-result .finding-table td:nth-child(2) { min-width: 150px; }

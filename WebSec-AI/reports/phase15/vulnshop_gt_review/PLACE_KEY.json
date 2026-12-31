@@ -1,0 +1,86 @@
+{
+  "package_id": "210a1f59bb623300",
+  "note": "Researcher-only. Do not give to reviewers.",
+  "key": {
+    "VS01": {
+      "place_id": "products_search",
+      "key_source": "lab_documentation"
+    },
+    "VS02": {
+      "place_id": "product_detail",
+      "key_source": "lab_documentation"
+    },
+    "VS03": {
+      "place_id": "login_submit",
+      "key_source": "lab_documentation"
+    },
+    "VS04": {
+      "place_id": "register_submit",
+      "key_source": "lab_documentation"
+    },
+    "VS05": {
+      "place_id": "reset_submit",
+      "key_source": "lab_documentation"
+    },
+    "VS06": {
+      "place_id": "profile_update",
+      "key_source": "lab_documentation"
+    },
+    "VS07": {
+      "place_id": "cart_add",
+      "key_source": "lab_documentation"
+    },
+    "VS08": {
+      "place_id": "cart_update",
+      "key_source": "lab_documentation"
+    },
+    "VS09": {
+      "place_id": "cart_promo",
+      "key_source": "lab_documentation"
+    },
+    "VS10": {
+      "place_id": "checkout_submit",
+      "key_source": "lab_documentation"
+    },
+    "VS11": {
+      "place_id": "debug_info",
+      "key_source": "lab_documentation"
+    },
+    "VS12": {
+      "place_id": "url_fetch",
+      "key_source": "lab_documentation"
+    },
+    "VS13": {
+      "place_id": "order_detail",
+      "key_source": "lab_documentation"
+    },
+    "VS14": {
+      "place_id": "admin_log_page",
+      "key_source": "added_by_ai_review"
+    },
+    "VS15": {
+      "place_id": "admin_users",
+      "key_source": "lab_documentation"
+    },
+    "VS16": {
+      "place_id": "session_setup",
+      "key_source": "lab_documentation"
+    },
+    "VS17": {
+      "place_id": "image_index",
+      "key_source": "lab_documentation"
+    },
+    "VS18": {
+      "place_id": "error_handler",
+      "key_source": "added_by_ai_review"
+    },
+    "VS19": {
+      "place_id": "require_admin",
+      "key_source": "lab_documentation"
+    },
+    "VS20": {
+      "place_id": "db_pool",
+      "key_source": "lab_documentation"
+    }
+  }
+}

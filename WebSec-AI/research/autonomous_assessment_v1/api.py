@@ -93,6 +93,9 @@ def list_assessments(_auth: RequireRead) -> dict[str, Any]:
 
 @router.post("")
 def create_assessment(body: CreateAssessmentBody, _auth: RequireRead) -> dict[str, Any]:
+    from src.web.artex_api import refuse_attack_objective
+
+    refuse_attack_objective(body.objective)
     if body.mode not in {"DRY_RUN", "LIVE", "MOCK"}:
         raise HTTPException(status_code=400, detail={"error": "invalid_mode"})
     try:
@@ -321,6 +324,9 @@ def get_reviewer_agreement(assessment_id: str, _auth: RequireRead) -> dict[str, 
 def e2e_autonomy(body: E2EBody, _auth: RequireRead) -> dict[str, Any]:
     from research.autonomous_assessment_v1.autonomy_loop import run_end_to_end_autonomy
 
+    from src.web.artex_api import refuse_attack_objective
+
+    refuse_attack_objective(body.objective)
     if body.mode not in {"DRY_RUN", "LIVE", "MOCK"}:
         raise HTTPException(status_code=400, detail={"error": "invalid_mode"})
     return run_end_to_end_autonomy(

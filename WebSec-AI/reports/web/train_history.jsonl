@@ -1,2 +1,0 @@
-{"kind": "step", "job_id": "train-20261220T151431Z-d3f7808a", "optimizer_step": 1, "train_loss": 2.531322956085205, "learning_rate": 0.0, "epoch": 0.0018779342723004694, "recorded_at": "2026-12-20T15:15:13.364755+00:00"}
-{"kind": "epoch", "job_id": "train-20261220T151431Z-d3f7808a", "epoch": 0.0018779342723004694, "optimizer_step": 1, "validation_loss": 2.562904119491577, "recorded_at": "2026-12-20T15:16:40.787960+00:00"}

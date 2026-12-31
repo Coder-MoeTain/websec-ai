@@ -4,6 +4,7 @@ import {
   Bot,
   Brain,
   Bug,
+  ClipboardCheck,
   ClipboardList,
   FileText,
   FolderOpen,
@@ -15,6 +16,7 @@ import {
   Send,
   Settings2,
   Shield,
+  ShieldCheck,
   Target,
   Terminal,
   Wrench,
@@ -59,11 +61,15 @@ const GROUPS = [
       { id: "llm", label: "LLM", icon: Brain },
       { id: "agents", label: "Agent", icon: Bot },
       { id: "research", label: "Research", icon: Terminal },
+      { id: "human-validation", label: "Human Validation", icon: ClipboardCheck },
     ],
   },
   {
     label: "Guardrails",
-    items: [{ id: "approvals", label: "Approvals", icon: ClipboardList }],
+    items: [
+      { id: "artex", label: "ARTEX", icon: ShieldCheck },
+      { id: "approvals", label: "Approvals", icon: ClipboardList },
+    ],
   },
   {
     label: "Administration",

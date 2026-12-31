@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-12-30T09:35:00+00:00",
+  "phase": 16,
+  "branch": "artex-integration-v1",
+  "head": "efd5ab6dcfd0fd84c45d18c860a4ce690a088166",
+  "implementation_complete": true,
+  "backend_tests_passed": false,
+  "frontend_tests_passed": true,
+  "reviewer_isolation_verified": true,
+  "blind_review_verified": true,
+  "sealed_gold_protection_verified": true,
+  "audit_integrity_verified": true,
+  "research_ready": false,
+  "production_ready": false,
+  "human_validation_backend_tests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "frontend_tests": {
+    "passed": 30,
+    "failed": 0
+  },
+  "full_regression": {
+    "exit_code": 1,
+    "failed": 29,
+    "note": "Human Validation tests passed. Remaining failures reproduced outside the new module; complete suite is not PASS."
+  },
+  "live_import": {
+    "projects": 3,
+    "cases": 236,
+    "completed_reviews": 0,
+    "phase5_items": 160,
+    "vulnshop_items": 20,
+    "independent_items": 56,
+    "independent_status": "draft_incomplete"
+  },
+  "notes": {
+    "research_ready": "Review infrastructure is operational, but no human labels have been collected and the full regression suite is not clean.",
+    "production_ready": "Unchanged from Phase 15: false.",
+    "phase15_research_ready": "Unchanged: true on the existing 2026-12-28 lab gate.",
+    "gold": "Sealed gold bytes hashed; contents not opened.",
+    "commit": "No commit created."
+  }
+}

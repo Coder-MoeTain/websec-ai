@@ -10,6 +10,8 @@ import {
   connectAssessmentEventStream,
   type AssessmentStatus,
 } from "../api/client";
+import { artexText } from "../i18n/artex";
+import { readLocale } from "../i18n/shell";
 
 /** Bounded DRY_RUN autonomous assessment (no live scanners). */
 export function AutonomousAgentPanel() {
@@ -108,7 +110,8 @@ export function AutonomousAgentPanel() {
       if (started.final_report) setReport(started.final_report as Record<string, unknown>);
       await refresh(aid);
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      const message = e instanceof Error ? e.message : String(e);
+      setError(message.includes("objective_refused") ? artexText(readLocale(), "goal_refused") : message);
     } finally {
       setBusy(false);
     }

@@ -74,6 +74,11 @@ from src.web.chat_bridge import router as chat_bridge_router
 
 router.include_router(chat_bridge_router)
 
+# Phase 16 Human Validation Center — blinded review workflow; does not train models.
+from research.human_validation_v1.api import router as human_validation_router
+
+router.include_router(human_validation_router)
+
 
 def _request_id(request: Request) -> str:
     return str(getattr(request.state, "request_id", None) or uuid.uuid4().hex)

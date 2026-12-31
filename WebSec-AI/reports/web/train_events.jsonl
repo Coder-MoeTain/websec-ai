@@ -1,4 +1,2 @@
-{"job_id": "train-20261220T151431Z-d3f7808a", "event": "job_created", "timestamp": "2026-12-20T15:14:31.615753+00:00", "mode": "smoke", "device": "auto", "pipeline": "qwen_sft", "nproc": 1, "owner_role": "admin", "owner_fingerprint": "open"}
-{"job_id": "train-20261220T151431Z-d3f7808a", "event": "training_started", "timestamp": "2026-12-20T15:15:07.030211+00:00", "total_steps": 1}
-{"job_id": "train-20261220T151431Z-d3f7808a", "event": "evaluation", "timestamp": "2026-12-20T15:16:40.789331+00:00", "eval_loss": 2.562904119491577}
-{"job_id": "train-20261220T151431Z-d3f7808a", "event": "training_completed", "timestamp": "2026-12-20T15:16:41.871227+00:00"}
+{"job_id": "train-20261230T094308Z-1b797200", "event": "job_created", "timestamp": "2026-12-30T09:43:08.762389+00:00", "mode": "qwen_sft_lora", "device": "cuda", "pipeline": "qwen_sft", "nproc": 1, "owner_role": "admin", "owner_fingerprint": "open"}
+{"job_id": "train-20261230T094308Z-1b797200", "event": "training_failed", "timestamp": "2026-12-30T09:43:12.257671+00:00", "returncode": 1}
