@@ -17,8 +17,16 @@ Run from the WebSec-AI directory:
     .\setup.ps1 -CpuOnly
     .\.venv\Scripts\Activate.ps1
 
-Omit -CpuOnly when installing the CUDA-enabled environment. The existing
-setup.ps1 remains the dependency installer.
+Omit -CpuOnly when installing the CUDA-enabled environment. To install the
+Qwen3.5 inference stack as well, use the CUDA path with -InstallAI:
+
+    .\\setup.ps1 -InstallAI
+
+The AI inference path requires the local Qwen3.5-9B-Base files and the
+Strategy-E LoRA adapter at the repository's pinned SHA-256. The repository does
+not contain these large model artifacts; place the authorized model files in
+the paths recorded in research/practical/task_6_23/paths.py. Do not substitute
+an unverified adapter.
 
 ## Start safely
 
@@ -31,6 +39,19 @@ WEBSEC_API_TOKEN is not already set. Keep the token private; it exists only in
 the current PowerShell process unless you set it persistently yourself.
 
 ## Passive/static plus authorized local lab testing
+
+Enable the local AI review feature after installing its dependencies and
+placing the verified model files:
+
+    .\\run-windows.ps1 -EnableAI
+
+Check authenticated GET /api/ai/status before submitting source to POST
+/api/ai/analyze (or the compatibility POST /api/detect). AI findings are
+suggestions only; every item is marked as requiring human review and none is
+automatically confirmed. Model loading requires CUDA. 16–24 GB cards use the
+4-bit NF4 loading path; larger GPUs use BF16. Unsupported Windows
+bitsandbytes builds or missing model files are reported as not-ready rather
+than silently falling back to a different model.
 
 Start the console with the live scanner feature explicitly enabled:
 
