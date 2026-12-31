@@ -33,3 +33,10 @@ def test_configured_live_target_is_the_designated_local_lab_only():
         "external_targets", "other_ports", "exploitation",
         "brute_force", "denial_of_service",
     }
+
+
+def test_windows_setup_has_explicit_ai_dependency_install_path():
+    script = (ROOT / "setup.ps1").read_text(encoding="utf-8")
+    assert "[switch]$InstallAI" in script
+    assert "requirements-qwen35.txt" in script
+    assert "Do not combine -InstallAI with -CpuOnly" in script
