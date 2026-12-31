@@ -29,5 +29,14 @@ if ($CpuOnly) {
     & $pip -m pip install "torch>=2.7.0" --index-url https://download.pytorch.org/whl/cu128
 }
 
+if ($InstallAI) {
+    if ($CpuOnly) {
+        throw "Qwen3.5 AI inference requires a supported NVIDIA CUDA GPU. Do not combine -InstallAI with -CpuOnly."
+    }
+    Write-Host "Installing Qwen3.5 AI inference dependencies..."
+    & $pip -m pip install -r requirements-qwen35.txt
+    if ($LASTEXITCODE -ne 0) { throw "Qwen3.5 dependency installation failed." }
+}
+
 Write-Host "Environment ready. Activate it with: .\.venv\Scripts\Activate.ps1"
 & $pip -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.version.cuda)"
