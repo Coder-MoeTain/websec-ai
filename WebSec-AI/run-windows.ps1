@@ -3,6 +3,7 @@
 [CmdletBinding()]
 param(
     [switch]$EnableLabLiveScan,
+    [switch]$EnableAI,
     [switch]$RunTests,
     [int]$Port = 8765
 )
@@ -25,6 +26,7 @@ $env:WEBSEC_REQUIRE_AUTH = "1"
 $env:WEBSEC_OPEN_ACCESS = "0"
 $env:WEBSEC_ALLOW_PUBLIC_BIND = "0"
 $env:WEBSEC_CC_ALLOW_LIVE_INFER = "0"
+$env:WEBSEC_AI_ENABLE = if ($EnableAI) { "1" } else { "0" }
 $env:WEBSEC_CC_ALLOW_LIVE_SCAN = if ($EnableLabLiveScan) { "1" } else { "0" }
 if ($RunTests) {
     & $python -m pytest tests/test_windows_entrypoint_contract.py
@@ -33,6 +35,7 @@ if ($RunTests) {
     return
 }
 Write-Host "WebSec-AI console: http://127.0.0.1:$Port"
+Write-Host "AI source review feature: $($env:WEBSEC_AI_ENABLE)"
 Write-Host "Live lab scanner feature: $($env:WEBSEC_CC_ALLOW_LIVE_SCAN)"
 Write-Host "Scanner execution still requires fresh session-bound user authorization and the designated local lab scope."
 & $python -m src.web --host 127.0.0.1 --port $Port
