@@ -15,6 +15,14 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            WebSec-AI/src
+            WebSec-AI/tests
+            WebSec-AI/config
+            WebSec-AI/setup.ps1
+            WebSec-AI/run-windows.ps1
+          sparse-checkout-cone-mode: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
