@@ -13,7 +13,9 @@ if (-not (Test-Path $python)) { throw "Virtual environment not found. Run .\setu
 if ($Port -lt 1024 -or $Port -gt 65535) { throw "Port must be between 1024 and 65535." }
 if (-not $env:WEBSEC_API_TOKEN) {
     $bytes = New-Object byte[] 32
-    [System.Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
+    $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    $rng.GetBytes($bytes)
+    $rng.Dispose()
     $env:WEBSEC_API_TOKEN = [Convert]::ToBase64String($bytes)
     Write-Warning "Generated an ephemeral admin API token for this PowerShell session."
     Write-Host "Token: $($env:WEBSEC_API_TOKEN)"
@@ -27,6 +29,8 @@ $env:WEBSEC_CC_ALLOW_LIVE_SCAN = if ($EnableLabLiveScan) { "1" } else { "0" }
 if ($RunTests) {
     & $python -m pytest tests/test_windows_entrypoint_contract.py
     if ($LASTEXITCODE -ne 0) { throw "Windows entrypoint tests failed." }
+    Write-Host "Windows contract tests passed."
+    return
 }
 Write-Host "WebSec-AI console: http://127.0.0.1:$Port"
 Write-Host "Live lab scanner feature: $($env:WEBSEC_CC_ALLOW_LIVE_SCAN)"
