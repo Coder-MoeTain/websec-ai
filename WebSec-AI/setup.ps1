@@ -2,7 +2,8 @@
 # Default: CUDA PyTorch (needed for NVIDIA GPUs including RTX 50-series / Blackwell).
 # Use -CpuOnly for machines without an NVIDIA GPU.
 param(
-    [switch]$CpuOnly
+    [switch]$CpuOnly,
+    [switch]$InstallAI
 )
 
 $ErrorActionPreference = "Stop"
