@@ -1,0 +1,50 @@
+train	Support case {ref} was reopened. {fields}	အကူအညီတောင်းထားတဲ့ အမှုတွဲ {ref} ကို ပြန်ဖွင့်ထားပါတယ်။ {fields}
+train	{fields} | receipt {ref} delivered	{fields} | ပြေစာ {ref} ပို့ပြီးပါပြီ။
+train	Customer requested a callback for {ref}. Details below.\n{fields}	{ref} အတွက် ဖုန်းပြန်ဆက်ပေးဖို့ တောင်းထားပါတယ်။\n{fields}
+train	[{ref}] Login completed | {fields}	[{ref}] အကောင့်ဝင်ပြီးပါပြီ | {fields}
+train	Profile saved ({fields}). Change reference {ref}.	ကိုယ်ရေးအချက်အလက် သိမ်းပြီးပါပြီ ({fields})။ ပြောင်းလဲမှုအမှတ် {ref}။
+train	New device linked\n{fields}\nEvent {ref}	စက်အသစ် ချိတ်ဆက်ပြီးပါပြီ။\n{fields}\nဖြစ်စဉ် {ref}
+train	Export {ref} is ready for download. {fields}	ထုတ်ယူထားတဲ့ ဖိုင် {ref} ကို ဒေါင်းလုဒ်လုပ်နိုင်ပါပြီ။ {fields}
+train	{fields} — notification {ref} was delayed.	{fields} — အကြောင်းကြားစာ {ref} ပို့ရန် ကြန့်ကြာနေပါတယ်။
+train	Payment review {ref}\nRecorded details — {fields}	ငွေပေးချေမှု စိစစ်ချက် {ref}\nမှတ်တမ်းပါ အချက်အလက် — {fields}
+train	Archive entry {ref} [{fields}]	သိမ်းဆည်းထားတဲ့ မှတ်တမ်း {ref} [{fields}]
+train	Help desk note, {ref}. Please check these entries. {fields}	အကူအညီဌာန မှတ်စု {ref}။ ဒီအချက်တွေကို စစ်ပေးပါ။ {fields}
+train	Delivery update ({ref})\n{fields}\nNo reply needed.	ပို့ဆောင်မှု အခြေအနေ ({ref})\n{fields}\nပြန်စာပို့ရန် မလိုပါ။
+train	Invitation accepted by recipient. {fields} / invite {ref}	ဖိတ်ကြားချက်ကို လက်ခံပြီးပါပြီ။ {fields} / ဖိတ်စာ {ref}
+train	Backup finished with warnings. Job {ref}: {fields}	အရန်ကူးပြီးပါပြီ။ သတိပေးချက်ရှိပါတယ်။ လုပ်ငန်း {ref}: {fields}
+train	{ref} | Sign-out log | {fields}	{ref} | အကောင့်ထွက် မှတ်တမ်း | {fields}
+train	Refund request {ref} needs approval.\n{fields}	ငွေပြန်အမ်းရန် တောင်းဆိုချက် {ref} ကို အတည်ပြုပေးပါ။\n{fields}
+train	Please attach this note to {ref} — {fields}	ဒီမှတ်စုကို {ref} နဲ့ တွဲပေးပါ။ {fields}
+train	{fields}\nAttachment removed from message {ref}.	{fields}\nစာအမှတ် {ref} မှ ပူးတွဲဖိုင်ကို ဖြုတ်ပြီးပါပြီ။
+train	Preference sync failed [{ref}]. {fields}	ဆက်တင်များ တစ်ပြေးညီဖြစ်အောင် မလုပ်နိုင်ပါ [{ref}]။ {fields}
+train	Daily summary for batch {ref}\n* {fields}	အစု {ref} အတွက် နေ့စဉ်အကျဉ်းချုပ်\n* {fields}
+train	Order {ref} was cancelled ({fields}).	မှာယူမှု {ref} ကို ပယ်ဖျက်လိုက်ပါတယ် ({fields})။
+train	Review queue >> {fields} >> reference {ref}	စစ်ဆေးရန်စာရင်း >> {fields} >> ကိုးကားအမှတ် {ref}
+train	{ref} — contact details were updated\n{fields}	{ref} — ဆက်သွယ်ရန် အချက်အလက်တွေ ပြင်ထားပါတယ်။\n{fields}
+train	Report a missing invoice using reference {ref}. {fields}	ငွေတောင်းခံလွှာ ပျောက်နေပါက အမှတ် {ref} နဲ့ အကြောင်းကြားပါ။ {fields}
+train	{fields} // cache refresh succeeded // {ref}	{fields} // ယာယီမှတ်ဉာဏ်ကို အသစ်ပြင်ပြီးပါပြီ // {ref}
+train	Verification pending on form {ref}. Fields received: {fields}	ပုံစံ {ref} ကို အတည်ပြုရန် ကျန်ပါတယ်။ ရရှိထားတာတွေက {fields}
+train	Search index updated.\nRecord={ref}\n{fields}	ရှာဖွေရေးအညွှန်း ပြင်ပြီးပါပြီ။\nမှတ်တမ်း={ref}\n{fields}
+train	Team membership changed | {fields} | audit {ref}	အဖွဲ့ဝင်စာရင်း ပြောင်းထားပါတယ် | {fields} | စစ်ဆေးမှတ်တမ်း {ref}
+train	Support chat {ref} ended. Transcript metadata ({fields})	အကူအညီတောင်းတဲ့ စကားဝိုင်း {ref} ပြီးဆုံးပါပြီ။ မှတ်တမ်းအချက်အလက် ({fields})
+train	Batch {ref} skipped one duplicate row. {fields}	အစု {ref} မှ ထပ်နေတဲ့ တစ်ကြောင်းကို ကျော်ထားပါတယ်။ {fields}
+train	Address book import\n{fields}\nImport number {ref}	လိပ်စာစာရင်း ထည့်သွင်းမှု\n{fields}\nလုပ်ငန်းအမှတ် {ref}
+train	Access review for workspace {ref}: {fields}	လုပ်ငန်းခွင် {ref} ရဲ့ အသုံးပြုခွင့် စစ်ဆေးချက်: {fields}
+train	{fields} (feedback {ref} marked as read)	{fields} (အကြံပြုချက် {ref} ကို ဖတ်ပြီးပါပြီ)
+train	Network interrupted during transfer {ref}.\n{fields}	လွှဲပြောင်းမှု {ref} အတွင်း ကွန်ရက်ပြတ်သွားပါတယ်။\n{fields}
+train	Booking {ref} is confirmed — {fields}	ကြိုတင်မှာယူမှု {ref} ကို အတည်ပြုထားပါတယ် — {fields}
+train	Shared folder renamed. Details [{fields}] reference {ref}	မျှဝေထားတဲ့ ဖိုင်တွဲအမည် ပြင်ထားပါတယ်။ အသေးစိတ် [{fields}] အမှတ် {ref}
+train	{ref}/event/renewal — {fields}	{ref}/သက်တမ်းတိုးမှု — {fields}
+train	Reconciliation {ref} complete\n  {fields}	စာရင်းတိုက်ဆိုင်မှု {ref} ပြီးပါပြီ။\n  {fields}
+train	Notice {ref} expired before delivery ({fields}).	စာအမှတ် {ref} က မပို့ရသေးခင် သက်တမ်းကုန်သွားပါတယ် ({fields})။
+train	Paused subscription | ref={ref}\n{fields}	စာရင်းသွင်းမှု ယာယီရပ်ထားပါတယ် | ref={ref}\n{fields}
+validation	Incident {ref} closed after review. Retained fields: {fields}	ဖြစ်စဉ် {ref} ကို စစ်ဆေးပြီး ပိတ်လိုက်ပါတယ်။ သိမ်းထားတဲ့ အချက်တွေက {fields}
+validation	{fields}\nPlease move request {ref} to the billing queue.	{fields}\nတောင်းဆိုချက် {ref} ကို ငွေစာရင်းဌာနဆီ လွှဲပေးပါ။
+validation	Retry scheduled for task {ref} [{fields}]	လုပ်ငန်း {ref} ကို ထပ်လုပ်ဖို့ အချိန်သတ်မှတ်ထားပါတယ် [{fields}]
+validation	Meeting reminder {ref} bounced. {fields}	အစည်းအဝေး သတိပေးစာ {ref} ပို့မရပါ။ {fields}
+validation	{ref} | Print queue cleared\n→ {fields}	{ref} | ပုံနှိပ်ရန် စာရင်းရှင်းပြီးပါပြီ\n→ {fields}
+test	Shift handover\n{fields}\nFollow up on {ref} tomorrow.	တာဝန်လွှဲပြောင်းမှတ်စု\n{fields}\nမနက်ဖြန် {ref} ကို ဆက်စစ်ပေးပါ။
+test	Can you merge these notes into ticket {ref}? ({fields})	ဒီမှတ်စုတွေကို တောင်းဆိုချက် {ref} မှာ ပေါင်းထည့်ပေးနိုင်မလား။ ({fields})
+test	Restore point {ref} created successfully — {fields}	ပြန်ယူနိုင်မယ့် မိတ္တူ {ref} ဖန်တီးပြီးပါပြီ — {fields}
+test	{fields} • File preview unavailable • tracking {ref}	{fields} • ဖိုင်အကြိုကြည့် မရပါ • ခြေရာခံအမှတ် {ref}
+test	Consent withdrawn for survey {ref}.\nRecorded at intake: {fields}	စစ်တမ်း {ref} အတွက် သဘောတူညီချက် ပြန်ရုပ်သိမ်းထားပါတယ်။\nလက်ခံချိန်မှာ မှတ်ထားတာက {fields}
