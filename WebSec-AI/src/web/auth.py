@@ -50,21 +50,16 @@ def auth_configured() -> bool:
 
 
 def open_access_allowed() -> bool:
-    """Local research mode: skip the login gate unless production or auth is required.
-
-    Defaults to open on non-production hosts. Set ``WEBSEC_REQUIRE_AUTH=1`` to force
-    the bearer/session gate, or ``WEBSEC_OPEN_ACCESS=0`` to disable open mode when
-    tokens are configured.
-    """
+    """Default to open only for unconfigured local research consoles."""
     if production_mode():
         return False
     require = os.environ.get("WEBSEC_REQUIRE_AUTH", "").strip().lower() in {"1", "true", "yes"}
     if require:
         return False
-    explicit = os.environ.get("WEBSEC_OPEN_ACCESS", "1").strip().lower()
-    if explicit in {"0", "false", "no"}:
-        return not auth_configured()
-    return True
+    explicit = os.environ.get("WEBSEC_OPEN_ACCESS", "").strip().lower()
+    if explicit:
+        return explicit in {"1", "true", "yes"}
+    return not auth_configured()
 
 
 OPEN_PRINCIPAL = Principal(role="admin", token_fingerprint="open", via="open")

@@ -5,6 +5,7 @@ Training never starts on app import. A start request must set confirm=true.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import subprocess
 import sys
@@ -532,6 +533,21 @@ def start_train(
         }
         if current.get("status") == "running" and _process_matches(current_identity if isinstance(current_identity, dict) else None):
             return {"ok": False, "error": "busy", "message": "A training job is already running."}
+        # The trainer runs under this interpreter. Reject incomplete environments
+        # before truncating the previous log or publishing a new job ID.
+        required = ("torch", "datasets", "peft", "transformers", "trl", "accelerate")
+        missing = [module for module in required if importlib.util.find_spec(module) is None]
+        if missing:
+            return {
+                "ok": False,
+                "error": "missing_training_dependencies",
+                "missing": missing,
+                "message": (
+                    f"Missing training packages: {', '.join(missing)}. "
+                    "Check the Python environment running the console against "
+                    "requirements.txt and requirements-qwen35.txt (Qwen versions take precedence)."
+                ),
+            }
         _ensure()
         TRAIN_LOG.write_text("", encoding="utf-8")
         job_id = train_progress.new_job_id()

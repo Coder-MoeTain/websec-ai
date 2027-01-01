@@ -32,6 +32,8 @@
   <div class="nav">
     <p class="nav-label">Workspace</p>
     {{ nav_item("overview", "Dashboard", "dashboard") }}
+    {{ nav_item("issues", "Issues", "issues") }}
+    {{ nav_item("repositories", "Repositories", "repositories") }}
     {{ nav_item("dataset", "Datasets", "dataset") }}
     {{ nav_item("passive", "Scans", "scan") }}
     {{ nav_item("reports", "Reports", "reports") }}
@@ -41,6 +43,7 @@
     {{ nav_item("readiness", "Readiness", "shield") }}
     {{ nav_item("train", "Train", "activity") }}
     {{ nav_item("model", "Model", "model") }}
+    {{ nav_item("experiments", "Experiments", "activity") }}
     {{ nav_item("evaluate", "Evaluate", "activity") }}
     {{ nav_item("detect", "Detect", "shield") }}
     {{ nav_item("pilot", "Pilot", "reports") }}
@@ -50,6 +53,7 @@
   </div>
   <div class="nav">
     <p class="nav-label">System</p>
+    {{ nav_item("documentation", "Documentation", "docs") }}
     {{ nav_item("settings", "Settings", "settings") }}
   </div>
 </nav>

@@ -1,0 +1,8 @@
+# Frozen Human Validation inputs must match the byte hashes in importer.py.
+datasets/evaluation/phase5_research_v1/cases.jsonl text eol=crlf
+datasets/evaluation/phase5_human_review_v1/reviewer_A.html text eol=crlf
+reports/phase15/vulnshop_gt_review/reviewer_A.html text eol=lf
+reports/phase15/vulnshop_gt_review/PLACE_KEY.json text eol=lf
+datasets/evaluation/websec_independent_v1/development/cases.jsonl text eol=lf
+datasets/evaluation/websec_independent_v1/sealed/cases/cases.jsonl text eol=lf
+datasets/evaluation/websec_independent_v1/sealed/gold/gold.jsonl text eol=lf

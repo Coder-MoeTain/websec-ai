@@ -202,3 +202,15 @@ def test_production_without_tokens_returns_503(monkeypatch: pytest.MonkeyPatch, 
         response = client.get("/api/status")
         assert response.status_code == 503
         assert response.json()["detail"]["error"] == "auth_not_configured"
+
+
+@pytest.mark.parametrize("setting", [None, "0", "invalid"])
+def test_configured_tokens_require_auth_by_default(monkeypatch, setting):
+    from src.web.auth import open_access_allowed
+
+    monkeypatch.delenv("WEBSEC_REQUIRE_AUTH", raising=False)
+    monkeypatch.delenv("WEBSEC_OPEN_ACCESS", raising=False)
+    monkeypatch.setenv("WEBSEC_API_TOKENS", TOKEN_MAP_JSON)
+    if setting is not None:
+        monkeypatch.setenv("WEBSEC_OPEN_ACCESS", setting)
+    assert not open_access_allowed()

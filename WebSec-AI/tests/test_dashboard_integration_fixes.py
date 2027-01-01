@@ -193,7 +193,7 @@ def test_checkpoint_identity_hash(tmp_path: Path):
 def test_stale_evaluation_detection(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     reports = tmp_path / "reports"
     reports.mkdir()
-    models = tmp_path / "models" / "finetuned" / "retired_binary_classifier-vuln"
+    models = tmp_path / "models" / "finetuned" / "_retired_codebert_vuln"
     models.mkdir(parents=True)
     ckpt = models / "best.pt"
     ckpt.write_bytes(b"new-checkpoint")
@@ -274,3 +274,17 @@ def test_dataset_manifest_hash_optional():
     # Function should not raise even if path wiring differs in tests.
     value = dataset_manifest_hash()
     assert value is None or isinstance(value, str)
+
+
+def test_missing_peft_keeps_previous_job_and_log(job_env, monkeypatch):
+    jobs.TRAIN_LOG.write_text("previous log", encoding="utf-8")
+    jobs.TRAIN_STATE.write_text('{"status":"failed"}', encoding="utf-8")
+    monkeypatch.setattr(jobs.importlib.util, "find_spec",
+                        lambda name: None if name == "peft" else object())
+    monkeypatch.setattr(jobs, "_qwen_sft_command", lambda **kw: pytest.fail("built command"))
+    result = jobs.start_train(confirm=True)
+    assert result["ok"] is False
+    assert result["error"] == "missing_training_dependencies"
+    assert result["missing"] == ["peft"]
+    assert jobs.TRAIN_LOG.read_text(encoding="utf-8") == "previous log"
+    assert json.loads(jobs.TRAIN_STATE.read_text()) == {"status": "failed"}

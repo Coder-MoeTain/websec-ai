@@ -47,10 +47,6 @@ def train(
     job_id: str | None = None,
     progress_every_steps: int = 1,
 ) -> dict[str, Any]:
-    import torch
-    from torch.utils.data import DataLoader
-    from transformers import AutoModel, get_linear_schedule_with_warmup
-
     ensure_dirs()
     if config is None:
         config = _with_epoch_limit(_runtime_config())
