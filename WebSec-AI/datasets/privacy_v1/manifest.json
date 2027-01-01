@@ -1,0 +1,61 @@
+{
+  "human_reviewed": 0,
+  "source": "original synthetic",
+  "splits": {
+    "test": {
+      "families": 5,
+      "languages": {
+        "en": 500,
+        "my": 500
+      },
+      "rows": 1000,
+      "sha256": "712afb85505c75c82f6850ac08f1477f6e95772bd014e7d36594cd010143c7a7",
+      "spans": {
+        "ACCOUNT": 369,
+        "EMAIL": 335,
+        "HANDLE": 343,
+        "IP": 356,
+        "PHONE": 358,
+        "SESSION": 353
+      },
+      "unchanged": 200
+    },
+    "train": {
+      "families": 40,
+      "languages": {
+        "en": 4000,
+        "my": 4000
+      },
+      "rows": 8000,
+      "sha256": "72ae8fff3bd247b188c60bd471a540a81d089c8f0a319e84d722be09585967d9",
+      "spans": {
+        "ACCOUNT": 2794,
+        "EMAIL": 2796,
+        "HANDLE": 2804,
+        "IP": 2841,
+        "PHONE": 2776,
+        "SESSION": 2812
+      },
+      "unchanged": 1600
+    },
+    "validation": {
+      "families": 5,
+      "languages": {
+        "en": 500,
+        "my": 500
+      },
+      "rows": 1000,
+      "sha256": "b524f29ed5f2597142c6ee07c398f5d43f2059c3d809d705f4a89d86f6196b50",
+      "spans": {
+        "ACCOUNT": 343,
+        "EMAIL": 378,
+        "HANDLE": 357,
+        "IP": 343,
+        "PHONE": 349,
+        "SESSION": 337
+      },
+      "unchanged": 200
+    }
+  },
+  "version": "privacy-v1"
+}

@@ -14,6 +14,8 @@ These are original synthetic support notes and event messages. No private logs, 
 
 ## Local use
 
+The [ready-to-use splits](../../datasets/privacy_v1/) are checked into the repository. From WebSec-AI run `python scripts/privacy_v1/build.py datasets/privacy_v1 --verify`.
+
 Each UTF-8 JSONL row has a messages array with system, user and assistant turns. Only the first two turns are input. The assistant turn is the answer. Use only train.jsonl for fitting, validation.jsonl for development and test.jsonl once for final evaluation. Keep the provided split assignments. A loader expecting source-code labels or a different chat schema needs a separate mapping.
 
 The spans array uses zero-based Unicode code point offsets into the user turn, with an exclusive end. Slice the original string before normalization. The id is SHA-256 of the UTF-8 user text. Language identifies the surrounding sentence. Burmese messages may include English field names. The family number groups both languages for one scenario.

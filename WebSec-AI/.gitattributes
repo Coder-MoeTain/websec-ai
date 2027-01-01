@@ -6,3 +6,6 @@ reports/phase15/vulnshop_gt_review/PLACE_KEY.json text eol=lf
 datasets/evaluation/websec_independent_v1/development/cases.jsonl text eol=lf
 datasets/evaluation/websec_independent_v1/sealed/cases/cases.jsonl text eol=lf
 datasets/evaluation/websec_independent_v1/sealed/gold/gold.jsonl text eol=lf
+
+# Preserve released corpus hashes on Windows.
+datasets/privacy_v1/*.jsonl text eol=lf
